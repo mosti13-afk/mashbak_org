@@ -25,7 +25,7 @@ const ar = {
     sent: "أرسلنا طلبك. ستصلك رسالة فور الرد.", status: "حالة طلبك", waitingFor: "بانتظار رد {name}", acceptedBy: "{name} وافق على توصيتك", declinedBy: "{name} اعتذر هذه المرة",
     askAnother: "اطلب من عضو آخر", withdraw: "سحب الطلب", none: "لا أحد من مشبك يعمل في {company} بعد.", noneSub: "اسأل المجتمع، أحدهم يعرف شخصًا هناك.", askCommunity: "اسأل المجتمع",
     signals: { new: "عضو جديد في الشبكة", responsive: "عادة يرد بسرعة", busy: "عنده طلبات كثيرة حاليًا", steady: "يساعد أعضاء" },
-    helped: "ساعد {n}", poster: "ناشر الوظيفة", requests: "طلبات التوصية على وظيفتك", manage: "إدارة الطلبات", chat: "دردشة 20 دقيقة",
+    helped: "ساعد {n}", poster: "ناشر الوظيفة", requests: "طلبات التوصية على وظيفتك", manage: "إدارة الطلبات", chat: "طلب تشبيك",
   },
   share: {
     title: "شارك وظيفة", sub: "الصق رابط الوظيفة من موقع الشركة وسنعبّئ التفاصيل تلقائيًا، أو اكتبها بنفسك.", link: "رابط الوظيفة", fetch: "اجلب التفاصيل",
@@ -41,14 +41,14 @@ const ar = {
     synced: "تتحدث الوظائف تلقائيًا من موقع الشركة", empty: "لا نتائج.", yourCompany: "شركتك",
   },
   requests: {
-    title: "الطلبات", sub: "طلبات التوصية والدردشة، الواردة والمرسلة، في مكان واحد.", incoming: "طلبات لي", sent: "طلباتي", history: "السجل",
-    referral: "طلب توصية", chat: "طلب دردشة", for: "لوظيفة", accept: "موافق", decline: "اعتذار", note: "ملاحظة أو نصيحة (اختياري)", notePh: "مثلًا: أرسل لي سيرتك على البريد، أو: الفريق لا يوظف حاليًا لكن جرّب قسم X",
+    title: "الطلبات", sub: "طلبات التوصية والتشبيك، الواردة والمرسلة، في مكان واحد.", incoming: "طلبات لي", sent: "طلباتي", history: "السجل",
+    referral: "طلب توصية", chat: "طلب تشبيك", for: "لوظيفة", accept: "موافق", decline: "اعتذار", note: "ملاحظة أو نصيحة (اختياري)", notePh: "مثلًا: أرسل لي سيرتك على البريد، أو: الفريق لا يوظف حاليًا لكن جرّب قسم X",
     pending: "بانتظار الرد", accepted: "تمت الموافقة", declined: "اعتذار", withdrawn: "مسحوب", outcome: "ماذا حصل بعدها؟", outcomeSub: "يساعدنا نعرف أثر التوصيات ونشكر من ساعد.",
     outcomes: { interview: "وصلت لمقابلة", offer: "حصلت على عرض", hired: "تم توظيفي!", no_news: "لا جديد", rejected: "لم أُقبل" },
     whatsapp: "تواصل عبر واتساب", empty: "لا طلبات هنا.", cv: "السيرة الذاتية", openJob: "الوظيفة", from: "من", to: "إلى",
   },
   asks: {
-    title: "بدّي / بقدر", sub: "اطلب مساعدة محددة أو اعرض ما يمكنك تقديمه. مكان للأشياء التي تضيع في مجموعة الواتساب.",
+    title: "بدّي / بقدر", sub: "اطلب مساعدة محددة أو اعرض ما يمكنك تقديمه لزملائك في مشبك.",
     asks: "طلبات", offers: "عروض", mine: "منشوراتي", newAsk: "أحتاج مساعدة", newOffer: "أستطيع المساعدة", replies: "{n} ردود", reply: "ردّ",
     replyPh: "اكتب كيف تقدر تساعد أو لماذا أنت مهتم…", replied: "وصل ردك. سيتواصل معك صاحب المنشور.", youReplied: "رددت على هذا", close: "إغلاق (تم حلها)", reopen: "إعادة فتح",
     closed: "مغلق", repliesTitle: "الردود", noReplies: "لا ردود بعد. سنبلغك عند وصول رد.", privateReplies: "الردود يراها صاحب المنشور فقط.",
@@ -56,14 +56,14 @@ const ar = {
     tags: "وسوم (مفصولة بفواصل)", publish: "نشر", empty: "لا منشورات هنا بعد.", connect: "تواصل",
   },
   members: {
-    title: "الأعضاء", sub: "مهنيون عرب قريبون ومستعدون للمساعدة.", search: "ابحث بالاسم، المسمى، الشركة أو المهارة", chats: "متاحون لدردشة", mentors: "مرشدون",
-    canHelp: "يمكنني المساعدة في", helped: "ساعد {n} أعضاء", requestChat: "اطلب دردشة 20 دقيقة", chatPh: "عن ماذا تودّ أن تتحدثا؟ مثلًا: كيف انتقلت إلى دور إداري؟", empty: "لا نتائج.",
-    sendChat: "إرسال", chatSent: "أرسلنا طلب الدردشة.", connected: "متصلون", pendingChat: "الطلب بانتظار الرد",
+    title: "الأعضاء", sub: "مهنيون عرب قريبون ومستعدون للمساعدة.", search: "ابحث بالاسم، المسمى، الشركة أو المهارة", chats: "متاحون للتشبيك", mentors: "مرشدون",
+    canHelp: "يمكنني المساعدة في", helped: "ساعد {n} أعضاء", requestChat: "أرسل طلب تشبيك", chatPh: "ماذا تودّ أن تسأل؟ مثلًا: كيف انتقلت إلى دور إداري؟", empty: "لا نتائج.",
+    sendChat: "إرسال", chatSent: "أرسلنا طلب التشبيك.", connected: "متصلون", pendingChat: "الطلب بانتظار الرد",
   },
   badges: { referrer: "موصٍ", connector: "صانع روابط", helper: "سند", hire: "صنع تعيينًا", mentor: "مرشد" },
   profile: {
     help: "بماذا يمكنك أن تساعد؟", helpHint: "مفصولة بفواصل، مثلًا: مقابلات تقنية، الانتقال لدور إداري، CV", referrals: "أنا مستعد لتلقي طلبات توصية في شركتي",
-    chats: "أنا متاح لدردشات قصيرة مع أعضاء", cv: "رابط السيرة الذاتية (Google Drive أو غيره)", company: "الشركة", companyHint: "اختر من القائمة لتظهر كعضو في صفحة الشركة.",
+    chats: "أنا متاح لطلبات التشبيك من الأعضاء", cv: "رابط السيرة الذاتية (Google Drive أو غيره)", company: "الشركة", companyHint: "اختر من القائمة لتظهر كعضو في صفحة الشركة.",
     impact: "أثرك في المجتمع",
   },
   pitchFallback: "",
@@ -118,7 +118,7 @@ const en: MemberDict = {
     whatsapp: "Message on WhatsApp", empty: "No requests here.", cv: "CV", openJob: "Job", from: "From", to: "To",
   },
   asks: {
-    title: "Asks & offers", sub: "Ask for specific help or offer what you can give. For the things that get lost in the WhatsApp group.",
+    title: "Asks & offers", sub: "Ask for specific help or offer what you can give to fellow Mashbak members.",
     asks: "Asks", offers: "Offers", mine: "My posts", newAsk: "I need help", newOffer: "I can help", replies: "{n} replies", reply: "Reply",
     replyPh: "Say how you can help or why you're interested…", replied: "Reply sent. The author will reach out.", youReplied: "You replied", close: "Close (solved)", reopen: "Reopen",
     closed: "Closed", repliesTitle: "Replies", noReplies: "No replies yet. We'll tell you when one arrives.", privateReplies: "Only the author sees replies.",
@@ -186,7 +186,7 @@ const he: MemberDict = {
     whatsapp: "הודעה בוואטסאפ", empty: "אין בקשות כאן.", cv: "קורות חיים", openJob: "משרה", from: "מאת", to: "אל",
   },
   asks: {
-    title: "בקשות והצעות", sub: "בקשו עזרה ספציפית או הציעו מה שאתם יכולים לתת. לדברים שהולכים לאיבוד בקבוצת הוואטסאפ.",
+    title: "בקשות והצעות", sub: "בקשו עזרה ספציפית או הציעו מה שאתם יכולים לתת לחברי משבק.",
     asks: "בקשות", offers: "הצעות", mine: "הפוסטים שלי", newAsk: "אני צריך/ה עזרה", newOffer: "אני יכול/ה לעזור", replies: "{n} תגובות", reply: "תגובה",
     replyPh: "כתבו איך אתם יכולים לעזור או למה זה מעניין אתכם…", replied: "התגובה נשלחה. כותב/ת הפוסט ייצור/תיצור קשר.", youReplied: "הגבת", close: "סגירה (נפתר)", reopen: "פתיחה מחדש",
     closed: "סגור", repliesTitle: "תגובות", noReplies: "עדיין אין תגובות. נעדכן כשתגיע תגובה.", privateReplies: "רק כותב/ת הפוסט רואה את התגובות.",
