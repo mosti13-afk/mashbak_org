@@ -2,9 +2,12 @@
 # Off until the repository variable GCP_WORKLOAD_IDENTITY_PROVIDER is set, so it never
 # double-deploys while the existing Cloud Build trigger is in use. To switch to this workflow:
 #   1. Create a Workload Identity Federation provider for this repo and a deploy service account
-#      (roles: Cloud Run Admin, Cloud Build Editor, Service Account User, Artifact Registry Writer).
+#      (roles: Cloud Run Source Developer or Cloud Run Admin + Cloud Build Editor, Service Account User,
+#      Artifact Registry Writer, Service Usage Consumer, Logs Viewer). Limit the provider with an
+#      attribute condition on this repository and refs/heads/main.
 #   2. Set repository variables GCP_PROJECT_ID, GCP_WORKLOAD_IDENTITY_PROVIDER, GCP_DEPLOY_SA.
 #   3. Disable the Cloud Build trigger.
+#   4. Settings > Environments > production: allow deployments from main only.
 # No keys are stored in GitHub; authentication is keyless (OIDC).
 name: Deploy
 
@@ -27,7 +30,7 @@ jobs:
   deploy:
     if: >-
       vars.GCP_WORKLOAD_IDENTITY_PROVIDER != '' &&
-      (github.event_name == 'workflow_dispatch' ||
+      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
        (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
     runs-on: ubuntu-latest
     environment: production

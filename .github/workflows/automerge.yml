@@ -1,13 +1,21 @@
 # Merge only with Mustafa's yes: adding the label "merge-approved" to a pull request is that yes.
 # The workflow turns on GitHub auto-merge; GitHub then squash-merges as soon as the required
-# checks (CI / checks) are green. Removing the label before that cancels it.
-# Needs once: Settings > General > "Allow auto-merge" on, and a branch rule on main that
-# requires the "checks" status. Only people with write access can add labels.
+# "checks" status (CI) is green. Removing the label cancels it, and any new commit removes the
+# label, so every change merged is the change that was approved.
+#
+# Needs once:
+#   - Settings > General: "Allow auto-merge" on.
+#   - Settings > Branches: rule on main requiring the "checks" status.
+#   - Secret AUTOMERGE_TOKEN: a fine-grained token (this repo; Contents and Pull requests: write).
+#     A merge made with the built-in GITHUB_TOKEN does not start other workflows, so CI and
+#     Deploy would not run on main; the Cloud Build trigger would still deploy.
+#   - Variable MERGE_APPROVERS (optional): GitHub logins allowed to approve, comma separated.
+#     Default: mosti13-afk.
 name: Auto-merge on approval
 
 on:
   pull_request_target:
-    types: [labeled, unlabeled]
+    types: [labeled, unlabeled, synchronize]
 
 permissions:
   contents: write
@@ -17,18 +25,27 @@ jobs:
   automerge:
     runs-on: ubuntu-latest
     # Never checks out or runs the pull request's code: it only calls the GitHub API.
+    env:
+      GH_TOKEN: ${{ secrets.AUTOMERGE_TOKEN || secrets.GITHUB_TOKEN }}
+      PR: ${{ github.event.pull_request.number }}
+      REPO: ${{ github.repository }}
+      SENDER: ${{ github.event.sender.login }}
+      APPROVERS: ${{ vars.MERGE_APPROVERS || 'mosti13-afk' }}
     steps:
       - name: Enable auto-merge
         if: github.event.action == 'labeled' && github.event.label.name == 'merge-approved'
-        run: gh pr merge "$PR" --auto --squash --repo "$REPO"
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR: ${{ github.event.pull_request.number }}
-          REPO: ${{ github.repository }}
+        run: |
+          if [[ ",${APPROVERS// /}," != *",${SENDER},"* ]]; then
+            echo "$SENDER is not in MERGE_APPROVERS; removing the label."
+            gh pr edit "$PR" --remove-label merge-approved --repo "$REPO"
+            exit 0
+          fi
+          gh pr merge "$PR" --auto --squash --repo "$REPO"
       - name: Cancel auto-merge
         if: github.event.action == 'unlabeled' && github.event.label.name == 'merge-approved'
-        run: gh pr merge "$PR" --disable-auto --repo "$REPO"
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR: ${{ github.event.pull_request.number }}
-          REPO: ${{ github.repository }}
+        run: gh pr merge "$PR" --disable-auto --repo "$REPO" || true
+      - name: New commits need a new yes
+        if: github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'merge-approved')
+        run: |
+          gh pr edit "$PR" --remove-label merge-approved --repo "$REPO"
+          gh pr merge "$PR" --disable-auto --repo "$REPO" || true

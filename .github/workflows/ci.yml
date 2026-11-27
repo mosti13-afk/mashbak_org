@@ -1,5 +1,5 @@
 # Checks every pull request and every push to main.
-# Make "CI / checks" a required status check on main (Settings > Branches) so nothing merges red.
+# Make the "checks" status a required status check on main (Settings > Branches) so nothing merges red.
 name: CI
 
 on:
