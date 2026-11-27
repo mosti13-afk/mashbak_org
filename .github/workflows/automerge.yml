@@ -1,0 +1,34 @@
+# Merge only with Mustafa's yes: adding the label "merge-approved" to a pull request is that yes.
+# The workflow turns on GitHub auto-merge; GitHub then squash-merges as soon as the required
+# checks (CI / checks) are green. Removing the label before that cancels it.
+# Needs once: Settings > General > "Allow auto-merge" on, and a branch rule on main that
+# requires the "checks" status. Only people with write access can add labels.
+name: Auto-merge on approval
+
+on:
+  pull_request_target:
+    types: [labeled, unlabeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  automerge:
+    runs-on: ubuntu-latest
+    # Never checks out or runs the pull request's code: it only calls the GitHub API.
+    steps:
+      - name: Enable auto-merge
+        if: github.event.action == 'labeled' && github.event.label.name == 'merge-approved'
+        run: gh pr merge "$PR" --auto --squash --repo "$REPO"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+      - name: Cancel auto-merge
+        if: github.event.action == 'unlabeled' && github.event.label.name == 'merge-approved'
+        run: gh pr merge "$PR" --disable-auto --repo "$REPO"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}

@@ -1,0 +1,54 @@
+# Deploys main to Cloud Run (service "mashbak", europe-west4) after CI passes.
+# Off until the repository variable GCP_WORKLOAD_IDENTITY_PROVIDER is set, so it never
+# double-deploys while the existing Cloud Build trigger is in use. To switch to this workflow:
+#   1. Create a Workload Identity Federation provider for this repo and a deploy service account
+#      (roles: Cloud Run Admin, Cloud Build Editor, Service Account User, Artifact Registry Writer).
+#   2. Set repository variables GCP_PROJECT_ID, GCP_WORKLOAD_IDENTITY_PROVIDER, GCP_DEPLOY_SA.
+#   3. Disable the Cloud Build trigger.
+# No keys are stored in GitHub; authentication is keyless (OIDC).
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    if: >-
+      vars.GCP_WORKLOAD_IDENTITY_PROVIDER != '' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Deploy to Cloud Run
+        run: >-
+          gcloud run deploy mashbak --source . --region europe-west4
+          --project "${{ vars.GCP_PROJECT_ID }}" --allow-unauthenticated --quiet
+      - name: Smoke test
+        run: |
+          url=$(gcloud run services describe mashbak --region europe-west4 --project "${{ vars.GCP_PROJECT_ID }}" --format='value(status.url)')
+          for path in /ar /ar/about /ar/application; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -L "$url$path")
+            echo "$path $code"; test "$code" = 200
+          done
