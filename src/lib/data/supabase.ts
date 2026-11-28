@@ -212,8 +212,8 @@ export const supabaseRepo: Repo = {
     const s = await sb();
     // The SQL function enforces every privacy rule with auth.uid(); viewerId only labels the connection state.
     const res = await s.rpc("event_checked_in_peers", { p_event: eventId });
-    if (res.error && /PGRST202|event_checked_in_peers/i.test(`${res.error.code} ${res.error.message}`)) return []; // before migration 0007
-    const people = (check(res) ?? []) as MiniProfile[];
+    if (res.error?.code === "PGRST202") { console.warn("event_checked_in_peers is missing: apply migration 0007"); return []; }
+    const people = (check(res) ?? []) as (MiniProfile & { open_to_chats: boolean })[];
     const cons = await connectionsFor(viewerId, people.map((p) => p.id));
     return people.map((p): MetPeer => ({ ...p, connection: cons.find((c) => pairMatch(c, viewerId, p.id)) ?? null }));
   },

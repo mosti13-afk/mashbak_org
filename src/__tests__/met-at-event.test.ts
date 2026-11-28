@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkedInPeers, metWindowOpen } from "@/lib/met";
+import { checkedInPeers, metPeerAction, metWindowOpen } from "@/lib/met";
 import { memberDict } from "@/i18n/member";
 import type { Profile, Registration } from "@/lib/types";
 
@@ -22,18 +22,18 @@ function reg(event_id: string, member_id: string, checked = true, extra: Partial
   };
 }
 
-const event = { id: "ev1", starts_at: iso(NOW - 2 * DAY - 3_600_000), ends_at: iso(NOW - 2 * DAY + 3_600_000) };
-const profiles = [person("me"), person("a"), person("b"), person("hidden", { show_at_events: false }), person("noshow"), person("other"), person("pending", { status: "pending" }), person("cx")];
+const event = { id: "ev1", status: "published" as const, starts_at: iso(NOW - 2 * DAY - 3_600_000), ends_at: iso(NOW - 2 * DAY + 3_600_000) };
+const profiles = [person("me"), person("a"), person("b"), person("hidden", { show_at_events: false }), person("noshow"), person("other"), person("pending", { status: "pending" }), person("cx"), person("busy", { open_to_chats: false })];
 const registrations = [
   reg("ev1", "me"), reg("ev1", "a"), reg("ev1", "b"), reg("ev1", "hidden"), reg("ev1", "noshow", false), reg("ev2", "other"), reg("ev1", "pending"),
-  reg("ev1", "cx", true, { status: "cancelled" }),
+  reg("ev1", "cx", true, { status: "cancelled" }), reg("ev1", "busy"),
 ];
 const base = { eventId: "ev1", viewerId: "me", event, registrations, profiles };
 const ids = (list: { id: string }[]) => list.map((p) => p.id).sort();
 
 describe("«تعرّفت عليهم؟» rules (demo mirror of event_checked_in_peers)", () => {
   it("lists opted-in members who checked in to the same event", () => {
-    expect(ids(checkedInPeers(base, NOW))).toEqual(["a", "b"]);
+    expect(ids(checkedInPeers(base, NOW))).toEqual(["a", "b", "busy"]);
   });
 
   it("returns nothing when the viewer did not check in", () => {
@@ -75,7 +75,7 @@ describe("«تعرّفت عليهم؟» rules (demo mirror of event_checked_in_p
 
   it("closes 14 days after the event ends", () => {
     const end = Date.parse(event.ends_at);
-    expect(checkedInPeers(base, end + 14 * DAY - 1000)).toHaveLength(2);
+    expect(checkedInPeers(base, end + 14 * DAY - 1000)).toHaveLength(3);
     expect(checkedInPeers(base, end + 14 * DAY + 1000)).toEqual([]);
     expect(metWindowOpen(event, iso(NOW - DAY), end + 15 * DAY)).toBe(false);
   });
@@ -92,11 +92,44 @@ describe("«تعرّفت عليهم؟» rules (demo mirror of event_checked_in_p
     expect(metWindowOpen(event, null, NOW)).toBe(false);
   });
 
+  it("returns nothing for an event that is not published", () => {
+    expect(checkedInPeers({ ...base, event: { ...event, status: "draft" } }, NOW)).toEqual([]);
+    expect(checkedInPeers({ ...base, event: { ...event, status: "cancelled" } }, NOW)).toEqual([]);
+  });
+
+  it("returns nothing when the viewer's registration was cancelled", () => {
+    const regs = registrations.map((r) => (r.member_id === "me" ? { ...r, status: "cancelled" as const } : r));
+    expect(checkedInPeers({ ...base, registrations: regs }, NOW)).toEqual([]);
+  });
+
+  it("carries open_to_chats so the button can be hidden", () => {
+    const got = checkedInPeers(base, NOW);
+    expect(got.find((p) => p.id === "busy")?.open_to_chats).toBe(false);
+    expect(got.find((p) => p.id === "a")?.open_to_chats).toBe(true);
+  });
+
   it("returns only public fields: never phone, email or registration data", () => {
     const [first] = checkedInPeers(base, NOW);
-    expect(Object.keys(first).sort()).toEqual(["avatar_url", "company", "full_name_ar", "full_name_en", "headline", "id"]);
+    expect(Object.keys(first).sort()).toEqual(["avatar_url", "company", "full_name_ar", "full_name_en", "headline", "id", "open_to_chats"]);
     const text = JSON.stringify(checkedInPeers(base, NOW));
     expect(text).not.toMatch(/@example\.com|\+972|code-|checked_in_at/);
+  });
+});
+
+describe("«تعرّفت عليهم؟» row state", () => {
+  const c = (status: "pending" | "accepted" | "declined", requester_id: string, recipient_id: string) => ({ status, requester_id, recipient_id });
+  it("offers a request only to peers open to networking requests", () => {
+    expect(metPeerAction({ open_to_chats: true, connection: null }, "me")).toBe("request");
+    expect(metPeerAction({ open_to_chats: false, connection: null }, "me")).toBeNull();
+  });
+  it("shows the real state of an existing request", () => {
+    expect(metPeerAction({ open_to_chats: true, connection: c("accepted", "me", "a") }, "me")).toBe("connected");
+    expect(metPeerAction({ open_to_chats: true, connection: c("pending", "me", "a") }, "me")).toBe("sent");
+    expect(metPeerAction({ open_to_chats: true, connection: c("pending", "a", "me") }, "me")).toBe("incoming");
+  });
+  it("never shows a declined request as sent", () => {
+    expect(metPeerAction({ open_to_chats: true, connection: c("declined", "me", "a") }, "me")).toBeNull();
+    expect(metPeerAction({ open_to_chats: true, connection: c("declined", "a", "me") }, "me")).toBeNull();
   });
 });
 

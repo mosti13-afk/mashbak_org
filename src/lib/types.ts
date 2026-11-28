@@ -251,7 +251,7 @@ export interface DropdownOption {
 
 export type MiniProfile = Pick<Profile, "id" | "full_name_ar" | "full_name_en" | "avatar_url" | "headline" | "company">;
 /** A member who checked in to the same event (public fields only) and the viewer's connection with them. */
-export interface MetPeer extends MiniProfile { connection: Connection | null }
+export interface MetPeer extends MiniProfile { open_to_chats: boolean; connection: Connection | null }
 
 export interface Company {
   id: string;

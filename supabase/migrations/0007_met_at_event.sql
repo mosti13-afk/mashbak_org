@@ -8,10 +8,36 @@
 
 alter table public.profiles add column if not exists show_at_events boolean not null default false;
 
+-- Check-ins are set only by admins (public.checkin). The 0001 policies let a member insert and update their own
+-- registration rows, so without this a member could forge checked_in_at / status = 'attended' (or move a checked-in
+-- row to another event) and read that event's list. Members keep register, cancel and waitlist (via the RPCs);
+-- the server with the service role (no auth.uid()) is not affected.
+create or replace function public.protect_checkin() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null or public.is_admin() then return new; end if;
+  if tg_op = 'INSERT' then
+    if new.checked_in_at is not null or new.status = 'attended' then
+      raise exception 'check-in is set by admins only' using errcode = '42501';
+    end if;
+  elsif tg_op = 'UPDATE' then
+    if new.checked_in_at is distinct from old.checked_in_at
+       or (new.status = 'attended' and old.status is distinct from 'attended')
+       or new.event_id is distinct from old.event_id
+       or new.member_id is distinct from old.member_id then
+      raise exception 'check-in is set by admins only' using errcode = '42501';
+    end if;
+  end if;
+  return new;
+end $$;
+drop trigger if exists registrations_protect_checkin on public.registrations;
+create trigger registrations_protect_checkin before insert or update on public.registrations
+  for each row execute function public.protect_checkin();
+
 create or replace function public.event_checked_in_peers(p_event uuid) returns table (
-  id uuid, full_name_ar text, full_name_en text, avatar_url text, headline text, company text)
+  id uuid, full_name_ar text, full_name_en text, avatar_url text, headline text, company text, open_to_chats boolean)
 language sql stable security definer set search_path = public as $$
-  select p.id, p.full_name_ar, p.full_name_en, p.avatar_url, p.headline, p.company
+  select p.id, p.full_name_ar, p.full_name_en, p.avatar_url, p.headline, p.company, coalesce(p.open_to_chats, true)
     from public.registrations r
     join public.profiles p on p.id = r.member_id
    where r.event_id = p_event
@@ -33,6 +59,7 @@ language sql stable security definer set search_path = public as $$
           and me.checked_in_at is not null
           and me.checked_in_at <= now()
           and me.status <> 'cancelled'
+          and e.status = 'published'
           and mp.show_at_events
           and now() <= coalesce(e.ends_at, e.starts_at) + interval '14 days')
    order by p.full_name_ar, p.full_name_en;

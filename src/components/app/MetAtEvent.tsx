@@ -8,13 +8,13 @@ import { tr } from "@/i18n/config";
 import { fmt, memberDict } from "@/i18n/member";
 import { repo } from "@/lib/data";
 import { displayName, fmtDate } from "@/lib/format";
-import { MET_WINDOW_DAYS, metWindowOpen } from "@/lib/met";
+import { MET_WINDOW_DAYS, metPeerAction, metWindowOpen } from "@/lib/met";
 import type { EventWithStats, MetPeer, Profile } from "@/lib/types";
 
 /** «تعرّفت عليهم؟»: shown on the member event page once the viewer has checked in. */
 export async function MetAtEvent({ e, viewer, locale }: { e: EventWithStats; viewer: Profile; locale: Locale }) {
   const reg = e.my_registration;
-  if (!reg?.checked_in_at || !metWindowOpen(e, reg.checked_in_at)) return null;
+  if (e.status !== "published" || !reg?.checked_in_at || reg.status === "cancelled" || !metWindowOpen(e, reg.checked_in_at)) return null;
   const M = memberDict[locale].met;
   const b = `/${locale}/app`;
   const until = fmtDate(new Date(Date.parse(e.ends_at || e.starts_at) + MET_WINDOW_DAYS * 86_400_000).toISOString(), locale, { day: "numeric", month: "long" });
@@ -53,9 +53,9 @@ export async function MetAtEvent({ e, viewer, locale }: { e: EventWithStats; vie
 function PeerRow({ p, viewerId, locale, here, message }: { p: MetPeer; viewerId: string; locale: Locale; here: string; message: string }) {
   const M = memberDict[locale].met;
   const name = displayName(p, locale);
-  const c = p.connection;
   const sub = [p.headline, p.company].filter(Boolean).join(" · ");
-  const state = !c ? (
+  const act = metPeerAction(p, viewerId);
+  const state = act === "request" ? (
     <form action={requestConnection} className="shrink-0">
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="to" value={p.id} />
@@ -63,11 +63,11 @@ function PeerRow({ p, viewerId, locale, here, message }: { p: MetPeer; viewerId:
       <input type="hidden" name="redirect" value={here} />
       <SubmitButton className="btn btn-primary btn-sm"><Handshake className="h-4 w-4" />{M.request}</SubmitButton>
     </form>
-  ) : c.status === "accepted" ? (
+  ) : act === "connected" ? (
     <span className="badge badge-mint shrink-0"><Check className="h-3 w-3" />{M.connected}</span>
-  ) : c.status === "pending" && c.recipient_id === viewerId ? (
+  ) : act === "incoming" ? (
     <Link href={`/${locale}/app/requests`} className="badge badge-amber shrink-0">{M.incoming}</Link>
-  ) : c.requester_id === viewerId ? (
+  ) : act === "sent" ? (
     <span className="badge badge-gray shrink-0"><Clock className="h-3 w-3" />{M.sent}</span>
   ) : null;
   return (
