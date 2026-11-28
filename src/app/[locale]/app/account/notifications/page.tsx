@@ -26,7 +26,7 @@ const T: Record<Locale, {
     waSub: "طلبات التوصية والردود والتذكيرات", smsSub: "تذكيرات قصيرة لمن لا يستخدم واتساب", smsNeeds: "وثّق رقم هاتفك لتفعيل الرسائل النصية",
     what: "ماذا يصلك", inapp: "كل الإشعارات تظهر دائمًا داخل التطبيق أيضًا.", save: "حفظ التفضيلات", saved: "تم حفظ تفضيلاتك.",
     cats: {
-      requests: ["طلبات موجّهة إليك", "طلب توصية أو محادثة من عضو آخر"],
+      requests: ["طلبات موجّهة إليك", "طلب توصية أو تشبيك من عضو آخر"],
       updates: ["تحديثات طلباتك", "قبول طلبك أو رفضه، ردود على ما نشرته"],
       events: ["الفعاليات", "تأكيد التسجيل، قائمة الانتظار وتذكير قبل الموعد"],
       digest: ["الملخص الأسبوعي", "وظائف جديدة في شركات تتابعها وأعضاء جدد"],
@@ -44,7 +44,7 @@ const T: Record<Locale, {
     waSub: "Referral requests, replies and reminders", smsSub: "Short reminders if you don't use WhatsApp", smsNeeds: "Verify your phone number to turn on text messages",
     what: "What reaches you", inapp: "Every notification also appears in the app.", save: "Save preferences", saved: "Your preferences were saved.",
     cats: {
-      requests: ["Requests for you", "A referral or chat request from another member"],
+      requests: ["Requests for you", "A referral or networking request from another member"],
       updates: ["Updates on your requests", "Accepted or declined requests, replies to your posts"],
       events: ["Events", "Registration confirmations, waitlist and reminders"],
       digest: ["Weekly digest", "New roles at companies you follow, and new members"],
@@ -62,7 +62,7 @@ const T: Record<Locale, {
     waSub: "בקשות המלצה, תגובות ותזכורות", smsSub: "תזכורות קצרות למי שלא משתמש בוואטסאפ", smsNeeds: "אמתו את מספר הטלפון כדי להפעיל מסרונים",
     what: "מה מגיע אליכם", inapp: "כל ההתראות מופיעות תמיד גם באפליקציה.", save: "שמירת העדפות", saved: "ההעדפות נשמרו.",
     cats: {
-      requests: ["בקשות אליכם", "בקשת המלצה או שיחה מחבר/ה אחר/ת"],
+      requests: ["בקשות אליכם", "בקשת המלצה או נטוורקינג מחבר/ה אחר/ת"],
       updates: ["עדכונים על הבקשות שלכם", "אישור או דחייה, תגובות למה שפרסמתם"],
       events: ["אירועים", "אישור הרשמה, רשימת המתנה ותזכורת לפני המועד"],
       digest: ["סיכום שבועי", "משרות חדשות בחברות שאתם עוקבים אחריהן וחברים חדשים"],

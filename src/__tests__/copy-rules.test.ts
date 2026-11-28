@@ -39,3 +39,17 @@ describe("English and Hebrew follow the same networking wording as Arabic", () =
     expect(memberDict.he.members.requestChat).toMatch(/נטוורקינג/);
   });
 });
+
+describe("networking wording outside the member dictionary", () => {
+  it("home page pillars call it networking in every language", async () => {
+    const dicts = await Promise.all(["ar", "en", "he"].map((l) => import(`@/i18n/dict/${l}`)));
+    const titles = dicts.flatMap((d) => (d.default.landing?.pillars ?? d.default.home?.pillars ?? []).map((p: { title: string }) => p.title));
+    expect(titles.join(" | ")).not.toMatch(/محادثات|conversations|שיחות/i);
+  });
+
+  it("notification settings name networking requests, not chats", async () => {
+    const { readFileSync } = await import("node:fs");
+    const src = readFileSync("src/app/[locale]/app/account/notifications/page.tsx", "utf8");
+    expect(src).not.toMatch(/محادثة|chat request|או שיחה/i);
+  });
+});

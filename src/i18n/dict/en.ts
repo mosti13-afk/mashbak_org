@@ -74,7 +74,7 @@ const en = {
     problemBody: "Most senior roles are filled through people, not job boards. When your network doesn't reach the rooms where decisions are made, your experience stays invisible. Mashbak builds that reach, together.",
     pillars: [
       { title: "Warm referrals", body: "Ask the member who posted a role to refer you. They accept, you're in the door." },
-      { title: "Direct conversations", body: "Send a short request to any member. Once accepted, continue on WhatsApp." },
+      { title: "Networking requests", body: "Send a networking request to any member. Once accepted, continue on WhatsApp." },
       { title: "Curated meetups", body: "Small-format events with real decision makers, RSVP and check in with a QR ticket." },
       { title: "Peer programs", body: "Structured tracks for promotion, leadership and switching companies." },
     ],
