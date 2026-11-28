@@ -21,6 +21,7 @@ import { dayHash } from "@/lib/insiders";
 import { givesMostly, nearMatch, recommendAsks, recommendEvents, recommendHelpees, recommendJobs, recommendPeople, strongMatch, type Why } from "@/lib/recommend";
 import { respondConnection, saveEventSurvey } from "@/server/actions/community";
 import { jobPool, jobViewer } from "@/server/job-pool";
+import { pickAfterEvent } from "@/lib/after-event";
 import type { Locale } from "@/i18n";
 import { pageLocale, type LocaleParams } from "@/lib/page";
 import { jerusalemToday } from "@/lib/schemas/application";
@@ -71,7 +72,7 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
   const since = await repo.touchSeen().catch(() => null);
   // The member as the job matching reads them (company industry, CV text), then the jobs looked up by it
   const jv = await jobViewer(v);
-  const [pool, refs, cons, members, events, asksAll, survey, newest] = await Promise.all([
+  const [pool, refs, cons, members, events, asksAll, survey, newest, metAll] = await Promise.all([
     jobPool(jv, followed),
     repo.listMyReferrals(v.id),
     repo.listConnections(v.id),
@@ -82,6 +83,8 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
     repo.pendingSurvey(v.id).catch(() => null),
     // The side column (15 Nov 2026): who joined last
     repo.listMembers({ viewerId: v.id, limit: 4 }).catch(() => []),
+    // Home's "you met people at <event>?" card (28 Nov 2026)
+    repo.afterEventCandidates(v.id).catch(() => []),
   ]);
   // Recommendations come from the member's profile (12 Nov 2026, lib/recommend.ts): jobs at followed companies plus
   // the newest 150 open jobs ranked by role, field, interests, city, management goal and colleagues inside; each row
@@ -108,6 +111,16 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
     ...cons.filter((c) => c.direction === "incoming" && c.status === "pending")
       .map((c) => ({ id: c.id, type: "chat" as const, who: c.other, kind: M.requests.chat, what: c.message, at: c.created_at })),
   ].sort((a, z) => a.at.localeCompare(z.at));
+  // "You met people at <event>?" (28 Nov 2026): from the day after an event the member came to, until 7 days after,
+  // up to three others who came, each with the ordinary تشبيك request (lib/after-event.ts; the D50 rules decide who is
+  // listed). Someone already waiting for the member's answer is left out (they are in the card above). The order
+  // rotates from day to day so the same three do not always lead.
+  const waitingIds = new Set(waiting.map((w) => w.who?.id ?? ""));
+  const met = pickAfterEvent(metAll.map((x) => ({
+    ...x,
+    people: x.people.filter((m) => !waitingIds.has(m.id))
+      .sort((a, z) => dayHash(`${v.id}|${day}|met|${a.id}`) - dayHash(`${v.id}|${day}|met|${z.id}`)),
+  })));
   // People: who can help with what the member is working on, who is inside a followed company, the same field or
   // interests; the daily hash rotates members who match equally, so the list changes from day to day.
   const open = members.filter((m) => !m.connection || m.connection.status === "declined" || m.connection.status === "withdrawn");
@@ -172,7 +185,7 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
   const lead = step === "first" || step === "give" || step === "intro" ? suggested : null;
 
   // ---- 4. this week for you: one person, one event, one ask or offer -----------------------------------------------
-  const taken = new Set<string>([lead?.m.id ?? "", ...waiting.map((w) => w.who?.id ?? "")]);
+  const taken = new Set<string>([lead?.m.id ?? "", ...waiting.map((w) => w.who?.id ?? ""), ...(met?.people.map((m) => m.id) ?? [])]);
   const person = (giver ? helpees : people).find((x) => !taken.has(x.m.id)) ?? people.find((x) => !taken.has(x.m.id)) ?? null;
   const event = upcoming.find((x) => x.e.id !== soon?.id) ?? null;
   const ask = recommendAsks(asksAll, v, v.id, { limit: 1 })[0] ?? null;
@@ -344,6 +357,35 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
               </div>
             </section>
           )}
+
+          {met && (() => {
+            const MA = H.metAt;
+            return (
+              <section className="rounded-[20px] border border-line bg-white p-4 lg:p-5" data-testid="home-met-at" aria-labelledby="met-at-title">
+                <h2 id="met-at-title" className="text-[16px] font-bold leading-6 text-ink" dir="auto">{fmt(MA.title, { event: tr(met.event.title, locale) })}</h2>
+                <p className="mt-0.5 text-[14px] leading-6 text-ink-2">{MA.sub}</p>
+                <ul className="mt-3 flex flex-col gap-3">
+                  {met.people.map((m) => {
+                    const name = displayName(m, locale);
+                    return (
+                      <li key={m.id} className="flex items-center gap-3" data-testid="met-at-person">
+                        <Link href={`${b}/members/${m.id}`} className="flex min-w-0 flex-1 items-center gap-3">
+                          <Avatar src={m.avatar_url} name={name} size={44} />
+                          <span className="min-w-0">
+                            <span className="block truncate text-[16px] font-bold leading-6 text-ink" dir="auto">{name}</span>
+                            {personLine(m) && <span className="bidi line-clamp-1 block text-[12px] leading-5 text-ink-2" dir="auto">{personLine(m)}</span>}
+                          </span>
+                        </Link>
+                        {/* The ordinary request: the member's page opens with its تشبيك form (?draft=1), nothing is sent from here */}
+                        <Link href={`${b}/members/${m.id}?draft=1`} className="tap flex h-11 shrink-0 items-center rounded-xl bg-navy px-3 text-[14px] font-bold text-white hover:bg-navy/90" data-testid="met-at-request" aria-label={`${MA.request}: ${name}`}>{MA.request}</Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <Link href={`${b}/events/${met.event.id}`} className="mt-2 flex min-h-11 items-center gap-1 text-[14px] font-bold text-navy hover:underline">{MA.all}<Chevron /></Link>
+              </section>
+            );
+          })()}
 
           <section data-testid="home-week">
             <h2 className="t-h2 mb-3">{H.week}</h2>

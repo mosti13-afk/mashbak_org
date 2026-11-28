@@ -3055,3 +3055,12 @@ The program titles are the reviewer's appendix A texts; Mostafa's reviewers may 
 |---|---|---|---|---|---|
 | admin | notifications.campaign.catalogFrom | new: under the template dropdown | القوالب الجاهزة للإرسال من هنا: {count}، من حساب واتساب {waba}، آخر قراءة {time}. | Templates you can send here: {count}, from WhatsApp account {waba}, read at {time}. | תבניות שאפשר לשלוח מכאן: {count}, מחשבון WhatsApp {waba}, נקראו ב-{time}. |
 | admin | notifications.campaign.catalogStale | new: when reading the list from Meta failed and the page shows the last list it had | تعذّر تحديث القائمة من Meta الآن، فالمعروض هو القائمة من {time}. يمكن محاولة التحديث مرة أخرى بعد قليل. | The list could not be refreshed from Meta just now, so this is the list from {time}. Try refreshing again in a moment. | לא ניתן היה לרענן את הרשימה מ-Meta כרגע, ולכן מוצגת הרשימה מ-{time}. אפשר לנסות לרענן שוב בעוד רגע. |
+
+### Home: "met members at <event>?" (28 Nov 2026)
+
+| File | Key | Change | ar | en | he |
+|---|---|---|---|---|---|
+| guidance | hub.metAt.title | new: the card on Home from the day after an event the member came to, for 7 days | تعرّفت على أعضاء في «{event}»؟ | Met members at “{event}”? | הכרת חברות וחברים ב“{event}”? |
+| guidance | hub.metAt.sub | new | طلب تشبيك الآن يكمل الحديث الذي بدأ في الفعالية. | A chat request now picks up the conversation you started at the event. | בקשה לשיחה עכשיו ממשיכה את השיחה שהתחילה באירוע. |
+| guidance | hub.metAt.request | new: the button next to each person (opens the member's تشبيك form) | طلب تشبيك | Chat request | בקשה לשיחה |
+| guidance | hub.metAt.all | new: the link to the event's "Who came" list | كل من حضر | Everyone who came | כל מי שהשתתף |

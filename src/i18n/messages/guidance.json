@@ -348,6 +348,12 @@
       "attendees": {
         "title": "من حضر",
         "sub": "أعضاء حضروا هذه الفعالية. طلب تشبيك 20 دقيقة يبدأ من ملف العضو. تبقى القائمة أسبوعين."
+      },
+      "metAt": {
+        "title": "تعرّفت على أعضاء في «{event}»؟",
+        "sub": "طلب تشبيك الآن يكمل الحديث الذي بدأ في الفعالية.",
+        "request": "طلب تشبيك",
+        "all": "كل من حضر"
       }
     },
     "find": {
@@ -737,6 +743,12 @@
       "attendees": {
         "title": "Who came",
         "sub": "Members who came to this event. A 20-minute chat request starts from a member's page. The list stays for two weeks."
+      },
+      "metAt": {
+        "title": "Met members at “{event}”?",
+        "sub": "A chat request now picks up the conversation you started at the event.",
+        "request": "Chat request",
+        "all": "Everyone who came"
       }
     },
     "find": {
@@ -1126,6 +1138,12 @@
       "attendees": {
         "title": "מי השתתף",
         "sub": "חברות וחברים שהגיעו לאירוע. בקשה לשיחה של 20 דקות מתחילה מעמוד הפרופיל. הרשימה נשארת שבועיים."
+      },
+      "metAt": {
+        "title": "הכרת חברות וחברים ב“{event}”?",
+        "sub": "בקשה לשיחה עכשיו ממשיכה את השיחה שהתחילה באירוע.",
+        "request": "בקשה לשיחה",
+        "all": "כל מי שהשתתף"
       }
     },
     "find": {
