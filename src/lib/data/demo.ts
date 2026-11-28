@@ -6,6 +6,7 @@ import type {
   Company, CompanyCard, Insider, MemberStats, Ask, AskReply, AskWithAuthor, ReferralFull,
 } from "../types";
 import type { L10n } from "@/i18n/config";
+import { checkedInPeers } from "../met";
 import * as seed from "./demo-seed";
 import type { MemberCard, Repo } from "./repo";
 
@@ -62,7 +63,7 @@ function db(): Store {
     const st = g.__mashbakDemo;
     st.profiles.push(...seed.seedMoreProfiles());
     st.jobs.push(...seed.seedCareerJobs());
-    for (const pr of st.profiles) { pr.company_id = matchCompany(st.companies, pr.company); pr.open_to_referrals ??= true; pr.open_to_chats ??= true; pr.help_offers ??= []; }
+    for (const pr of st.profiles) { pr.company_id = matchCompany(st.companies, pr.company); pr.open_to_referrals ??= true; pr.open_to_chats ??= true; pr.help_offers ??= []; pr.show_at_events ??= seed.DEMO_SHOWN_AT_EVENTS.includes(pr.id); }
     for (const j of st.jobs) { j.company_id ??= matchCompany(st.companies, j.company); j.source ??= "member"; }
     for (const r of st.referrals) r.insider_id ??= st.jobs.find((j) => j.id === r.job_id)?.posted_by ?? null;
     // Give the owner's preview account the same activity as the demo member, so the inside looks lived-in.
@@ -244,6 +245,12 @@ export const demoRepo: Repo = {
     const already = !!r.checked_in_at;
     if (!already) { r.checked_in_at = now(); r.status = "attended"; }
     return { ok: true, already, name: nameOf(r.member_id) };
+  },
+
+  async checkedInPeers(eventId, viewerId) {
+    const s = db();
+    return checkedInPeers({ eventId, viewerId, event: s.events.find((e) => e.id === eventId), registrations: s.registrations, profiles: s.profiles })
+      .map((p) => ({ ...p, connection: connectionBetween(viewerId, p.id) }));
   },
 
   async getProfile(id) { return db().profiles.find((p) => p.id === id) ?? null; },

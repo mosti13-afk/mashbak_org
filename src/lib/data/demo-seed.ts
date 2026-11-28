@@ -163,8 +163,18 @@ export function seedEvents(): EventItem[] {
       location: { ar: "Zoom", en: "Zoom", he: "Zoom" },
       is_online: true, starts_at: at(-12, 19), ends_at: at(-12, 21), capacity: 40, members_only: true,
     }),
+    ev({
+      id: "ev-past-networking",
+      title: { ar: "أمسية تشبيك في حيفا", en: "Networking evening in Haifa", he: "ערב נטוורקינג בחיפה" },
+      description: { ar: "أمسية تعارف بين أعضاء مشبك من قطاعات مختلفة.", en: "An evening for Mashbak members from different sectors to get to know each other.", he: "ערב היכרות בין חברי משבק מתחומים שונים." },
+      location: { ar: "حيفا", en: "Haifa", he: "חיפה" },
+      is_online: false, starts_at: at(-3, 18), ends_at: at(-3, 21), capacity: 60, members_only: true,
+    }),
   ];
 }
+
+/** Demo members who turned on «أظهرني لمن حضر معي الفعالية» (the demo member starts with it off). */
+export const DEMO_SHOWN_AT_EVENTS = ["u-lina", "u-maya", "u-omar", "u-huda", "u-ahmad"];
 
 function reg(id: string, event_id: string, member_id: string, status: Registration["status"] = "registered"): Registration {
   return { id, event_id, member_id, status, checkin_code: `demo-${id}`, checked_in_at: status === "attended" ? ago(12) : null, created_at: ago(5) };
@@ -180,6 +190,9 @@ export function seedRegistrations(): Registration[] {
     reg("r6", "ev-women-lead-circle", "u-maya"),
     reg("r7", "ev-past-cv", DEMO_MEMBER_ID, "attended"),
     reg("r8", "ev-hightech-meetup", "u-rana"),
+    // «تعرّفت عليهم؟»: checked in at the networking evening; u-rana did not opt in, u-samer never checked in
+    ...[DEMO_MEMBER_ID, "u-lina", "u-maya", "u-omar", "u-huda", "u-ahmad", "u-rana"].map((m, i) => ({ ...reg(`rn${i}`, "ev-past-networking", m, "attended"), checked_in_at: at(-3, 18, 5 + i) })),
+    reg("rn9", "ev-past-networking", "u-samer"),
   ];
 }
 

@@ -65,6 +65,14 @@ const ar = {
     help: "بماذا يمكنك أن تساعد؟", helpHint: "مفصولة بفواصل، مثلًا: مقابلات تقنية، الانتقال لدور إداري، CV", referrals: "أنا مستعد لتلقي طلبات توصية في شركتي",
     chats: "أنا متاح لطلبات التشبيك من الأعضاء", cv: "رابط السيرة الذاتية (Google Drive أو غيره)", company: "الشركة", companyHint: "اختر من القائمة لتظهر كعضو في صفحة الشركة.",
     impact: "أثرك في المجتمع",
+    showAtEvents: "أظهرني لمن حضر معي الفعالية", showAtEventsHint: "يراك فقط الأعضاء الذين سجّلوا حضورهم في الفعالية نفسها، حتى 14 يومًا بعدها. لا نُظهر هاتفك ولا بريدك.",
+  },
+  met: {
+    title: "تعرّفت عليهم؟", sub: "أعضاء حضروا معك هذه الفعالية واختاروا الظهور هنا. أرسل طلب تشبيك بضغطة واحدة.",
+    request: "طلب تشبيك", sent: "أُرسل طلب التشبيك", connected: "متصلون", incoming: "أرسل لك طلب تشبيك",
+    empty: "لا أحد هنا بعد. سيظهر هنا كل من يسجّل حضوره ويفعّل الظهور.", until: "القائمة متاحة حتى {date}",
+    optIn: "فعّل «أظهرني لمن حضر معي الفعالية» لترى من حضر معك، وليتعرّفوا عليك أيضًا.", optInCta: "فعّل الإعداد",
+    message: "تعرّفنا في فعالية «{event}». يسعدني التشبيك معك.",
   },
   pitchFallback: "",
 };
@@ -135,6 +143,14 @@ const en: MemberDict = {
     help: "What can you help with?", helpHint: "Comma separated, e.g. technical interviews, moving into management, CV", referrals: "I'm open to referral requests at my company",
     chats: "I'm open to networking requests from members", cv: "CV link (Google Drive or similar)", company: "Company", companyHint: "Pick from the list to appear on the company page.",
     impact: "Your impact",
+    showAtEvents: "Show me to people who attended an event with me", showAtEventsHint: "Only members who checked in to the same event can see you, for up to 14 days after it. Your phone and email stay hidden.",
+  },
+  met: {
+    title: "Did you meet them?", sub: "Members who attended this event with you and chose to appear here. Send a networking request in one tap.",
+    request: "Networking request", sent: "Networking request sent", connected: "Connected", incoming: "Sent you a networking request",
+    empty: "No one here yet. Attendees who check in and turn on visibility will appear here.", until: "Open until {date}",
+    optIn: "Turn on «Show me to people who attended an event with me» to see who was there, and so they can find you too.", optInCta: "Turn it on",
+    message: "We met at «{event}». I'd be glad to network with you.",
   },
   pitchFallback: "",
 };
@@ -203,6 +219,14 @@ const he: MemberDict = {
     help: "במה את/ה יכול/ה לעזור?", helpHint: "מופרד בפסיקים, למשל: ראיונות טכניים, מעבר לניהול, קו\"ח", referrals: "אני פתוח/ה לבקשות המלצה בחברה שלי",
     chats: "אני פתוח/ה לבקשות נטוורקינג מחברים", cv: "קישור לקורות חיים (Google Drive או דומה)", company: "חברה", companyHint: "בחרו מהרשימה כדי להופיע בעמוד החברה.",
     impact: "ההשפעה שלך",
+    showAtEvents: "הציגו אותי למי שהשתתף איתי באירוע", showAtEventsHint: "רק חברים שעשו צ'ק־אין באותו אירוע יוכלו לראות אותך, עד 14 יום אחריו. הטלפון והמייל שלך לא מוצגים.",
+  },
+  met: {
+    title: "הכרתם אותם?", sub: "חברים שהשתתפו איתך באירוע ובחרו להופיע כאן. שלחו בקשת נטוורקינג בלחיצה אחת.",
+    request: "בקשת נטוורקינג", sent: "בקשת הנטוורקינג נשלחה", connected: "מחוברים", incoming: "שלח/ה לך בקשת נטוורקינג",
+    empty: "עדיין אין כאן אף אחד. מי שעושה צ'ק־אין ומפעיל/ה את ההגדרה יופיע/תופיע כאן.", until: "הרשימה פתוחה עד {date}",
+    optIn: "הפעילו את «הציגו אותי למי שהשתתף איתי באירוע» כדי לראות מי היה שם, וכדי שגם יכירו אתכם.", optInCta: "להפעלה",
+    message: "הכרנו באירוע «{event}». אשמח לנטוורקינג איתך.",
   },
   pitchFallback: "",
 };

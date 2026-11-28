@@ -397,7 +397,7 @@ export async function saveProfile(f: FormData) {
     phone: phone || null, bio: opt(f, "bio"), career_goals: list(str(f, "career_goals")), interests: list(str(f, "interests")),
     open_to_mentoring: bool(f, "open_to_mentoring"), show_phone_to_connections: bool(f, "show_phone_to_connections"),
     company_id: match?.id ?? null, open_to_referrals: bool(f, "open_to_referrals"), open_to_chats: bool(f, "open_to_chats"),
-    help_offers: list(str(f, "help_offers")).slice(0, 8), cv_url: opt(f, "cv_url"),
+    help_offers: list(str(f, "help_offers")).slice(0, 8), cv_url: opt(f, "cv_url"), show_at_events: bool(f, "show_at_events"),
   });
   revalidatePath("/", "layout");
   redirect(`/${locale}/app/profile?saved=1`);

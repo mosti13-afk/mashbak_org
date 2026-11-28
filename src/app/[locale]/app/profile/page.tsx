@@ -23,10 +23,10 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
 function F({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return <label className="block"><span className="label">{label}</span>{children}{hint && <span className="hint block">{hint}</span>}</label>;
 }
-function Toggle({ name, label, on }: { name: string; label: string; on: boolean }) {
+function Toggle({ name, label, on, hint, id }: { name: string; label: string; on: boolean; hint?: string; id?: string }) {
   return (
-    <label className="flex cursor-pointer items-center justify-between gap-4">
-      <span className="text-[15px] text-ink">{label}</span>
+    <label id={id} className="flex cursor-pointer items-center justify-between gap-4 scroll-mt-24">
+      <span className="min-w-0"><span className="block text-[15px] text-ink">{label}</span>{hint && <span className="hint block">{hint}</span>}</span>
       <input type="checkbox" name={name} defaultChecked={on} className="peer sr-only" />
       <span className="relative h-7 w-12 shrink-0 rounded-full bg-haze transition-colors after:absolute after:start-1 after:top-1 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition-all peer-checked:bg-navy peer-checked:after:start-6 peer-focus-visible:ring-2 peer-focus-visible:ring-mint" />
     </label>
@@ -91,6 +91,7 @@ export default async function Profile({ params, searchParams }: { params: Promis
         <Group title={G.contact}>
           <F label={t.common.phone} hint={P.phoneHint}><input name="phone" type="tel" defaultValue={v.phone ?? ""} className="input" dir="ltr" /></F>
           <Toggle name="show_phone_to_connections" label={P.showPhone} on={v.show_phone_to_connections} />
+          <Toggle id="show_at_events" name="show_at_events" label={M.profile.showAtEvents} hint={M.profile.showAtEventsHint} on={v.show_at_events === true} />
         </Group>
         <Link href={`/${locale}/app/account/notifications`} className="row mt-6 rounded-[20px] bg-white ring-1 ring-line">
           <span className="min-w-0 flex-1"><span className="row-title">{G.notify}</span></span><Chevron />

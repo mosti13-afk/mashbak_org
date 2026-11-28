@@ -3,7 +3,7 @@ import { defaultDropdowns, defaultFaqs, defaultPrograms, defaultReviews, default
 import { supabaseAdmin, supabaseServer } from "../supabase/server";
 import type {
   Application, AttendeeRow, Connection, ConnectionWithPeople, ContactMessage, EventItem, EventWithStats, Faq, Job,
-  JobWithPoster, MemberReview, MiniProfile, Notification, Profile, Program, ReferralRequest, ReferralWithRequester,
+  JobWithPoster, MemberReview, MetPeer, MiniProfile, Notification, Profile, Program, ReferralRequest, ReferralWithRequester,
   Registration, SiteSettings, DropdownOption, Company, CompanyCard, Insider, MemberStats, AskWithAuthor, AskReply, ReferralFull,
 } from "../types";
 import type { MemberCard, PlatformStats, Repo } from "./repo";
@@ -208,6 +208,16 @@ export const supabaseRepo: Repo = {
     return check(await s.rpc("checkin", { p_event: eventId, p_code: code })) as { ok: true; already: boolean; name: string } | { ok: false };
   },
 
+  async checkedInPeers(eventId, viewerId) {
+    const s = await sb();
+    // The SQL function enforces every privacy rule with auth.uid(); viewerId only labels the connection state.
+    const res = await s.rpc("event_checked_in_peers", { p_event: eventId });
+    if (res.error && /PGRST202|event_checked_in_peers/i.test(`${res.error.code} ${res.error.message}`)) return []; // before migration 0007
+    const people = (check(res) ?? []) as MiniProfile[];
+    const cons = await connectionsFor(viewerId, people.map((p) => p.id));
+    return people.map((p): MetPeer => ({ ...p, connection: cons.find((c) => pairMatch(c, viewerId, p.id)) ?? null }));
+  },
+
   async getProfile(id) {
     const s = await sb();
     return check(await s.from("profiles").select("*").eq("id", id).maybeSingle()) as Profile | null;
@@ -216,9 +226,9 @@ export const supabaseRepo: Repo = {
     const s = await sb();
     const res = await s.from("profiles").update({ ...patch, updated_at: new Date().toISOString() }).eq("id", id);
     // Before migration 0005: drop the channel fields that don't exist yet and keep the rest of the change.
-    if (res.error && /notify_prefs|notify_sms|phone_verified_at|PGRST204/i.test(`${res.error.message} ${res.error.code}`)) {
-      const { notify_prefs: _p, notify_sms: _s, phone_verified_at: _v, ...rest } = patch;
-      void _p; void _s; void _v;
+    if (res.error && /notify_prefs|notify_sms|phone_verified_at|show_at_events|PGRST204/i.test(`${res.error.message} ${res.error.code}`)) {
+      const { notify_prefs: _p, notify_sms: _s, phone_verified_at: _v, show_at_events: _e, ...rest } = patch;
+      void _p; void _s; void _v; void _e;
       check(await s.from("profiles").update({ ...rest, updated_at: new Date().toISOString() }).eq("id", id));
     } else check(res);
   },

@@ -2,7 +2,7 @@ import type { L10n } from "@/i18n/config";
 import type {
   Application, ApplicationStatus, AttendeeRow, ConnectionWithPeople, ContactMessage, EventItem, EventWithStats, Faq,
   JobType, JobWithPoster, MemberReview, Notification, Profile, Program, ReferralWithRequester, RequestStatus, SiteSettings,
-  WorkMode, Connection, Job, DropdownOption, Company, CompanyCard, Insider, MemberStats, AskWithAuthor, AskReply, ReferralFull, ReferralOutcome,
+  WorkMode, Connection, Job, MetPeer, DropdownOption, Company, CompanyCard, Insider, MemberStats, AskWithAuthor, AskReply, ReferralFull, ReferralOutcome,
 } from "../types";
 
 export interface MemberCard extends Profile {
@@ -25,7 +25,7 @@ export interface JobInput {
 export type ProfilePatch = Partial<Pick<Profile,
   "full_name_ar" | "full_name_en" | "phone" | "avatar_url" | "headline" | "company" | "sector" | "city" | "years_experience" |
   "linkedin_url" | "bio" | "career_goals" | "interests" | "open_to_mentoring" | "show_phone_to_connections" | "locale" | "notify_email" | "notify_whatsapp" | "notify_sms" | "notify_prefs" | "phone_verified_at" |
-  "company_id" | "open_to_referrals" | "open_to_chats" | "help_offers" | "cv_url">>;
+  "company_id" | "open_to_referrals" | "open_to_chats" | "help_offers" | "cv_url" | "show_at_events">>;
 
 export interface CompanyInput {
   id?: string; slug: string; name: string; name_ar?: string | null; name_he?: string | null; aliases?: string[];
@@ -79,6 +79,8 @@ export interface Repo {
   deleteEvent(id: string): Promise<void>;
   listAttendees(eventId: string): Promise<AttendeeRow[]>;
   checkin(eventId: string, code: string): Promise<CheckinResult>;
+  /** «تعرّفت عليهم؟»: opted-in members who checked in to the event; empty unless the viewer checked in and opted in. */
+  checkedInPeers(eventId: string, viewerId: string): Promise<MetPeer[]>;
 
   // members & connections
   getProfile(id: string): Promise<Profile | null>;

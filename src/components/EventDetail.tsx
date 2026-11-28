@@ -15,7 +15,7 @@ function Fact({ icon, children }: { icon: ReactNode; children: ReactNode }) {
   return <div className="row min-h-[56px]"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-sky text-navy">{icon}</span><span className="text-[15px] text-ink">{children}</span></div>;
 }
 
-export async function EventDetail({ e, locale, t, viewer, backHref }: { e: EventWithStats; locale: Locale; t: Dict; viewer: Profile | null; backHref: string }) {
+export async function EventDetail({ e, locale, t, viewer, backHref, children }: { e: EventWithStats; locale: Locale; t: Dict; viewer: Profile | null; backHref: string; children?: ReactNode }) {
   const past = Date.parse(e.ends_at) < Date.now();
   const left = e.capacity ? Math.max(0, e.capacity - e.registered_count) : null;
   const reg = e.my_registration;
@@ -84,6 +84,8 @@ export async function EventDetail({ e, locale, t, viewer, backHref }: { e: Event
           </div>
         </div>
       )}
+
+      {children}
 
       {action && (
         <div className={`fixed inset-x-0 z-20 border-t border-line bg-white/95 p-3 backdrop-blur lg:hidden ${inApp ? "bottom-[calc(64px+env(safe-area-inset-bottom))]" : "bottom-0 pb-[calc(12px+env(safe-area-inset-bottom))]"}`}>{action}</div>

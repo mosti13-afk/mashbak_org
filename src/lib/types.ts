@@ -50,6 +50,8 @@ export interface Profile {
   notify_sms?: boolean;
   notify_prefs?: import("./notify/prefs").NotifyPrefs | null;
   phone_verified_at?: string | null;
+  /** «أظهرني لمن حضر معي الفعالية»: off by default. */
+  show_at_events?: boolean;
 }
 
 export interface Application {
@@ -248,6 +250,8 @@ export interface DropdownOption {
 }
 
 export type MiniProfile = Pick<Profile, "id" | "full_name_ar" | "full_name_en" | "avatar_url" | "headline" | "company">;
+/** A member who checked in to the same event (public fields only) and the viewer's connection with them. */
+export interface MetPeer extends MiniProfile { connection: Connection | null }
 
 export interface Company {
   id: string;
