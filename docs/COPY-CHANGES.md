@@ -3101,3 +3101,12 @@ Mustafa, 28 Nov 2026: "Terms of use, draft, do what's recommended, and make it l
 | public-site | application.and, application.termsLink | new (join form consent now names both documents) | أوافق على سياسة الخصوصية وشروط الاستخدام | I agree to the privacy policy and terms of use | אישור מדיניות הפרטיות ותנאי השימוש |
 
 No new string for the station icons: the About page's five stops now show the brand kit's pillar icons (`public/media/stations/*.webp`, from 03_Pillar_Icons on their colour circle) in place of plain colour dots.
+
+### Home: "met members at <event>?" (28 Nov 2026)
+
+| File | Key | Change | ar | en | he |
+|---|---|---|---|---|---|
+| guidance | hub.metAt.title | new: the card on Home from the day after an event the member came to, for 7 days | تعرّفت على أعضاء في «{event}»؟ | Met members at “{event}”? | הכרת חברות וחברים ב“{event}”? |
+| guidance | hub.metAt.sub | new | طلب تشبيك الآن يكمل الحديث الذي بدأ في الفعالية. | A chat request now picks up the conversation you started at the event. | בקשה לשיחה עכשיו ממשיכה את השיחה שהתחילה באירוע. |
+| guidance | hub.metAt.request | new: the button next to each person (opens the member's تشبيك form) | طلب تشبيك | Chat request | בקשה לשיחה |
+| guidance | hub.metAt.all | new: the link to the event's "Who came" list | كل من حضر | Everyone who came | כל מי שהשתתף |

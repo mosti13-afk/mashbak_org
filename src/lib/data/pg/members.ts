@@ -39,7 +39,7 @@ async function connectionsWith(c: Db, viewerId: string, others: string[]): Promi
 export const membersRepo: Pick<
   Repo,
   "updateProfile" | "listMembers" | "getMember" | "memberStats" | "pendingCounts" | "setDeletionRequest" | "touchSeen"
-  | "listGroups" | "groupMembers" | "setGroupMember" | "adminGroupMembers" | "adminSetGroupMember" | "eventAttendees"
+  | "listGroups" | "groupMembers" | "setGroupMember" | "adminGroupMembers" | "adminSetGroupMember" | "eventAttendees" | "afterEventCandidates"
 > = {
   async listGroups(viewerId) {
     return asViewer(async (c) =>
@@ -85,6 +85,28 @@ export const membersRepo: Pick<
     return asViewer(async (c) =>
       (await c.query("select mp.* from member_profiles mp where mp.id in (select public.event_attendees($1)) order by mp.full_name_en, mp.id limit 300", [eventId])).rows
         .map((r) => ({ ...plain<MemberCard>(r), connection: null, phone: null })));
+  },
+
+  async afterEventCandidates(viewerId) {
+    return asViewer(async (c) => {
+      // The viewer's own registrations only; event_attendees then lists the others only when the viewer came
+      const events = (await c.query<{ id: string; title: Record<string, string> | null; ends_at: Date | string }>(
+        `select e.id, e.title, e.ends_at from events e join registrations r on r.event_id = e.id and r.member_id = $1
+          where r.status in ('registered', 'attended') and e.status = 'published'
+            and e.ends_at <= now() and e.ends_at > now() - interval '8 days'
+          order by e.ends_at desc limit 3`, [viewerId])).rows;
+      const out = [];
+      for (const e of events) {
+        const people = (await c.query("select mp.* from member_profiles mp where mp.id in (select public.event_attendees($1)) order by mp.full_name_en, mp.id limit 300", [e.id])).rows
+          .map((r) => plain<MemberCard>(r));
+        const cons = await connectionsWith(c, viewerId, people.map((m) => m.id));
+        out.push({
+          event: { id: e.id, title: { ar: e.title?.ar ?? "", en: e.title?.en ?? "", he: e.title?.he ?? "" }, ends_at: new Date(e.ends_at).toISOString() },
+          people: people.map((m) => ({ ...m, connection: cons.get(m.id) ?? null, phone: null })),
+        });
+      }
+      return out;
+    });
   },
 
   async setGroupMember(viewerId, programId, on) {
