@@ -1,0 +1,164 @@
+{
+  "ar": {
+    "fit": {
+      "follow": "في شركة متابَعة",
+      "mgmt": "دور إداري يلائم هدفك",
+      "sector": "في مجالك",
+      "insiders": "زملاء من مشبك يعملون هناك"
+    },
+    "profile": {
+      "basics": "الأساسيات",
+      "work": "العمل",
+      "help": "مساعدتك للآخرين",
+      "about": "عنك",
+      "contact": "التواصل",
+      "notify": "الإشعارات",
+      "save": "حفظ التغييرات",
+      "photoChange": "تغيير الصورة",
+      "photoRemove": "إزالة الصورة",
+      "uploading": "جارٍ الرفع…",
+      "photoError": "لم نتمكن من رفع الصورة. يمكن تجربة صورة JPEG أو PNG حتى 8 ميغابايت.",
+      "cvUpload": "رفع ملف PDF",
+      "cvView": "عرض الملف",
+      "cvError": "لم نتمكن من رفع الملف. يُرجى استخدام ملف PDF حتى 5 ميغابايت.",
+      "error": "يُرجى مراجعة هذا الحقل: {field}"
+    },
+    "jobs": {
+      "withInsiders": "أعضاء يمكنهم المساعدة",
+      "shareError": "يُرجى مراجعة المسمى الوظيفي (حرفان على الأقل) والوصف (10 أحرف على الأقل).",
+      "closedByAdmin": "أغلق فريق مشبك هذه الوظيفة، لذا لا يمكن إعادة فتحها من هنا. لإعادة فتحها، يمكنك التواصل معنا."
+    },
+    "companies": {
+      "addError": "يجب أن يتكون اسم الشركة من حرفين على الأقل."
+    },
+    "referral": {
+      "cvTitle": "أي سيرة ذاتية تُرفق مع الطلب؟",
+      "cvFile": "ملف PDF الذي رفعته",
+      "cvLink": "رابط",
+      "cvNone": "بدون سيرة ذاتية",
+      "withdrawn": "سحبت هذا الطلب.",
+      "sentOn": "أُرسل في {date}",
+      "errDuplicate": "لديك طلب مفتوح لهذه الوظيفة.",
+      "errClosed": "هذه الوظيفة لا تستقبل طلبات جديدة.",
+      "errInvalid": "لم نتمكن من إرسال الطلب. يُرجى التحقق من رابط السيرة الذاتية ومن الشخص المختار.",
+      "errMsg": "يجب أن تكون الرسالة من 5 أحرف على الأقل."
+    },
+    "chat": {
+      "pendingOn": "أرسلت الطلب في {date}. بانتظار الرد.",
+      "declined": "اعتذار من {name} هذه المرة. يمكنك الطلب مجددًا في {date}.",
+      "notOpen": "التشبيك مع {name} غير متاح حاليًا.",
+      "errCooldown": "يمكنك الطلب مجددًا بعد 7 أيام من الاعتذار.",
+      "errRate": "أرسلت طلبات كثيرة اليوم. يمكن المحاولة غدًا.",
+      "errExists": "لديكما طلب مفتوح بالفعل.",
+      "errInvalid": "يجب أن تكون الرسالة من 5 إلى 600 حرف."
+    }
+  },
+  "en": {
+    "fit": {
+      "follow": "At a company you follow",
+      "mgmt": "A management role that matches your goal",
+      "sector": "In your field",
+      "insiders": "Mashbak colleagues work there"
+    },
+    "profile": {
+      "basics": "Basics",
+      "work": "Work",
+      "help": "How you help others",
+      "about": "About you",
+      "contact": "Contact",
+      "notify": "Notifications",
+      "save": "Save changes",
+      "photoChange": "Change photo",
+      "photoRemove": "Remove photo",
+      "uploading": "Uploading…",
+      "photoError": "We couldn't upload this photo. Try a JPEG or PNG up to 8 MB.",
+      "cvUpload": "Upload a PDF",
+      "cvView": "View file",
+      "cvError": "We couldn't upload this file. Use a PDF up to 5 MB.",
+      "error": "Check this field: {field}"
+    },
+    "jobs": {
+      "withInsiders": "A member can help",
+      "shareError": "Check the job title (at least 2 characters) and the description (at least 10).",
+      "closedByAdmin": "The Mashbak team closed this job, so it can't be reopened here. Contact us to reopen it."
+    },
+    "companies": {
+      "addError": "Enter a company name of at least 2 characters."
+    },
+    "referral": {
+      "cvTitle": "Which CV goes with your request?",
+      "cvFile": "My uploaded PDF",
+      "cvLink": "A link",
+      "cvNone": "No CV",
+      "withdrawn": "You withdrew this request.",
+      "sentOn": "Sent on {date}",
+      "errDuplicate": "You already have an open request for this job.",
+      "errClosed": "This job no longer takes new requests.",
+      "errInvalid": "We couldn't send the request. Check the CV link and the member you chose.",
+      "errMsg": "Write a message of at least 5 characters."
+    },
+    "chat": {
+      "pendingOn": "Request sent on {date}. Waiting for a reply.",
+      "declined": "{name} couldn't this time. You can ask again on {date}.",
+      "notOpen": "{name} isn't open to chats right now.",
+      "errCooldown": "You can ask again 7 days after a declined request.",
+      "errRate": "You sent many requests today. Try again tomorrow.",
+      "errExists": "You already have an open request with this member.",
+      "errInvalid": "Write a message of 5 to 600 characters."
+    }
+  },
+  "he": {
+    "fit": {
+      "follow": "בחברה שבמעקב שלך",
+      "mgmt": "תפקיד ניהולי שמתאים למטרה שלך",
+      "sector": "בתחום שלך",
+      "insiders": "עמיתים ממשבק עובדים שם"
+    },
+    "profile": {
+      "basics": "פרטים בסיסיים",
+      "work": "עבודה",
+      "help": "העזרה שלך לאחרים",
+      "about": "עליך",
+      "contact": "יצירת קשר",
+      "notify": "התראות",
+      "save": "שמירת שינויים",
+      "photoChange": "החלפת תמונה",
+      "photoRemove": "הסרת התמונה",
+      "uploading": "מעלים…",
+      "photoError": "לא הצלחנו להעלות את התמונה. נסו JPEG או PNG עד 8 MB.",
+      "cvUpload": "העלאת קובץ PDF",
+      "cvView": "צפייה בקובץ",
+      "cvError": "לא הצלחנו להעלות את הקובץ. השתמשו בקובץ PDF עד 5 MB.",
+      "error": "כדאי לבדוק את השדה: {field}"
+    },
+    "jobs": {
+      "withInsiders": "חברות וחברים יכולים לעזור",
+      "shareError": "כדאי לבדוק את שם התפקיד (2 תווים לפחות) ואת התיאור (10 תווים לפחות).",
+      "closedByAdmin": "צוות משבק סגר את המשרה הזו, ולכן אי אפשר לפתוח אותה מחדש מכאן. לפתיחה מחדש אפשר לפנות אלינו."
+    },
+    "companies": {
+      "addError": "יש להזין שם חברה באורך 2 תווים לפחות."
+    },
+    "referral": {
+      "cvTitle": "אילו קורות חיים לצרף לבקשה?",
+      "cvFile": "קובץ PDF שהעליתי",
+      "cvLink": "קישור",
+      "cvNone": "בלי קורות חיים",
+      "withdrawn": "משכת את הבקשה.",
+      "sentOn": "נשלחה ב-{date}",
+      "errDuplicate": "כבר יש לך בקשה פתוחה למשרה הזו.",
+      "errClosed": "המשרה הזו כבר לא מקבלת בקשות חדשות.",
+      "errInvalid": "לא הצלחנו לשלוח את הבקשה. כדאי לבדוק את הקישור לקורות החיים ואת מי שבחרת.",
+      "errMsg": "יש לכתוב הודעה של 5 תווים לפחות."
+    },
+    "chat": {
+      "pendingOn": "הבקשה נשלחה ב-{date}. ממתינים לתשובה.",
+      "declined": "הפעם זה לא הסתדר אצל {name}. אפשר לבקש שוב ב-{date}.",
+      "notOpen": "השיחות עם {name} לא זמינות כרגע.",
+      "errCooldown": "אפשר לבקש שוב 7 ימים אחרי שבקשה נדחתה.",
+      "errRate": "שלחת הרבה בקשות היום. נסו שוב מחר.",
+      "errExists": "כבר יש ביניכם בקשה פתוחה.",
+      "errInvalid": "יש לכתוב הודעה של 5 עד 600 תווים."
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "ar": {
+    "title": "ثلاثة أسئلة قصيرة",
+    "hello": "أهلًا {name}",
+    "sub": "ثلاثة أسئلة قصيرة لنقترح لك الأشخاص والفعاليات الأنسب. يمكن تعديل الإجابات لاحقًا من الملف الشخصي.",
+    "pick": "يمكن اختيار أكثر من إجابة",
+    "seen": "يظهر للأعضاء في ملفك.",
+    "unseen": "لا يظهر للأعضاء الآخرين.",
+    "goals": {
+      "t": "ما هدفك المهني الحالي؟",
+      "options": [
+        "وظيفة جديدة",
+        "الانتقال إلى دور إداري",
+        "تغيير المجال",
+        "توسيع شبكة العلاقات المهنية",
+        "إيجاد مرشد أو مرشدة",
+        "مساعدة أعضاء آخرين"
+      ],
+      "other": "هدف آخر، بكلماتك",
+      "otherPh": "مثال: الانتقال إلى إدارة المنتجات خلال سنة"
+    },
+    "challenges": {
+      "t": "ما أكبر تحدٍّ أمامك حاليًا؟",
+      "options": [
+        "الوصول إلى مقابلات عمل",
+        "لا أعرف أحدًا في الشركات التي تهمّني",
+        "التفاوض على الراتب",
+        "أول دور إداري",
+        "الثقة بالعبرية أو الإنجليزية في العمل",
+        "كتابة سيرة ذاتية قوية",
+        "إيجاد وقت للتواصل المهني",
+        "توظيف أشخاص مناسبين لفريقي",
+        "لا تحدٍّ محدد الآن"
+      ],
+      "other": "تحدٍّ آخر، بكلماتك",
+      "otherPh": "بجملة واحدة"
+    },
+    "help": {
+      "t": "بماذا يمكنك مساعدة الأعضاء؟",
+      "options": [
+        "توصية في شركتي",
+        "لقاء تشبيك عن مجالي",
+        "مراجعة سيرة ذاتية",
+        "مقابلة تجريبية",
+        "إرشاد مهني",
+        "ليس بعد، أنا هنا لأتعلّم"
+      ]
+    },
+    "wizard": {
+      "step": "السؤال {n} من {total}",
+      "next": "التالي",
+      "back": "السابق",
+      "finish": "إنهاء",
+      "needChoice": "يُرجى اختيار إجابة واحدة على الأقل للمتابعة.",
+      "incomplete": "يُرجى الإجابة عن الأسئلة الثلاثة للمتابعة."
+    },
+    "error": "تعذّر الحفظ. يمكن المحاولة مرة أخرى.",
+    "otherChip": "غير ذلك",
+    "fit": "إجابات تناسب هدفك. يمكن اختيار أكثر من إجابة.",
+    "saved": "شكرًا. صارت الاقتراحات أقرب إليك."
+  },
+  "en": {
+    "title": "Three short questions",
+    "hello": "Welcome, {name}",
+    "sub": "Three short questions, so we can suggest the right people and events. You can change your answers later from your profile.",
+    "pick": "You can choose more than one",
+    "seen": "Members see this on your profile.",
+    "unseen": "Other members do not see this.",
+    "goals": {
+      "t": "What is your current career goal?",
+      "options": [
+        "A new job",
+        "Moving into management",
+        "Changing field",
+        "Growing my professional network",
+        "Finding a mentor",
+        "Helping other members"
+      ],
+      "other": "Another goal, in your own words",
+      "otherPh": "Example: Move into product management within a year"
+    },
+    "challenges": {
+      "t": "What is your biggest challenge at the moment?",
+      "options": [
+        "Getting job interviews",
+        "I don't know anyone at my target companies",
+        "Salary negotiation",
+        "My first management role",
+        "Confidence in Hebrew or English at work",
+        "Writing a strong CV",
+        "Finding time for networking",
+        "Hiring the right people for my team",
+        "Nothing specific right now"
+      ],
+      "other": "Another challenge, in your own words",
+      "otherPh": "Write one sentence"
+    },
+    "help": {
+      "t": "How can you help other members?",
+      "options": [
+        "A referral at my company",
+        "A short chat about my field",
+        "A CV review",
+        "A mock interview",
+        "Career mentoring",
+        "Not yet, I'm here to learn"
+      ]
+    },
+    "wizard": {
+      "step": "Question {n} of {total}",
+      "next": "Next",
+      "back": "Back",
+      "finish": "Finish",
+      "needChoice": "Choose at least one answer to continue.",
+      "incomplete": "Please answer the three questions to continue."
+    },
+    "error": "We could not save. Please try again.",
+    "otherChip": "Other",
+    "fit": "Answers that fit your goal. You can choose more than one.",
+    "saved": "Thank you. The suggestions are now closer to you."
+  },
+  "he": {
+    "title": "שלוש שאלות קצרות",
+    "hello": "שלום {name}",
+    "sub": "שלוש שאלות קצרות, כדי להציע לך את האנשים והאירועים המתאימים. אפשר לשנות את התשובות בהמשך מהפרופיל.",
+    "pick": "אפשר לבחור יותר מתשובה אחת",
+    "seen": "מוצג לחברות ולחברי הקהילה בפרופיל שלך.",
+    "unseen": "לא מוצג לשאר חברות וחברי הקהילה.",
+    "goals": {
+      "t": "מה המטרה המקצועית שלך כרגע?",
+      "options": [
+        "משרה חדשה",
+        "מעבר לתפקיד ניהולי",
+        "שינוי תחום",
+        "הרחבת הרשת המקצועית",
+        "מציאת מנטור או מנטורית",
+        "עזרה לחברות ולחברים אחרים"
+      ],
+      "other": "מטרה אחרת, במילים שלך",
+      "otherPh": "לדוגמה: מעבר לניהול מוצר בתוך שנה"
+    },
+    "challenges": {
+      "t": "מה האתגר הגדול ביותר שלך כרגע?",
+      "options": [
+        "להגיע לראיונות עבודה",
+        "אין לי היכרות בחברות שמעניינות אותי",
+        "משא ומתן על שכר",
+        "תפקיד ניהולי ראשון",
+        "ביטחון בעברית או באנגלית בעבודה",
+        "כתיבת קורות חיים חזקים",
+        "למצוא זמן לנטוורקינג",
+        "לגייס את האנשים הנכונים לצוות שלי",
+        "אין אתגר מסוים כרגע"
+      ],
+      "other": "אתגר אחר, במילים שלך",
+      "otherPh": "משפט אחד"
+    },
+    "help": {
+      "t": "במה אפשר להיעזר בך?",
+      "options": [
+        "המלצה בחברה שלי",
+        "שיחה קצרה על התחום שלי",
+        "מעבר על קורות חיים",
+        "ראיון דמה",
+        "ליווי מקצועי",
+        "עדיין לא, באתי ללמוד"
+      ]
+    },
+    "wizard": {
+      "step": "שאלה {n} מתוך {total}",
+      "next": "הבא",
+      "back": "חזרה",
+      "finish": "סיום",
+      "needChoice": "יש לבחור לפחות תשובה אחת כדי להמשיך.",
+      "incomplete": "יש לענות על שלוש השאלות כדי להמשיך."
+    },
+    "error": "השמירה נכשלה. נסו שוב.",
+    "otherChip": "אחר",
+    "fit": "תשובות שמתאימות למטרה שבחרת. אפשר לבחור יותר מתשובה אחת.",
+    "saved": "תודה. ההצעות קרובות אליך יותר עכשיו."
+  }
+}

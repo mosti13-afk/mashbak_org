@@ -1,0 +1,56 @@
+{
+  "ar": {
+    "asks": {
+      "noName": "بدون اسم",
+      "posted": "نُشر منشورك.",
+      "tagsHint": "حتى 6 وسوم.",
+      "tagsPh": "Product, Finance, CV",
+      "error": {
+        "title": "يجب أن يكون العنوان من 5 إلى 140 حرفًا.",
+        "rate": "نشرت منشورات كثيرة اليوم. يمكن المحاولة غدًا.",
+        "invalid": "لم نتمكن من نشر المنشور. يُرجى التحقق من العنوان والتفاصيل والوسوم (حتى 6 وسوم، كل منها حتى 40 حرفًا).",
+        "replyRate": "أرسلت ردودًا كثيرة اليوم. يمكن المحاولة غدًا.",
+        "replyInvalid": "يجب أن يكون الرد من 2 إلى 1500 حرف.",
+        "duplicate": "رددت على هذا المنشور من قبل.",
+        "closed": "هذا المنشور مغلق ولا يستقبل ردودًا.",
+        "own": "لا يمكنك الرد على منشورك."
+      }
+    }
+  },
+  "en": {
+    "asks": {
+      "noName": "No name",
+      "posted": "Your post is published.",
+      "tagsHint": "Up to 6 tags.",
+      "tagsPh": "Product, Finance, CV",
+      "error": {
+        "title": "Write a title of 5 to 140 characters.",
+        "rate": "You published many posts today. Try again tomorrow.",
+        "invalid": "We couldn't publish the post. Check the title, the details and the tags (up to 6, each up to 40 characters).",
+        "replyRate": "You sent many replies today. Try again tomorrow.",
+        "replyInvalid": "Write a reply of 2 to 1500 characters.",
+        "duplicate": "You already replied to this post.",
+        "closed": "This post is closed and no longer takes replies.",
+        "own": "You can't reply to your own post."
+      }
+    }
+  },
+  "he": {
+    "asks": {
+      "noName": "ללא שם",
+      "posted": "הפוסט שלך פורסם.",
+      "tagsHint": "עד 6 תגיות.",
+      "tagsPh": "Product, Finance, CV",
+      "error": {
+        "title": "יש לכתוב כותרת של 5 עד 140 תווים.",
+        "rate": "פרסמת הרבה פוסטים היום. נסו שוב מחר.",
+        "invalid": "לא הצלחנו לפרסם את הפוסט. כדאי לבדוק את הכותרת, הפרטים והתגיות (עד 6, כל אחת עד 40 תווים).",
+        "replyRate": "שלחת הרבה תגובות היום. נסו שוב מחר.",
+        "replyInvalid": "יש לכתוב תגובה של 2 עד 1500 תווים.",
+        "duplicate": "כבר הגבת לפוסט הזה.",
+        "closed": "הפוסט הזה סגור ולא מקבל תגובות.",
+        "own": "אי אפשר להגיב לפוסט שלך."
+      }
+    }
+  }
+}

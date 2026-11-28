@@ -1,0 +1,15 @@
+{
+ "id": "a1b2c3d4-0002",
+ "text": "Director of Sales",
+ "hostedUrl": "https://jobs.lever.co/acme/a1b2c3d4-0002",
+ "createdAt": 1762000000000,
+ "descriptionPlain": "Director of Sales at Acme.",
+ "workplaceType": "onsite",
+ "categories": {
+  "location": "Herzliya, Israel",
+  "commitment": "Full-time",
+  "allLocations": [
+   "Herzliya, Israel"
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+  "ar": {
+    "referral": "طلب توصية من عضو أو عضوة في الشركة",
+    "askMashbakni": "سؤال مشبكني عن الوظيفة",
+    "ask": "حدّثني عن وظيفة {title} في {company}: هل تناسبني، ومن في مشبك يمكنه التوصية بي؟",
+    "noText": "لم يصل نص هذه الوظيفة من موقع الشركة. التفاصيل الكاملة في موقع الشركة، ويمكن سؤال مشبكني أو من يعملون هناك.",
+    "more": "عرض النص كاملًا"
+  },
+  "en": {
+    "referral": "Ask a member there for a referral",
+    "askMashbakni": "Ask Mashbakni about this job",
+    "ask": "Tell me about the {title} job at {company}: does it fit me, and who in Mashbak could refer me?",
+    "noText": "The company's site didn't give us this job's text. The full details are on the company's site, or ask Mashbakni or a member who works there.",
+    "more": "Show the full text"
+  },
+  "he": {
+    "referral": "בקשת המלצה מחבר או חברת קהילה בחברה",
+    "askMashbakni": "לשאול את משבקני על המשרה",
+    "ask": "ספר לי על משרת {title} ב{company}: האם היא מתאימה לי, ומי במשבק יכול להמליץ עליי?",
+    "noText": "אתר החברה לא מסר את הטקסט של המשרה הזו. הפרטים המלאים באתר החברה, ואפשר לשאול את משבקני או מי שעובדים שם.",
+    "more": "הצגת הטקסט המלא"
+  }
+}

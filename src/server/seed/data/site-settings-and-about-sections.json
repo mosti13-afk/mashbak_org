@@ -1,0 +1,678 @@
+{
+  "MAX_CLIENT_CONNECTIONS": 100,
+  "MIN_CAREER_GOAL_SELECTIONS": 1,
+  "MAX_CAREER_GOAL_SELECTIONS": 3,
+  "MIN_CURRENT_INTERESTS_SELECTIONS": 1,
+  "MAX_CURRENT_INTERESTS_SELECTIONS": 3,
+  "MIN_TOP_CAREER_CHALLENGE_SELECTIONS": 1,
+  "MAX_TOP_CAREER_CHALLENGE_SELECTIONS": 3,
+  "MIN_INTERESTED_OPPORTUNITIES_SELECTIONS": 1,
+  "MAX_INTERESTED_OPPORTUNITIES_SELECTIONS": 3,
+  "MIN_INTERESTED_IN_MENTORING_SELECTIONS": 1,
+  "MAX_INTERESTED_IN_MENTORING_SELECTIONS": 3,
+  "CONTACT_REQUEST_COOLDOWN_DAYS": 7,
+  "CANCELLATION_DEADLINE_HOURS": 12,
+  "CLIENT_REGISTRATION_OPEN": true,
+  "SPAM_CONNECTION_THRESHOLD": 20,
+  "SPAM_TIME_WINDOW_HOURS": 24,
+  "WORKING_HOURS": [
+    {
+      "title": {
+        "ar": "الأحد - الخميس",
+        "en": "Sunday - Thursday",
+        "he": "ראשון - חמישי"
+      },
+      "value": {
+        "ar": "9:00 صباحًا - 5:00 مساءً",
+        "en": "9:00 AM - 5:00 PM",
+        "he": "9:00 - 17:00"
+      },
+      "valueHexColor": "#9ED9C6"
+    },
+    {
+      "title": {
+        "ar": "الجمعة والسبت",
+        "en": "Friday - Saturday",
+        "he": "שישי - שבת"
+      },
+      "value": {
+        "ar": "مغلق",
+        "en": "Closed",
+        "he": "סגור"
+      },
+      "valueHexColor": "#FF6B6B"
+    }
+  ],
+  "DEFAULT_LANGUAGE": "ar",
+  "PRINCIPLES_SECTION": {
+    "badgeText": {
+      "ar": "مبادئنا",
+      "en": "Our Principles",
+      "he": "העקרונות שלנו"
+    },
+    "primaryColorTitle1": {
+      "ar": "مبادئنا",
+      "en": "What makes",
+      "he": "מה שהופך את"
+    },
+    "secondaryColorTitle": {
+      "ar": "",
+      "en": "Mashbak",
+      "he": "משבק"
+    },
+    "primaryColorTitle2": {
+      "ar": "",
+      "en": "different",
+      "he": "לשונה"
+    },
+    "description": {
+      "ar": "ثلاثة مبادئ توجّه كل ما نفعله في مشبك.",
+      "en": "Three principles guide everything we do at Mashbak.",
+      "he": "שלושה עקרונות מנחים את כל מה שאנחנו עושים במשבק."
+    },
+    "cards": [
+      {
+        "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"7\" cy=\"8\" r=\"2.5\"/><circle cx=\"17\" cy=\"8\" r=\"2.5\"/><path d=\"M2.5 19c0-2.8 2-4.8 4.5-4.8 1.3 0 2.5.6 3.3 1.5\"/><path d=\"M21.5 19c0-2.8-2-4.8-4.5-4.8-1.3 0-2.5.6-3.3 1.5\"/><path d=\"M9.5 18.5c1.4 1.3 3.6 1.3 5 0\"/></svg>",
+        "badge": {
+          "ar": "",
+          "en": "",
+          "he": ""
+        },
+        "title": {
+          "ar": "دعم متبادل",
+          "en": "Mutual Support",
+          "he": "תמיכה הדדית"
+        },
+        "description": {
+          "ar": "علاقات قائمة على الثقة والتفاعل الحقيقي بين الأعضاء.",
+          "en": "Relationships built on trust and genuine interaction between members.",
+          "he": "קשרים המבוססים על אמון ואינטראקציה אמיתית בין החברים."
+        },
+        "subDescription": {
+          "ar": "قوة المجتمع تظهر عندما يفتح كل عضو بابًا لعضو آخر.",
+          "en": "A community’s strength shows when each member opens a door for another.",
+          "he": "הכוח של קהילה ניכר כשכל חבר פותח דלת לחבר אחר."
+        }
+      },
+      {
+        "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18\"/><path d=\"M6 21v-5M11 21v-8M16 21v-11\"/><path d=\"M5 10.5 10 6l3 2.5L19.5 3M15.5 3h4v4\"/></svg>",
+        "badge": {
+          "ar": "الأساس",
+          "en": "The Foundation",
+          "he": "היסודות"
+        },
+        "title": {
+          "ar": "نتائج مهنية ملموسة",
+          "en": "Tangible Professional Outcomes",
+          "he": "תוצאות מקצועיות מוחשיות"
+        },
+        "description": {
+          "ar": "نقيس النجاح بفرص حقيقية وتقدّم مهني واضح.",
+          "en": "We measure success by real opportunities and clear career progress.",
+          "he": "אנחנו מודדים הצלחה בהזדמנויות אמיתיות ובהתקדמות מקצועית ברורה."
+        },
+        "subDescription": {
+          "ar": "كل لقاء وبرنامج في مشبك مصمَّم ليقرّب الأعضاء خطوة من أهدافهم المهنية.",
+          "en": "Every meeting and program at Mashbak is designed to bring members one step closer to their career goals.",
+          "he": "כל מפגש ותוכנית במשבק נועדו לקרב את החברים צעד אחד ליעדים המקצועיים שלהם."
+        }
+      },
+      {
+        "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2.5 14.3 4l2.7-.2.9 2.6 2.3 1.5-.8 2.6.8 2.6-2.3 1.5-.9 2.6-2.7-.2L12 18.5 9.7 17l-2.7.2-.9-2.6-2.3-1.5.8-2.6-.8-2.6 2.3-1.5.9-2.6 2.7.2Z\"/><path d=\"m8.8 10.5 2.2 2.2 4.2-4.2\"/><path d=\"M8.5 18.2 7.5 22l4.5-2 4.5 2-1-3.8\"/></svg>",
+        "badge": {
+          "ar": "",
+          "en": "",
+          "he": ""
+        },
+        "title": {
+          "ar": "مجتمع مختار",
+          "en": "Exclusive Community",
+          "he": "קהילה בלעדית"
+        },
+        "description": {
+          "ar": "العضوية عبر طلب ومراجعة.",
+          "en": "Membership is by application and review.",
+          "he": "החברות היא בהגשת בקשה ובדיקה."
+        },
+        "subDescription": {
+          "ar": "الجودة قبل العدد: كل عضو يضيف قيمة حقيقية للمجتمع.",
+          "en": "Quality before numbers: every member adds real value to the community.",
+          "he": "איכות לפני כמות: כל חבר מוסיף ערך אמיתי לקהילה."
+        }
+      }
+    ]
+  },
+  "CONTACT_INFO": {
+    "headOfficeAddress": {
+      "ar": "قيسارية",
+      "en": "Caesarea",
+      "he": "קיסריה"
+    },
+    "headOfficeLocationUrl": "https://www.google.com/maps/search/?api=1&query=Caesarea",
+    "phoneNumber": "+972504411004",
+    "email": "info@mashbak.org",
+    "whatsappUrl": "https://wa.me/972504411004",
+    "linkedInUrl": "https://www.linkedin.com/showcase/mashbak-co-impact/",
+    "instagramUrl": "https://www.instagram.com/mashbak_community/"
+  },
+  "HOW_IT_WORKS_SECTION": {
+    "badgeText": {
+      "ar": "كيف يعمل مشبك؟",
+      "en": "How Mashbak works",
+      "he": "איך משבק עובדת"
+    },
+    "primaryColorTitle1": {
+      "ar": "في مشبك،",
+      "en": "At Mashbak,",
+      "he": "במשבק,"
+    },
+    "secondaryColorTitle": {
+      "ar": "خمس ركائز",
+      "en": "five pillars",
+      "he": "חמישה עמודי תווך"
+    },
+    "primaryColorTitle2": {
+      "ar": "تنظّم كل ما نقدّمه لأعضائنا.",
+      "en": "shape everything we offer our members.",
+      "he": "מארגנים את כל מה שאנחנו מציעים לחברים."
+    },
+    "steps": [
+      {
+        "number": "01",
+        "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"5\" r=\"2.2\"/><circle cx=\"5\" cy=\"18\" r=\"2.2\"/><circle cx=\"19\" cy=\"18\" r=\"2.2\"/><circle cx=\"12\" cy=\"13\" r=\"1.6\"/><path d=\"M12 7.2v4.2M10.7 14.1l-4 2.7M13.3 14.1l4 2.7M7.2 18h9.6\"/></svg>",
+        "title": {
+          "ar": "التشبيك",
+          "en": "Networking",
+          "he": "נטוורקינג"
+        },
+        "description": {
+          "ar": "لقاءات وفعاليات مختارة تبني علاقات مهنية عميقة، بين الأعضاء ومع قيادات القطاع الخاص.",
+          "en": "Curated meetups and events that build deep professional relationships, among members and with private-sector leaders.",
+          "he": "מפגשים ואירועים נבחרים שבונים קשרים מקצועיים עמוקים, בין החברים ועם מובילי המגזר הפרטי."
+        }
+      },
+      {
+        "number": "02",
+        "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3.5 5.5h10a1.5 1.5 0 0 1 1.5 1.5v5.5a1.5 1.5 0 0 1-1.5 1.5H8l-3.5 3v-3h-1A1.5 1.5 0 0 1 2 12.5V7a1.5 1.5 0 0 1 1.5-1.5Z\"/><path d=\"M17.5 9.5h3a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5H20v2.5L17 17.5h-4.5A1.5 1.5 0 0 1 11 16v-.5\"/></svg>",
+        "title": {
+          "ar": "تبادل الخبرات",
+          "en": "Peer Learning",
+          "he": "למידת עמיתים"
+        },
+        "description": {
+          "ar": "مجموعات صغيرة يتعلّم فيها الأعضاء من تجارب بعضهم، ويعملون معًا على تحديات حقيقية من أماكن عملهم.",
+          "en": "Small groups where members learn from each other’s experience and work together on real challenges from their workplaces.",
+          "he": "קבוצות קטנות שבהן החברים לומדים זה מניסיונו של זה ועובדים יחד על אתגרים אמיתיים ממקומות העבודה שלהם."
+        }
+      },
+      {
+        "number": "03",
+        "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 6.5C10.2 5 7.6 4.5 3 4.5v13c4.6 0 7.2.5 9 2 1.8-1.5 4.4-2 9-2v-13c-4.6 0-7.2.5-9 2Z\"/><path d=\"M12 6.5v13\"/></svg>",
+        "title": {
+          "ar": "التدريبات",
+          "en": "Training",
+          "he": "הכשרות"
+        },
+        "description": {
+          "ar": "ورشات وبرامج تطوير تمنح أدوات عملية في الإدارة والقيادة وبناء المسار المهني.",
+          "en": "Workshops and development programs with practical tools in management, leadership and career building.",
+          "he": "סדנאות ותוכניות פיתוח עם כלים מעשיים בניהול, במנהיגות ובבניית קריירה."
+        }
+      },
+      {
+        "number": "04",
+        "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 20.5 9 10l3.5 5.5 2.5-3.5 6.5 8.5Z\"/><path d=\"M9 10V3.5l5 1.8-5 1.8\"/></svg>",
+        "title": {
+          "ar": "القيادة",
+          "en": "Leadership",
+          "he": "מנהיגות"
+        },
+        "description": {
+          "ar": "لقاءات مباشرة مع مدراء تنفيذيين، وفرص يقود فيها الأعضاء مبادرات داخل المجتمع وخارجه.",
+          "en": "Direct meetings with CEOs, and opportunities for members to lead initiatives inside and beyond the community.",
+          "he": "מפגשים ישירים עם מנכ״לים, והזדמנויות לחברים להוביל יוזמות בתוך הקהילה ומחוצה לה."
+        }
+      },
+      {
+        "number": "05",
+        "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"2.5\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v4M8.5 21.5h7\"/></svg>",
+        "title": {
+          "ar": "التموضع",
+          "en": "Positioning",
+          "he": "מיצוב"
+        },
+        "description": {
+          "ar": "منصّات تُبرز خبرات الأعضاء: مقالات، حملات، ومشاركة كمتحدّثين في برامج مشبك وكو-إمباكت.",
+          "en": "Platforms that showcase members’ expertise: articles, campaigns, and speaking at Mashbak and Co-Impact programs.",
+          "he": "במות שמבליטות את מומחיות החברים: מאמרים, קמפיינים והרצאות בתוכניות משבק וקו-אימפקט."
+        }
+      }
+    ]
+  },
+  "WHY_MASHBEK_SECTION": {
+    "badgeText": {
+      "ar": "ما يجعلنا مختلفين",
+      "en": "What Makes Us Different",
+      "he": "מה מייחד אותנו"
+    },
+    "primaryColorTitle1": {
+      "ar": "ما الذي",
+      "en": "What makes Mashbak",
+      "he": "מה מייחד את משבק"
+    },
+    "secondaryColorTitle": {
+      "ar": "يميز",
+      "en": "stand out",
+      "he": "באמת"
+    },
+    "primaryColorTitle2": {
+      "ar": "مشبك؟",
+      "en": "?",
+      "he": "?"
+    },
+    "description": {
+      "ar": "أربعة أسباب تجعل مشبك تجربة مهنية مختلفة.",
+      "en": "Four reasons Mashbak is a different kind of professional experience.",
+      "he": "ארבע סיבות שהופכות את משבק לחוויה מקצועית אחרת."
+    },
+    "cards": [
+      {
+        "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"8\" cy=\"7.5\" r=\"3\"/><circle cx=\"16\" cy=\"7.5\" r=\"3\"/><path d=\"M2.5 20c0-3.2 2.5-5.5 5.5-5.5s5.5 2.3 5.5 5.5\"/><path d=\"M13.6 15c.7-.3 1.5-.5 2.4-.5 3 0 5.5 2.3 5.5 5.5\"/></svg>",
+        "title": {
+          "ar": "زملاء بمستوى مهني قريب",
+          "en": "Peers at a similar level",
+          "he": "עמיתים ברמה מקצועית דומה"
+        },
+        "description": {
+          "ar": "يلتقي الأعضاء بنظراء من مستويات متوسطة وقيادية، ما يرفع مستوى النقاش وقيمة كل علاقة.",
+          "en": "Members meet peers at mid and senior levels, which raises the level of every conversation and the value of every relationship.",
+          "he": "החברים פוגשים עמיתים בדרג ביניים ובכיר, וזה מעלה את רמת השיח ואת הערך של כל קשר."
+        }
+      },
+      {
+        "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L11.6 6\"/><path d=\"M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4L12.4 18\"/></svg>",
+        "title": {
+          "ar": "علاقات مهنية متينة",
+          "en": "High-quality relationships",
+          "he": "קשרים מקצועיים איכותיים"
+        },
+        "description": {
+          "ar": "صلات حقيقية بين الأعضاء تتجاوز تبادل البطاقات إلى علاقات لها أثر.",
+          "en": "Real connections between professionals that go beyond swapping business cards to relationships with impact.",
+          "he": "חיבורים אמיתיים בין אנשי מקצוע, מעבר להחלפת כרטיסי ביקור, לקשרים עם השפעה."
+        }
+      },
+      {
+        "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"4\" width=\"14\" height=\"17.5\" rx=\"2\"/><path d=\"M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1\"/><path d=\"m8.5 13 2.5 2.5 4.5-4.5\"/></svg>",
+        "title": {
+          "ar": "برامج تبدأ من حاجة الأعضاء",
+          "en": "Needs-based programs",
+          "he": "תוכניות מבוססות צורך"
+        },
+        "description": {
+          "ar": "كل برنامج وفعالية يبدآن من حاجة يطرحها الأعضاء أنفسهم.",
+          "en": "Every program and event we run starts from needs raised by the members themselves.",
+          "he": "כל תוכנית ואירוע שלנו יוצאים מצרכים שהחברים עצמם מעלים."
+        }
+      },
+      {
+        "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21.5V11\"/><path d=\"M12 11C12 7 9.5 4.5 4.5 4.5c0 4.5 2.8 6.5 7.5 6.5Z\"/><path d=\"M12 14c0-3.5 2.3-6 7.5-6 0 4-2.7 6-7.5 6Z\"/><path d=\"M7 21.5h10\"/></svg>",
+        "title": {
+          "ar": "الانتماء والتطوّر معًا",
+          "en": "Belonging and growth together",
+          "he": "שייכות והתפתחות יחד"
+        },
+        "description": {
+          "ar": "في مشبك لا حاجة إلى الاختيار بين الانتماء إلى مجتمع والتقدّم المهني. الاثنان في مكان واحد.",
+          "en": "At Mashbak you do not choose between belonging to a community and advancing your career. Both are in one place.",
+          "he": "במשבק לא בוחרים בין שייכות לקהילה לבין התקדמות מקצועית. שתיהן במקום אחד."
+        }
+      }
+    ],
+    "cta": {
+      "prompt": {
+        "ar": "هل ترى نفسك في مشبك؟",
+        "en": "Do you see yourself at Mashbak?",
+        "he": "רואים את עצמכם במשבק?"
+      },
+      "buttonText": {
+        "ar": "تقديم طلب انضمام",
+        "en": "Apply to join",
+        "he": "הגישו בקשת הצטרפות"
+      },
+      "buttonIconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M4 12h16\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><path d=\"M13 5l7 7-7 7\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+    }
+  },
+  "VISION_MISSION_SECTION": {
+    "badgeText": {
+      "ar": "الرؤية والرسالة",
+      "en": "Vision & Mission",
+      "he": "חזון ומשימה"
+    },
+    "primaryColorTitle1": {
+      "ar": "رؤية",
+      "en": "Vision",
+      "he": "חזון"
+    },
+    "secondaryColorTitle": {
+      "ar": "ورسالة",
+      "en": "& Mission",
+      "he": "ומשימה"
+    },
+    "primaryColorTitle2": {
+      "ar": "مشبك",
+      "en": "Mashbak",
+      "he": "משבק"
+    },
+    "description": {
+      "ar": "العلاقات المهنية التي تصنع فرقًا لا تُبنى بالصدفة. تُبنى في بيئة مدروسة تتيح التعارف العميق، وتبادل الخبرات، والنمو المشترك.",
+      "en": "Professional relationships that make a difference are not built by chance. They are built in a deliberate environment that allows deep connection, knowledge exchange and shared growth.",
+      "he": "קשרים מקצועיים שעושים הבדל לא נבנים במקרה. הם נבנים בסביבה מתוכננת שמאפשרת היכרות עמוקה, חילופי ידע וצמיחה משותפת."
+    },
+    "blocks": [
+      {
+        "key": "mission",
+        "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"13\" r=\"8\"/><circle cx=\"11\" cy=\"13\" r=\"4\"/><path d=\"M11 13 20 4M16.5 4H20v3.5\"/></svg>",
+        "title": {
+          "ar": "رسالتنا",
+          "en": "Our Mission",
+          "he": "המשימה שלנו"
+        },
+        "description": {
+          "ar": "بناء مجتمع مهني عربي يقوم على التشبيك الهادف والتعلّم المتبادل، ويوفّر لأعضائه المساحات والأدوات والعلاقات التي يحتاجونها للتقدّم.",
+          "en": "To build an Arab professional community grounded in purposeful networking and mutual learning, giving members the spaces, tools and relationships they need to advance.",
+          "he": "לבנות קהילה מקצועית ערבית המבוססת על נטוורקינג ממוקד ולמידה הדדית, ולתת לחברים את המרחבים, הכלים והקשרים שהם צריכים כדי להתקדם."
+        },
+        "image": "04-media/about/01a1a0b0-e8bf-75fa-a067-46e27261fd76.jpg",
+        "imagePosition": "right"
+      },
+      {
+        "key": "vision",
+        "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 18h20M5 21.5h14M7 18a5 5 0 0 1 10 0\"/><path d=\"M12 3.5v3M4.6 8.6l2 2M19.4 8.6l-2 2M1.5 13.5h2.5M20 13.5h2.5\"/></svg>",
+        "title": {
+          "ar": "رؤيتنا",
+          "en": "Our Vision",
+          "he": "החזון שלנו"
+        },
+        "description": {
+          "ar": "حضور واضح للمهنيين والمهنيات العرب في مواقع القيادة واتخاذ القرار في القطاع الخاص، ومشبك هو الشبكة التي توصلهم إليها.",
+          "en": "A clear presence of Arab professionals in leadership and decision-making roles across the private sector, with Mashbak as the network that gets them there.",
+          "he": "נוכחות ברורה של אנשי ונשות מקצוע ערבים בתפקידי מנהיגות וקבלת החלטות במגזר הפרטי, ומשבק כרשת שמביאה אותם לשם."
+        },
+        "image": "04-media/about/01a1a0b1-93d4-72bd-bf39-8b49047ca7ea.jpg",
+        "imagePosition": "left"
+      }
+    ]
+  },
+  "JOB_AUTO_EXPIRE_DAYS": 60,
+  "ABOUT_PLATFORM_SECTION": {
+    "primaryColorTitle": {
+      "ar": "عن",
+      "en": "About",
+      "he": "על"
+    },
+    "secondaryColorTitle": {
+      "ar": "مشبك",
+      "en": "Mashbak",
+      "he": "משבק"
+    },
+    "description": {
+      "ar": "بدأ مشبك عام 2017 مجموعةً صغيرة داخل كو-إمباكت، واليوم يضم أكثر من 500 من المهنيين والمهنيات العرب من مجالات مختلفة. ما يجمع الأعضاء هدف واضح: الوصول إلى مواقع القيادة والتأثير في القطاع الخاص، وأن يصبح نجاح كل عضو رصيدًا للمجتمع كله.",
+      "en": "Mashbak started in 2017 as a small group within Co-Impact. Today it brings together more than 500 Arab professionals from different fields and industries. Members share a clear goal: reaching leadership and influence in the private sector, and making each member’s success an asset for the whole community.",
+      "he": "משבק התחילה ב-2017 כקבוצה קטנה בתוך קו-אימפקט. היום היא מאגדת יותר מ-500 אנשי ונשות מקצוע ערבים מתחומים ותעשיות שונים. לחברים מטרה ברורה: להגיע לעמדות מנהיגות והשפעה במגזר הפרטי, ולהפוך את ההצלחה של כל חבר וחברה לנכס של הקהילה כולה."
+    },
+    "badgeText": {
+      "ar": "مجتمع مشبك المهني",
+      "en": "The Mashbak professional community",
+      "he": "קהילת משבק המקצועית"
+    },
+    "badgeIconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"7.5\" r=\"2.8\"/><path d=\"M6.5 19.5c0-3.1 2.5-5.5 5.5-5.5s5.5 2.4 5.5 5.5\"/><circle cx=\"5\" cy=\"9.5\" r=\"2\"/><path d=\"M1.8 17.5c.3-2.1 1.6-3.5 3.4-3.8\"/><circle cx=\"19\" cy=\"9.5\" r=\"2\"/><path d=\"M22.2 17.5c-.3-2.1-1.6-3.5-3.4-3.8\"/></svg>",
+    "mainImage": "04-media/about/01a1a08e-a51a-731b-9ed5-122a8f4fd978.jpg",
+    "primaryColorSubtitle": {
+      "ar": "+500",
+      "en": "+500",
+      "he": "+500"
+    },
+    "secondaryColorSubtitle": {
+      "ar": "عضو وعضوة",
+      "en": "members",
+      "he": "חברות וחברים"
+    },
+    "subDescription": {
+      "ar": "مهنيون ومهنيات عرب في القطاع الخاص",
+      "en": "Arab professionals in the private sector",
+      "he": "אנשי ונשות מקצוע ערבים במגזר הפרטי"
+    },
+    "subImages": []
+  },
+  "OUR_VALUES_SECTION": {
+    "badgeText": {
+      "ar": "ما نؤمن به",
+      "en": "What We Believe In",
+      "he": "במה אנחנו מאמינים"
+    },
+    "primaryColorTitle": {
+      "ar": "قيمنا",
+      "en": "Our",
+      "he": "הערכים"
+    },
+    "secondaryColorTitle": {
+      "ar": "",
+      "en": " Values",
+      "he": " שלנו"
+    },
+    "description": {
+      "ar": "القيم التي توجّه كل قرار وكل تجربة في مشبك.",
+      "en": "The values behind every decision and every experience at Mashbak.",
+      "he": "הערכים שמאחורי כל החלטה וכל חוויה במשבק."
+    },
+    "values": [
+      {
+        "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6.5 3.5h11L22 9l-10 12L2 9Z\"/><path d=\"M2 9h20M9.5 3.5 8 9l4 12 4-12-1.5-5.5\"/></svg>",
+        "label": {
+          "ar": "الجودة",
+          "en": "Quality",
+          "he": "איכות"
+        }
+      },
+      {
+        "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2.5\" y=\"7\" width=\"19\" height=\"13.5\" rx=\"2\"/><path d=\"M8.5 7V5a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 5v2M2.5 13h19M10.5 13v1.5h3V13\"/></svg>",
+        "label": {
+          "ar": "المهنية",
+          "en": "Professionalism",
+          "he": "מקצועיות"
+        }
+      },
+      {
+        "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2.5 20 5.5v6c0 5-3.4 8.7-8 10-4.6-1.3-8-5-8-10v-6Z\"/><path d=\"m8.5 12 2.5 2.5 4.5-4.5\"/></svg>",
+        "label": {
+          "ar": "الثقة",
+          "en": "Trust",
+          "he": "אמון"
+        }
+      },
+      {
+        "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 8h14.5M15 4.5 18.5 8 15 11.5\"/><path d=\"M20 16H5.5M9 12.5 5.5 16 9 19.5\"/></svg>",
+        "label": {
+          "ar": "التبادل",
+          "en": "Exchange",
+          "he": "הדדיות"
+        }
+      },
+      {
+        "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9v11.5h14V9\"/><circle cx=\"12\" cy=\"13\" r=\"1.8\"/><path d=\"M8.8 20.5c0-2 1.4-3.6 3.2-3.6s3.2 1.6 3.2 3.6\"/></svg>",
+        "label": {
+          "ar": "الانتماء",
+          "en": "Belonging",
+          "he": "שייכות"
+        }
+      },
+      {
+        "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8\"/></svg>",
+        "label": {
+          "ar": "التأثير",
+          "en": "Impact",
+          "he": "השפעה"
+        }
+      }
+    ]
+  },
+  "JOIN_CTA_SECTION": {
+    "preTitle": {
+      "ar": "العضوية في مشبك تتم عبر طلب ومراجعة",
+      "en": "Membership in Mashbak is by application and review",
+      "he": "החברות במשבק היא בהגשת בקשה ובדיקה"
+    },
+    "primaryColorTitle1": {
+      "ar": "مجتمع",
+      "en": "A community",
+      "he": "קהילה"
+    },
+    "secondaryColorTitle": {
+      "ar": " يُبنى",
+      "en": " built",
+      "he": " שנבנית"
+    },
+    "primaryColorTitle2": {
+      "ar": " على الجودة والثقة",
+      "en": " on quality and trust",
+      "he": " על איכות ואמון"
+    },
+    "description": {
+      "ar": "إذا كانت مرحلتك المهنية تتقاطع مع ما نقدّمه، يسعدنا أن نتعرّف عليك.",
+      "en": "If your career stage matches what we offer, we would be glad to get to know you.",
+      "he": "אם השלב המקצועי שלך מתאים למה שאנחנו מציעים, נשמח להכיר אותך."
+    },
+    "buttonText": {
+      "ar": "تقديم طلب انضمام",
+      "en": "Apply to join",
+      "he": "הגישו בקשת הצטרפות"
+    },
+    "buttonIconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M20 12H4\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><path d=\"M11 19l-7-7 7-7\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+  },
+  "HERO_SECTION": {
+    "badgeText": {
+      "ar": "مجتمع مهني منذ 2017 · من كو-إمباكت",
+      "en": "A professional community since 2017 · by Co-Impact",
+      "he": "קהילה מקצועית מאז 2017 · מבית קו-אימפקט"
+    },
+    "badgeIconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9\" cy=\"12\" r=\"5\"/><circle cx=\"15\" cy=\"12\" r=\"5\"/></svg>",
+    "primaryColorTitle": {
+      "ar": "من علاقات مهنية",
+      "en": "From professional relationships",
+      "he": "מקשרים מקצועיים"
+    },
+    "secondaryColorTitle": {
+      "ar": "إلى مواقع قيادية",
+      "en": "to leadership roles",
+      "he": "לתפקידי מנהיגות"
+    },
+    "description": {
+      "ar": "مشبك يجمع مهنيين ومهنيات عربًا في القطاع الخاص، من مستويات متوسطة وقيادية، في شبكة واحدة تفتح الطريق إلى التعلّم من الأقران، والفرص المهنية، ومواقع اتخاذ القرار.",
+      "en": "Mashbak brings together Arab professionals in the private sector, from mid-level to senior, in one network that opens the way to peer learning, career opportunities and decision-making roles.",
+      "he": "משבק מפגישה אנשי ונשות מקצוע ערבים במגזר הפרטי, מדרג ביניים ועד דרג בכיר, ברשת אחת שפותחת את הדרך ללמידת עמיתים, להזדמנויות מקצועיות ולתפקידים של קבלת החלטות."
+    },
+    "primaryButtonText": {
+      "ar": "تقديم طلب انضمام",
+      "en": "Apply to join",
+      "he": "הגישו בקשת הצטרפות"
+    },
+    "primaryButtonIconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M20 12H4\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><path d=\"M11 19l-7-7 7-7\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+    "secondaryButtonText": {
+      "ar": "تعرّف على البرامج",
+      "en": "Explore programs",
+      "he": "הכירו את התוכניות"
+    },
+    "statsNumber": {
+      "ar": "+500",
+      "en": "+500",
+      "he": "+500"
+    },
+    "statsLabel": {
+      "ar": "عضو وعضوة",
+      "en": "members",
+      "he": "חברות וחברים"
+    },
+    "statsAvatars": [
+      "/media/members/mohammad-sleiman.jpg",
+      "04-media/testimonials/rula-abu-zalam.jpg",
+      "04-media/testimonials/jad-majadlih.jpg",
+      "04-media/testimonials/essam-yacoubi.jpg"
+    ],
+    "floatingAvatars": [
+      "04-media/testimonials/rula-abu-zalam.jpg",
+      "04-media/testimonials/jad-majadlih.jpg",
+      "04-media/testimonials/essam-yacoubi.jpg",
+      "04-media/testimonials/sahar-fares.jpg",
+      "04-media/testimonials/manar-sarhan.jpg",
+      "04-media/testimonials/mahmoud-arabi.jpg"
+    ],
+    "scrollDownIconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M12 4v16m0 0l-6-6m6 6l6-6\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+    "slides": [
+      {
+        "title": {
+          "ar": "مشبك: مجتمع مهني يفتح",
+          "he": "משבק: קהילה מקצועית שפותחת",
+          "en": "Mashbak: A professional community that opens"
+        },
+        "highlight": {
+          "ar": "أبوابًا حقيقية للنمو والتقدّم",
+          "he": "דלתות אמיתיות לצמיחה והתקדמות",
+          "en": "real doors to growth and progress"
+        },
+        "description": {
+          "ar": "نربطك بفعاليات وبرامج وأعضاء يشاركونك الطموح والخبرة، ضمن مساحة مهنية عربية مبنية على القيمة والثقة.",
+          "he": "אנו מחברים אותך לאירועים, תוכניות וחברים שחולקים את השאיפות והניסיון שלך - במרחב מקצועי ערבי הבנוי על ערך ואמון.",
+          "en": "We connect you with events, programs, and members who share your ambition and experience - in an Arabic professional space built on value and trust."
+        }
+      },
+      {
+        "title": {
+          "ar": "حوّل علاقاتك إلى",
+          "he": "הפוך קשרים ל",
+          "en": "Turn your relationships into"
+        },
+        "highlight": {
+          "ar": "فرص وشراكات ملموسة",
+          "he": "הזדמנויות ושותפויות ממשיות",
+          "en": "tangible opportunities and partnerships"
+        },
+        "description": {
+          "ar": "بيئة مختارة للتشبيك الهادف، التعلّم وتبادل الخبرات - لتخرج من كل لقاء بنتائج واضحة تدفعك للأمام.",
+          "he": "סביבה נבחרת לנטוורקינג ממוקד, למידה וחילופי ניסיון - כך שכל מפגש מקדם אותך קדימה עם תוצאות ברורות.",
+          "en": "A curated environment for purposeful networking, learning, and peer exchange - so every interaction moves you forward with clear outcomes."
+        }
+      },
+      {
+        "title": {
+          "ar": "مجتمع انتقائي",
+          "he": "קהילה סלקטיבית",
+          "en": "A selective community"
+        },
+        "highlight": {
+          "ar": "للمحترفين العرب",
+          "he": "לאנשי מקצוע דוברי ערבית",
+          "en": "for Arabic-speaking professionals"
+        },
+        "description": {
+          "ar": "انضم إلى شبكة نوعية من القادة والخبراء، واكتشف برامج مصممة لتوسيع أفقك وتطوير مسارك المهني.",
+          "he": "הצטרף לרשת איכותית של מנהיגים ומומחים, וגלה תוכניות שתוכננו להרחיב את האופקים שלך ולפתח את המסלול המקצועי שלך.",
+          "en": "Join a quality network of leaders and experts, and discover programs designed to broaden your perspective and advance your career."
+        }
+      }
+    ]
+  },
+  "HERO_FACTS": {
+    "members": {
+      "ar": "+500",
+      "en": "+500",
+      "he": "+500"
+    },
+    "companies": {
+      "ar": "+300",
+      "en": "+300",
+      "he": "+300"
+    },
+    "since": "2017"
+  }
+}

@@ -1,0 +1,36 @@
+{
+ "total": 23,
+ "jobPostings": [
+  {
+   "title": "Engineer 21",
+   "externalPath": "/job/Chicago/Engineer-21_R1021",
+   "locationsText": "Chicago, IL, United States",
+   "postedOn": "Posted 2 Days Ago",
+   "bulletFields": [
+    "R1021"
+   ],
+   "timeType": "Full time"
+  },
+  {
+   "title": "Engineer 22",
+   "externalPath": "/job/Haifa/Engineer-22_R1022",
+   "locationsText": "Haifa, Israel",
+   "postedOn": "Posted 2 Days Ago",
+   "bulletFields": [
+    "R1022"
+   ],
+   "timeType": "Full time"
+  },
+  {
+   "title": "Engineer 23",
+   "externalPath": "/job/Israel/Engineer-23_R1023",
+   "locationsText": "Israel, Tel Aviv",
+   "postedOn": "Posted 2 Days Ago",
+   "bulletFields": [
+    "R1023"
+   ],
+   "timeType": "Full time"
+  }
+ ],
+ "facets": []
+}

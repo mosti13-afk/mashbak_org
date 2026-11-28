@@ -1,0 +1,332 @@
+{
+  "ar": {
+    "titlePrefix": "الإدارة: {page}",
+    "nav": {
+      "daily": "العمل اليومي",
+      "notifications": "واتساب والبريد",
+      "messages": "نموذج التواصل"
+    },
+    "attention": {
+      "title": "بحاجة إليك",
+      "clear": "لا شيء ينتظرك الآن.",
+      "failed": "رسائل لم تصل خلال 7 أيام: {n}",
+      "failedCta": "عرض الرسائل",
+      "pending": "طلبات عضوية بانتظار القرار",
+      "unreadWa": "ردود واتساب لم تُقرأ",
+      "deletion": "طلبات حذف حساب",
+      "deletionLate": "طلب واحد على الأقل مضى عليه 21 يومًا",
+      "mentors": "طلبات إرشاد بانتظار الموافقة",
+      "contact": "رسائل تواصل بلا رد",
+      "usage": "الأعداد",
+      "deletionBadge": "طلبات حذف حساب مفتوحة: {n}",
+      "notifyBadge": "ردود واتساب لم تُقرأ ورسائل لم تصل: {n}"
+    },
+    "members": {
+      "page": {"manage": "إدارة", "back": "كل الأعضاء", "details": "التفاصيل", "nameAr": "الاسم بالعربية", "nameEn": "الاسم بالإنجليزية", "email": "البريد الإلكتروني", "emailHint": "روابط الدخول تصل إلى العنوان الجديد.", "phone": "الهاتف", "phoneHint": "بعد تغيير الرقم يجب تأكيده من جديد في التطبيق قبل أن تصل إليه رسائل SMS.", "save": "حفظ التغييرات", "saved": "تم حفظ التغييرات", "emailTaken": "هذا البريد مستخدم لحساب آخر", "badPhone": "رقم الهاتف غير صالح", "channels": "قنوات الرسائل", "whatsapp": "واتساب", "sms": "SMS", "on": "مفعّل", "off": "متوقف", "verified": "الرقم مؤكد", "unverified": "الرقم غير مؤكد", "groups": "المجموعات", "noGroups": "خارج كل المجموعات", "events": "الفعاليات", "noEvents": "لا تسجيلات في الفعاليات", "attended": "حضور", "registered": "تسجيل", "waitlist": "قائمة انتظار", "cancelled": "إلغاء", "messages": "آخر الرسائل", "noMessages": "لا رسائل بعد", "openProfile": "عرض الملف في التطبيق", "joined": "تاريخ الانضمام"},
+      "makeAdminTitle": "منح صلاحية الإدارة: {name}",
+      "makeAdminBody": "صلاحية الإدارة تعني الوصول إلى كل بيانات الأعضاء والطلبات والإرسال للجميع.",
+      "removeAdminTitle": "سحب صلاحية الإدارة: {name}",
+      "removeAdminBody": "ينتهي الوصول إلى بيانات الأعضاء والطلبات والإرسال للجميع."
+    },
+    "applications": {
+      "rejectTitle": "رفض الطلب: {name}",
+      "rejectBody": "سنرسل الرفض الآن بالبريد وواتساب.",
+      "rejectSilentBody": "مع اختيار \"دون إرسال إشعار\" لا نرسل شيئًا.",
+      "rejectSend": "إرسال الرفض",
+      "approveTitle": "قبول الطلب: {name}",
+      "approveBody": "سنرسل رسالة الترحيب الآن بالبريد وواتساب.",
+      "approveSend": "قبول وإرسال الترحيب"
+    },
+    "events": {
+      "draftHint": "تبقى الفعالية مسودة حتى اختيار \"منشور\".",
+      "changeHint": "عند الإلغاء أو تغيير الموعد أو المكان، يصل إشعار بالبريد إلى المسجّلين وقائمة الانتظار.",
+      "confirmTab": "تأكيدات الحضور",
+      "doorTab": "عند الباب",
+      "eventPage": "صفحة الفعالية",
+      "searchPh": "بحث بالاسم أو الهاتف",
+      "noMatch": "لا أحد بهذا الاسم أو الرقم.",
+      "undo": "تراجع",
+      "undone": "تم التراجع عن تسجيل الحضور.",
+      "undoLate": "مرّت دقيقتان، فلم يعد التراجع ممكنًا.",
+      "sendTitle": "إرسال على واتساب: {step}",
+      "sendBody": "عدد من تصلهم الرسالة على واتساب: {n}."
+    },
+    "settings": {
+      "groups": {
+        "home": "الصفحة الرئيسية",
+        "about": "صفحة عن مشبك",
+        "contact": "التواصل",
+        "limits": "المهل",
+        "other": "أخرى"
+      },
+      "labels": {
+        "HERO_FACTS": "أرقام الصفحة الرئيسية",
+        "HERO_SECTION": "نص الواجهة في الصفحة الرئيسية",
+        "ABOUT_PLATFORM_SECTION": "عن المنصة",
+        "VISION_MISSION_SECTION": "الرؤية والرسالة",
+        "PRINCIPLES_SECTION": "مبادئنا",
+        "OUR_VALUES_SECTION": "قيمنا",
+        "WHY_MASHBEK_SECTION": "لماذا مشبك",
+        "CONTACT_INFO": "بيانات التواصل",
+        "WORKING_HOURS": "ساعات العمل",
+        "CONTACT_REQUEST_COOLDOWN_DAYS": "أيام الانتظار قبل طلب تشبيك جديد للعضو نفسه",
+        "CANCELLATION_DEADLINE_HOURS": "مهلة الإلغاء الافتراضية (ساعات)"
+      },
+      "advanced": "تعديل النص الكامل (JSON)"
+    },
+    "log": {
+      "private": "رسالة خاصة بين عضوين. لا يظهر نصها هنا بعد الإرسال."
+    },
+    "auditActions": {
+      "member.update": "تعديل بيانات عضو",
+      "event.save": "حفظ فعالية",
+      "event.delete": "حذف فعالية",
+      "event.checkin": "تسجيل حضور",
+      "event.promote": "نقل من قائمة الانتظار",
+      "event.whatsapp": "رسالة واتساب لمسجّلي فعالية",
+      "event.autoflow": "تشغيل أو إيقاف الإرسال التلقائي لفعالية",
+      "event.answer": "رد مسجّل على رسالة فعالية",
+      "job.update": "تعديل وظيفة",
+      "job.delete": "حذف وظيفة",
+      "company.save": "حفظ شركة",
+      "company.delete": "حذف شركة",
+      "company.sync": "مزامنة وظائف شركة",
+      "member.delete": "حذف حساب عضو",
+      "broadcast.send": "إرسال إعلان",
+      "members.export": "تنزيل قائمة الأعضاء",
+      "campaign.send": "إرسال واتساب من قالب",
+      "campaign.test": "تجربة واتساب من قالب",
+      "whatsapp.reply": "رد في محادثة واتساب",
+      "whatsapp.optout": "إيقاف رسائل واتساب لعضو",
+      "calendar.connect": "ربط تقويم Google",
+      "calendar.disconnect": "فصل تقويم Google",
+      "phone.verify": "تأكيد رقم هاتف"
+    },
+    "groups": {
+      "emails": "عناوين البريد الإلكتروني، عنوان في كل سطر",
+      "emailsHint": "حتى 50 عنوانًا في المرة الواحدة.",
+      "added": "أُضيفوا إلى المجموعة: {n}",
+      "missing": "لا عضو فعّال بهذه العناوين: {list}"
+    }
+  },
+  "en": {
+    "titlePrefix": "Admin: {page}",
+    "nav": {
+      "daily": "Daily work",
+      "notifications": "WhatsApp and email",
+      "messages": "Contact form"
+    },
+    "attention": {
+      "title": "Needs you",
+      "clear": "Nothing is waiting for you now.",
+      "failed": "Messages not delivered in the last 7 days: {n}",
+      "failedCta": "View messages",
+      "pending": "Applications waiting for a decision",
+      "unreadWa": "Unread WhatsApp replies",
+      "deletion": "Account deletion requests",
+      "deletionLate": "At least one is 21 days old",
+      "mentors": "Mentor requests waiting for approval",
+      "contact": "Contact messages with no reply",
+      "usage": "Numbers",
+      "deletionBadge": "Open account deletion requests: {n}",
+      "notifyBadge": "Unread WhatsApp replies and undelivered messages: {n}"
+    },
+    "members": {
+      "page": {"manage": "Manage", "back": "All members", "details": "Details", "nameAr": "Name in Arabic", "nameEn": "Name in English", "email": "Email", "emailHint": "Sign-in links go to the new address.", "phone": "Phone", "phoneHint": "A changed number has to be confirmed again in the app before text messages reach it.", "save": "Save changes", "saved": "Changes saved", "emailTaken": "This email belongs to another account", "badPhone": "The phone number is not valid", "channels": "Message channels", "whatsapp": "WhatsApp", "sms": "SMS", "on": "On", "off": "Off", "verified": "Number confirmed", "unverified": "Number not confirmed", "groups": "Groups", "noGroups": "Not in any group", "events": "Events", "noEvents": "No event registrations", "attended": "Attended", "registered": "Registered", "waitlist": "Waiting list", "cancelled": "Cancelled", "messages": "Latest messages", "noMessages": "No messages yet", "openProfile": "View profile in the app", "joined": "Joined"},
+      "makeAdminTitle": "Make {name} an admin",
+      "makeAdminBody": "They will see all member and application data and can send to everyone.",
+      "removeAdminTitle": "Remove admin access: {name}",
+      "removeAdminBody": "Access to member and application data and sending to everyone ends."
+    },
+    "applications": {
+      "rejectTitle": "Reject application: {name}",
+      "rejectBody": "The rejection is sent now by email and WhatsApp.",
+      "rejectSilentBody": "With \"Don't notify the applicant\" chosen, nothing is sent.",
+      "rejectSend": "Send rejection",
+      "approveTitle": "Approve application: {name}",
+      "approveBody": "The welcome message is sent now by email and WhatsApp.",
+      "approveSend": "Approve and send the welcome"
+    },
+    "events": {
+      "draftHint": "The event stays a draft until you choose Published.",
+      "changeHint": "Cancelling, or changing the time or place, emails everyone registered and on the waitlist.",
+      "confirmTab": "Confirmations",
+      "doorTab": "At the door",
+      "eventPage": "Event page",
+      "searchPh": "Search by name or phone",
+      "noMatch": "Nobody with this name or number.",
+      "undo": "Undo",
+      "undone": "Check-in undone.",
+      "undoLate": "Two minutes have passed, so it can no longer be undone.",
+      "sendTitle": "Send on WhatsApp: {step}",
+      "sendBody": "People who get this on WhatsApp: {n}."
+    },
+    "settings": {
+      "groups": {
+        "home": "Home page",
+        "about": "About page",
+        "contact": "Contact",
+        "limits": "Time limits",
+        "other": "Other"
+      },
+      "labels": {
+        "HERO_FACTS": "Home page numbers",
+        "HERO_SECTION": "Home page hero text",
+        "ABOUT_PLATFORM_SECTION": "About the platform",
+        "VISION_MISSION_SECTION": "Vision and mission",
+        "PRINCIPLES_SECTION": "Our principles",
+        "OUR_VALUES_SECTION": "Our values",
+        "WHY_MASHBEK_SECTION": "Why Mashbak",
+        "CONTACT_INFO": "Contact details",
+        "WORKING_HOURS": "Working hours",
+        "CONTACT_REQUEST_COOLDOWN_DAYS": "Days to wait before a new chat request to the same member",
+        "CANCELLATION_DEADLINE_HOURS": "Default cancellation deadline (hours)"
+      },
+      "advanced": "Edit the full text (JSON)"
+    },
+    "log": {
+      "private": "A private message between two members. Its text is not shown here after sending."
+    },
+    "auditActions": {
+      "member.update": "Member details changed",
+      "event.save": "Event saved",
+      "event.delete": "Event deleted",
+      "event.checkin": "Check-in",
+      "event.promote": "Moved up from the waitlist",
+      "event.whatsapp": "WhatsApp to an event's registrants",
+      "event.autoflow": "Event auto-send switched on or off",
+      "event.answer": "A registrant answered an event message",
+      "job.update": "Job updated",
+      "job.delete": "Job deleted",
+      "company.save": "Company saved",
+      "company.delete": "Company deleted",
+      "company.sync": "Company jobs synced",
+      "member.delete": "Member account deleted",
+      "broadcast.send": "Announcement sent",
+      "members.export": "Member list downloaded",
+      "campaign.send": "WhatsApp template sent",
+      "campaign.test": "WhatsApp template test",
+      "whatsapp.reply": "WhatsApp reply",
+      "whatsapp.optout": "WhatsApp messages stopped for a member",
+      "calendar.connect": "Google Calendar connected",
+      "calendar.disconnect": "Google Calendar disconnected",
+      "phone.verify": "Phone number verified"
+    },
+    "groups": {
+      "emails": "Email addresses, one per line",
+      "emailsHint": "Up to 50 at a time.",
+      "added": "Added to the group: {n}",
+      "missing": "No active member with these emails: {list}"
+    }
+  },
+  "he": {
+    "titlePrefix": "ניהול: {page}",
+    "nav": {
+      "daily": "עבודה יומיומית",
+      "notifications": "וואטסאפ ומייל",
+      "messages": "טופס יצירת קשר"
+    },
+    "attention": {
+      "title": "ממתין לך",
+      "clear": "אין כרגע משהו שממתין לך.",
+      "failed": "הודעות שלא נמסרו ב-7 הימים האחרונים: {n}",
+      "failedCta": "צפייה בהודעות",
+      "pending": "בקשות הצטרפות שממתינות להחלטה",
+      "unreadWa": "תגובות וואטסאפ שלא נקראו",
+      "deletion": "בקשות למחיקת חשבון",
+      "deletionLate": "לפחות אחת מהן בת 21 יום",
+      "mentors": "בקשות מנטורינג שממתינות לאישור",
+      "contact": "הודעות יצירת קשר בלי מענה",
+      "usage": "מספרים",
+      "deletionBadge": "בקשות פתוחות למחיקת חשבון: {n}",
+      "notifyBadge": "תגובות וואטסאפ שלא נקראו והודעות שלא נמסרו: {n}"
+    },
+    "members": {
+      "page": {"manage": "ניהול", "back": "כל החברות והחברים", "details": "פרטים", "nameAr": "שם בערבית", "nameEn": "שם באנגלית", "email": "אימייל", "emailHint": "קישורי הכניסה יישלחו לכתובת החדשה.", "phone": "טלפון", "phoneHint": "מספר שהשתנה צריך אישור מחדש באפליקציה לפני שיגיעו אליו הודעות SMS.", "save": "שמירת השינויים", "saved": "השינויים נשמרו", "emailTaken": "האימייל הזה שייך לחשבון אחר", "badPhone": "מספר הטלפון לא תקין", "channels": "ערוצי הודעות", "whatsapp": "וואטסאפ", "sms": "SMS", "on": "פעיל", "off": "כבוי", "verified": "המספר אושר", "unverified": "המספר לא אושר", "groups": "קבוצות", "noGroups": "לא בשום קבוצה", "events": "אירועים", "noEvents": "אין הרשמות לאירועים", "attended": "השתתפות", "registered": "הרשמה", "waitlist": "רשימת המתנה", "cancelled": "ביטול", "messages": "ההודעות האחרונות", "noMessages": "אין הודעות עדיין", "openProfile": "צפייה בפרופיל באפליקציה", "joined": "תאריך הצטרפות"},
+      "makeAdminTitle": "מתן הרשאת ניהול ל{name}",
+      "makeAdminBody": "הרשאת ניהול נותנת גישה לכל נתוני החברים והבקשות ולשליחה לכולם.",
+      "removeAdminTitle": "הסרת הרשאת ניהול: {name}",
+      "removeAdminBody": "הגישה לנתוני החברים והבקשות ולשליחה לכולם תסתיים."
+    },
+    "applications": {
+      "rejectTitle": "דחיית הבקשה: {name}",
+      "rejectBody": "הדחייה תישלח עכשיו במייל ובוואטסאפ.",
+      "rejectSilentBody": "כשנבחר \"לא לשלוח הודעה\", לא נשלח דבר.",
+      "rejectSend": "שליחת הדחייה",
+      "approveTitle": "אישור הבקשה: {name}",
+      "approveBody": "הודעת הברוכים הבאים תישלח עכשיו במייל ובוואטסאפ.",
+      "approveSend": "אישור ושליחת הודעת הברוכים הבאים"
+    },
+    "events": {
+      "draftHint": "האירוע נשאר טיוטה עד שבוחרים \"פורסם\".",
+      "changeHint": "ביטול, או שינוי של המועד או המקום, שולח מייל לכל הנרשמים ולרשימת ההמתנה.",
+      "confirmTab": "אישורי הגעה",
+      "doorTab": "בכניסה",
+      "eventPage": "עמוד האירוע",
+      "searchPh": "חיפוש לפי שם או טלפון",
+      "noMatch": "אין אף אחד בשם או במספר הזה.",
+      "undo": "ביטול",
+      "undone": "סימון ההגעה בוטל.",
+      "undoLate": "עברו שתי דקות, ולכן אי אפשר לבטל עוד.",
+      "sendTitle": "שליחה בוואטסאפ: {step}",
+      "sendBody": "מספר האנשים שיקבלו את ההודעה בוואטסאפ: {n}."
+    },
+    "settings": {
+      "groups": {
+        "home": "עמוד הבית",
+        "about": "עמוד אודות",
+        "contact": "יצירת קשר",
+        "limits": "מגבלות זמן",
+        "other": "אחר"
+      },
+      "labels": {
+        "HERO_FACTS": "מספרים בעמוד הבית",
+        "HERO_SECTION": "טקסט הפתיחה בעמוד הבית",
+        "ABOUT_PLATFORM_SECTION": "על הפלטפורמה",
+        "VISION_MISSION_SECTION": "חזון ושליחות",
+        "PRINCIPLES_SECTION": "העקרונות שלנו",
+        "OUR_VALUES_SECTION": "הערכים שלנו",
+        "WHY_MASHBEK_SECTION": "למה משבק",
+        "CONTACT_INFO": "פרטי התקשרות",
+        "WORKING_HOURS": "שעות פעילות",
+        "CONTACT_REQUEST_COOLDOWN_DAYS": "ימי המתנה לפני בקשת שיחה חדשה לאותו חבר או חברה",
+        "CANCELLATION_DEADLINE_HOURS": "מועד ביטול ברירת מחדל (שעות)"
+      },
+      "advanced": "עריכת הטקסט המלא (JSON)"
+    },
+    "log": {
+      "private": "הודעה פרטית בין חברות וחברים. הטקסט שלה לא מוצג כאן אחרי השליחה."
+    },
+    "auditActions": {
+      "member.update": "עדכון פרטים של חבר או חברת קהילה",
+      "event.save": "שמירת אירוע",
+      "event.delete": "מחיקת אירוע",
+      "event.checkin": "סימון הגעה",
+      "event.promote": "העברה מרשימת ההמתנה",
+      "event.whatsapp": "הודעת וואטסאפ לנרשמים לאירוע",
+      "event.autoflow": "הפעלה או עצירה של שליחה אוטומטית לאירוע",
+      "event.answer": "תשובה של נרשמים להודעת אירוע",
+      "job.update": "עדכון משרה",
+      "job.delete": "מחיקת משרה",
+      "company.save": "שמירת חברה",
+      "company.delete": "מחיקת חברה",
+      "company.sync": "סנכרון משרות של חברה",
+      "member.delete": "מחיקת חשבון",
+      "broadcast.send": "שליחת הודעה לכולם",
+      "members.export": "הורדת רשימת החברים",
+      "campaign.send": "שליחת וואטסאפ מתבנית",
+      "campaign.test": "בדיקת וואטסאפ מתבנית",
+      "whatsapp.reply": "תשובה בשיחת וואטסאפ",
+      "whatsapp.optout": "עצירת הודעות וואטסאפ",
+      "calendar.connect": "חיבור יומן Google",
+      "calendar.disconnect": "ניתוק יומן Google",
+      "phone.verify": "אימות מספר טלפון"
+    },
+    "groups": {
+      "emails": "כתובות מייל, כתובת בכל שורה",
+      "emailsHint": "עד 50 בכל פעם.",
+      "added": "נוספו לקבוצה: {n}",
+      "missing": "אין חברות או חברים פעילים עם הכתובות האלה: {list}"
+    }
+  }
+}

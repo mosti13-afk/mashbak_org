@@ -1,0 +1,56 @@
+{
+  "ar": {
+    "manifest": {
+      "name": "مشبك | Mashbak",
+      "shortName": "مشبك",
+      "description": "شبكتك المهنية في جيبك. Your professional network, in your pocket.",
+      "jobs": "الوظائف · Jobs",
+      "jobsShort": "الوظائف",
+      "events": "الفعاليات · Events",
+      "eventsShort": "الفعاليات",
+      "members": "الأعضاء · Members",
+      "membersShort": "الأعضاء"
+    },
+    "offline": {
+      "title": "لا يوجد اتصال بالإنترنت",
+      "body": "يُرجى التحقق من الاتصال والمحاولة مرة أخرى.",
+      "retry": "إعادة المحاولة"
+    }
+  },
+  "en": {
+    "manifest": {
+      "name": "مشبك | Mashbak",
+      "shortName": "مشبك",
+      "description": "شبكتك المهنية في جيبك. Your professional network, in your pocket.",
+      "jobs": "الوظائف · Jobs",
+      "jobsShort": "الوظائف",
+      "events": "الفعاليات · Events",
+      "eventsShort": "الفعاليات",
+      "members": "الأعضاء · Members",
+      "membersShort": "الأعضاء"
+    },
+    "offline": {
+      "title": "You're offline.",
+      "body": "Check your connection and try again.",
+      "retry": "Retry"
+    }
+  },
+  "he": {
+    "manifest": {
+      "name": "مشبك | Mashbak",
+      "shortName": "مشبك",
+      "description": "شبكتك المهنية في جيبك. Your professional network, in your pocket.",
+      "jobs": "الوظائف · Jobs",
+      "jobsShort": "الوظائف",
+      "events": "الفعاليات · Events",
+      "eventsShort": "الفعاليات",
+      "members": "الأعضاء · Members",
+      "membersShort": "الأعضاء"
+    },
+    "offline": {
+      "title": "אין חיבור לאינטרנט.",
+      "body": "נסו שוב.",
+      "retry": "ניסיון חוזר"
+    }
+  }
+}

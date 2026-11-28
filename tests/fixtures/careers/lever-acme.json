@@ -1,0 +1,59 @@
+[
+ {
+  "id": "a1b2c3d4-0001",
+  "text": "Product Manager",
+  "hostedUrl": "https://jobs.lever.co/acme/a1b2c3d4-0001",
+  "createdAt": 1762000000000,
+  "descriptionPlain": "Product Manager at Acme.",
+  "workplaceType": "hybrid",
+  "categories": {
+   "location": "Tel Aviv",
+   "commitment": "Full-time",
+   "allLocations": [
+    "Tel Aviv"
+   ]
+  }
+ },
+ {
+  "id": "a1b2c3d4-0002",
+  "text": "Director of Sales",
+  "hostedUrl": "https://jobs.lever.co/acme/a1b2c3d4-0002",
+  "createdAt": 1762000000000,
+  "descriptionPlain": "Director of Sales at Acme.",
+  "workplaceType": "onsite",
+  "categories": {
+   "location": "Herzliya, Israel",
+   "commitment": "Full-time",
+   "allLocations": [
+    "Herzliya, Israel"
+   ]
+  }
+ },
+ {
+  "id": "a1b2c3d4-0003",
+  "text": "QA Engineer",
+  "hostedUrl": "https://jobs.lever.co/acme/a1b2c3d4-0003",
+  "createdAt": 1762000000000,
+  "descriptionPlain": "QA Engineer at Acme.",
+  "workplaceType": "remote",
+  "categories": {
+   "location": "Berlin",
+   "commitment": "Part-time",
+   "allLocations": [
+    "Berlin"
+   ]
+  }
+ },
+ {
+  "id": "a1b2c3d4-0004",
+  "text": "Contract Designer",
+  "hostedUrl": "https://jobs.lever.co/acme/a1b2c3d4-0004",
+  "createdAt": 1762000000000,
+  "descriptionPlain": "Contract Designer at Acme.",
+  "workplaceType": "remote",
+  "categories": {
+   "location": "Remote",
+   "commitment": "Contractor"
+  }
+ }
+]

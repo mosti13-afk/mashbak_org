@@ -1,0 +1,41 @@
+{
+  "categories": [
+    "requests",
+    "updates",
+    "events",
+    "digest",
+    "news"
+  ],
+  "channels": [
+    "email",
+    "whatsapp",
+    "sms"
+  ],
+  "defaults": {
+    "requests": {
+      "email": true,
+      "whatsapp": true,
+      "sms": false
+    },
+    "updates": {
+      "email": true,
+      "whatsapp": true,
+      "sms": false
+    },
+    "events": {
+      "email": true,
+      "whatsapp": true,
+      "sms": false
+    },
+    "digest": {
+      "email": true,
+      "whatsapp": false,
+      "sms": false
+    },
+    "news": {
+      "email": true,
+      "whatsapp": false,
+      "sms": false
+    }
+  }
+}

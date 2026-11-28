@@ -1,0 +1,29 @@
+{
+  "ar": {
+    "member": { "zero": "لا أعضاء بعد", "one": "عضو واحد", "two": "عضوان", "few": "{n} أعضاء", "many": "{n} عضوًا", "other": "{n} عضو" },
+    "job": { "zero": "لا وظائف مفتوحة", "one": "وظيفة واحدة", "two": "وظيفتان", "few": "{n} وظائف", "many": "{n} وظيفة", "other": "{n} وظيفة" },
+    "reply": { "zero": "لا ردود بعد", "one": "رد واحد", "two": "ردّان", "few": "{n} ردود", "many": "{n} ردًّا", "other": "{n} رد" },
+    "seat": { "one": "مقعد واحد متبقٍ", "two": "مقعدان متبقيان", "few": "{n} مقاعد متبقية", "many": "{n} مقعدًا متبقيًا", "other": "{n} مقعد متبقٍ" },
+    "registered": { "one": "تسجيل واحد", "two": "تسجيلان", "few": "{n} تسجيلات", "many": "{n} تسجيلًا", "other": "{n} تسجيل" },
+    "year": { "zero": "أقل من سنة", "one": "سنة واحدة", "two": "سنتان", "few": "{n} سنوات", "many": "{n} سنة", "other": "{n} سنة" },
+    "helped": { "one": "مساعدة عضو واحد", "two": "مساعدة عضوين", "few": "مساعدة {n} أعضاء", "many": "مساعدة {n} عضوًا", "other": "مساعدة {n} عضو" }
+  },
+  "en": {
+    "member": { "zero": "No members yet", "one": "1 member", "two": "{n} members", "few": "{n} members", "many": "{n} members", "other": "{n} members" },
+    "job": { "zero": "No open jobs", "one": "1 job", "two": "{n} jobs", "few": "{n} jobs", "many": "{n} jobs", "other": "{n} jobs" },
+    "reply": { "zero": "No replies yet", "one": "1 reply", "two": "{n} replies", "few": "{n} replies", "many": "{n} replies", "other": "{n} replies" },
+    "seat": { "one": "1 seat left", "two": "{n} seats left", "few": "{n} seats left", "many": "{n} seats left", "other": "{n} seats left" },
+    "registered": { "one": "1 registered", "two": "{n} registered", "few": "{n} registered", "many": "{n} registered", "other": "{n} registered" },
+    "year": { "zero": "Under a year", "one": "1 yr", "two": "{n} yrs", "few": "{n} yrs", "many": "{n} yrs", "other": "{n} yrs" },
+    "helped": { "one": "Helped 1 member", "two": "Helped {n} members", "few": "Helped {n} members", "many": "Helped {n} members", "other": "Helped {n} members" }
+  },
+  "he": {
+    "member": { "zero": "אין עדיין חברות וחברים", "one": "אדם אחד מהקהילה", "two": "{n} חברות וחברים", "few": "{n} חברות וחברים", "many": "{n} חברות וחברים", "other": "{n} חברות וחברים" },
+    "job": { "zero": "אין משרות פתוחות", "one": "משרה אחת", "two": "{n} משרות", "few": "{n} משרות", "many": "{n} משרות", "other": "{n} משרות" },
+    "reply": { "zero": "אין תגובות עדיין", "one": "תגובה אחת", "two": "{n} תגובות", "few": "{n} תגובות", "many": "{n} תגובות", "other": "{n} תגובות" },
+    "seat": { "one": "מקום פנוי אחד", "two": "{n} מקומות פנויים", "few": "{n} מקומות פנויים", "many": "{n} מקומות פנויים", "other": "{n} מקומות פנויים" },
+    "registered": { "one": "הרשמה אחת", "two": "{n} הרשמות", "few": "{n} הרשמות", "many": "{n} הרשמות", "other": "{n} הרשמות" },
+    "year": { "zero": "פחות משנה", "one": "שנה אחת", "two": "שנתיים", "few": "{n} שנים", "many": "{n} שנים", "other": "{n} שנים" },
+    "helped": { "one": "עזרה לאדם אחד מהקהילה", "two": "עזרה ל-{n} חברות וחברים", "few": "עזרה ל-{n} חברות וחברים", "many": "עזרה ל-{n} חברות וחברים", "other": "עזרה ל-{n} חברות וחברים" }
+  }
+}

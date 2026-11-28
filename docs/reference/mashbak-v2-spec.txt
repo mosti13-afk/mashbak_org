@@ -1,0 +1,1388 @@
+
+Mashbak V2
+Product and developer specification
+Everything needed to rebuild the Mashbak platform from scratch: purpose, users, user stories, features, every screen on desktop and mobile, the design system, all text in Arabic, English and Hebrew, programs, testimonials, data model and integrations.
+Product
+Mashbak (مشبك, משבק), with the AI assistant Mashbakni (مشبكني, משבקני)
+Organisation
+Co-Impact (كو-إمباكت, קו-אימפקט)
+Product owner
+Mustafa Bakri, Community Leader of Mashbak
+Version
+V2, 08 November 2026
+Live reference build
+https://mashbak-org-171643716876.europe-west1.run.app (to move to mashbak.org)
+Contents
+	1	0. How to use this package
+	2	1. Product overview
+	3	2. Users and roles
+	4	3. User stories and acceptance criteria
+	5	4. Information architecture and navigation
+	6	5. Brand and design system
+	7	6. Page-by-page specification
+	8	7. Feature specifications
+	9	8. Content
+	10	9. Data model
+	11	10. Architecture, stack and integrations
+	12	11. Non-functional requirements
+	13	12. Acceptance checklist
+	14	13. Open items
+0. How to use this package
+This document is the main specification. The folders next to it hold everything it refers to. Where this document and the screenshots disagree, the screenshots and the reference source code win.
+Folder
+Contents
+01-screens/
+Every screen as JPEG: public/, member/, admin/, on desktop (1440 px wide) and mobile (390 px, 2x). *-mobile-screen.jpg is what the first phone screen shows (with fixed bars); *-mobile.jpg and *-desktop.jpg are full length. states/ holds the Mashbakni states and the hero animation frames. manifest.json maps every file to its route.
+02-brand/
+Logos, Mashbakni button files (SVG, PNG, CSS and an interactive mashbakni-states.html), app icons and all fonts.
+03-content/
+All text as JSON in Arabic, English and Hebrew: landing page, public site, member area, navigation, app dictionary, notification templates, programs, testimonials, FAQs, about sections and settings, form dropdown lists, the employer seed list.
+04-media/
+Program icons and images (named by program), testimonial photos (named by member), demo member photos, about-page photos and the intro video.
+05-database/
+The full PostgreSQL schema as ordered Supabase migrations (0001 to 0005): tables, row-level security, functions and triggers.
+06-source-code/
+The reference implementation (Next.js 15, TypeScript, Tailwind v4, Supabase). Use it to check exact behaviour, spacing and copy. Keys are replaced with placeholders; see .env.example.
+About Figma. There is no Figma file. The screenshots in 01-screens/ are the visual source of truth and the design tokens are in section 5. To get editable frames, the reference build can be imported into Figma with a plugin such as html.to.design (run it against the live URL, or the local build in demo mode).
+1. Product overview
+What Mashbak is
+Mashbak is a curated professional community of Arab professionals in Israel, founded in 2017 and run by Co-Impact, a nonprofit that advances employment and leadership in Arab society. The community has more than 450 members working across leading companies. Its focus is career growth: promotion into management and leadership, career transitions and access to opportunities in the private sector.
+The platform is the community's digital home. It is its own product with its own purpose: it makes the community's relationships useful in a structured way. Members find colleagues inside the companies they are targeting, ask them for referrals and follow those requests through to an outcome, offer and request specific help, attend events and programs, and get timely notifications on the channel they prefer. Mashbakni, the AI assistant, helps members find the right people and opportunities and write good requests.
+Problems it solves
+	•	Finding a trusted person inside a specific company is hard and depends on luck.
+	•	Referral requests get lost; nobody knows whether a request was seen, accepted or led anywhere.
+	•	The same few well-connected members receive most requests and burn out.
+	•	Specific help (a mock interview, a CV review, advice on a career move) has no structured place to be asked for or offered.
+	•	Members miss events and opportunities because information is scattered.
+Goals and success measures
+Goal
+Measure
+Members reach insiders at target companies
+Share of open roles with at least one insider; referral requests sent per month
+Requests reach an outcome
+Referral response rate and median response time; reported interviews and hires
+Help is shared fairly
+Distribution of requests per insider (no one above a threshold of pending requests)
+An active, growing community
+Weekly active members; applications per month; event attendance
+Product principles
+	1	Useful before beautiful. Every screen leads to a concrete action: ask, reply, register, apply.
+	2	Fair by design. Insider order rotates daily and favours people with fewer open requests.
+	3	People decide. AI suggests and drafts; it never sends messages on anyone's behalf and never makes admission or referral decisions.
+	4	Trust and privacy. Contact details are shared only after both sides agree. Members choose their notification channels.
+	5	Arabic first, fully trilingual. Arabic (RTL) is the default; English and Hebrew are complete and equal.
+	6	Mobile first, desktop complete. Most members use phones; the app installs as a PWA.
+	7	One clear entry per thing. Mashbakni has a single entry point; language switching lives in the footer, menu and account page, not in the top bar.
+2. Users and roles
+Role
+Description
+Can
+Visitor
+Anyone on the public site
+Read the landing page, programs, events, about, FAQ, contact the team, apply to join
+Applicant
+Submitted an application, not yet approved
+Sees a "your application is under review" state at login
+Member
+Approved and active
+Everything in the member area: companies, jobs, referrals, members, chats, asks and offers, events, Mashbakni, profile and notification settings
+Insider
+A member whose profile is linked to a company
+Appears on that company's page and jobs; receives and answers referral requests; can pause availability (open to referrals / open to chats)
+Admin
+Mashbak team
+Everything, plus the admin area: review applications, manage members, events, jobs, companies, programs, testimonials, FAQs, notifications, messages, dropdown lists and site settings
+Member status values: pending, active, suspended. Role values: member, admin. Only adults (18+) can apply.
+3. User stories and acceptance criteria
+Visitor and applicant
+V1 As a visitor, I want to understand in seconds what Mashbak is and how it helps my career, so that I decide whether to apply.
+	•	Hero shows the value proposition, Apply and Sign in buttons, member count and founding year
+	•	An animated demo shows a member asking Mashbakni who can help, getting 3 colleagues, sending a referral request and receiving an acceptance
+	•	The landing page has 8 sections only (see 6.1); no section duplicates another
+V2 As a visitor, I want to browse programs and upcoming events, so that I see the community is active.
+	•	Programs list with icon, name, summary, audience and number of sessions; detail page per program
+	•	Public events list (upcoming / past) and event detail; members-only events ask the visitor to sign in to register
+V3 As an applicant, I want to apply in three short steps, so that joining takes two minutes.
+	•	Step 1 personal details, step 2 professional background, step 3 contact preferences and consent
+	•	Date of birth must show the applicant is 18+; duplicate pending applications for the same email are rejected with a clear message
+	•	Email is always on; WhatsApp is on by default; text messages are opt-in; an explicit consent checkbox is required
+	•	A hidden honeypot field blocks bots; new values typed in City, Company and Sector become suggestions for admins to approve
+V4 As an applicant, I want to know what happens after I apply, so that I am not left wondering.
+	•	Confirmation screen with a 3-step timeline and previews of the email and WhatsApp messages
+	•	An "application received" email (and WhatsApp if chosen) is sent; admins get an alert email
+Member: finding people and opportunities
+M1 As a member, I want a home screen that tells me what needs my attention and what fits me, so that I act quickly.
+	•	Greeting, profile-completion banner until the profile is complete
+	•	"Needs you" list (pending referral and chat requests addressed to me)
+	•	Three suggested opportunities with a transparent reason ("At a company you follow", "A management role that matches your goal", "In your field", "Mashbak colleagues work there")
+	•	Next event and people worth meeting
+M2 As a member, I want to see which members work at a company and its open roles, so that I know whom to approach.
+	•	Company page: logo, name in 3 languages, member count, open roles, Follow button
+	•	Insiders listed in fair rotating order (see 7.4) with a short responsiveness signal (new, responsive, steady, busy)
+	•	Roles are imported automatically from the company careers site and also shared by members
+M3 As a member, I want to request a referral for a specific role from an insider, so that I get a warm introduction.
+	•	On a job page I pick an insider, write a short message (Mashbakni can draft it), attach my CV link and send
+	•	The insider is notified (in app, email, WhatsApp per their preferences)
+	•	I can follow status: sent, accepted, declined, withdrawn; and report the outcome: interview, offer, hired, no news, rejected
+	•	I cannot send a second open request for the same job
+M4 As an insider, I want to answer referral requests in one place, so that helping is easy and not overwhelming.
+	•	Activity page "Needs you" tab shows each request with the job, the member, message and CV
+	•	Accept or decline with an optional note; the requester is notified
+	•	I can turn off "open to referrals" or "open to chats" at any time; rotation favours members with fewer pending requests
+M5 As a member, I want to request a 20-minute chat with another member, so that I can learn from them.
+	•	Request with a short message; recipient accepts or declines
+	•	After acceptance both sides see a WhatsApp button (phone shared only if the member allows it)
+M6 As a member, I want to post an ask or an offer, so that specific help finds the right person.
+	•	Ask ("I need") or offer ("I can"), with a title, details and tags; others reply in a thread; the author can close it
+	•	The author is notified of replies
+M7 As a member, I want to register for events and get a ticket, so that attendance is simple.
+	•	Register, join the waitlist when full, cancel before the deadline
+	•	A QR ticket with a check-in code; reminders before the event; promotion from the waitlist is notified
+	•	Online events show the join link to registered members
+Member: Mashbakni and profile
+A1 As a member, I want to ask Mashbakni questions in my language, so that I find the right people, events and roles faster.
+	•	Chat page with suggested starter questions; streamed answers; links to members, jobs, events and programs that exist in the data
+	•	Mashbakni never invents people or companies, never sends anything on my behalf, and says when nothing fits
+	•	Works in Arabic, English and Hebrew; replies in the language I write in
+A2 As a member, I want help writing my profile headline and bio, so that my profile represents me well.
+	•	"Suggest a headline and bio" in the profile editor; optional notes (responsibilities, achievements, CV summary)
+	•	The suggestion is shown first; it fills the fields only when I choose "Use this suggestion"; nothing is saved until I save
+	•	Without an AI key a template-based suggestion is produced from my fields
+A3 As a member, I want to choose which notifications I receive and where, so that I am informed without noise.
+	•	Per category (requests for me, updates on my requests, events, weekly digest, community news) choose email, WhatsApp and/or SMS
+	•	SMS requires a verified phone number; verification by code via WhatsApp or SMS
+	•	Every notification also appears in the in-app Activity page
+Admin
+D1 As an admin, I want to review applications quickly, so that good applicants join fast.
+	•	Tabs: pending, approved, rejected, all; full application details; internal note; rejection reason sent to the applicant; option to not notify
+	•	Approval sends a welcome message with sign-in instructions; on first sign-in the profile is created from the application
+D2 As an admin, I want to manage companies and their careers import, so that roles stay current.
+	•	Add or edit a company (names in 3 languages, aliases, logo, website, sector, careers URL, Israel-only filter, sync on/off)
+	•	"Sync now" imports roles; a daily job syncs all enabled companies
+D3 As an admin, I want to see channel status and what was sent, so that I can trust notifications.
+	•	Status per channel: email (SMTP), WhatsApp (Meta, Twilio or simulated), SMS (Twilio or simulated), phone verification, AI
+	•	Delivery log with channel, provider, template, recipient, status and a preview of the message body
+	•	Edit any template per language; broadcast to members; send a test
+D4 As an admin, I want to manage content without a developer, so that the site stays fresh.
+	•	Programs, testimonials, FAQs, events, dropdown lists and site sections (hero, about, values, contact info, working hours) are editable from the admin area
+4. Information architecture and navigation
+Navigation
+Area
+Desktop
+Mobile
+Public site
+Header: logo, three links (Programs, Events, About), "Sign in" text button, "Apply to join" button. Footer: description, social links, site links, phone, email and the language switcher.
+Header: logo, "Sign in", menu button. The menu sheet holds the links, the language switcher, Sign in and Apply. A sticky "Apply" button appears after the first screen (hidden on the application and login pages).
+Member area
+Left sidebar (right in RTL): logo; Home, Opportunities, Community, Activity (with a badge); a separate Mashbakni card (the only Mashbakni entry); account chip at the bottom.
+Top bar: logo and a bell (Activity, with badge). Bottom bar: Home, Opportunities, [raised Mashbakni button], Community, Account.
+Admin area
+Grouped sidebar: Overview; People (Applications, Members); Content (Events, Jobs, Companies, Programs, Testimonials, FAQs); Communication (Notifications, Messages); System (Dropdown lists, Site settings). Footer: link to the member area, user, sign out, language.
+Top bar with a menu button that opens the same grouped navigation as a side sheet.
+Routes
+Every route is prefixed with the locale: /ar (default, RTL), /en, /he (RTL).
+Route
+Page
+/
+Landing page
+/about
+About Mashbak
+/our_programs
+Programs
+/our_programs/[slug]
+Program detail
+/events
+Public events (upcoming / past)
+/events/[id]
+Event detail
+/faq
+FAQ
+/contact
+Contact form and details
+/application
+Apply to join (3 steps); ?ok=1 confirmation
+/policy
+Privacy policy
+/login
+Sign in: email code, Google, LinkedIn
+/app
+Member home
+/app/jobs
+Opportunities: Jobs tab (search, filter chips) and Companies tab (?tab=companies)
+/app/companies/[slug]
+Company page
+/app/jobs/[id]
+Job detail with insiders and the referral box
+/app/jobs/new
+Share a job (by link or manually)
+/app/members
+Community: members directory
+/app/members/[id]
+Member profile
+/app/asks
+Community: asks and offers
+/app/asks/new
+New ask or offer
+/app/asks/[id]
+Ask thread
+/app/events
+Community: events
+/app/events/[id]
+Event detail, registration and QR ticket
+/app/activity
+Activity: Needs you, Sent, Updates
+/app/account
+Account hub
+/app/account/notifications
+Notification channels and preferences, phone verification
+/app/profile
+Edit profile
+/app/connections
+My network (accepted chats, WhatsApp buttons)
+/app/mashbakni
+Mashbakni assistant
+/admin
+Overview
+/admin/applications
+Applications review
+/admin/members
+Members
+/admin/events
+Events; /new and /[id] for edit and check-in
+/admin/jobs
+Jobs moderation
+/admin/companies
+Companies and careers sync
+/admin/programs
+Programs
+/admin/reviews
+Testimonials
+/admin/faqs
+FAQs
+/admin/notifications
+Channels, broadcast, test; ?tab=templates; ?tab=log
+/admin/messages
+Contact messages and replies
+/admin/dropdowns
+Form dropdown lists and suggestions
+/admin/settings
+Site settings (JSON per section)
+/api/mashbakni
+POST, streams the assistant reply
+/api/mashbakni/pitch
+POST, drafts a referral request
+/api/mashbakni/profile
+POST, drafts headline and bio
+/api/jobs/preview
+POST, reads one job page from a link
+/api/cron/reminders
+GET, every 15 minutes, event reminders
+/api/cron/careers
+GET, daily, careers import
+/api/cron/digest
+GET, weekly, digest
+/auth/callback
+OAuth and magic-link callback
+5. Brand and design system
+Names
+
+Arabic
+English
+Hebrew
+Community and platform
+‎مشبك
+Mashbak
+‎משבק
+AI assistant
+‎مشبكني
+Mashbakni
+‎משבקני
+Organisation
+‎كو-إمباكت
+Co-Impact
+‎קו-אימפקט
+Spelling rules: Hebrew is always משבק (never משבכ). The word "Mashbak" means a connector or clasp; the logo is a speech bubble.
+Logos
+
+Primary logo, on light (nav_logo.png, nav_logo.svg, logo_color.png)
+
+White logo, on navy (logo_footer.png, logo-white.png)
+
+Mashbakni mark (02-brand/mashbakni/)
+
+App icon (PWA, favicon, Apple touch, maskable)
+Colour tokens
+
+navy
+#0A476D
+Primary actions, links, active states
+
+navy-deep
+#062A40
+Deep surfaces: Mashbakni band, footer, toasts
+
+navy-ink / ink
+#13222E
+Headings and body on light
+
+ink-2
+#4A5A66
+Secondary text
+
+mist
+#74858F
+Tertiary text, icons
+
+mint
+#78BF98
+Accent, success, the smile
+
+mint-soft
+#EAF6EF
+Tonal accent surface, icon tiles
+
+green-deep
+#2D7A55
+Mint-coloured text on light (meets AA)
+
+sand
+#FBF1D9
+"Asks" accent surface, simulated badge
+
+sand-ink
+#7A5600
+Text on sand
+
+line
+#E3E9EE
+Borders and dividers
+
+haze
+#E9EFF3
+Inactive tracks, switches off
+
+sky
+#F4F7F9
+App background, quiet surfaces
+
+white
+#FFFFFF
+Cards and inputs
+Do not use orange (#F0AB5D) anywhere. Avoid heavy shadows; cards use a 1 px border (line) or a soft ring.
+Typography
+Script
+Font
+Files
+Arabic
+Ooredoo Arabic (brand font). Two weights: Regular for text, Heavy for headings and bold. Map weights 100 to 550 to Regular and 551 to 1000 to Heavy, Arabic unicode range only.
+02-brand/fonts/ooredoo-arabic-*.woff2, OoredooArabic-*.ttf
+Latin
+Fredoka (400 to 700)
+fredoka-latin-*.woff2
+Hebrew
+Varela Round
+varela-round-*.woff2
+Fallback
+Noto Kufi Arabic, system-ui
+noto-kufi-arabic-*.woff2
+Type scale: display 38/52/60 px (mobile/tablet/desktop) heavy, line-height 1.18; H2 28/40 px heavy, 1.3; H3 18 to 20 px; body 15 to 17 px, line-height 1.75 to 1.9 for Arabic; small 13 px. Use one family per script; no italics in Arabic.
+Shape, spacing and elevation
+	•	Radius: inputs and buttons 14 px; list groups 20 px; cards 24 to 28 px; large panels 32 px; chips and badges fully rounded.
+	•	Buttons: height 44 px (lg 52 px); variants primary (navy), secondary (mint-soft), outline, ghost, light (white on navy), danger.
+	•	Inputs: height 48 px, 1 px line border, navy focus border, labels above.
+	•	Lists: grouped white panels with dividers; rows at least 64 px tall with an icon or avatar, title, subtitle and a chevron.
+	•	Segmented control for tabs (Jobs | Companies; Upcoming | Past; Needs you | Sent | Updates).
+	•	Chips for filters and toggles; badges for status (mint, navy, sand, grey, red).
+	•	The speech bubble is the brand's signature shape: testimonials, replies, the hero conversation and Mashbakni all use it (rounded 20 px box with a small rotated-square tail).
+	•	Spacing: 4 px base; page side gutter 16 px on mobile, 24 px on tablet; content max width 1152 px (public), 1080 px (member area).
+Icons
+Lucide icon set (lucide-react), 1.75 to 2 px stroke, 18 to 24 px. Main mappings: Home Home, Opportunities Briefcase, Community Users, Activity Bell, Account UserRound, Companies Building2, Referral Send, Asks HandHelping/MessageSquareText, Events CalendarDays, Email Mail, WhatsApp MessageCircle, SMS Smartphone, AI suggestion Sparkles, Rotation RefreshCw, Principles ShieldCheck. Mirror directional icons in RTL.
+Mashbakni character and motion
+Mashbakni is a navy circular button with a white speech-bubble face, two eyes, a mint smile and soft mint cheeks. It is always gently alive: it floats (3.8 s loop), blinks (every 5.2 s), glances left and right (7 s loop) and gives a small wave every 9 s. It reacts to context with states:
+State
+When
+Look
+idle
+Default
+Smile, blush, blinking, floating, glancing, occasional wave
+listening
+Member is typing
+Bigger eyes, small mint dot mouth, pulsing mint ring
+thinking
+Waiting for the reply
+Smaller eyes, three bouncing mint dots
+answered
+Reply arrived
+Happy closed eyes, wide smile, one bounce
+notify
+New suggestion
+Idle face with a pulsing mint badge
+Placement: one place only. On phones it is the raised centre button of the bottom bar (60 px, lifted 24 px, white 4 px ring). On desktop it is a navy card in the sidebar. It also appears inside the assistant page and as the character on the landing page. All motion stops under prefers-reduced-motion. Files: 02-brand/mashbakni/mashbakni.css, mashbakni-states.html, source 06-source-code/src/components/app/MashbakniButton.tsx.
+
+Hero animation (landing page)
+The landing page has one orchestrated animation and no other scroll effects. It loops while visible (paused when off screen), 12.5 s per loop, and shows the final frame under reduced motion. Timeline: 0.5 s the member's question bubble rises in (Mashbakni: listening); 1.7 s typing dots (thinking, "Searching members"); 3.5 s the answer bubble with 3 members, staggered 160 ms each (answered); 6.2 s the button turns into "Request sent" (mint); 7.6 s a navy notification toast slides up: "Majd accepted your referral request, you were notified on WhatsApp and by email".
+
+
+
+
+Voice and writing rules
+	•	Professional, warm and concrete. Arabic is clear Modern Standard Arabic (not colloquial). Hebrew and English are equally professional.
+	•	Do not describe Mashbak by comparing it to LinkedIn or WhatsApp groups; describe what members can do.
+	•	Never use long dashes (em or en dashes) in any copy. No heart emojis. No hype words.
+	•	Buttons say exactly what happens: "Apply to join", "Ask for a referral", "Save preferences". The same action keeps the same name across a flow.
+	•	Errors explain what happened and how to fix it. Empty states invite the next action.
+	•	Gender-inclusive phrasing in Hebrew (חברות וחברים, את/ה where needed) and Arabic (عضوًا وعضوة).
+RTL and localisation
+	•	Arabic and Hebrew render right-to-left; use logical properties (start/end) everywhere so layouts mirror automatically.
+	•	Numbers, phone numbers, emails and URLs are wrapped in dir="ltr".
+	•	Dates and times use the Asia/Jerusalem time zone and locale-aware formats.
+6. Page-by-page specification
+6.1 Public site
+Landing page
+/
+Who
+Visitors
+Purpose
+Explain Mashbak and convert visitors into applicants.
+Layout and elements
+	•	Hero: title, subtitle, Apply (primary) and Sign in (outline), member photos and three facts (members, companies where members work, founding year). On the end side: the animated Mashbakni demo (see 5).
+	•	What you can do: four cards in a 2 x 2 grid, each with an icon tile, title, description and a small UI illustration: colleagues inside companies (company row), referrals with a clear path (4-step progress), asks and offers (an ask card), notifications on your channel (channel chips).
+	•	Mashbakni band (navy-deep): the large animated character with a sample question and answer in bubbles; title, subtitle, four capabilities, and "Clear principles": never sends messages without approval, never shares data outside the community, decisions stay with people.
+	•	Joining in three steps: numbered steps with a connecting line, then an Apply button.
+	•	Testimonials: three member quotes as speech bubbles with photo, name, role and organisation (horizontal swipe on mobile).
+	•	Programs: three program cards and "Browse all programs".
+	•	FAQ: five questions as an accordion, then "All questions".
+	•	Final call to action: mint-soft panel with title, subtitle and Apply.
+Copy source
+03-content/landing-page.json; testimonials, programs and FAQs from their JSON files.
+
+
+Full-length files: 01-screens/public/01-landing-desktop.jpg · 01-screens/public/01-landing-mobile-screen.jpg
+
+
+English version. Full-length files: 01-screens/public/01-landing-en-desktop.jpg · 01-screens/public/01-landing-en-mobile.jpg
+
+
+Hebrew version. Full-length files: 01-screens/public/01-landing-he-desktop.jpg · 01-screens/public/01-landing-he-mobile.jpg
+About
+/about
+Who
+Visitors
+Purpose
+Tell the story, principles, vision, mission and values.
+Layout and elements
+	•	Start-aligned page title and intro with Apply
+	•	Intro video panel (04-media/video/mashbek-intro.mp4, poster 02-brand/logos/about-mashbak.png)
+	•	Three principles cards, vision and mission cards with photos, "Why Mashbak" list, values as chips, closing call to action
+Copy source
+site-settings-and-about-sections.json: ABOUT_PLATFORM_SECTION, PRINCIPLES_SECTION, VISION_MISSION_SECTION, WHY_MASHBEK_SECTION, OUR_VALUES_SECTION
+
+
+Full-length files: 01-screens/public/02-about-desktop.jpg · 01-screens/public/02-about-mobile-screen.jpg
+Programs
+/our_programs
+Who
+Visitors
+Purpose
+Show all programs.
+Layout and elements
+	•	Grid of program cards: icon tile, name, summary, up to three audience points, sessions count, "Read more"
+Copy source
+programs.json
+
+
+Full-length files: 01-screens/public/03-programs-desktop.jpg · 01-screens/public/03-programs-mobile-screen.jpg
+Program detail
+/our_programs/[slug]
+Who
+Visitors
+Purpose
+Explain one program.
+Layout and elements
+	•	Title, summary, program image
+	•	Body text and "What it offers" list; side panel with "Who it is for", sessions and Apply (sticky on desktop)
+
+
+Full-length files: 01-screens/public/04-program-detail-desktop.jpg · 01-screens/public/04-program-detail-mobile-screen.jpg
+Events and event detail
+/events, /events/[id]
+Who
+Visitors and members
+Purpose
+Show community activity and allow registration.
+Layout and elements
+	•	Upcoming | Past segmented control; list rows with a navy date tile, title, place or "online", day and time, registration badge
+	•	Detail: cover image, badges (online / in person, members only), facts list (date and time, place, seats left), description; Register / Join waitlist / Cancel; QR ticket after registering; sticky action bar on mobile
+States
+	•	Full event: "Join the waitlist"
+	•	Past event: no action
+	•	Visitor on a members-only event: "Sign in to register"
+
+
+Full-length files: 01-screens/public/05-events-desktop.jpg · 01-screens/public/05-events-mobile-screen.jpg
+
+
+Event detail. Full-length files: 01-screens/public/06-event-detail-desktop.jpg · 01-screens/public/06-event-detail-mobile-screen.jpg
+FAQ and Contact
+/faq, /contact
+Who
+Visitors
+Purpose
+Answer questions and receive messages.
+Layout and elements
+	•	FAQ accordion (all questions)
+	•	Contact form (name, email, phone, subject, message) with honeypot; contact details (phone, email, working hours, social links)
+States
+	•	Success and error notices after submit; an acknowledgement email is sent and admins are alerted
+
+
+Full-length files: 01-screens/public/07-faq-desktop.jpg · 01-screens/public/07-faq-mobile-screen.jpg
+
+
+Contact. Full-length files: 01-screens/public/08-contact-desktop.jpg · 01-screens/public/08-contact-mobile-screen.jpg
+Apply to join
+/application
+Who
+Visitors
+Purpose
+Collect applications in three short steps.
+Layout and elements
+	•	Progress bar with three labelled steps
+	•	Step 1 Personal: full name, email, phone (country code + number), city (searchable list with "add new"), date of birth (18+), academic title, gender
+	•	Step 2 Professional: job title, company (searchable, add new), years of experience, sector, "Are you a manager?", "Have you taken part in a mentoring program?", LinkedIn (optional)
+	•	Step 3 Contact: channel cards (Email always on, WhatsApp default on, Text messages opt-in), motivation (optional), privacy policy consent, channel consent
+	•	Back and Next buttons; validation per step before moving on
+States
+	•	Errors: invalid form, under 18, duplicate pending application
+	•	Confirmation screen: timeline (received, team review, decision and sign-in details) and message previews
+
+
+Full-length files: 01-screens/public/09-application-step1-desktop.jpg · 01-screens/public/09-application-step1-mobile-screen.jpg
+
+
+Step 2. Full-length files: 01-screens/public/10-application-step2-desktop.jpg · 01-screens/public/10-application-step2-mobile.jpg
+
+
+Step 3: contact preferences and consent. Full-length files: 01-screens/public/11-application-step3-desktop.jpg · 01-screens/public/11-application-step3-mobile.jpg
+
+
+Confirmation. Full-length files: 01-screens/public/12-application-submitted-desktop.jpg · 01-screens/public/12-application-submitted-mobile-screen.jpg
+Sign in
+/login
+Who
+Members and admins
+Purpose
+Passwordless sign-in.
+Layout and elements
+	•	Logo header with Back
+	•	Card: title, Google and LinkedIn buttons, divider, email field and "Send sign-in code"; step 2 shows a 6-digit code field, Resend and Change email
+	•	Footer links: Apply to join, Contact support
+States
+	•	Email not found: explains that only approved members can sign in
+	•	Pending applicant: "Your application is under review" with sign out
+	•	Demo mode (no database): two buttons, sign in as member / admin
+
+
+Full-length files: 01-screens/public/13-login-desktop.jpg · 01-screens/public/13-login-mobile-screen.jpg
+
+
+Privacy policy. Full-length files: 01-screens/public/14-privacy-policy-desktop.jpg · 01-screens/public/14-privacy-policy-mobile-screen.jpg
+
+Mobile menu sheet.
+6.2 Member area
+Home
+/app
+Who
+Members
+Purpose
+Daily starting point.
+Layout and elements
+	•	Greeting and one-line subtitle
+	•	Profile completion banner (navy, with progress 1/3)
+	•	"Needs you": pending requests addressed to the member
+	•	Opportunities: three jobs ranked by fit, each with a green reason line with a sparkle icon
+	•	Next event, people worth meeting
+
+
+Full-length files: 01-screens/member/01-home-desktop.jpg · 01-screens/member/01-home-mobile-screen.jpg
+Opportunities: Jobs
+/app/jobs
+Who
+Members
+Purpose
+Find roles where a colleague can help.
+Layout and elements
+	•	Segmented control Jobs | Companies; search; filter chips (All, Companies I follow, Management roles, Where a member can help); "+" to share a job
+	•	Job rows: company logo, title, company and location, badges (insiders count, Management, asked, accepted, closed), time
+
+
+Full-length files: 01-screens/member/02-opportunities-jobs-desktop.jpg · 01-screens/member/02-opportunities-jobs-mobile-screen.jpg
+Opportunities: Companies
+/app/jobs?tab=companies
+Who
+Members
+Purpose
+Browse companies.
+Layout and elements
+	•	Company rows with logo, name, member count, open roles, Follow
+
+
+Full-length files: 01-screens/member/03-opportunities-companies-desktop.jpg · 01-screens/member/03-opportunities-companies-mobile-screen.jpg
+Company page
+/app/companies/[slug]
+Who
+Members
+Purpose
+See who works at a company and its roles.
+Layout and elements
+	•	Header with logo, names, website, Follow
+	•	Insiders in rotating order with signals; open roles list
+
+
+Full-length files: 01-screens/member/04-company-page-desktop.jpg · 01-screens/member/04-company-page-mobile-screen.jpg
+Job detail and referral
+/app/jobs/[id]
+Who
+Members
+Purpose
+Request a referral.
+Layout and elements
+	•	Back, header (logo, title, company, location, badges), collapsible description, apply link
+	•	Insiders panel: pick one insider (rotating order, signal), message box with "Write it with Mashbakni", CV link, Send
+	•	After sending: status and outcome reporting; withdraw
+
+
+Full-length files: 01-screens/member/05-job-detail-with-insiders-desktop.jpg · 01-screens/member/05-job-detail-with-insiders-mobile-screen.jpg
+Share a job
+/app/jobs/new
+Who
+Members
+Purpose
+Members post roles.
+Layout and elements
+	•	Paste a job link to auto-fill (reads JSON-LD and known platforms) or fill manually: title, company, city, type, mode, management role, description, requirements, apply URL
+
+
+Full-length files: 01-screens/member/06-share-a-job-desktop.jpg · 01-screens/member/06-share-a-job-mobile-screen.jpg
+Community: Members
+/app/members
+Who
+Members
+Purpose
+Find people.
+Layout and elements
+	•	Tabs Members | Asks and offers | Events; search; filters; person rows with avatar, name, title and company, badges (referrer, connector, helper, hire, mentor)
+
+
+Full-length files: 01-screens/member/07-community-members-desktop.jpg · 01-screens/member/07-community-members-mobile-screen.jpg
+Member profile
+/app/members/[id]
+Who
+Members
+Purpose
+Learn about a member and connect.
+Layout and elements
+	•	Avatar, name, headline, company link, city, years; badges and "helped N members"
+	•	Primary action: Request a chat (dialog with message) / Pending / WhatsApp after acceptance; LinkedIn
+	•	"I can help with" chips, about, goals, interests
+
+
+Full-length files: 01-screens/member/08-member-profile-desktop.jpg · 01-screens/member/08-member-profile-mobile-screen.jpg
+Asks and offers
+/app/asks, /app/asks/new, /app/asks/[id]
+Who
+Members
+Purpose
+Structured help.
+Layout and elements
+	•	List with filter (all, asks, offers, mine); ask rows with kind badge (sand for asks), title, replies count
+	•	New: kind, title, details, tags
+	•	Thread: replies as speech bubbles, reply box, close
+
+
+Full-length files: 01-screens/member/09-asks-and-offers-desktop.jpg · 01-screens/member/09-asks-and-offers-mobile-screen.jpg
+Events (member)
+/app/events, /app/events/[id]
+Who
+Members
+Purpose
+Register and attend.
+Layout and elements
+	•	Same as public events, plus the QR ticket and online link for registered members
+
+
+Full-length files: 01-screens/member/12-events-desktop.jpg · 01-screens/member/12-events-mobile-screen.jpg
+Activity
+/app/activity
+Who
+Members
+Purpose
+One inbox for everything.
+Layout and elements
+	•	Tabs: Needs you (requests to answer, with Accept / Decline), Sent (my requests and their status, outcome reporting), Updates (notifications list, mark all as read)
+
+
+Full-length files: 01-screens/member/14-activity-needs-you-desktop.jpg · 01-screens/member/14-activity-needs-you-mobile-screen.jpg
+Account
+/app/account
+Who
+Members
+Purpose
+Settings hub.
+Layout and elements
+	•	Profile card with Edit profile; rows: My requests, My network, Notifications, Language (segmented: العربية, English, עברית), Install the app, Admin (for admins), Help, Privacy, Sign out
+
+
+Full-length files: 01-screens/member/17-account-desktop.jpg · 01-screens/member/17-account-mobile-screen.jpg
+Notification settings
+/app/account/notifications
+Who
+Members
+Purpose
+Control channels.
+Layout and elements
+	•	Phone number with verified badge; verification form (number, send code via WhatsApp or SMS); code step (in simulated mode the code is shown on screen)
+	•	Channels: Email, WhatsApp, Text messages (switches; SMS disabled until verified)
+	•	What reaches you: five categories, each with Email / WhatsApp / SMS chips
+	•	Example WhatsApp message preview; sticky Save preferences
+
+
+Full-length files: 01-screens/member/18-notification-settings-desktop.jpg · 01-screens/member/18-notification-settings-mobile-screen.jpg
+Edit profile
+/app/profile
+Who
+Members
+Purpose
+Keep the profile useful.
+Layout and elements
+	•	Groups: Basics (photo URL, Arabic and English names), Work (headline, company with suggestions, sector, city, years, LinkedIn, CV link), How you help others (help offers, open to referrals, open to chats, open to mentoring), About you ("Suggest a headline and bio" AI helper, bio, goals, interests), Contact (phone, show phone to connections), link to notification settings; sticky Save
+
+
+Full-length files: 01-screens/member/19-edit-profile-desktop.jpg · 01-screens/member/19-edit-profile-mobile-screen.jpg
+My network
+/app/connections
+Who
+Members
+Purpose
+Accepted connections.
+Layout and elements
+	•	Rows with avatar, name and a WhatsApp button
+
+
+Full-length files: 01-screens/member/20-my-network-desktop.jpg · 01-screens/member/20-my-network-mobile-screen.jpg
+Mashbakni
+/app/mashbakni
+Who
+Members
+Purpose
+AI assistant.
+Layout and elements
+	•	Header with the character (state follows the conversation) and subtitle
+	•	Empty state: large animated character (desktop), greeting with the member name, four starter questions
+	•	Messages: member bubbles and assistant bubbles with markdown links; input with send; disclaimer that AI can make mistakes
+
+
+Full-length files: 01-screens/member/21-mashbakni-assistant-desktop.jpg · 01-screens/member/21-mashbakni-assistant-mobile-screen.jpg
+
+
+Ask thread. Full-length files: 01-screens/member/11-ask-detail-desktop.jpg · 01-screens/member/11-ask-detail-mobile-screen.jpg
+
+
+Event detail with ticket. Full-length files: 01-screens/member/13-event-detail-ticket-desktop.jpg · 01-screens/member/13-event-detail-ticket-mobile-screen.jpg
+
+
+Activity: Sent. Full-length files: 01-screens/member/15-activity-sent-desktop.jpg · 01-screens/member/15-activity-sent-mobile-screen.jpg
+
+
+Activity: Updates. Full-length files: 01-screens/member/16-activity-updates-desktop.jpg · 01-screens/member/16-activity-updates-mobile-screen.jpg
+
+
+Home in English. Full-length files: 01-screens/member/01-home-en-desktop.jpg · 01-screens/member/01-home-en-mobile.jpg
+
+
+Home in Hebrew. Full-length files: 01-screens/member/01-home-he-desktop.jpg · 01-screens/member/01-home-he-mobile.jpg
+6.3 Admin area
+Overview
+/admin
+Who
+Admins
+Purpose
+
+Layout and elements
+	•	Six stat tiles (active members, pending applications, open jobs, upcoming events, referral requests, accepted connections)
+	•	Latest applications; upcoming events with "New event"
+
+
+Full-length files: 01-screens/admin/01-overview-desktop.jpg · 01-screens/admin/01-overview-mobile-screen.jpg
+Applications
+/admin/applications
+Who
+Admins
+Purpose
+
+Layout and elements
+	•	Status tabs with counts; list and detail side by side: contact, age, academic title, experience, sector, management, mentoring, how they heard, motivation; internal note; rejection reason; "do not notify"; Approve / Reject
+
+
+Full-length files: 01-screens/admin/02-applications-desktop.jpg · 01-screens/admin/02-applications-mobile-screen.jpg
+Members
+/admin/members
+Who
+Admins
+Purpose
+
+Layout and elements
+	•	Search; table: member, title and company, role, status; edit role and status
+
+Full-length files: 01-screens/admin/03-members-desktop.jpg
+Events
+/admin/events
+Who
+Admins
+Purpose
+
+Layout and elements
+	•	List; create and edit (titles and descriptions in 3 languages, cover, place or online link, start and end, capacity, members only, cancellation deadline, status); registrations, waitlist and QR check-in
+
+Full-length files: 01-screens/admin/04-events-desktop.jpg
+Jobs
+/admin/jobs
+Who
+Admins
+Purpose
+
+Layout and elements
+	•	All jobs with source (member, link, careers import), open / archived, moderation
+
+Full-length files: 01-screens/admin/06-jobs-desktop.jpg
+Companies
+/admin/companies
+Who
+Admins
+Purpose
+
+Layout and elements
+	•	Companies with names, aliases, logo, website, sector, careers URL, Israel filter, sync toggle, last sync result; Sync now
+
+Full-length files: 01-screens/admin/07-companies-desktop.jpg
+Programs, Testimonials, FAQs
+/admin/programs, /admin/reviews, /admin/faqs
+Who
+Admins
+Purpose
+
+Layout and elements
+	•	Edit content in 3 languages with images, order and active state
+
+Full-length files: 01-screens/admin/08-programs-desktop.jpg
+Notifications
+/admin/notifications
+Who
+Admins
+Purpose
+
+Layout and elements
+	•	Channel status cards (on, simulated, off) with setup hints; broadcast form (title, message, audience, link, also email / WhatsApp); send a test; Templates tab (enable channels, WhatsApp template name and language, override subject and body per language); Delivery log with message previews
+
+Full-length files: 01-screens/admin/11-notifications-overview-desktop.jpg
+Messages, Dropdown lists, Site settings
+/admin/messages, /admin/dropdowns, /admin/settings
+Who
+Admins
+Purpose
+
+Layout and elements
+	•	Contact messages with reply; dropdown options per list with approval of member suggestions; JSON editor per site section with reset to default
+
+Full-length files: 01-screens/admin/14-contact-messages-desktop.jpg
+
+Testimonials. Full-length files: 01-screens/admin/09-testimonials-desktop.jpg
+
+FAQs. Full-length files: 01-screens/admin/10-faqs-desktop.jpg
+
+Templates. Full-length files: 01-screens/admin/12-notification-templates-desktop.jpg
+
+Delivery log. Full-length files: 01-screens/admin/13-delivery-log-desktop.jpg
+
+Dropdown lists. Full-length files: 01-screens/admin/15-dropdown-lists-desktop.jpg
+
+Site settings. Full-length files: 01-screens/admin/16-site-settings-desktop.jpg
+
+Admin menu on mobile.
+7. Feature specifications
+7.1 Application and review
+	•	Fields and validation as in 6.1. Store whatsapp_opt_in, sms_opt_in, locale, age_confirmed. Years of experience come from a dropdown mapped to a number.
+	•	On submit: notify the applicant (application_received) and admins (admin_new_application).
+	•	On review: approval sends application_approved; rejection sends application_rejected with the reason, unless "do not notify" is ticked.
+	•	On first sign-in with an approved email, a database trigger creates the profile from the application (names, phone, title, company, sector, city, years, LinkedIn, gender, date of birth, academic title, manager, mentoring, language, channel choices) with status active.
+7.2 Authentication
+	•	Passwordless email code (6 digits) through Supabase Auth; Google and LinkedIn (OIDC) as alternatives.
+	•	Before sending a code, check can_sign_in(email): true for existing non-suspended profiles or approved applications. Others see a clear message.
+	•	Admins are members with role admin. Middleware protects /app and /admin.
+7.3 Companies and careers import
+	•	A company has names (en, ar, he), aliases, logo (fallback: favicon), website, sector, careers URL, location filter (Israel or all) and sync flag. A member's free-text company is matched to a company by name or alias.
+	•	Importer detects the platform from the careers URL: Workday (POST /wday/cxs/{tenant}/{site}/jobs), Greenhouse, Lever, SmartRecruiters, Ashby, Comeet, or schema.org JobPosting (JSON-LD) on any page. Jobs are upserted by (company, external id); missing jobs are closed. An Israel location filter and a management-role heuristic are applied.
+	•	Daily cron syncs all enabled companies; admins can sync one company. Members can paste a single job link to pre-fill a job.
+	•	The seed list of 36 employers is in 03-content/companies-seed.json (some careers URLs are unverified).
+7.4 Fair insider rotation
+Insiders of a company are ordered by a weighted random shuffle (Efraimidis-Spirakis) seeded by viewer, context (job or company) and the date. The order is stable for a member on a given day, different between members and jobs, and changes daily. Weight = busy x responsive x rested, where busy = 1 / (1 + pending)^1.6; responsive = 0.45 + 0.55 x min(1, (answered + 1) / (total - pending + 2)); rested = 0.6 + 0.4 x min(1, days since last asked / 14). The viewer and members who turned off "open to referrals" are excluded. Each insider shows a signal: new, responsive, steady or busy. Reference: 06-source-code/src/lib/insiders.ts.
+7.5 Referral lifecycle
+States: pending → accepted | declined | withdrawn (by the requester while pending). After acceptance the requester can report an outcome: interview, offer, hired, no_news, rejected. One open request per member per job. Notifications: job_application to the insider; job_application_update to the requester. Hires and accepted referrals feed member badges and platform stats.
+7.6 Chat requests and network
+Connections: pending → accepted | declined. A cooldown between repeated requests and a spam threshold apply (settings). After acceptance, the phone is revealed only if the recipient allows it, and a WhatsApp link opens with a prefilled greeting.
+7.7 Asks and offers
+Kinds: ask ("I need", sand badge) and offer ("I can"). Fields: title, details, tags, status open or closed. Replies are threaded; the author receives ask_reply.
+7.8 Events and programs
+Events: titles and descriptions in 3 languages, cover, location or online URL, start and end, capacity, program link, members-only flag, cancellation deadline (hours), status draft, published or cancelled. Registration statuses: registered, waitlist, cancelled, attended. Automatic waitlist promotion on cancellation, QR check-in code per registration, reminder cron every 15 minutes (event_reminder). Programs: slug, titles, summary, body, audience list, benefits list, sessions count, duration, icon and image, order, active.
+7.9 Mashbakni (AI assistant)
+	•	Model: Claude through the Anthropic API (ANTHROPIC_API_KEY, optional ANTHROPIC_MODEL). Replies stream to the client.
+	•	Each request builds a system prompt with live data: the member's profile, programs, upcoming events, open jobs, up to 250 members (name, title, company, sector, city, years, mentoring, connection status, link) and the FAQ. Full prompt: 06-source-code/src/lib/mashbakni.ts.
+	•	Rules in the prompt: reply in the member's language; be concise; only recommend items present in the data and link them; never reveal contact details; cannot take actions, only point to pages and draft text; steer off-topic questions back.
+	•	Related endpoints: referral drafting (/api/mashbakni/pitch) and profile writer (/api/mashbakni/profile), both with a template fallback when no key is set. The profile writer must not invent employers, titles, degrees or numbers.
+	•	Decided not to build: AI screening of applications, auto-sending messages, AI-written testimonials, automatic matching that contacts people.
+7.10 "Why this fits you"
+Rule-based scoring on member home: followed company +3, management role and the member wants management (goal or 6+ years without a management title) +2, sector found in the job text +1, +1 per insider up to 3. Up to two reasons are shown. No AI call. Reference: src/lib/match.ts.
+7.11 Notifications
+Category
+Templates
+Default channels
+Requests for you
+connection_request, job_application
+Email, WhatsApp
+Updates on your requests
+connection_accepted, job_application_update, ask_reply
+Email, WhatsApp
+Events
+event_registered, event_waitlisted, event_promoted, event_reminder
+Email, WhatsApp
+Weekly digest
+weekly_digest
+Email
+Community news
+broadcast
+Email
+Account (always on enabled channels)
+application_received, application_approved, application_rejected, contact_received, contact_reply, admin_new_application, admin_new_contact
+Email, WhatsApp
+	•	Every notification is also stored in-app (Activity → Updates). Master switches per channel plus per-category choices (notify_prefs). SMS requires a verified phone.
+	•	Email: SMTP from info@mashbak.org with a branded RTL HTML template and a call-to-action button.
+	•	WhatsApp provider order: Meta Cloud API (approved templates, see 06-source-code/WHATSAPP_TEMPLATES.md), then Twilio, otherwise simulated. SMS: Twilio or simulated. Phone verification: Twilio Verify or a simulated signed 6-digit code (10-minute expiry) shown on screen.
+	•	Simulated messages are written and logged with status "simulated" so admins can preview them. Short WhatsApp and SMS text: "Mashbak: subject" plus the link.
+	•	Admins can override subject and body per template and language, and enable or disable each channel per template. All texts: 03-content/notification-templates.json.
+	•	Delivery log: channel, provider, template, recipient, status (sent, failed, skipped, simulated), error, body preview.
+7.12 Weekly digest, PWA and admin tools
+	•	Weekly digest email: new roles at followed companies, new members, upcoming events (cron).
+	•	PWA: manifest, icons, service worker with an offline page, install prompt (Account → Install the app; iOS hint).
+	•	Audit log of admin actions; broadcast history.
+7.13 Demo mode
+Without database credentials the app runs on an in-memory seed (members, companies, jobs, events, asks, notifications) with two demo sign-in buttons. All screenshots were taken in demo mode; demo people and photos (04-media/members/) are placeholders only.
+8. Content
+8.1 Landing page copy
+
+Arabic
+English
+Hebrew
+Hero title
+مجتمع مهني يفتح لك الأبواب
+The professional community that opens doors
+הקהילה המקצועית שפותחת דלתות
+Hero subtitle
+مشبك يجمع مهنيين ومهنيات عربًا يعملون في الشركات الرائدة. اعثر على زملاء في الشركة التي تستهدفها، اطلب توصية مدروسة، وتقدّم بثقة نحو الإدارة والقيادة.
+Mashbak brings together Arab professionals working at leading companies. Find colleagues at the company you are targeting, request a thoughtful referral, and advance with confidence toward management and leadership.
+משבק מחברת בין אנשי ונשות מקצוע ערבים שעובדים בחברות המובילות. מוצאים עמיתים בחברה שאליה מכוונים, מבקשים המלצה מבוססת ומתקדמים בביטחון לתפקידי ניהול והובלה.
+Primary button
+قدّم طلب انضمام
+Apply to join
+הגשת בקשת הצטרפות
+Secondary button
+تسجيل الدخول
+Sign in
+כניסה
+Demo: question
+أستهدف وظيفة مديرة منتج في شركة تقنية في يوكنعام. من يمكنه مساعدتي؟
+I'm targeting a Product Manager role at a tech company in Yokneam. Who can help me?
+אני מכוונת לתפקיד מנהלת מוצר בחברת טכנולוגיה ביקנעם. מי יכול לעזור לי?
+Demo: answer
+وجدت 3 أعضاء يعملون هناك ومتاحين للتوصيات
+I found 3 members who work there and are open to referrals
+מצאתי 3 חברים שעובדים שם ופתוחים להמלצות
+Demo: toast
+مجد وافق على طلب التوصية
+Majd accepted your referral request
+מג'ד אישר את בקשת ההמלצה
+Uses: title
+كل ما تحتاجه لخطوتك المهنية التالية
+Everything you need for your next career step
+כל מה שצריך לצעד המקצועי הבא
+Uses: subtitle
+أدوات عملية صُممت حول احتياجات الأعضاء: الوصول إلى الأشخاص المناسبين، ومتابعة كل طلب حتى نتيجته.
+Practical tools built around what members need: reaching the right people, and following every request through to its outcome.
+כלים מעשיים שנבנו סביב הצרכים של החברים: להגיע לאנשים הנכונים, ולעקוב אחרי כל בקשה עד התוצאה.
+Card: companies
+زملاء داخل الشركات: صفحة لكل شركة تضم أعضاء مشبك العاملين فيها ووظائفها المفتوحة، مستوردة تلقائيًا من موقع التوظيف الرسمي.
+Colleagues inside companies: Every company has a page with the Mashbak members who work there and its open roles, imported automatically from its official careers site.
+עמיתים בתוך החברות: לכל חברה עמוד עם חברי משבק שעובדים בה והמשרות הפתוחות שלה, שמיובאות אוטומטית מאתר הקריירה הרשמי.
+Card: referral
+توصيات بمسار واضح: اختر زميلًا، أرفق سيرتك الذاتية، وتابع حالة الطلب من الإرسال حتى المقابلة والتعيين.
+Referrals with a clear path: Choose a colleague, attach your CV, and follow the request from sent to interview and hire.
+המלצות במסלול ברור: בוחרים עמית/ה, מצרפים קורות חיים ועוקבים אחרי הבקשה מהשליחה ועד הראיון והגיוס.
+Card: asks
+طلبات وعروض مساعدة: اطلب مقابلة تجريبية أو مراجعة لسيرتك الذاتية، أو اعرض خبرتك على من يحتاجها من الأعضاء.
+Asks and offers: Request a mock interview or a CV review, or offer your expertise to members who need it.
+בקשות והצעות עזרה: מבקשים ראיון דמה או מעבר על קורות החיים, או מציעים את הניסיון שלכם לחברים שצריכים אותו.
+Card: notify
+إشعارات عبر القناة التي تختارها: تصلك طلبات التوصية والردود وتذكيرات الفعاليات في التطبيق، وعبر البريد الإلكتروني وواتساب والرسائل النصية حسب اختيارك.
+Notifications on the channel you choose: Referral requests, replies and event reminders reach you in the app, and by email, WhatsApp or text message, as you prefer.
+התראות בערוץ שבחרתם: בקשות המלצה, תגובות ותזכורות לאירועים מגיעות באפליקציה, ובמייל, בוואטסאפ או במסרון, לפי הבחירה שלכם.
+Mashbakni title
+مشبكني، مساعدك المهني الذكي
+Mashbakni, your AI career assistant
+משבקני, העוזר המקצועי החכם שלך
+Mashbakni subtitle
+مساعد مبني على بيانات المجتمع الحيّة: الأعضاء والشركات والوظائف والفعاليات. اسأله بالعربية أو العبرية أو الإنجليزية، ويقترح عليك الخطوة التالية.
+An assistant built on live community data: members, companies, roles and events. Ask in Arabic, Hebrew or English, and it suggests your next step.
+עוזר שנבנה על נתוני הקהילה העדכניים: חברים, חברות, משרות ואירועים. שואלים בערבית, בעברית או באנגלית, והוא מציע את הצעד הבא.
+Capability 1
+يقترح عليك الأعضاء الأنسب للتواصل في الشركة التي تستهدفها
+Suggests the best members to reach at the company you're targeting
+מציע את החברים המתאימים ביותר לפנייה בחברה שאליה אתם מכוונים
+Capability 2
+يساعدك في صياغة طلب توصية واضح ومختصر
+Helps you write a clear, concise referral request
+עוזר לנסח בקשת המלצה ברורה ותמציתית
+Capability 3
+يرشّح لك وظائف وفعاليات تلائم أهدافك المهنية
+Recommends roles and events that match your goals
+ממליץ על משרות ואירועים שמתאימים למטרות שלכם
+Capability 4
+يجيبك عن أسئلة المقابلات والترقية والانتقال المهني
+Answers questions about interviews, promotion and career moves
+עונה על שאלות בנושא ראיונות, קידום ומעבר קריירה
+Principle 1
+لا يرسل أي رسالة باسمك دون موافقتك
+Never sends a message on your behalf without your approval
+לא שולח שום הודעה בשמכם בלי אישור
+Principle 2
+لا يشارك معلوماتك خارج مجتمع مشبك
+Never shares your information outside the Mashbak community
+לא משתף את המידע שלכם מחוץ לקהילת משבק
+Principle 3
+قرارات القبول والتوصية بيد الأشخاص دائمًا
+Admission and referral decisions always stay with people
+החלטות קבלה והמלצה נשארות תמיד בידי אנשים
+Join title
+الانضمام في ثلاث خطوات
+Joining takes three steps
+ההצטרפות בשלושה צעדים
+Step 1
+قدّم طلبك: نموذج قصير يستغرق دقيقتين: خبرتك ومجالك والقنوات التي تفضّل أن نتواصل معك عبرها.
+Apply: A short form that takes two minutes: your experience, your field, and how you prefer us to reach you.
+מגישים בקשה: טופס קצר של שתי דקות: הניסיון, התחום והערוצים שבהם נוח לכם שניצור קשר.
+Step 2
+مراجعة الفريق: يراجع فريق مشبك كل طلب حفاظًا على جودة المجتمع، ويبلغك بالنتيجة عبر البريد الإلكتروني وواتساب.
+Team review: The Mashbak team reviews every application to keep the community strong, and lets you know by email and WhatsApp.
+בדיקת הצוות: צוות משבק בודק כל בקשה כדי לשמור על איכות הקהילה, ומעדכן אתכם במייל ובוואטסאפ.
+Step 3
+ابدأ رحلتك: أكمل ملفك، اربطه بشركتك، وابدأ بالتواصل مع الأعضاء والمشاركة في الفعاليات.
+Get started: Complete your profile, link it to your company, and start connecting with members and joining events.
+יוצאים לדרך: משלימים פרופיל, מקשרים אותו לחברה ומתחילים ליצור קשרים ולהשתתף באירועים.
+Final CTA
+انضم إلى مجتمع يدفعك إلى الأمام شبكة من المهنيين العرب الملتزمين بدعم بعضهم في الترقية والقيادة والانتقال المهني.
+Join a community that moves you forward A network of Arab professionals committed to helping each other get promoted, lead and change direction.
+הצטרפו לקהילה שמקדמת אתכם רשת של אנשי ונשות מקצוע ערבים שמחויבים לעזור זה לזה להתקדם, להוביל ולשנות כיוון.
+All other UI text (public site, member area, admin, forms, errors, empty states) is in the JSON files in 03-content/, keyed by language.
+8.2 Programs
+
+Program
+Summary (English)
+Arabic name
+Sessions
+
+Career Boost
+career-boost
+An intensive training program for early-career managers and professionals moving toward managerial roles in their workplaces.
+‏Career Boost
+6
+
+CEO Session
+ceo-session
+A program that gives Mashbak members access to CEOs from leading companies, offering exposure to executive leadership practices and direct connections with industry leaders.
+جلسة CEO
+
+
+Qahwa Mashbak
+qahwa-mashbak
+A small-group program where Mashbak members exchange experience and provide mutual support.
+قهوة مشبك
+
+
+Mashbak Connects
+mashbak-connects
+An intensive interactive gathering designed to strengthen professional connection and relationships among Mashbak members.
+مشبك Connects
+
+
+Workshop
+workshop
+Throughout the year, Mashbak organizes workshops, talks, and learning sessions for members and the wider public, focusing on innovative skills, tools, and knowledge from the worlds of management and career development.
+ورشة
+
+
+Challenge Circle
+challenge-circle
+An activity where Mashbak members bring important workplace challenges, often shared or similar, and discuss them collectively and methodically to develop solutions, initiatives, and practical directions.
+عَ قد التحدّي
+
+
+Annual Conference
+annual-conference
+Mashbak’s central annual networking event.
+المؤتمر السنوي
+
+
+AccountNet | Accounting Hub
+accountnet-accounting-hub
+The Accountants' Forum, in partnership with AccountNet: a professional space within Mashbak for accountants, auditors and finance professionals.
+نتAccount | ملتقى المحاسبين
+
+
+LeadTech | High-Tech Club
+leadtech-high-tech-club
+A professional space within Mashbak, in partnership with Hasoub Labs, bringing together Arab professionals in technology and high-tech to exchange knowledge, build professional relationships, and strengthen leadership presence in the sector.
+تكLead | نادي الهايتك
+
+
+Mentoring Program
+mentoring-program
+Personal mentoring from private-sector leaders to grow your career.
+برنامج الإرشاد | Mentoring
+
+Full texts (summary, body, audience, benefits) in 3 languages: 03-content/programs.json. Icons and images: 04-media/programs/.
+8.3 Testimonials
+
+Rula Abu Zalam (رلى ابو ظلام)
+Investment Control Team Lead · Altshuler Shaham
+مشبك بالنسبة إلي مش بس مجتمع، بل مساحة بتدعم الطموح، بتشجع على التطور، وبتخلق فرص حقيقية. أنا مؤمنة إن النجاح مش بس إنك توصلي لحالك، بل إنك تتركي أثر وتفتحي طريق لغيرك. ومن خلال مشبك بحاول أشارك تجربتي وأتعلم من الناس اللي حولي، لأن قوة مشبك الحقيقية هي لما نجاح كل شخص فيه يصير دعم ودَفعة لغيره.
+
+Jad Majadlih (جاد مجادلة)
+Senior System Validation Engineer · NVIDIA
+مشبك خلّاني أسترجع الأمل بالمجتمع. ذكّرني إنّه بمجتمعنا في ناس مستعدة تفتح أبواب، تشارك خبرتها، وتدفع غيرها ينجح. والأهم، أعطاني مساحة أكتشف وأعبّر عن روح المبادرة اللي كانت جواي، وأحوّلها لمبادرات تخدم غيري. بالنسبة إلي، هاي هي قوة مشبك: إنه يحوّل قصص النجاح الفردية إلى مجتمع يؤمن ببعض ويكبر مع بعض.
+
+Essam Yacoubi (عصام يعقوبي)
+CEO · Super Travel AI
+مشبك هي مساحة بتجمع أفضل وأبرز العقول المحلية لتبادل الخبرات والدعم المهني للجميع. بشكل شخصي، أكثر أشخاص بتواصل معهم يوم بيوم هم من مشبك وقهوة مشبك. مشبك هي عيلة مهنية بكل معنى الكلمة، ومن مشبك وعلاقات مشبك قدرت أوصل للعالمية مع مشروعي الشخصي.
+
+Sahar Fares (سحر فارس)
+QA Technical Lead · Toluna
+أكتر إشي بميّز مشبك بالنسبة إلي هو الناس. مجتمع بيجمع أشخاص عندهم الشغف يتعلّموا، يدعموا بعض ويخلقوا فرص جديدة. مشبك أعطاني فرصة أطلع من إطار شغلي اليومي، أجرّب أشياء جديدة، وأكتشف جوانب من شخصيتي وقدراتي ما كنت منتبهة إلها قبل. والأحلى إنه العلاقات اللي بنيتها ما وقفت عند التعارف، بل تحوّلت لصداقات حقيقية وفرص ومبادرات إلها أثر، مش بس على مسيرتي المهنية، بل كمان على المستوى الشخصي.
+
+Mahmoud Arabi (محمود عرابي)
+Industrial Engineer • SMB Consultant
+مشبك إلي أكتر من شبكة علاقات، هو مساحة بتوسّع الأفق وبتفتح أبواب. من خلاله تعرّفت على ناس من مجالات مختلفة، وكل واحد فيهم أضافلي إشي، والمحاضرات الغنية ساعدتني أتطوّر وأكبر. وبالنسبة إلي، هاي هي قوة مشبك: إنّه بيقوّي مجتمعنا العربي ومواهبه، وبيعطي كل واحد فينا مكان ينمو ويدعم غيره.
+
+Manar Sarhan (منار سرحان)
+Accounts Manager & Group Facilitator
+بالنسبة إلي، مشبك بيتي وأعضاء مشبك عيلتي. من خلال مشبك تعرفت على أشخاص مهنيين بفتخر فيهم، ناس بعطوا أمل وبأكدوا إنه مجتمعنا مليان طاقات وقدرات، وإنه رغم كل التحديات لسه في خير كثير. مشبك كانت مساحة للنمو والتطور، اكتسبت من خلالها مهارات جديدة، واكتشفت قدرات وجوانب بشخصيتي ما كنت أعرفها، وطورت من نفسي. والأهم إنها أعطتني مساحة أكون مبادرة، أشارك بمشاريع ومبادرات مجتمعية، وأكون ع قدّ التحدي. بالنسبة إلي، مشبك مش بس شبكة علاقات، هي بيت بنكبر فيه مع بعض وبنؤمن بقدرات بعض.
+Quotes are the members' own words (kept as written). Hebrew and English versions: 03-content/testimonials.json. Photos: 04-media/testimonials/.
+8.4 FAQs
+English
+Arabic
+What is Mashbak?
+Mashbak is a professional community of Arab professionals from a range of fields, built to create valuable relationships, learning, and access to career opportunities and leadership roles.
+ما هو مشبك؟
+مشبك مجتمع مهني يجمع مهنيين ومهنيات عربًا من مجالات مختلفة، بهدف بناء علاقات ذات قيمة، التعلّم، والوصول إلى فرص مهنية ومواقع قيادية.
+Who can apply?
+Arab professionals at mid to senior levels, from a wide range of fields and industries.
+من يمكنه التقديم؟
+المهنيون والمهنيات العرب من مستويات متوسطة إلى متقدمة، من تخصصات وصناعات مختلفة.
+How do I apply?
+Use the “Apply to join” button. It is a short two-step form (basic details, then your professional background) that takes a few minutes.
+كيف أقدّم طلبًا؟
+من خلال زر «قدّم طلب انضمام». النموذج قصير ومن مرحلتين: المعلومات الأساسية ثم الخلفية المهنية، ويستغرق بضع دقائق.
+Is joining automatic after applying?
+No. Applications are reviewed to make sure they fit the nature and goals of the community.
+هل الانضمام تلقائي بعد التقديم؟
+لا. تتم مراجعة الطلبات لضمان الملاءمة مع طبيعة المجتمع وأهدافه.
+How will I know the result of my application?
+We will contact you after reviewing your application. If accepted, you will receive a link to sign in to the app.
+كيف أعرف نتيجة طلبي؟
+سنتواصل معك بعد مراجعة الطلب، وفي حال القبول يصلك رابط الدخول إلى التطبيق.
+What kind of events and programs does Mashbak offer?
+Networking events, peer-learning groups, professional development programs, meetings with CEOs and experts, the Mentoring Program, and dedicated spaces such as AccountNet and LeadTech.
+ما نوع الفعاليات والبرامج التي يقدمها مشبك؟
+فعاليات تشبيك، مجموعات تبادل خبرات، برامج تطوير مهني، لقاءات مع مدراء تنفيذيين وخبراء، برنامج الإرشاد (Mentoring)، ومساحات متخصصة مثل نتAccount وتكLead.
+How is Mashbak related to Co-Impact?
+Mashbak is the professional community by Co-Impact, which has worked with private-sector companies since 2013 to advance Arab employment.
+ما علاقة مشبك بكو-إمباكت؟
+مشبك هو المجتمع المهني من كو-إمباكت، الشراكة لتعزيز العمل في المجتمع العربي، والتي تعمل منذ 2013 مع شركات القطاع الخاص.
+Are there membership fees?
+There are no membership fees. Acceptance is based on professional fit, and taking part in programs requires a commitment to attend.
+هل توجد رسوم عضوية؟
+لا توجد رسوم عضوية. القبول في مشبك يتم بناءً على الملاءمة المهنية، والمشاركة في البرامج تتطلب التزامًا بالحضور.
+8.5 Notification templates
+Key
+Subject (English)
+Subject (Arabic)
+application_received
+We received your application to Mashbak
+استلمنا طلب انضمامك إلى مشبك
+application_approved
+Welcome to Mashbak! Your application was approved
+أهلًا بك في مشبك! تمّت الموافقة على طلبك
+application_rejected
+About your Mashbak application
+بخصوص طلب انضمامك إلى مشبك
+contact_received
+We got your message
+وصلتنا رسالتك
+contact_reply
+A reply from the Mashbak team
+ردّ من فريق مشبك
+connection_request
+{from} wants to connect with you on Mashbak
+‏{from} يريد التواصل معك على مشبك
+connection_accepted
+{from} accepted your connection request
+‏{from} قبل طلب التواصل
+job_application
+{from} is asking for your referral: {job}
+‏{from} يطلب توصيتك: {job}
+job_application_update
+Update on your application for {job}
+تحديث على طلبك لوظيفة {job}
+ask_reply
+{from} replied to: {title}
+‏{from} ردّ على: {title}
+weekly_digest
+This week on Mashbak
+هذا الأسبوع في مشبك
+event_registered
+You're registered: {event}
+تم تسجيلك: {event}
+event_waitlisted
+You're on the waitlist: {event}
+أنت على قائمة الانتظار: {event}
+event_promoted
+A seat opened! You're in: {event}
+تحرر مكان! أنت مسجل الآن: {event}
+event_reminder
+Reminder: {event} {soon}
+تذكير: {event} {soon}
+broadcast
+{title}
+‏{title}
+admin_new_application
+New application: {applicant}
+طلب انضمام جديد: {applicant}
+admin_new_contact
+New message from {from}
+رسالة جديدة من {from}
+8.6 Other content
+	•	About sections, values, contact details, working hours and platform settings (limits, cooldowns, deadlines): site-settings-and-about-sections.json.
+	•	Form dropdowns (cities, academic titles, organisations, years of experience, sectors, goals, interests): form-dropdown-options.json (318 options).
+	•	Employer seed list: companies-seed.json.
+	•	Contact: info@mashbak.org; phone and social links in CONTACT_INFO.
+9. Data model
+Table
+Holds
+profiles
+Members: names (ar, en), email, phone, avatar, headline, company, company_id, sector, city, years, LinkedIn, CV, bio, goals, interests, help offers, open to referrals / chats / mentoring, show phone, language, notify_email / whatsapp / sms, notify_prefs, phone_verified_at, role, status
+applications
+Join applications with all form fields, channel opt-ins, status, review note, reject reason, reviewer
+companies, company_follows
+Companies with names, aliases, logo, website, sector, careers URL, filter, sync state; members following companies
+jobs
+Roles from members, links and careers import: title, company, company_id, source, external id and URL, location, type, mode, management flag, description, requirements, apply URL, open, archived, expiry
+referral_requests
+Job referral requests: job, requester, insider, message, CV, status, insider note, outcome
+connections
+Chat requests between members: requester, recipient, message, status
+asks, ask_replies
+Asks and offers and their replies
+events, registrations, event_reviews
+Events, registrations with status and check-in code, feedback
+programs, member_reviews, faqs, partners
+Content: programs, testimonials, FAQs, partner logos
+notifications
+In-app notifications: member, kind, title and body (3 languages), link, read
+notification_templates, message_log, broadcasts
+Template overrides, delivery log (channel, provider, status, body), broadcast history
+contact_messages, dropdown_options, site_settings, audit_log
+Contact form, dropdown lists, JSON site settings, admin audit trail
+Key functions (security definer): can_sign_in, is_admin, is_active_member, company_insiders, member_stats, platform_stats, respond_referral, withdraw_referral, referral_outcome, register_for_event, cancel_registration, checkin, event_counts, connection_phone, ask_reply_counts, match_company, application_pending. Triggers: profile creation on sign-up, company matching, notifications on connection, referral and ask changes, phone verification protection.
+Row-level security: members read active members and their own data; write only their own rows; admins can do everything. Phone numbers are exposed only through connection_phone after an accepted connection. Apply migrations in order from 05-database/.
+10. Architecture, stack and integrations
+The reference build uses the following stack; the developer may choose another stack if all behaviour in this document is kept.
+Layer
+Choice
+Web app
+Next.js 15 (App Router, server components, server actions), TypeScript, Tailwind CSS v4, standalone output
+Database and auth
+Supabase (PostgreSQL, Auth with email OTP, Google and LinkedIn OIDC, Storage, row-level security)
+Hosting
+Google Cloud Run (europe-west1), built by Cloud Build on every push to main; Cloud Scheduler for cron endpoints
+AI
+Anthropic Claude API
+Messaging
+SMTP (info@mashbak.org); Meta WhatsApp Cloud API or Twilio; Twilio SMS and Verify
+Environment variables
+Variable
+Purpose
+NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY
+Database and auth (empty = demo mode)
+SUPABASE_SERVICE_ROLE_KEY
+Server-only: notifications, logs, reminders, verification
+NEXT_PUBLIC_SITE_URL
+Public URL for links and QR tickets
+SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, EMAIL_FROM, EMAIL_REPLY_TO
+Email
+ADMIN_EMAILS, ADMIN_LOCALE
+Admin alerts
+WHATSAPP_TOKEN, WHATSAPP_PHONE_NUMBER_ID, WHATSAPP_API_VERSION
+Meta WhatsApp
+TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_WHATSAPP_FROM, TWILIO_SMS_FROM, TWILIO_MESSAGING_SERVICE_SID, TWILIO_VERIFY_SERVICE_SID
+Twilio WhatsApp, SMS and Verify
+VERIFY_SECRET
+Signing simulated phone codes
+ANTHROPIC_API_KEY, ANTHROPIC_MODEL
+Mashbakni
+CRON_SECRET
+Bearer token for cron endpoints
+Scheduled jobs
+	•	GET /api/cron/reminders every 15 minutes: event reminders.
+	•	GET /api/cron/careers daily: careers import.
+	•	GET /api/cron/digest weekly: digest. All with Authorization: Bearer CRON_SECRET.
+Supabase Auth configuration
+Site URL and redirect URLs must include the production domain and /auth/callback. The email template should include the 6-digit token ({{ .Token }}) because the login screen asks for a code.
+11. Non-functional requirements
+	•	Responsive: 360 px phones to wide desktops; no horizontal scrolling at any width; 16 px side gutters on mobile.
+	•	Accessibility: WCAG 2.1 AA contrast; visible keyboard focus; labels on all inputs; touch targets at least 44 px; reduced motion respected; meaningful alt text; aria-live for streamed assistant replies.
+	•	Performance: server rendering; fonts with font-display: swap; images lazy-loaded; Largest Contentful Paint under 2.5 s on 4G for the landing page.
+	•	Security and privacy: row-level security on every table; secrets only on the server; honeypots on public forms; rate limits on sign-in codes and requests; phone numbers shared only by consent; members cannot mark their own phone verified; privacy policy page.
+	•	Internationalisation: every string in 3 languages; RTL for Arabic and Hebrew; locale in the URL; language choice remembered.
+	•	Reliability: notification failures never break user flows; all deliveries are logged.
+	•	SEO: page titles and descriptions per language; Open Graph image; public pages indexable, member and admin pages not.
+12. Acceptance checklist
+	•	Every screen in 01-screens is reproduced on desktop and mobile in Arabic, and checked in English and Hebrew
+	•	Landing page has exactly the 8 sections in 6.1 and the hero animation follows the timeline; reduced motion shows the final frame
+	•	Mashbakni appears in one navigation place per device and animates in all five states
+	•	Language switcher is not in the top bar (footer, menu, account page only)
+	•	Application: 3 steps, 18+ check, duplicate check, channel opt-ins saved, confirmation screen
+	•	Sign in: email code, Google, LinkedIn; approved-only rule; pending state
+	•	Company pages, careers import for each supported platform, Israel filter
+	•	Insider rotation is stable per day per member and changes daily; busy insiders sink
+	•	Referral: send, accept, decline, withdraw, outcome; notifications to both sides
+	•	Asks and offers with replies; chat requests and WhatsApp after acceptance
+	•	Events: register, waitlist, promotion, cancel deadline, QR check-in, reminders
+	•	Notification preferences per category and channel are respected; SMS only after verification; simulated mode logs messages
+	•	Mashbakni only recommends existing data, replies in the member language, streams
+	•	Profile writer fills fields only on confirmation
+	•	Admin: all modules work; templates override; delivery log previews
+	•	No long dashes in any copy; Hebrew spelling משבק
+	•	No horizontal overflow at 360, 390, 768, 1024, 1440 px
+13. Open items
+	•	Database migration 0005 (notification channels) is written and tested but not yet applied to the production database.
+	•	Twilio is not connected yet: WhatsApp, SMS and phone verification run in simulated mode until the variables are set.
+	•	Supabase Auth: set production redirect URLs and the code email template; configure the Google and LinkedIn providers.
+	•	Domain: move mashbak.org to the new build when approved.
+	•	Some employer careers URLs in the seed list are unverified; check them in the admin Companies page.

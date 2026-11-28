@@ -1,0 +1,108 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
+import { repo } from "@/lib/data";
+import { isApprovedKey } from "@/lib/dropdowns";
+import { formObject, ReviewApplicationSchema } from "@/lib/schemas/admin";
+import { ApplicationSchema, applicationFromForm, toApplicationInput } from "@/lib/schemas/application";
+import { requireAdmin } from "@/lib/session";
+import { recordEvent } from "@/server/analytics";
+import { canSignInAsMember } from "@/server/auth/gate";
+import { hit } from "@/server/auth/rate-limit";
+import { safeAreaPath } from "@/server/actions/back";
+import { onApplicationReviewed, onApplicationSubmitted } from "@/server/notify/hooks";
+import { clientIp } from "@/server/request";
+
+// Joining (docs/plans/M2.md tasks A2.2 and A2.3), ported from H/06-source-code/src/app/actions.ts
+// submitApplication and reviewApplication.
+
+const loc = (f: FormData): Locale => {
+  const l = String(f.get("locale") ?? "");
+  return isLocale(l) ? l : defaultLocale;
+};
+
+// Abuse controls (decision 8)
+const LIMIT_IP = { hits: 5, windowSec: 60 * 60 };
+const LIMIT_EMAIL = { hits: 3, windowSec: 24 * 60 * 60 };
+/** Security review 11 Nov: per-IP limits do not hold back a client with many addresses, so the mail an application
+ *  sends (to the typed address and to each admin) has an overall day cap; past it the application is still stored and
+ *  admins see it in the admin area. Same idea as the contact auto-reply cap (review R12). */
+const MAIL_DAILY = { hits: 200, windowSec: 24 * 60 * 60 };
+/** Free-text lists whose new values become suggestions for admins (bug report #7); at most these 3 per submission. */
+const SUGGEST = [["CITY", "city"], ["ORGANIZATION", "company"], ["WORK_SECTOR", "sector"]] as const;
+
+/** Application form (P7, V3, CL-5). Redirects to ?ok=1 or ?error=1|age|dup|member|rate. */
+export async function submitApplication(f: FormData) {
+  const locale = loc(f);
+  const page = `/${locale}/application`;
+  // Honeypot: bots fill hidden fields; they see the success page and nothing is stored
+  if (String(f.get("website") ?? "").trim()) redirect(`${page}?ok=1`);
+  if (!(await hit(`apply:ip:${await clientIp()}`, LIMIT_IP.hits, LIMIT_IP.windowSec))) redirect(`${page}?error=rate`);
+
+  const parsed = ApplicationSchema.safeParse(applicationFromForm(f));
+  if (!parsed.success) {
+    if (parsed.error.issues.some((i) => i.path[0] === "date_of_birth" && i.message === "under_18")) redirect(`${page}?error=age`);
+    // Paths only: the values are personal data
+    console.warn(JSON.stringify({ severity: "WARNING", message: "application invalid", paths: parsed.error.issues.map((i) => i.path.join(".")) }));
+    redirect(`${page}?error=1`);
+  }
+  const a = parsed.data;
+  if (!(await hit(`apply:email:${a.email}`, LIMIT_EMAIL.hits, LIMIT_EMAIL.windowSec))) redirect(`${page}?error=rate`);
+
+  const lists = await repo.listDropdowns().catch(() => []);
+  const input = toApplicationInput(a, locale);
+  // Only an approved REFERRAL_SOURCE key is kept (the select offers nothing else)
+  if (!isApprovedKey(lists, "REFERRAL_SOURCE", input.referral_source)) input.referral_source = null;
+
+  let created: "ok" | "duplicate";
+  try {
+    created = await repo.createApplication(input);
+  } catch (e) {
+    // Code and constraint only: the error detail can carry the applicant's personal data (review R16, R19).
+    const err = e as { code?: string; constraint?: string };
+    console.error(JSON.stringify({ severity: "ERROR", message: "createApplication failed", code: err?.code ?? null, constraint: err?.constraint ?? null }));
+    redirect(`${page}?error=1`);
+  }
+  // Decision 9 counts an existing profile as a duplicate too: an active member is pointed to sign-in, while a pending
+  // application (or a pending or suspended profile) keeps the "under review" message, also when the lookup fails.
+  if (created === "duplicate") redirect(`${page}?error=${(await canSignInAsMember(a.email).catch(() => false)) ? "member" : "dup"}`);
+
+  const known = new Set(lists.map((d) => `${d.type}:${d.key}`));
+  for (const [type, field] of SUGGEST) {
+    const v = input[field];
+    if (v && !known.has(`${type}:${v}`)) await repo.suggestDropdown(type, v).catch(() => undefined);
+  }
+  await recordEvent({ event: "application_submitted", path: page });
+  // The application is stored: a counter error must not turn that into an error page (the mail then goes out)
+  if (await hit("apply:mail:all", MAIL_DAILY.hits, MAIL_DAILY.windowSec).catch(() => true)) await onApplicationSubmitted(input);
+  else console.error(JSON.stringify({ severity: "ERROR", message: "application mail day cap reached", cap: MAIL_DAILY.hits }));
+  redirect(`${page}?ok=1`);
+}
+
+/**
+ * Admin review (D2): approve, reject or move back to pending; notifies the applicant unless "do not notify", and only
+ * when this call changed the status (a double click notifies once, review R17). Moving an application back to pending
+ * while the email has another pending one redirects with ?error=dup.
+ */
+export async function reviewApplication(f: FormData) {
+  const locale = loc(f);
+  await requireAdmin(locale);
+  const list = `/${locale}/admin/applications`;
+  const parsed = ReviewApplicationSchema.safeParse(formObject(f));
+  if (!parsed.success) redirect(list);
+  const { id, status, note, reject_reason, silent } = parsed.data;
+  // Back to the list the admin came from: only the applications page (with its query), checked after normalisation
+  // by the shared validator (security review 11 Nov: a dot-segment path left the admin area)
+  const asked = safeAreaPath(parsed.data.redirect, locale, ["admin"]);
+  const back = asked && (asked === list || asked.startsWith(`${list}?`)) ? asked : list;
+  const r = await repo.reviewApplication(id, status, note, reject_reason);
+  if (r.result === "duplicate") redirect(`${back}${back.includes("?") ? "&" : "?"}error=dup`);
+  if (r.result === "ok" && r.changed && status !== "pending" && !silent) {
+    await onApplicationReviewed(r.app, status, status === "rejected" ? reject_reason : null);
+  }
+  revalidatePath("/", "layout");
+  // Tell the admin it worked (product review 11 Nov 2026: the row just left the list without a word)
+  redirect(r.result === "ok" && status !== "pending" ? `${back}${back.includes("?") ? "&" : "?"}done=${status}` : back);
+}

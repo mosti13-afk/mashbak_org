@@ -1,0 +1,547 @@
+[
+  {
+    "id": "019e2d01-9947-7145-8e50-8316d6d766be",
+    "slug": "career-boost",
+    "title": {
+      "ar": "Career Boost",
+      "he": "קרייר בוסט",
+      "en": "Career Boost"
+    },
+    "summary": {
+      "ar": "تدريب مكثّف لمدراء ومديرات في بداية الطريق الإدارية، ولمهنيين ومهنيات يتقدّمون نحو أدوار إدارية في أماكن عملهم.",
+      "he": "הכשרה אינטנסיבית למנהלים בתחילת דרכם ולאנשי מקצוע המתפתחים לקראת תפקידי ניהול בארגונים שלהם.",
+      "en": "An intensive training program for early-career managers and professionals moving toward managerial roles in their workplaces."
+    },
+    "body": {
+      "ar": "Career Boost تدريب مكثّف لمدراء ومديرات في بداية الطريق الإدارية، ولمهنيين ومهنيات يتقدمون نحو أدوار إدارية في أماكن عملهم. يجمع البرنامج بين التشبيك المكثّف بين المشاركين والمشاركات واكتساب مهارات إدارية وتنظيمية معاصرة تدفع المسار المهني قدمًا.\n\nلمن البرنامج؟ لمهنيين ومهنيات بخبرة خمس سنوات فأكثر يطمحون إلى دور إداري، ولمن تسلّم إدارة فريق حديثًا ويريد أدوات تساعده في الأشهر الأولى.\n\nماذا يقدّم؟ ستة لقاءات من التدريب الإداري المكثّف، أدوات عملية يمكن تطبيقها في العمل مباشرة، ومجموعة من الزملاء والزميلات في المرحلة المهنية نفسها. العلاقات التي تُبنى خلال اللقاءات تبقى بعد انتهاء البرنامج، داخل مجتمع مشبك.\n\nمشبك مجتمع مهني من كو-إمباكت، يجمع منذ 2017 أكثر من 500 من المهنيين والمهنيات العرب من مختلف المجالات. المشاركة لأعضاء مشبك. من ليس عضوًا بعد يبدأ بطلب انضمام من صفحة الانضمام في الموقع، ويراجع فريق مشبك كل طلب. بعد الموافقة تظهر مواعيد اللقاءات وطريقة التسجيل في صفحة الفعاليات داخل المنصة.",
+      "he": "Career Boost היא הכשרה אינטנסיבית למנהלות ולמנהלים בתחילת הדרך הניהולית, ולאנשי ונשות מקצוע שמתקדמים לתפקיד ניהולי במקום העבודה. התוכנית משלבת נטוורקינג ממוקד בין המשתתפות והמשתתפים עם מיומנויות ניהול וארגון עדכניות שמקדמות את הקריירה.\n\nלמי התוכנית מיועדת? לאנשי ונשות מקצוע עם חמש שנות ניסיון ומעלה שרוצים להגיע לתפקיד ניהולי, ולמי שקיבלו לאחרונה צוות ומחפשים כלים לחודשים הראשונים.\n\nמה היא נותנת? שישה מפגשים של הכשרה ניהולית אינטנסיבית, כלים מעשיים שאפשר ליישם בעבודה מיד, וקבוצת עמיתות ועמיתים באותו שלב בקריירה. הקשרים שנבנים במפגשים נשארים גם אחרי שהתוכנית מסתיימת, בתוך קהילת משבק.\n\nמשבק היא קהילה מקצועית מבית קו-אימפקט, שמחברת מאז 2017 יותר מ-500 אנשי ונשות מקצוע ערבים מכל התחומים. ההשתתפות מיועדת לחברות ולחברי משבק. מי שעדיין לא בקהילה מתחילים בבקשת הצטרפות בעמוד ההצטרפות באתר, וצוות משבק בודק כל בקשה. אחרי האישור, מועדי המפגשים ואופן ההרשמה מופיעים בעמוד האירועים בתוך הפלטפורמה.",
+      "en": "Career Boost is an intensive training program for managers at the start of their management path, and for professionals moving toward a management role in their workplace. It combines focused networking among the participants with current management and organisational skills that move a career forward.\n\nWho is it for? Professionals with five years of experience or more who aim for a management role, and people who recently took on a team and want tools for the first months.\n\nWhat does it offer? Six sessions of intensive management training, practical tools that can be used at work right away, and a group of peers at the same career stage. The relationships built during the sessions stay after the program ends, inside the Mashbak community.\n\nMashbak is a professional community by Co-Impact. Since 2017 it has brought together more than 500 Arab professionals from every field. Taking part is for Mashbak members. If you are not a member yet, start with the application on the join page; the Mashbak team reviews every application. Once you are approved, the dates and the way to register appear on the Events page inside the platform."
+    },
+    "target_audience": [
+      {
+        "ar": "مهنيون ومهنيات بخبرة 5 سنوات فأكثر يطمحون إلى دور إداري",
+        "he": "אנשי ונשות מקצוע עם 5+ שנות ניסיון השואפים לתפקיד ניהולי",
+        "en": "Professionals with 5+ years of experience aiming for a management role"
+      },
+      {
+        "ar": "مدراء ومديرات في بداية الطريق الإدارية",
+        "he": "מנהלים בתחילת דרכם הניהולית",
+        "en": "Managers at the start of their management journey"
+      }
+    ],
+    "benefits": [
+      {
+        "ar": "تدريب إداري مكثّف",
+        "he": "הכשרה ניהולית אינטנסיבית",
+        "en": "Intensive management training"
+      },
+      {
+        "ar": "تشبيك مهني بين المشاركين والمشاركات",
+        "he": "נטוורקינג מקצועי בין המשתתפים",
+        "en": "Professional networking among participants"
+      },
+      {
+        "ar": "أدوات عملية للتقدم المهني",
+        "he": "כלים מעשיים לקידום מקצועי",
+        "en": "Practical tools for career growth"
+      }
+    ],
+    "icon_url": "04-media/programs/career-boost-icon.png",
+    "image_url": "04-media/programs/career-boost-image.png",
+    "sessions_count": 6,
+    "duration_months": null,
+    "sort_order": 1,
+    "is_active": true
+  },
+  {
+    "id": "019e2d02-3233-7f8c-abc0-8e8643039e95",
+    "slug": "ceo-session",
+    "title": {
+      "ar": "جلسة CEO",
+      "he": "מפגש CEO",
+      "en": "CEO Session"
+    },
+    "summary": {
+      "ar": "برنامج يلتقي فيه أعضاء مشبك مدراء ومديرات تنفيذيين من شركات بارزة، يتعلّمون من تجربتهم في القيادة، ويبنون معهم علاقة مباشرة.",
+      "he": "תוכנית המאפשרת לחברי משבק לפגוש מנכ״לים מחברות מובילות, להיחשף לפרקטיקות של מנהיגות בכירה וליצור ערוצי קשר ישירים עם מובילי תעשייה.",
+      "en": "A program that gives Mashbak members access to CEOs from leading companies, offering exposure to executive leadership practices and direct connections with industry leaders."
+    },
+    "body": {
+      "ar": "جلسة CEO برنامج يفتح أمام أعضاء مشبك لقاءات مع مدراء ومديرات تنفيذيين من أبرز الشركات. في كل لقاء يتعلّم المشاركون والمشاركات من تجربتهم في القيادة، ويبنون معهم علاقة مباشرة.\n\nلمن البرنامج؟ لأعضاء مشبك الطامحين إلى مواقع قيادية في القطاع الخاص، ولمن يريد التعلّم مباشرة ممن يدير شركة: كيف تُتخذ القرارات، كيف يُبنى فريق، وما الذي يبحث عنه المدير التنفيذي في من يرقّيه.\n\nماذا يقدّم؟ لقاءات وجهًا لوجه مع قيادات تنفيذية، رؤى من داخل غرف الإدارة لا تصل عادة إلى من هم خارجها، وفرصة لتوسيع شبكة العلاقات نحو المستويات العليا في الشركات.\n\nمشبك مجتمع مهني من كو-إمباكت، يجمع منذ 2017 أكثر من 500 من المهنيين والمهنيات العرب من مختلف المجالات. المشاركة لأعضاء مشبك. من ليس عضوًا بعد يبدأ بطلب انضمام من صفحة الانضمام في الموقع، ويراجع فريق مشبك كل طلب. بعد الموافقة تظهر مواعيد اللقاءات وطريقة التسجيل في صفحة الفعاليات داخل المنصة.",
+      "he": "CEO Session היא תוכנית שפותחת לחברות ולחברי משבק מפגשים עם מנכ\"ליות ומנכ\"לים מהחברות המובילות. בכל מפגש לומדים על שיטות העבודה של הנהגה בכירה ובונים קשר ישיר עם מובילי התעשייה.\n\nלמי התוכנית מיועדת? לחברות ולחברי משבק שרוצים להגיע לעמדות הנהגה במגזר הפרטי, ולמי שרוצים ללמוד ישירות ממי שמנהלים חברה: איך מתקבלות החלטות, איך בונים צוות ומה מנכ\"ל מחפש במי שהוא מקדם.\n\nמה היא נותנת? מפגשים פנים אל פנים עם הנהלות בכירות, מבט מבפנים על חדר ההנהלה שבדרך כלל לא מגיע למי שמחוץ לו, והזדמנות להרחיב את רשת הקשרים לדרגים הבכירים בחברות.\n\nמשבק היא קהילה מקצועית מבית קו-אימפקט, שמחברת מאז 2017 יותר מ-500 אנשי ונשות מקצוע ערבים מכל התחומים. ההשתתפות מיועדת לחברות ולחברי משבק. מי שעדיין לא בקהילה מתחילים בבקשת הצטרפות בעמוד ההצטרפות באתר, וצוות משבק בודק כל בקשה. אחרי האישור, מועדי המפגשים ואופן ההרשמה מופיעים בעמוד האירועים בתוך הפלטפורמה.",
+      "en": "CEO Session opens meetings between Mashbak members and chief executives of leading companies. In each meeting the participants learn the best practices of executive leadership and build direct lines to industry leaders.\n\nWho is it for? Mashbak members who aim for leadership positions in the private sector, and anyone who wants to learn directly from a person who runs a company: how decisions are made, how a team is built, and what a chief executive looks for in the people they promote.\n\nWhat does it offer? Face-to-face meetings with executive leaders, a view from inside the management room that rarely reaches people outside it, and a chance to extend your network toward the senior levels of companies.\n\nMashbak is a professional community by Co-Impact. Since 2017 it has brought together more than 500 Arab professionals from every field. Taking part is for Mashbak members. If you are not a member yet, start with the application on the join page; the Mashbak team reviews every application. Once you are approved, the dates and the way to register appear on the Events page inside the platform."
+    },
+    "target_audience": [
+      {
+        "ar": "أعضاء مشبك الطامحون إلى مواقع قيادية في القطاع الخاص",
+        "he": "חברי משבק השואפים לתפקידי מנהיגות במגזר הפרטי",
+        "en": "Mashbak members aiming for leadership roles in the private sector"
+      },
+      {
+        "ar": "من يريد التعلّم مباشرة من مدراء تنفيذيين",
+        "he": "מי שרוצה ללמוד ישירות ממנכ״לים",
+        "en": "Those who want to learn directly from CEOs"
+      }
+    ],
+    "benefits": [
+      {
+        "ar": "لقاءات مع قيادات تنفيذية",
+        "he": "מפגשים עם מנהלים בכירים",
+        "en": "Meetings with executive leaders"
+      },
+      {
+        "ar": "رؤى من عالم القيادة",
+        "he": "תובנות מעולם הניהול הבכיר",
+        "en": "Insights from executive leadership"
+      },
+      {
+        "ar": "توسيع شبكة العلاقات",
+        "he": "הרחבת רשת קשרים מקצועית",
+        "en": "Expanding professional networks"
+      }
+    ],
+    "icon_url": "04-media/programs/ceo-session-icon.png",
+    "image_url": "04-media/programs/ceo-session-image.png",
+    "sessions_count": null,
+    "duration_months": null,
+    "sort_order": 2,
+    "is_active": true
+  },
+  {
+    "id": "019e2d02-6f10-7b9c-967c-4b20abba6cb8",
+    "slug": "qahwa-mashbak",
+    "title": {
+      "ar": "قهوة مشبك",
+      "he": "קפה משבק",
+      "en": "Qahwa Mashbak"
+    },
+    "summary": {
+      "ar": "برنامج يجمع أعضاء مشبك في مجموعات صغيرة لتبادل الخبرات وتقديم الدعم المتبادل.",
+      "he": "תוכנית בקבוצות קטנות שבה חברי משבק מחליפים ידע ותומכים זה בזה.",
+      "en": "A small-group program where Mashbak members exchange experience and provide mutual support."
+    },
+    "body": {
+      "ar": "قهوة مشبك برنامج يجمع أعضاء مشبك في مجموعات صغيرة لتبادل الخبرات وتقديم الدعم المتبادل. تعمل كل مجموعة على مساعدة أحد أعضائها في تحدٍّ مهني أو شخصي، بالاعتماد على الموارد والعلاقات والخبرة التي يملكها أعضاء المجموعة معًا.\n\nلمن البرنامج؟ لمن يفضّل التعلّم في مجموعة صغيرة يعرف أفرادها بعضهم بعضًا، ولمن يواجه تحديًا مهنيًا ويبحث عن خبرة زملاء وزميلات مرّوا بتجربة مشابهة.\n\nماذا يقدّم؟ مجموعة ثابتة وصغيرة للدعم المهني، حديثًا صريحًا يصعب إجراؤه في مكان العمل، ومساعدة عملية: تعريف بشخص مناسب، نصيحة من تجربة، أو رأي ثانٍ قبل قرار مهم. المجموعة مغلقة على أعضائها، وما يقال فيها يبقى فيها.\n\nمشبك مجتمع مهني من كو-إمباكت، يجمع منذ 2017 أكثر من 500 من المهنيين والمهنيات العرب من مختلف المجالات. المشاركة لأعضاء مشبك. من ليس عضوًا بعد يبدأ بطلب انضمام من صفحة الانضمام في الموقع، ويراجع فريق مشبك كل طلب. بعد الموافقة تظهر مواعيد اللقاءات وطريقة التسجيل في صفحة الفعاليات داخل المنصة.",
+      "he": "קהווה משבק היא תוכנית שמפגישה חברות וחברי משבק בקבוצות קטנות לשיתוף ניסיון ולתמיכה הדדית. כל קבוצה עוזרת לאחד מחבריה באתגר מקצועי או אישי, בעזרת המשאבים, הקשרים והניסיון שיש לקבוצה יחד.\n\nלמי התוכנית מיועדת? למי שמעדיפים ללמוד בקבוצה קטנה שבה מכירים זה את זה, ולמי שמתמודדים עם אתגר מקצועי ומחפשים את הניסיון של עמיתות ועמיתים שעברו משהו דומה.\n\nמה היא נותנת? קבוצה קטנה וקבועה לתמיכה מקצועית, שיחה פתוחה שקשה לקיים במקום העבודה, ועזרה מעשית: היכרות עם האדם הנכון, עצה מניסיון או דעה שנייה לפני החלטה חשובה. הקבוצה סגורה לחבריה, ומה שנאמר בה נשאר בה.\n\nמשבק היא קהילה מקצועית מבית קו-אימפקט, שמחברת מאז 2017 יותר מ-500 אנשי ונשות מקצוע ערבים מכל התחומים. ההשתתפות מיועדת לחברות ולחברי משבק. מי שעדיין לא בקהילה מתחילים בבקשת הצטרפות בעמוד ההצטרפות באתר, וצוות משבק בודק כל בקשה. אחרי האישור, מועדי המפגשים ואופן ההרשמה מופיעים בעמוד האירועים בתוך הפלטפורמה.",
+      "en": "Qahwa Mashbak brings Mashbak members together in small groups to share experience and support one another. Each group works on helping one of its members with a professional or personal challenge, drawing on the resources, relationships and experience the group holds together.\n\nWho is it for? People who prefer to learn in a small group whose members know each other, and anyone facing a professional challenge who is looking for the experience of colleagues who went through something similar.\n\nWhat does it offer? A small, steady group for professional support, an open conversation that is hard to have at work, and practical help: an introduction to the right person, advice from experience, or a second opinion before an important decision. The group is closed to its members, and what is said there stays there.\n\nMashbak is a professional community by Co-Impact. Since 2017 it has brought together more than 500 Arab professionals from every field. Taking part is for Mashbak members. If you are not a member yet, start with the application on the join page; the Mashbak team reviews every application. Once you are approved, the dates and the way to register appear on the Events page inside the platform."
+    },
+    "target_audience": [
+      {
+        "ar": "أعضاء يفضّلون التعلّم في مجموعات صغيرة",
+        "he": "חברים המעדיפים ללמוד בקבוצות קטנות",
+        "en": "Members who prefer learning in small groups"
+      },
+      {
+        "ar": "من يواجه تحديًا مهنيًا ويبحث عن خبرة زملائه",
+        "he": "מי שמתמודד עם אתגר מקצועי ומחפש את ניסיון עמיתיו",
+        "en": "Those facing a professional challenge and seeking peers’ experience"
+      }
+    ],
+    "benefits": [
+      {
+        "ar": "مجموعات صغيرة للدعم المهني",
+        "he": "קבוצות קטנות לתמיכה מקצועית",
+        "en": "Small peer-support groups"
+      },
+      {
+        "ar": "تبادل خبرات بين الأعضاء",
+        "he": "שיתוף ניסיון בין חברים",
+        "en": "Peer experience sharing"
+      },
+      {
+        "ar": "مساعدة عملية في تحديات مهنية",
+        "he": "סיוע מעשי באתגרים מקצועיים",
+        "en": "Practical support with professional challenges"
+      }
+    ],
+    "icon_url": "04-media/programs/qahwa-mashbak-icon.png",
+    "image_url": "04-media/programs/qahwa-mashbak-image.png",
+    "sessions_count": null,
+    "duration_months": null,
+    "sort_order": 3,
+    "is_active": true
+  },
+  {
+    "id": "019e2d02-a4ce-7295-aec6-382ad55e6a83",
+    "slug": "mashbak-connects",
+    "title": {
+      "ar": "مشبك Connects",
+      "he": "משבק Connects",
+      "en": "Mashbak Connects"
+    },
+    "summary": {
+      "ar": "ندوة تفاعلية مكثّفة تقرّب أعضاء مشبك بعضهم من بعض وتقوّي علاقاتهم المهنية.",
+      "he": "מפגש אינטראקטיבי ומרוכז שנועד לחזק תקשורת מקצועית וקשרים בין חברי משבק.",
+      "en": "An intensive interactive gathering designed to strengthen professional connection and relationships among Mashbak members."
+    },
+    "body": {
+      "ar": "مشبك Connects ندوة تفاعلية مكثّفة تقرّب أعضاء مشبك بعضهم من بعض وتقوّي علاقاتهم المهنية. تشمل الندوة ورشات عمل وحلقات مع الطاقم القيادي للمجتمع، لتوجيه مسار الشبكة وتطوّر الأفراد فيها.\n\nلمن البرنامج؟ لأعضاء مشبك الحاليين والجدد على حد سواء. للعضو الجديد هي أسرع طريق للتعرّف على المجتمع ووجوهه، وللعضو القديم فرصة للقاء من انضم حديثًا ولتجديد العلاقات.\n\nماذا يقدّم؟ ورشات عمل تفاعلية، تعارفًا منظَّمًا يتجاوز تبادل بطاقات العمل، وحلقات يشارك فيها الأعضاء في رسم اتجاه المجتمع: ما البرامج التي يحتاجونها وكيف يساعد بعضهم بعضًا خلال السنة.\n\nمشبك مجتمع مهني من كو-إمباكت، يجمع منذ 2017 أكثر من 500 من المهنيين والمهنيات العرب من مختلف المجالات. المشاركة لأعضاء مشبك. من ليس عضوًا بعد يبدأ بطلب انضمام من صفحة الانضمام في الموقع، ويراجع فريق مشبك كل طلب. بعد الموافقة تظهر مواعيد اللقاءات وطريقة التسجيل في صفحة الفعاليات داخل المنصة.",
+      "he": "משבק Connects הוא סמינר אינטראקטיבי ואינטנסיבי שמחזק את הקשרים המקצועיים בין חברות וחברי משבק. הוא כולל סדנאות ומעגלי שיח עם הצוות המוביל של הקהילה, כדי לכוון את דרכה של הרשת ואת ההתפתחות של מי שחברים בה.\n\nלמי התוכנית מיועדת? לחברות ולחברים ותיקים וחדשים כאחד. למי שהצטרפו לאחרונה זו הדרך המהירה להכיר את הקהילה ואת האנשים שבה, ולוותיקים זו הזדמנות לפגוש את המצטרפים החדשים ולחדש קשרים.\n\nמה היא נותנת? סדנאות אינטראקטיביות, היכרות מובנית שהיא יותר מהחלפת כרטיסי ביקור, ומעגלים שבהם חברי הקהילה משתתפים בקביעת הכיוון שלה: אילו תוכניות נחוצות ואיך עוזרים זה לזה במהלך השנה.\n\nמשבק היא קהילה מקצועית מבית קו-אימפקט, שמחברת מאז 2017 יותר מ-500 אנשי ונשות מקצוע ערבים מכל התחומים. ההשתתפות מיועדת לחברות ולחברי משבק. מי שעדיין לא בקהילה מתחילים בבקשת הצטרפות בעמוד ההצטרפות באתר, וצוות משבק בודק כל בקשה. אחרי האישור, מועדי המפגשים ואופן ההרשמה מופיעים בעמוד האירועים בתוך הפלטפורמה.",
+      "en": "Mashbak Connects is an intensive, interactive seminar that strengthens professional ties among Mashbak members. It includes workshops and circles with the community's leadership team, to guide the direction of the network and the growth of the people in it.\n\nWho is it for? Current and new Mashbak members alike. For a new member it is the fastest way to get to know the community and its faces; for a longer-standing member it is a chance to meet those who joined recently and to renew relationships.\n\nWhat does it offer? Interactive workshops, organised introductions that go beyond exchanging business cards, and circles in which members take part in setting the community's direction: which programs they need and how they help one another during the year.\n\nMashbak is a professional community by Co-Impact. Since 2017 it has brought together more than 500 Arab professionals from every field. Taking part is for Mashbak members. If you are not a member yet, start with the application on the join page; the Mashbak team reviews every application. Once you are approved, the dates and the way to register appear on the Events page inside the platform."
+    },
+    "target_audience": [
+      {
+        "ar": "أعضاء مشبك الحاليون والجدد",
+        "he": "חברי משבק ותיקים וחדשים",
+        "en": "Current and new Mashbak members"
+      },
+      {
+        "ar": "من يريد توسيع شبكة علاقاته داخل المجتمع",
+        "he": "מי שרוצה להרחיב את רשת הקשרים שלו בקהילה",
+        "en": "Those who want to grow their network within the community"
+      }
+    ],
+    "benefits": [
+      {
+        "ar": "ورشات عمل تفاعلية",
+        "he": "סדנאות אינטראקטיביות",
+        "en": "Interactive workshops"
+      },
+      {
+        "ar": "تشبيك وتعارف بين الأعضاء",
+        "he": "נטוורקינג והיכרות בין חברים",
+        "en": "Networking among members"
+      },
+      {
+        "ar": "حلقات مع الطاقم القيادي",
+        "he": "מעגלים עם הצוות המוביל",
+        "en": "Circles with the leadership team"
+      }
+    ],
+    "icon_url": "04-media/programs/mashbak-connects-icon.png",
+    "image_url": "04-media/programs/mashbak-connects-image.png",
+    "sessions_count": null,
+    "duration_months": null,
+    "sort_order": 4,
+    "is_active": true
+  },
+  {
+    "id": "019e2d02-cb4f-778c-a3c6-988f3af66c14",
+    "slug": "workshop",
+    "title": {
+      "ar": "ورشة",
+      "he": "סדנה",
+      "en": "Workshop"
+    },
+    "summary": {
+      "ar": "ينظّم مشبك على مدار السنة ورشات ومحاضرات ولقاءات تعليمية، لأعضائه وللمهنيين والمهنيات من خارجه، عن مهارات وأدوات جديدة في الإدارة والمسيرة المهنية.",
+      "he": "לאורך השנה משבק מקיים סדנאות, הרצאות ומפגשי למידה לחברי הקהילה ולקהל הרחב, סביב מיומנויות, כלים וידע חדשניים מעולמות הניהול ופיתוח הקריירה.",
+      "en": "Throughout the year, Mashbak organizes workshops, talks, and learning sessions for members and the wider public, focusing on innovative skills, tools, and knowledge from the worlds of management and career development."
+    },
+    "body": {
+      "ar": "ينظّم مشبك خلال السنة ورشات ومحاضرات ولقاءات تعليمية، بعضها لأعضاء مشبك وبعضها مفتوح للمهنيين والمهنيات من خارج المجتمع. تتناول اللقاءات مهارات وأدوات ومعرفة جديدة من عوالم الإدارة والمسيرة المهنية.\n\nلمن الورشات؟ لأعضاء مشبك، وللمهنيين والمهنيات من خارج المجتمع في اللقاءات المفتوحة. تناسب من يبحث عن أداة عملية محددة: إدارة فريق، مفاوضات، عرض أمام الإدارة، أو التخطيط للخطوة المهنية التالية.\n\nماذا تقدّم؟ ورشات عملية يخرج منها المشارك بشيء يطبّقه في الأسبوع نفسه، محاضرات من أصحاب خبرة في مجالهم، وفرصة للقاء أعضاء المجتمع في إطار قصير لا يتطلب التزامًا طويلًا.\n\nمشبك مجتمع مهني من كو-إمباكت، يجمع منذ 2017 أكثر من 500 من المهنيين والمهنيات العرب من مختلف المجالات. مواعيد الورشات المفتوحة تُنشر في صفحة الفعاليات في الموقع. اللقاءات المخصصة للأعضاء تظهر داخل المنصة بعد الانضمام، ويبدأ الانضمام بطلب من صفحة الانضمام.",
+      "he": "במהלך השנה משבק מקיימת סדנאות, הרצאות ומפגשי למידה, חלקם לחברות ולחברי משבק וחלקם פתוחים לקהל המקצועי הרחב. המפגשים עוסקים במיומנויות, בכלים ובידע חדש מעולמות הניהול והקריירה.\n\nלמי הסדנאות מיועדות? לחברות ולחברי משבק, ולאנשי ונשות מקצוע מחוץ לקהילה במפגשים הפתוחים. הן מתאימות למי שמחפשים כלי מעשי אחד: ניהול צוות, משא ומתן, הצגה מול הנהלה או תכנון הצעד הבא בקריירה.\n\nמה הן נותנות? סדנאות מעשיות שיוצאים מהן עם משהו ליישם באותו שבוע, הרצאות של בעלי ניסיון בתחומם, והזדמנות לפגוש את חברי הקהילה במסגרת קצרה שלא דורשת התחייבות ארוכה.\n\nמשבק היא קהילה מקצועית מבית קו-אימפקט, שמחברת מאז 2017 יותר מ-500 אנשי ונשות מקצוע ערבים מכל התחומים. מועדי הסדנאות הפתוחות מתפרסמים בעמוד האירועים באתר. מפגשים לחברי הקהילה מופיעים בתוך הפלטפורמה אחרי ההצטרפות, וההצטרפות מתחילה בבקשה בעמוד ההצטרפות.",
+      "en": "During the year Mashbak runs workshops, talks and learning sessions, some for Mashbak members and some open to the wider professional public. They cover new skills, tools and knowledge from the worlds of management and career.\n\nWho are they for? Mashbak members, and professionals from outside the community at the open sessions. They suit anyone looking for one practical tool: leading a team, negotiation, presenting to management, or planning the next career step.\n\nWhat do they offer? Hands-on workshops that leave you with something to use the same week, talks by people with experience in their field, and a chance to meet members of the community in a short format that asks for no long commitment.\n\nMashbak is a professional community by Co-Impact. Since 2017 it has brought together more than 500 Arab professionals from every field. The dates of open workshops are published on the Events page of the site. Sessions for members appear inside the platform after joining, and joining starts with the application on the join page."
+    },
+    "target_audience": [
+      {
+        "ar": "أعضاء مشبك ومهنيون ومهنيات من خارجه",
+        "he": "חברי משבק והקהל המקצועי הרחב",
+        "en": "Mashbak members and the wider professional public"
+      },
+      {
+        "ar": "من يبحث عن أدوات عملية في الإدارة وتطوير المسار المهني",
+        "he": "מי שמחפש כלים מעשיים בניהול ובפיתוח קריירה",
+        "en": "Those looking for practical tools in management and career development"
+      }
+    ],
+    "benefits": [
+      {
+        "ar": "ورشات عملية",
+        "he": "סדנאות מעשיות",
+        "en": "Practical workshops"
+      },
+      {
+        "ar": "محاضرات مهنية",
+        "he": "הרצאות מקצועיות",
+        "en": "Professional talks"
+      },
+      {
+        "ar": "أدوات ومهارات حديثة",
+        "he": "כלים ומיומנויות עדכניות",
+        "en": "Modern tools and skills"
+      }
+    ],
+    "icon_url": "04-media/programs/workshop-icon.png",
+    "image_url": "04-media/programs/workshop-image.png",
+    "sessions_count": null,
+    "duration_months": null,
+    "sort_order": 5,
+    "is_active": true
+  },
+  {
+    "id": "019e2d02-eb3f-7af7-a1eb-205cc70d67b3",
+    "slug": "challenge-circle",
+    "title": {
+      "ar": "عَ قدّ التحدّي",
+      "he": "מעגל האתגר",
+      "en": "Challenge Circle"
+    },
+    "summary": {
+      "ar": "لقاء يعرض فيه أعضاء مشبك تحديات حقيقية من أماكن عملهم، كثيرًا ما تكون مشتركة بينهم، ويناقشونها معًا بطريقة منظّمة للوصول إلى حلول ومبادرات عملية.",
+      "he": "פעילות שבה חברי משבק מביאים אתגרים משמעותיים ממקומות העבודה שלהם, שלרוב דומים או משותפים, ודנים בהם בצורה קבוצתית ושיטתית כדי לפתח פתרונות, יוזמות וכיווני פעולה מעשיים.",
+      "en": "An activity where Mashbak members bring important workplace challenges, often shared or similar, and discuss them collectively and methodically to develop solutions, initiatives, and practical directions."
+    },
+    "body": {
+      "ar": "عَ قدّ التحدّي فعالية يحضر إليها أعضاء مشبك بتحديات مهمة من أماكن عملهم. كثير من هذه التحديات مشترك ومتشابه، فيتحاور المشاركون والمشاركات حولها معًا بطريقة منظّمة لإيجاد حلول ومبادرات وطرق عملية للتعامل معها.\n\nلمن الفعالية؟ لمن يحمل تحديًا حقيقيًا من مكان عمله: فريق صعب، ترقية متعثرة، انتقال إلى دور جديد، أو قرار لا يجد من يستشيره فيه. ولمن يؤمن بأن التفكير مع آخرين يوصل أبعد من التفكير منفردًا.\n\nماذا تقدّم؟ نقاشًا جماعيًا بمنهجية واضحة ومرافقة مهنية مختصة، حلولًا ومبادرات يمكن البدء بها في اليوم التالي، واكتشاف أن التحدي الذي بدا شخصيًا يعيشه زملاء وزميلات كثيرون في شركات أخرى.\n\nمشبك مجتمع مهني من كو-إمباكت، يجمع منذ 2017 أكثر من 500 من المهنيين والمهنيات العرب من مختلف المجالات. المشاركة لأعضاء مشبك. من ليس عضوًا بعد يبدأ بطلب انضمام من صفحة الانضمام في الموقع، ويراجع فريق مشبك كل طلب. بعد الموافقة تظهر مواعيد اللقاءات وطريقة التسجيل في صفحة الفعاليات داخل المنصة.",
+      "he": "עַ קַד אלתַחַדִּי הוא מפגש שאליו חברות וחברי משבק מביאים אתגרים חשובים ממקומות העבודה שלהם. רבים מהאתגרים משותפים ודומים, ולכן דנים בהם יחד, בצורה שיטתית, כדי למצוא פתרונות, יוזמות ודרכים מעשיות להתמודד איתם.\n\nלמי המפגש מיועד? למי שמביאים אתגר אמיתי מהעבודה: צוות מורכב, קידום שנתקע, מעבר לתפקיד חדש או החלטה שאין עם מי להתייעץ עליה. ולמי שמאמינים שחשיבה משותפת מגיעה רחוק יותר מחשיבה לבד.\n\nמה הוא נותן? דיון קבוצתי בשיטה ברורה ובליווי מקצועי, פתרונות ויוזמות שאפשר להתחיל בהם כבר למחרת, והגילוי שאתגר שנראה אישי משותף לעמיתות ולעמיתים רבים בחברות אחרות.\n\nמשבק היא קהילה מקצועית מבית קו-אימפקט, שמחברת מאז 2017 יותר מ-500 אנשי ונשות מקצוע ערבים מכל התחומים. ההשתתפות מיועדת לחברות ולחברי משבק. מי שעדיין לא בקהילה מתחילים בבקשת הצטרפות בעמוד ההצטרפות באתר, וצוות משבק בודק כל בקשה. אחרי האישור, מועדי המפגשים ואופן ההרשמה מופיעים בעמוד האירועים בתוך הפלטפורמה.",
+      "en": "Challenge Circle is an event to which Mashbak members bring important challenges from their workplaces. Many of these challenges are shared and similar, so the participants discuss them together, in a structured way, to find solutions, initiatives and practical ways to deal with them.\n\nWho is it for? Anyone carrying a real challenge from work: a difficult team, a promotion that is stuck, a move into a new role, or a decision with nobody to consult. And anyone who believes that thinking with others goes further than thinking alone.\n\nWhat does it offer? A group discussion with a clear method and professional facilitation, solutions and initiatives you can start on the next day, and the discovery that a challenge that looked personal is shared by many colleagues in other companies.\n\nMashbak is a professional community by Co-Impact. Since 2017 it has brought together more than 500 Arab professionals from every field. Taking part is for Mashbak members. If you are not a member yet, start with the application on the join page; the Mashbak team reviews every application. Once you are approved, the dates and the way to register appear on the Events page inside the platform."
+    },
+    "target_audience": [
+      {
+        "ar": "أعضاء يحملون تحديًا حقيقيًا من مكان عملهم",
+        "he": "חברים המביאים אתגר אמיתי ממקום העבודה",
+        "en": "Members bringing a real challenge from their workplace"
+      },
+      {
+        "ar": "من يريد الوصول إلى حلول بالتفكير الجماعي",
+        "he": "מי שרוצה להגיע לפתרונות בחשיבה קבוצתית",
+        "en": "Those who want to reach solutions through group thinking"
+      }
+    ],
+    "benefits": [
+      {
+        "ar": "نقاش جماعي ومنهجي",
+        "he": "דיון קבוצתי מובנה",
+        "en": "Structured group discussion"
+      },
+      {
+        "ar": "حلول ومبادرات عملية",
+        "he": "פתרונות ויוזמות מעשיים",
+        "en": "Practical solutions and initiatives"
+      },
+      {
+        "ar": "مرافقة مهنية مختصة",
+        "he": "ליווי מקצועי",
+        "en": "Professional facilitation"
+      }
+    ],
+    "icon_url": "04-media/programs/challenge-circle-icon.png",
+    "image_url": "04-media/programs/challenge-circle-image.png",
+    "sessions_count": null,
+    "duration_months": null,
+    "sort_order": 6,
+    "is_active": true
+  },
+  {
+    "id": "01a19d32-69dd-73e9-b9ae-a6450e34c763",
+    "slug": "annual-conference",
+    "title": {
+      "ar": "المؤتمر السنوي",
+      "he": "הכנס השנתי",
+      "en": "Annual Conference"
+    },
+    "summary": {
+      "ar": "أكبر لقاء تشبيك لمجتمع مشبك في السنة.",
+      "he": "אירוע הנטוורקינג המרכזי של קהילת משבק במהלך השנה.",
+      "en": "Mashbak’s central annual networking event."
+    },
+    "body": {
+      "ar": "المؤتمر السنوي هو أكبر لقاء تشبيك لمجتمع مشبك في السنة. يجتمع فيه أعضاء المجتمع من مختلف المجالات، ويؤكّد دور مشبك منصّةً تعزّز القيادة في القطاع الخاص وتؤمن بقوة الشبكة في دعم المبادرات.\n\nلمن المؤتمر؟ لجميع أعضاء مشبك، ولشركاء كو-إمباكت وقيادات من القطاع الخاص. هو اليوم الذي يلتقي فيه في مكان واحد من لا يلتقون عادة خلال السنة: أعضاء من مدن وشركات ومجالات مختلفة.\n\nماذا يقدّم؟ تشبيكًا على مستوى المجتمع كله، محتوى مهنيًا وقياديًا من المنصة، ومساحة لعرض مبادرات الأعضاء والتعرّف على من يقف وراءها. كثير من العلاقات والتوصيات التي تتم خلال السنة تبدأ بحديث قصير في المؤتمر.\n\nمشبك مجتمع مهني من كو-إمباكت، يجمع منذ 2017 أكثر من 500 من المهنيين والمهنيات العرب من مختلف المجالات. المشاركة لأعضاء مشبك. من ليس عضوًا بعد يبدأ بطلب انضمام من صفحة الانضمام في الموقع، ويراجع فريق مشبك كل طلب. بعد الموافقة تظهر مواعيد اللقاءات وطريقة التسجيل في صفحة الفعاليات داخل المنصة.",
+      "he": "הכנס השנתי הוא אירוע הנטוורקינג המרכזי והחשוב ביותר של קהילת משבק בכל שנה. חברות וחברים מכל התחומים נפגשים, והיום מדגיש מחדש את תפקידה של משבק כפלטפורמה שמחזקת הנהגה במגזר הפרטי ומאמינה בכוחה של הרשת לתמוך ביוזמות.\n\nלמי הכנס מיועד? לכל חברות וחברי משבק, לשותפים של קו-אימפקט ולמובילים מהמגזר הפרטי. זה היום שבו נמצאים במקום אחד מי שבדרך כלל לא נפגשים במהלך השנה: חברים מערים, מחברות ומתחומים שונים.\n\nמה הוא נותן? נטוורקינג ברמת הקהילה כולה, תוכן מקצועי ומנהיגותי מהבמה, ומקום להציג יוזמות של חברי הקהילה ולהכיר את מי שעומדים מאחוריהן. הרבה מהקשרים ומההמלצות שקורים במהלך השנה מתחילים בשיחה קצרה בכנס.\n\nמשבק היא קהילה מקצועית מבית קו-אימפקט, שמחברת מאז 2017 יותר מ-500 אנשי ונשות מקצוע ערבים מכל התחומים. ההשתתפות מיועדת לחברות ולחברי משבק. מי שעדיין לא בקהילה מתחילים בבקשת הצטרפות בעמוד ההצטרפות באתר, וצוות משבק בודק כל בקשה. אחרי האישור, מועדי המפגשים ואופן ההרשמה מופיעים בעמוד האירועים בתוך הפלטפורמה.",
+      "en": "The Annual Conference is the central and most important networking event of the Mashbak community each year. Members from every field come together, and the day restates the role of Mashbak as a platform that strengthens leadership in the private sector and believes in the power of the network to support initiatives.\n\nWho is it for? All Mashbak members, Co-Impact's partners and leaders from the private sector. It is the day when people who do not usually meet during the year are in one place: members from different cities, companies and fields.\n\nWhat does it offer? Networking across the whole community, professional and leadership content from the stage, and room to present members' initiatives and meet the people behind them. Many of the relationships and referrals that happen during the year begin with a short conversation at the conference.\n\nMashbak is a professional community by Co-Impact. Since 2017 it has brought together more than 500 Arab professionals from every field. Taking part is for Mashbak members. If you are not a member yet, start with the application on the join page; the Mashbak team reviews every application. Once you are approved, the dates and the way to register appear on the Events page inside the platform."
+    },
+    "target_audience": [
+      {
+        "ar": "جميع أعضاء مشبك",
+        "he": "כל חברי משבק",
+        "en": "All Mashbak members"
+      },
+      {
+        "ar": "شركاء كو-إمباكت وقيادات من القطاع الخاص",
+        "he": "שותפי קו-אימפקט ומנהיגים מהמגזר הפרטי",
+        "en": "Co-Impact partners and private-sector leaders"
+      }
+    ],
+    "benefits": [
+      {
+        "ar": "تشبيك على مستوى المجتمع كله",
+        "he": "נטוורקינג קהילתי מרכזי",
+        "en": "Community-wide networking"
+      },
+      {
+        "ar": "محتوى مهني وقيادي",
+        "he": "תוכן מקצועי ומנהיגותי",
+        "en": "Professional and leadership content"
+      },
+      {
+        "ar": "تعزيز مبادرات المجتمع",
+        "he": "חיזוק יוזמות הקהילה",
+        "en": "Strengthening community initiatives"
+      }
+    ],
+    "icon_url": "04-media/programs/annual-conference-icon.png",
+    "image_url": "04-media/programs/annual-conference-image.png",
+    "sessions_count": null,
+    "duration_months": null,
+    "sort_order": 7,
+    "is_active": true
+  },
+  {
+    "id": "01a19d32-6ef5-705f-a671-12334aeae4af",
+    "slug": "accountnet-accounting-hub",
+    "title": {
+      "ar": "نتAccount | ملتقى المحاسبين",
+      "he": "AccountNet | פורום החשבונאים",
+      "en": "AccountNet | Accounting Hub"
+    },
+    "summary": {
+      "ar": "ملتقى المحاسبين بالشراكة مع نتAccount‏: مساحة مهنية ضمن مشبك للمحاسبين والمحاسبات ومدققي الحسابات والعاملين في المالية.",
+      "he": "פורום החשבונאים בשיתוף AccountNet: מרחב מקצועי בתוך משבק לרואי חשבון, מבקרים ואנשי פיננסים.",
+      "en": "The Accountants' Forum, in partnership with AccountNet: a professional space within Mashbak for accountants, auditors and finance professionals."
+    },
+    "body": {
+      "ar": "ملتقى المحاسبين، بالشراكة مع نتAccount، مساحة مهنية ضمن مشبك للمحاسبين والمحاسبات، مدققي الحسابات، والمهنيين في عالم المالية. يهدف الملتقى إلى تطوير المعرفة المهنية، فتح نقاشات متقدمة، وبناء شبكة علاقات بين أصحاب خبرة في القطاع الخاص.\n\nلمن الملتقى؟ لمحاسبين ومحاسبات ومدققي حسابات، ولمهنيين ومهنيات في المالية والرقابة المالية في الشركات. يناسب من يعمل في مكتب تدقيق كما يناسب من يعمل في القسم المالي لشركة.\n\nماذا يقدّم؟ محاضرات مهنية متخصصة، حواريات مع مدراء ماليين وخبراء، وتشبيكًا بين زملاء وزميلات المهنة: من يعرف شركة تبحث عن مراقب مالي، ومن مرّ بالانتقال من التدقيق إلى الصناعة ويستطيع أن يروي كيف كان.\n\nمشبك مجتمع مهني من كو-إمباكت، يجمع منذ 2017 أكثر من 500 من المهنيين والمهنيات العرب من مختلف المجالات. الملتقى مجموعة مغلقة داخل مشبك: ينضم إليها الأعضاء من مجال المحاسبة والمالية عبر فريق مشبك. من ليس عضوًا بعد يبدأ بطلب انضمام من صفحة الانضمام في الموقع.",
+      "he": "פורום רואי החשבון, בשיתוף נתAccount, הוא מרחב מקצועי בתוך משבק לרואות ולרואי חשבון, למבקרים ולאנשי ונשות מקצוע מעולם הכספים. מטרתו לפתח ידע מקצועי, לפתוח דיונים מתקדמים ולבנות רשת קשרים בין בעלי ניסיון במגזר הפרטי.\n\nלמי הפורום מיועד? לרואות ולרואי חשבון ולמבקרים, ולאנשי ונשות מקצוע בכספים ובבקרה בחברות. הוא מתאים למי שעובדים במשרד ביקורת כמו למי שעובדים במחלקת הכספים של חברה.\n\nמה הוא נותן? הרצאות מקצועיות ייעודיות, שיחות עם סמנכ\"לי כספים ומומחים, ונטוורקינג בין עמיתות ועמיתים למקצוע: מי שמכירים חברה שמחפשת חשב, ומי שעברו מביקורת לתעשייה ויכולים לספר איך זה היה.\n\nמשבק היא קהילה מקצועית מבית קו-אימפקט, שמחברת מאז 2017 יותר מ-500 אנשי ונשות מקצוע ערבים מכל התחומים. הפורום הוא קבוצה סגורה בתוך משבק: חברות וחברים מתחום החשבונאות והכספים מצטרפים אליה דרך צוות משבק. מי שעדיין לא בקהילה מתחילים בבקשת הצטרפות בעמוד ההצטרפות באתר.",
+      "en": "AccountNet, the accountants' forum run in partnership with AccountNet, is a professional space inside Mashbak for accountants, auditors and finance professionals. It aims to develop professional knowledge, open advanced discussions and build a network among experienced people in the private sector.\n\nWho is it for? Accountants and auditors, and professionals in finance and financial control in companies. It suits people working in an audit firm as much as people in a company's finance department.\n\nWhat does it offer? Specialised professional talks, conversations with chief financial officers and experts, and networking among colleagues in the profession: someone who knows a company looking for a controller, someone who moved from audit to industry and can tell how it went.\n\nMashbak is a professional community by Co-Impact. Since 2017 it has brought together more than 500 Arab professionals from every field. The forum is a closed group inside Mashbak: members from accounting and finance join it through the Mashbak team. If you are not a member yet, start with the application on the join page."
+    },
+    "target_audience": [
+      {
+        "ar": "محاسبون ومحاسبات ومدققو حسابات",
+        "he": "רואי חשבון ומבקרים",
+        "en": "Accountants and auditors"
+      },
+      {
+        "ar": "مهنيون ومهنيات في المالية والرقابة المالية",
+        "he": "אנשי פיננסים ובקרה פיננסית במגזר הפרטי",
+        "en": "Finance and financial-control professionals in the private sector"
+      }
+    ],
+    "benefits": [
+      {
+        "ar": "محاضرات مهنية متخصصة",
+        "he": "הרצאות מקצועיות ממוקדות",
+        "en": "Specialized professional talks"
+      },
+      {
+        "ar": "حواريات مع مدراء ومديرات ماليين وخبراء",
+        "he": "פאנלים עם CFOs ומומחים",
+        "en": "Panels with CFOs and experts"
+      },
+      {
+        "ar": "تشبيك بين أهل المحاسبة والمالية",
+        "he": "נטוורקינג בין אנשי חשבונאות ופיננסים",
+        "en": "Networking among accounting and finance professionals"
+      }
+    ],
+    "icon_url": "04-media/programs/accountnet-accounting-hub-icon.png",
+    "image_url": "04-media/programs/accountnet-accounting-hub-image.png",
+    "sessions_count": null,
+    "duration_months": null,
+    "sort_order": 8,
+    "is_active": true
+  },
+  {
+    "id": "01a19d32-7397-746c-9c0f-de429c83e167",
+    "slug": "leadtech-high-tech-club",
+    "title": {
+      "ar": "تكLEAD | نادي الهايتك",
+      "he": "LeadTech | מועדון ההייטק",
+      "en": "LeadTech | High-Tech Club"
+    },
+    "summary": {
+      "ar": "مساحة مهنية ضمن مشبك، بالشراكة مع Hasoub Labs، تجمع مهنيين ومهنيات عربًا في عالم الهايتك لتبادل المعرفة وبناء علاقات مهنية وتطوير الحضور القيادي في القطاع.",
+      "he": "מרחב מקצועי בתוך משבק, בשיתוף Hasoub Labs, שמפגיש אנשי מקצוע ערבים מעולמות הטכנולוגיה וההייטק לשיתוף ידע, בניית קשרים מקצועיים וחיזוק נוכחות מנהיגותית בתחום.",
+      "en": "A professional space within Mashbak, in partnership with Hasoub Labs, bringing together Arab professionals in technology and high-tech to exchange knowledge, build professional relationships, and strengthen leadership presence in the sector."
+    },
+    "body": {
+      "ar": "نادي الهايتك مساحة مهنية ضمن مشبك، بالشراكة مع Hasoub Labs، تجمع مهنيين ومهنيات عربًا في عالم التكنولوجيا لتبادل المعرفة، بناء علاقات مهنية، وتطوير الحضور القيادي في القطاع.\n\nلمن النادي؟ لمهنيين ومهنيات في البرمجة، البيانات، إدارة المنتج، الأمن السيبراني والتصميم، ولأصحاب خبرة في الهايتك يطمحون إلى أدوار قيادية: قيادة فريق، إدارة مجموعة، أو دور تقني رفيع.\n\nماذا يقدّم؟ لقاءات مهنية في مواضيع التكنولوجيا، تشبيكًا بين من يعملون في شركات مختلفة ويواجهون أسئلة متشابهة، وتعلّمًا جماعيًا من تجارب الأعضاء أنفسهم. وهو أيضًا المكان الطبيعي لسؤال عن شركة قبل مقابلة أو لطلب توصية من زميل يعمل فيها.\n\nمشبك مجتمع مهني من كو-إمباكت، يجمع منذ 2017 أكثر من 500 من المهنيين والمهنيات العرب من مختلف المجالات. النادي مجموعة مغلقة داخل مشبك: ينضم إليها الأعضاء من مجال الهايتك عبر فريق مشبك. من ليس عضوًا بعد يبدأ بطلب انضمام من صفحة الانضمام في الموقع.",
+      "he": "מועדון ההייטק הוא מרחב מקצועי בתוך משבק, בשיתוף Hasoub Labs, שמפגיש אנשי ונשות מקצוע ערבים מעולם הטכנולוגיה לשיתוף ידע, לבניית קשרים מקצועיים ולפיתוח נוכחות מובילה בתחום.\n\nלמי המועדון מיועד? לאנשי ונשות מקצוע בתוכנה, בדאטה, בניהול מוצר, בסייבר ובעיצוב, ולבעלי ניסיון בהייטק שרוצים להגיע לתפקידי הובלה: ראש צוות, ניהול קבוצה או תפקיד טכני בכיר.\n\nמה הוא נותן? מפגשים מקצועיים בנושאי טכנולוגיה, נטוורקינג בין מי שעובדים בחברות שונות ומתמודדים עם שאלות דומות, ולמידה משותפת מהניסיון של חברי המועדון עצמם. זה גם המקום הטבעי לשאול על חברה לפני ריאיון או לבקש המלצה מעמית שעובד בה.\n\nמשבק היא קהילה מקצועית מבית קו-אימפקט, שמחברת מאז 2017 יותר מ-500 אנשי ונשות מקצוע ערבים מכל התחומים. המועדון הוא קבוצה סגורה בתוך משבק: חברות וחברים מתחום ההייטק מצטרפים אליה דרך צוות משבק. מי שעדיין לא בקהילה מתחילים בבקשת הצטרפות בעמוד ההצטרפות באתר.",
+      "en": "LeadTech, the high-tech club, is a professional space inside Mashbak, in partnership with Hasoub Labs. It brings together Arab professionals in technology to share knowledge, build professional relationships and grow their leadership presence in the sector.\n\nWho is it for? Professionals in software, data, product management, cyber security and design, and experienced people in high-tech who aim for leadership roles: leading a team, managing a group, or a senior technical role.\n\nWhat does it offer? Professional meetups on technology topics, networking among people who work at different companies and face similar questions, and group learning from the members' own experience. It is also the natural place to ask about a company before an interview, or to ask a colleague who works there for a referral.\n\nMashbak is a professional community by Co-Impact. Since 2017 it has brought together more than 500 Arab professionals from every field. The club is a closed group inside Mashbak: members from high-tech join it through the Mashbak team. If you are not a member yet, start with the application on the join page."
+    },
+    "target_audience": [
+      {
+        "ar": "مهنيون ومهنيات في البرمجة والبيانات وإدارة المنتج والأمن السيبراني والتصميم",
+        "he": "אנשי מקצוע ערבים בפיתוח, דאטה, מוצר, סייבר ועיצוב",
+        "en": "Arab professionals in software, data, product, cybersecurity and design"
+      },
+      {
+        "ar": "أصحاب خبرة في الهايتك يطمحون إلى أدوار قيادية",
+        "he": "אנשי הייטק מנוסים השואפים לתפקידי מנהיגות",
+        "en": "Experienced high-tech professionals aiming for leadership roles"
+      }
+    ],
+    "benefits": [
+      {
+        "ar": "لقاءات مهنية في عالم التكنولوجيا",
+        "he": "מפגשי הייטק מקצועיים",
+        "en": "Professional high-tech gatherings"
+      },
+      {
+        "ar": "تشبيك بين العاملين في الهايتك",
+        "he": "נטוורקינג בין אנשי הייטק",
+        "en": "Networking among high-tech professionals"
+      },
+      {
+        "ar": "تبادل خبرات وتعلّم جماعي",
+        "he": "שיתוף ניסיון ולמידת עמיתים",
+        "en": "Experience sharing and peer learning"
+      }
+    ],
+    "icon_url": "04-media/programs/leadtech-high-tech-club-icon.png",
+    "image_url": "04-media/programs/leadtech-high-tech-club-image.png",
+    "sessions_count": null,
+    "duration_months": null,
+    "sort_order": 9,
+    "is_active": true
+  },
+  {
+    "id": "01a19d44-216e-739b-80b1-f4e358981e02",
+    "slug": "mentoring-program",
+    "title": {
+      "ar": "برنامج الإرشاد | Mentoring",
+      "he": "תכנית המנטורינג",
+      "en": "Mentoring Program"
+    },
+    "summary": {
+      "ar": "مرافقة شخصية من قيادات القطاع الخاص لتطوير مسيرتك المهنية.",
+      "he": "ליווי אישי ממנהיגות המגזר העסקי לקידום הקריירה שלך.",
+      "en": "Personal mentoring from private-sector leaders to grow your career."
+    },
+    "body": {
+      "ar": "برنامج الإرشاد الرائد في كو-إمباكت يربط بين مئات المرشدين والمرشدات من قيادات القطاع الخاص وبين كفاءات من المجتمع العربي، في مسار شخصي للنمو والتطوّر المهني وتوسيع الآفاق. هو مساحة للتعلّم المتبادل وبناء علاقات ذات معنى وفرص مهنية، تجمع بين منهجية مجرَّبة للمرافقة الشخصية من موقع الندّ للندّ، وحساسية ثقافية، وتطوير المهارات الشخصية.\n\nلمن البرنامج؟ لمهنيين ومهنيات عرب يحملون شهادة جامعية وخبرة ثلاث سنوات فأكثر، في بداية الطريق أو في منتصفها أو في مراحل متقدمة، ممن يطمحون إلى نمو شخصي ومهني ومنفتحون على التعلّم والإرشاد بين الثقافات. المرشدون والمرشدات قيادات ومدراء من القطاع الخاص بخبرة إدارية سبع سنوات فأكثر.\n\nماذا يقدّم؟ مرافقة شخصية من مدراء ومديرات كبار، خطة تطوير شخصية مركّزة على أهداف واضحة، وشبكة علاقات مهنية وتواصلًا مع قيادات عليا في الشركات.\n\nمشبك مجتمع مهني من كو-إمباكت، يجمع منذ 2017 أكثر من 500 من المهنيين والمهنيات العرب من مختلف المجالات. للتفاصيل عن برنامج الإرشاد وطريقة الانضمام إليه يمكن التواصل مع فريق مشبك من صفحة التواصل.",
+      "he": "תוכנית המנטורינג המובילה של קו-אימפקט מחברת בין מאות מנטוריות ומנטורים, מובילים מהמגזר הפרטי, לבין כישרונות מהחברה הערבית, במסלול אישי של צמיחה, התפתחות מקצועית והרחבת אופקים. זהו מרחב ללמידה הדדית ולבניית קשרים משמעותיים והזדמנויות מקצועיות, שמשלב שיטה מוכחת של ליווי אישי בגובה העיניים עם רגישות תרבותית ופיתוח מיומנויות אישיות.\n\nלמי התוכנית מיועדת? לאנשי ונשות מקצוע ערבים עם תואר אקדמי ושלוש שנות ניסיון ומעלה, בתחילת הדרך, באמצעה או בשלבים מתקדמים, ששואפים לצמיחה אישית ומקצועית ופתוחים ללמידה ולמנטורינג בין תרבויות. המנטוריות והמנטורים הם מובילים ומנהלים מהמגזר הפרטי עם שבע שנות ניסיון ניהולי ומעלה.\n\nמה היא נותנת? ליווי אישי של מנהלות ומנהלים בכירים, תוכנית פיתוח אישית שממוקדת ביעדים ברורים, ורשת קשרים מקצועית וקשר עם הנהלות בכירות בחברות.\n\nמשבק היא קהילה מקצועית מבית קו-אימפקט, שמחברת מאז 2017 יותר מ-500 אנשי ונשות מקצוע ערבים מכל התחומים. לפרטים על תוכנית המנטורינג ועל אופן ההצטרפות אליה אפשר לפנות לצוות משבק מעמוד יצירת הקשר.",
+      "en": "Co-Impact's flagship mentoring program connects hundreds of mentors, leaders from the private sector, with talented people from Arab society, in a personal path of growth, professional development and wider horizons. It is a space for mutual learning and for building meaningful relationships and professional opportunities. It combines a proven method of personal, eye-level guidance with cultural sensitivity and the development of personal skills.\n\nWho is it for? Arab professionals with an academic degree and three years of experience or more, early, mid or senior in their careers, who aim for personal and professional growth and are open to learning and mentoring across cultures. The mentors are leaders and managers from the private sector with seven years of management experience or more.\n\nWhat does it offer? Personal guidance from senior managers, a personal development plan focused on clear goals, and a professional network with contact with senior leaders in companies.\n\nMashbak is a professional community by Co-Impact. Since 2017 it has brought together more than 500 Arab professionals from every field. For details about the mentoring program and how to join it, contact the Mashbak team from the Contact page."
+    },
+    "target_audience": [
+      {
+        "ar": "مهنيون ومهنيات عرب يحملون شهادة جامعية وخبرة 3 سنوات فأكثر، في أي مرحلة من مسيرتهم",
+        "he": "אנשי ואנשות מקצוע מהחברה הערבית עם תואר אקדמי ו-3+ שנות ניסיון (ג'וניור, ביניים ובכירים)",
+        "en": "Arab professionals with an academic degree and 3+ years of experience (junior, mid-level and senior)"
+      },
+      {
+        "ar": "من يطمح إلى نمو شخصي ومهني وينفتح على التعلّم والإرشاد بين الثقافات",
+        "he": "מי ששואפים לצמיחה אישית ומקצועית ופתוחים ללמידה ולמנטורינג בין-תרבותי",
+        "en": "People seeking personal and professional growth who are open to cross-cultural mentoring"
+      },
+      {
+        "ar": "مرشدون ومرشدات: قيادات ومدراء من القطاع الخاص بخبرة إدارية 7 سنوات فأكثر",
+        "he": "מנטורים ומנטוריות: מנהיגים ומנהלים מהמגזר העסקי עם 7+ שנות ניסיון ניהולי",
+        "en": "Mentors: private-sector leaders and managers with 7+ years of management experience"
+      }
+    ],
+    "benefits": [
+      {
+        "ar": "مرافقة شخصية من مدراء ومديرات كبار",
+        "he": "ליווי אישי ממנהלים בכירים",
+        "en": "One-on-one mentoring from senior managers"
+      },
+      {
+        "ar": "خطة تطوير شخصية مركّزة على أهداف",
+        "he": "תכנית פיתוח אישית ממוקדת יעדים",
+        "en": "A goal-focused personal development plan"
+      },
+      {
+        "ar": "شبكة علاقات مهنية وتواصل مع قيادات عليا",
+        "he": "רשת קשרים עסקית וחיבור למנהיגות בכירה",
+        "en": "A professional network and access to senior leadership"
+      }
+    ],
+    "icon_url": "04-media/programs/mentoring-program-icon.png",
+    "image_url": "04-media/programs/mentoring-program-image.png",
+    "sessions_count": null,
+    "duration_months": null,
+    "sort_order": 10,
+    "is_active": true
+  }
+]

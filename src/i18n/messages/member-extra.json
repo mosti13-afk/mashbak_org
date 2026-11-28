@@ -1,0 +1,44 @@
+{
+  "ar": {
+    "profile": {
+      "referralLine": "للتوصية: من صفحة إحدى وظائف {company} أدناه.",
+      "offerChat": "عرض تشبيك 20 دقيقة",
+      "offerTextNoGoal": "مرحبًا {first}، رأيت ملفك في مشبك. يسعدني أن أشاركك تجربتي في لقاء تشبيك قصير."
+    },
+    "confirm": {
+      "keep": "رجوع",
+      "cancelRegTitle": "إلغاء التسجيل؟",
+      "cancelRegBody": "يُتاح مقعدك لمن ينتظر، وقد لا يعود متاحًا.",
+      "withdrawTitle": "سحب طلب التوصية؟",
+      "withdrawBody": "يُلغى الطلب ولا يبقى بانتظار الرد. يمكن إرسال طلب جديد لاحقًا من صفحة الوظيفة."
+    }
+  },
+  "en": {
+    "profile": {
+      "referralLine": "For a referral: open one of the {company} jobs below.",
+      "offerChat": "Offer a 20-minute chat",
+      "offerTextNoGoal": "Hi {first}, I saw your profile on Mashbak. I would be glad to share my experience in a short chat."
+    },
+    "confirm": {
+      "keep": "Back",
+      "cancelRegTitle": "Cancel your registration?",
+      "cancelRegBody": "Your seat goes to the waitlist and may not come back.",
+      "withdrawTitle": "Withdraw this referral request?",
+      "withdrawBody": "The request is cancelled and no longer waits for an answer. You can send a new one later from the job page."
+    }
+  },
+  "he": {
+    "profile": {
+      "referralLine": "להמלצה: דרך אחת המשרות של {company} למטה.",
+      "offerChat": "הצעה לשיחה של 20 דקות",
+      "offerTextNoGoal": "היי {first}, ראיתי את הפרופיל שלך במשבק. אשמח לשתף מהניסיון שלי בשיחה קצרה."
+    },
+    "confirm": {
+      "keep": "חזרה",
+      "cancelRegTitle": "לבטל את ההרשמה?",
+      "cancelRegBody": "המקום יעבור לרשימת ההמתנה ואולי לא יתפנה שוב.",
+      "withdrawTitle": "למשוך את בקשת ההמלצה?",
+      "withdrawBody": "הבקשה תבוטל ולא תמתין עוד לתשובה. אפשר לשלוח בקשה חדשה מאוחר יותר מדף המשרה."
+    }
+  }
+}

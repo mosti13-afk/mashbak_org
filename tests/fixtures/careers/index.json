@@ -1,0 +1,58 @@
+{
+ "GET https://boards-api.greenhouse.io/v1/boards/acme/jobs?content=true": {
+  "file": "greenhouse-acme.json"
+ },
+ "GET https://boards-api.greenhouse.io/v1/boards/acme/jobs/4001": {
+  "file": "greenhouse-acme-4001.json"
+ },
+ "GET https://boards-api.greenhouse.io/v1/boards/broken/jobs?content=true": {
+  "status": 500,
+  "file": "error-500.html"
+ },
+ "GET https://boards-api.greenhouse.io/v1/boards/e2e-mashbak/jobs?content=true": {
+  "file": "e2e-greenhouse-board.json"
+ },
+ "GET https://boards-api.greenhouse.io/v1/boards/e2e-mashbak/jobs/1001": {
+  "file": "e2e-greenhouse-1001.json"
+ },
+ "GET https://api.lever.co/v0/postings/acme?mode=json": {
+  "file": "lever-acme.json"
+ },
+ "GET https://api.lever.co/v0/postings/acme/a1b2c3d4-0002": {
+  "file": "lever-acme-0002.json"
+ },
+ "GET https://api.smartrecruiters.com/v1/companies/Acme/postings?limit=100&offset=0&country=il": {
+  "file": "smartrecruiters-acme-il.json"
+ },
+ "GET https://api.smartrecruiters.com/v1/companies/Acme/postings?limit=100&offset=0": {
+  "file": "smartrecruiters-acme-all.json"
+ },
+ "GET https://api.ashbyhq.com/posting-api/job-board/acme": {
+  "file": "ashby-acme.json"
+ },
+ "GET https://www.comeet.com/jobs/acme/A1.B2C": {
+  "file": "comeet-acme.html"
+ },
+ "GET https://careers.acme-example.com/jobs": {
+  "file": "jsonld-careers.html"
+ },
+ "GET https://careers.acme-example.com/jobs/78": {
+  "file": "jsonld-job.html"
+ },
+ "GET https://jobs.example-co.com/roles/5": {
+  "file": "og-only.html"
+ },
+ "POST https://acme.wd3.myworkdayjobs.com/wday/cxs/acme/External/jobs": [
+  {
+   "bodyIncludes": "\"offset\":0,",
+   "file": "workday-acme-p1.json"
+  },
+  {
+   "bodyIncludes": "\"offset\":20,",
+   "file": "workday-acme-p2.json"
+  }
+ ],
+ "GET https://acme.wd3.myworkdayjobs.com/wday/cxs/acme/External/job/Tel-Aviv/Senior-Engineer_R1001": {
+  "file": "workday-acme-job.json"
+ }
+}

@@ -1,0 +1,15 @@
+# What `gcloud builds submit` uploads (deploy/deploy.sh). Without this file gcloud falls back to .gitignore, which
+# misses agent worktrees under .claude/ (their .next builds change during the upload and crash it). Mirrors
+# .dockerignore, but keeps Dockerfile and cloudbuild.yaml, which Cloud Build needs.
+.gcloudignore
+#!include:.gitignore
+.git
+.claude/
+handoff/
+docs/
+tests/
+playwright-report/
+test-results/
+blob-report/
+*.zip
+*.pdf

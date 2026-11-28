@@ -1,0 +1,203 @@
+{
+  "ar": {
+    "groups": {
+      "public": {
+        "t": "ما يراه الأعضاء",
+        "sub": "يظهر في ملفك لكل عضو وعضوة في مشبك."
+      },
+      "private": {
+        "t": "معلومات خاصة",
+        "sub": "لا تظهر في ملفك. يراها فريق مشبك، ويستعملها مشبكني ليقترح عليك أشخاصًا وفعاليات ووظائف."
+      }
+    },
+    "sections": {
+      "basics": "الاسم والعمل",
+      "about": "نبذة عني وخبرتي",
+      "help": "كيف أساعد أعضاء آخرين",
+      "looking": "ما أبحث عنه",
+      "contact": "السيرة الذاتية والهاتف"
+    },
+    "who": {
+      "public": "يظهر في ملفك للأعضاء.",
+      "private": "لا يظهر في ملفك. يراه فريق مشبك ويستعمله مشبكني.",
+      "contact": "رقمك لا يظهر في ملفك، ويصل إلى العضو أو العضوة فقط بعد الموافقة على التشبيك. السيرة الذاتية تصل فقط إلى الأعضاء الذين يُطلب منهم توصية، وإلى فريق مشبك."
+    },
+    "add": "إضافة",
+    "cvOn": "ملف PDF مرفوع",
+    "failed": "لم نتمكن من الحفظ. يمكن المحاولة مرة أخرى.",
+    "mine": "ملفي الشخصي",
+    "lookingSub": "يستعمل مشبكني هذه الإجابات ليقترح أشخاصًا وفعاليات ووظائف تناسبك، حتى لو كانت سيرتك الذاتية في مجال آخر.",
+    "jobFields": "مجالات العمل المطلوبة",
+    "jobFieldsHint": "الوظائف المقترحة تأتي من هذه المجالات أولًا، قبل السيرة الذاتية.",
+    "jobRoles": "أدوار محددة، بكلماتك",
+    "jobRolesPh": "مثلًا: مدير مجتمع، شراكات",
+    "jobRolesHint": "يمكن كتابة أكثر من دور، مع فاصلة بينها.",
+    "jobRegions": "المنطقة",
+    "jobModes": "نمط العمل",
+    "jobTypes": "نوع التوظيف",
+    "jobManage": "دور فيه إدارة أشخاص",
+    "jobManageOptions": [
+      "نعم",
+      "لا",
+      "لا فرق"
+    ],
+    "jobPrefsHint": "بدون اختيار: كل الخيارات تناسبك. اقتراحات الوظائف تتبع هذه الاختيارات، ويمكن أيضًا قولها لمشبكني في المحادثة.",
+    "interests": "الاهتمامات",
+    "other": "غير ذلك، بكلماتك",
+    "otherHint": "يمكن كتابة أكثر من واحد، مع فاصلة بينها.",
+    "goals": "أهدافي المهنية",
+    "challenges": "تحدياتي الحالية",
+    "jobs": "الوظائف",
+    "expertise": "مجالات خبرتي",
+    "expertisePh": "مثلًا: محاسبة، طاقة متجددة",
+    "expertiseHint": "تخصصك داخل مهنتك، بكلمات قصيرة. يمكن كتابة أكثر من مجال، مع فاصلة بينها.",
+    "interestOptions": [
+      "القيادة والإدارة",
+      "الذكاء الاصطناعي",
+      "ريادة الأعمال",
+      "المالية والاستثمار",
+      "إدارة المنتجات",
+      "الموارد البشرية وتطوير الأفراد",
+      "التسويق والعلامة الشخصية",
+      "التفاوض والتأثير",
+      "الإرشاد المهني",
+      "التأثير المجتمعي والتطوع",
+      "البيانات والتحليل",
+      "التوظيف وبناء الفرق"
+    ]
+  },
+  "en": {
+    "groups": {
+      "public": {
+        "t": "Members see this",
+        "sub": "Shown on your profile to every Mashbak member."
+      },
+      "private": {
+        "t": "Private",
+        "sub": "Not shown on your profile. The Mashbak team sees it, and Mashbakni uses it to suggest people, events and jobs for you."
+      }
+    },
+    "sections": {
+      "basics": "Name and work",
+      "about": "About me and my expertise",
+      "help": "How I help other members",
+      "looking": "What I'm looking for",
+      "contact": "CV and phone"
+    },
+    "who": {
+      "public": "Members see this on your profile.",
+      "private": "Not shown on your profile. The Mashbak team sees it and Mashbakni uses it.",
+      "contact": "Your number is not on your profile. A member sees it only once a chat between you is accepted. Your CV goes only to the members you ask for a referral and to the Mashbak team."
+    },
+    "add": "Add",
+    "cvOn": "PDF uploaded",
+    "failed": "We couldn't save. Please try again.",
+    "mine": "My profile",
+    "lookingSub": "Mashbakni uses these answers to suggest people, events and jobs that fit you, even if your CV is in another field.",
+    "jobFields": "Fields you want to work in",
+    "jobFieldsHint": "Suggested jobs come from these fields first, before your CV.",
+    "jobRoles": "Specific roles, in your own words",
+    "jobRolesPh": "Example: Community manager, Partnerships",
+    "jobRolesHint": "You can write more than one role, separated by commas.",
+    "jobRegions": "Region",
+    "jobModes": "Work mode",
+    "jobTypes": "Employment type",
+    "jobManage": "A role that manages people",
+    "jobManageOptions": [
+      "Yes",
+      "No",
+      "Either"
+    ],
+    "jobPrefsHint": "Leave a question empty when anything suits you. Job suggestions follow these choices, and you can also say them to Mashbakni in the chat.",
+    "interests": "Interests",
+    "other": "Other, in your own words",
+    "otherHint": "You can write more than one, separated by commas.",
+    "goals": "My career goals",
+    "challenges": "My current challenges",
+    "jobs": "Jobs",
+    "expertise": "My areas of expertise",
+    "expertisePh": "Example: accounting, renewable energy",
+    "expertiseHint": "Your specialty within your profession, in a few words. You can write more than one, separated by commas.",
+    "interestOptions": [
+      "Leadership and management",
+      "Artificial intelligence",
+      "Entrepreneurship",
+      "Finance and investment",
+      "Product management",
+      "HR and people development",
+      "Marketing and personal brand",
+      "Negotiation and influence",
+      "Career mentoring",
+      "Social impact and volunteering",
+      "Data and analytics",
+      "Hiring and team building"
+    ]
+  },
+  "he": {
+    "groups": {
+      "public": {
+        "t": "מה שחברות וחברים רואים",
+        "sub": "מופיע בפרופיל שלך לכל החברות והחברים במשבק."
+      },
+      "private": {
+        "t": "פרטי",
+        "sub": "לא מופיע בפרופיל שלך. צוות משבק רואה, ומשבקני משתמש בזה כדי להציע לך אנשים, אירועים ומשרות."
+      }
+    },
+    "sections": {
+      "basics": "שם ועבודה",
+      "about": "עליי והמומחיות שלי",
+      "help": "העזרה שלי לחברות ולחברים",
+      "looking": "מה חשוב לי למצוא",
+      "contact": "קורות חיים וטלפון"
+    },
+    "who": {
+      "public": "מופיע בפרופיל שלך לחברות ולחברים.",
+      "private": "לא מופיע בפרופיל שלך. צוות משבק רואה, ומשבקני משתמש בזה.",
+      "contact": "המספר שלך לא מופיע בפרופיל. הוא מוצג לחבר או לחברה רק אחרי ששיחה ביניכם התקבלה. קורות החיים מגיעים רק לחברי הקהילה שמבקשים מהם המלצה ולצוות משבק."
+    },
+    "add": "הוספה",
+    "cvOn": "קובץ PDF הועלה",
+    "failed": "לא הצלחנו לשמור. אפשר לנסות שוב.",
+    "mine": "הפרופיל שלי",
+    "lookingSub": "משבקני משתמש בתשובות האלה כדי להציע אנשים, אירועים ומשרות שמתאימים לך, גם אם קורות החיים בתחום אחר.",
+    "jobFields": "תחומים שבהם רוצים לעבוד",
+    "jobFieldsHint": "המשרות המוצעות מגיעות קודם מהתחומים האלה, לפני קורות החיים.",
+    "jobRoles": "תפקידים מסוימים, במילים שלך",
+    "jobRolesPh": "לדוגמה: ניהול קהילה, שותפויות",
+    "jobRolesHint": "אפשר לכתוב כמה תפקידים, עם פסיק ביניהם.",
+    "jobRegions": "אזור",
+    "jobModes": "אופן עבודה",
+    "jobTypes": "סוג העסקה",
+    "jobManage": "תפקיד עם ניהול אנשים",
+    "jobManageOptions": [
+      "כן",
+      "לא",
+      "לא משנה"
+    ],
+    "jobPrefsHint": "אפשר להשאיר ריק כשהכול מתאים. הצעות המשרות יתאימו לבחירות האלה, ואפשר גם לומר אותן למשבקני בשיחה.",
+    "interests": "תחומי עניין",
+    "other": "משהו אחר, במילים שלך",
+    "otherHint": "אפשר לכתוב כמה, עם פסיק ביניהם.",
+    "goals": "המטרות המקצועיות שלי",
+    "challenges": "האתגרים שלי כרגע",
+    "jobs": "משרות",
+    "expertise": "תחומי המומחיות שלי",
+    "expertisePh": "לדוגמה: ראיית חשבון, אנרגיה מתחדשת",
+    "expertiseHint": "ההתמחות שלך בתוך המקצוע, בכמה מילים. אפשר לכתוב כמה תחומים, עם פסיק ביניהם.",
+    "interestOptions": [
+      "מנהיגות וניהול",
+      "בינה מלאכותית",
+      "יזמות",
+      "פיננסים והשקעות",
+      "ניהול מוצר",
+      "משאבי אנוש ופיתוח אנשים",
+      "שיווק ומיתוג אישי",
+      "משא ומתן והשפעה",
+      "חונכות מקצועית",
+      "השפעה חברתית והתנדבות",
+      "דאטה ואנליטיקה",
+      "גיוס ובניית צוותים"
+    ]
+  }
+}

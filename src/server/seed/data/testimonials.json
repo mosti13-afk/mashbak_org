@@ -1,0 +1,140 @@
+[
+  {
+    "id": "019e2d04-1816-7a74-a0b7-5776f9f5023f",
+    "name": {
+      "ar": "رلى أبو ظلام",
+      "he": "רולא אבו ט'לאם",
+      "en": "Rula Abu Zalam"
+    },
+    "role_title": {
+      "ar": "Investment Control Team Lead",
+      "he": "Investment Control Team Lead",
+      "en": "Investment Control Team Lead"
+    },
+    "organization": "Altshuler Shaham",
+    "photo_url": "04-media/testimonials/rula-abu-zalam.jpg",
+    "headline": {"ar": "نجاح كل شخص يصير دعم ودَفعة لغيره", "en": "Each person's success becomes a push for others", "he": "ההצלחה של כל אחד הופכת לדחיפה עבור אחרים"},
+    "quote": {
+      "ar": "مشبك بالنسبة إلي مش بس مجتمع، بل مساحة بتدعم الطموح، بتشجع على التطور، وبتخلق فرص حقيقية. أنا مؤمنة إن النجاح مش بس إنك توصلي لحالك، بل إنك تتركي أثر وتفتحي طريق لغيرك. ومن خلال مشبك بحاول أشارك تجربتي وأتعلم من الناس اللي حولي، لأن قوة مشبك الحقيقية هي لما نجاح كل شخص فيه يصير دعم ودَفعة لغيره.",
+      "he": "בשבילי משבק היא לא רק קהילה, אלא מרחב שתומך בשאיפות, מעודד התפתחות ויוצר הזדמנויות אמיתיות. אני מאמינה שהצלחה היא לא רק להגיע בעצמך, אלא גם להשאיר חותם ולפתוח דרך לאחרים. דרך משבק אני משתפת מהניסיון שלי ולומדת מהאנשים סביבי, כי הכוח האמיתי של משבק הוא כשההצלחה של כל אחד בה הופכת לתמיכה, להזדמנות ולדחיפה עבור אחרים.",
+      "en": "For me, Mashbak is more than a community. It is a space that supports ambition, encourages growth and creates real opportunities. I believe success is not only about getting there yourself, but also about leaving a mark and opening the way for others. Through Mashbak I share my experience and learn from the people around me, because Mashbak's real strength is when each person's success becomes support, opportunity and a push for others."
+    },
+    "sort_order": 1,
+    "is_active": true
+  },
+  {
+    "id": "019e2d03-f9b2-7cc5-920f-a35f72260387",
+    "name": {
+      "ar": "جاد مجادلة",
+      "he": "ג'אד מג'אדלה",
+      "en": "Jad Majadlih"
+    },
+    "role_title": {
+      "ar": "Senior System Validation Engineer",
+      "he": "Senior System Validation Engineer",
+      "en": "Senior System Validation Engineer"
+    },
+    "organization": "NVIDIA",
+    "photo_url": "04-media/testimonials/jad-majadlih.jpg",
+    "headline": {"ar": "بمجتمعنا في ناس مستعدة تفتح أبواب", "en": "There are people in our society ready to open doors", "he": "בחברה שלנו יש אנשים שמוכנים לפתוח דלתות"},
+    "quote": {
+      "ar": "مشبك خلّاني أسترجع الأمل بالمجتمع. ذكّرني إنّه بمجتمعنا في ناس مستعدة تفتح أبواب، تشارك خبرتها، وتدفع غيرها ينجح. والأهم، أعطاني مساحة أكتشف وأعبّر عن روح المبادرة اللي كانت جواي، وأحوّلها لمبادرات تخدم غيري. بالنسبة إلي، هاي هي قوة مشبك: إنه يحوّل قصص النجاح الفردية إلى مجتمع يؤمن ببعض ويكبر مع بعض.",
+      "he": "משבק החזירה לי את התקווה בחברה שלנו. היא הזכירה לי שבחברה שלנו יש אנשים שמוכנים לפתוח דלתות, לשתף מהניסיון שלהם ולדחוף אחרים להצליח. והכי חשוב, היא נתנה לי מרחב לגלות ולבטא את רוח היוזמה שהייתה בתוכי, ולהפוך אותה ליוזמות שמשרתות אחרים. בשבילי, זה הכוח של משבק: היא הופכת סיפורי הצלחה אישיים לקהילה שמאמינה זה בזה וגדלה יחד.",
+      "en": "Mashbak gave me back my hope in our community. It reminded me that there are people in our society ready to open doors, share their experience and push others to succeed. Most importantly, it gave me space to discover and express the spirit of initiative I had inside, and turn it into initiatives that serve others. For me, that is Mashbak's strength: it turns individual success stories into a community that believes in each other and grows together."
+    },
+    "sort_order": 2,
+    "is_active": true
+  },
+  {
+    "id": "019e2d03-cbd3-7978-abb2-0939199807ec",
+    "name": {
+      "ar": "عصام يعقوبي",
+      "he": "עיסאם יעקובי",
+      "en": "Essam Yacoubi"
+    },
+    "role_title": {
+      "ar": "CEO",
+      "he": "CEO",
+      "en": "CEO"
+    },
+    "organization": "Super Travel AI",
+    "photo_url": "04-media/testimonials/essam-yacoubi.jpg",
+    "headline": {"ar": "من علاقات مشبك قدرت أوصل للعالمية مع مشروعي", "en": "Through Mashbak I took my own project global", "he": "דרך הקשרים של משבק הבאתי את המיזם שלי לרמה בינלאומית"},
+    "quote": {
+      "ar": "مشبك هي مساحة بتجمع أفضل وأبرز العقول المحلية لتبادل الخبرات والدعم المهني للجميع. بشكل شخصي، أكثر أشخاص بتواصل معهم يوم بيوم هم من مشبك وقهوة مشبك. مشبك هي عيلة مهنية بكل معنى الكلمة، ومن مشبك وعلاقات مشبك قدرت أوصل للعالمية مع مشروعي الشخصي.",
+      "he": "משבק היא מרחב שמפגיש את המוחות הטובים והבולטים ביותר כאן, לשיתוף ידע ותמיכה מקצועית לכולם. באופן אישי, רוב האנשים שאני בקשר איתם ביום יום הם ממשבק ומקפה משבק. משבק היא משפחה מקצועית במלוא מובן המילה, ודרך משבק והקשרים של משבק הצלחתי להביא את המיזם האישי שלי לרמה בינלאומית.",
+      "en": "Mashbak is a space that brings together the best and most prominent local minds to share expertise and offer professional support to everyone. Personally, most of the people I am in touch with day to day are from Mashbak and Mashbak Coffee. Mashbak is a professional family in every sense of the word, and through Mashbak and its relationships I was able to take my own project global."
+    },
+    "sort_order": 3,
+    "is_active": true
+  },
+  {
+    "id": "01a1aca6-d65d-75ec-be6b-ef514da671f5",
+    "name": {
+      "ar": "سحر فارس",
+      "he": "סחר פארס",
+      "en": "Sahar Fares"
+    },
+    "role_title": {
+      "ar": "QA Technical Lead",
+      "he": "QA Technical Lead",
+      "en": "QA Technical Lead"
+    },
+    "organization": "Toluna",
+    "photo_url": "04-media/testimonials/sahar-fares.jpg",
+    "headline": {"ar": "علاقات تحوّلت لصداقات حقيقية وفرص ومبادرات", "en": "Relationships that turned into real friendships, opportunities and initiatives", "he": "קשרים שהפכו לחברויות אמיתיות, להזדמנויות וליוזמות"},
+    "quote": {
+      "ar": "أكتر إشي بميّز مشبك بالنسبة إلي هو الناس.\nمجتمع بيجمع أشخاص عندهم الشغف يتعلّموا، يدعموا بعض ويخلقوا فرص جديدة. مشبك أعطاني فرصة أطلع من إطار شغلي اليومي، أجرّب أشياء جديدة، وأكتشف جوانب من شخصيتي وقدراتي ما كنت منتبهة إلها قبل. والأحلى إنه العلاقات اللي بنيتها ما وقفت عند التعارف، بل تحوّلت لصداقات حقيقية وفرص ومبادرات إلها أثر، مش بس على مسيرتي المهنية، بل كمان على المستوى الشخصي.",
+      "he": "מה שהכי מייחד את משבק בעיניי זה האנשים.\nקהילה שמחברת בין אנשים עם תשוקה ללמוד, לתמוך זה בזה וליצור הזדמנויות חדשות. משבק נתנה לי הזדמנות לצאת מהמסגרת של העבודה היומיומית, לנסות דברים חדשים ולגלות צדדים באישיות וביכולות שלי שלא שמתי לב אליהם קודם. והכי יפה, הקשרים שבניתי לא נעצרו בהיכרות, אלא הפכו לחברויות אמיתיות, להזדמנויות וליוזמות עם השפעה, לא רק על הקריירה שלי אלא גם ברמה האישית.",
+      "en": "What sets Mashbak apart for me is the people.\nA community that brings together people with a passion for learning, supporting each other and creating new opportunities. Mashbak gave me the chance to step outside my daily work, try new things, and discover sides of my personality and abilities I hadn't noticed before. And the best part is that the relationships I built didn't stop at an introduction. They turned into real friendships, opportunities and initiatives with impact, not only on my career but on a personal level too."
+    },
+    "sort_order": 4,
+    "is_active": true
+  },
+  {
+    "id": "01a1aca8-1bab-720e-91b3-1ee615997ed6",
+    "name": {
+      "ar": "محمود عرابي",
+      "he": "מחמוד עראבי",
+      "en": "Mahmoud Arabi"
+    },
+    "role_title": {
+      "ar": "Industrial Engineer • SMB Consultant",
+      "he": "Industrial Engineer • SMB Consultant",
+      "en": "Industrial Engineer • SMB Consultant"
+    },
+    "organization": null,
+    "photo_url": "04-media/testimonials/mahmoud-arabi.jpg",
+    "headline": {"ar": "مساحة بتوسّع الأفق وبتفتح أبواب", "en": "A space that broadens your horizons and opens doors", "he": "מרחב שמרחיב אופקים ופותח דלתות"},
+    "quote": {
+      "ar": "مشبك إلي أكتر من شبكة علاقات، هو مساحة بتوسّع الأفق وبتفتح أبواب. من خلاله تعرّفت على ناس من مجالات مختلفة، وكل واحد فيهم أضافلي إشي، والمحاضرات الغنية ساعدتني أتطوّر وأكبر. وبالنسبة إلي، هاي هي قوة مشبك: إنّه بيقوّي مجتمعنا العربي ومواهبه، وبيعطي كل واحد فينا مكان ينمو ويدعم غيره.",
+      "he": "משבק בשבילי זה יותר מרשת קשרים, זה מרחב שמרחיב אופקים ופותח דלתות. דרכו הכרתי אנשים מתחומים שונים, וכל אחד מהם הוסיף לי משהו, וההרצאות העשירות עזרו לי להתפתח ולגדול. ובעיניי, זה הכוח של משבק: הוא מחזק את החברה הערבית ואת הכישרונות שלה, ונותן לכל אחד מאיתנו מקום לצמוח ולתמוך באחרים.",
+      "en": "For me, Mashbak is more than a network. It is a space that broadens your horizons and opens doors. Through it I met people from different fields, and each of them added something to me, while the rich lectures helped me develop and grow. For me, that is the strength of Mashbak: it empowers our Arab community and its talent, and gives each of us a place to grow and support others."
+    },
+    "sort_order": 5,
+    "is_active": true
+  },
+  {
+    "id": "01a1b9f7-02b2-7538-9699-cd7d4117c475",
+    "name": {
+      "ar": "منار سرحان",
+      "he": "מנאר סרחאן",
+      "en": "Manar Sarhan"
+    },
+    "role_title": {
+      "ar": "Accounts Manager & Group Facilitator",
+      "he": "Accounts Manager & Group Facilitator",
+      "en": "Accounts Manager & Group Facilitator"
+    },
+    "organization": null,
+    "photo_url": "04-media/testimonials/manar-sarhan.jpg",
+    "headline": {"ar": "اكتسبت مهارات جديدة واكتشفت قدرات ما كنت أعرفها", "en": "I gained new skills and discovered abilities I didn't know I had", "he": "רכשתי מיומנויות חדשות וגיליתי יכולות שלא הכרתי"},
+    "quote": {
+      "ar": "بالنسبة إلي، مشبك بيتي وأعضاء مشبك عيلتي. من خلال مشبك تعرفت على أشخاص مهنيين بفتخر فيهم، ناس بعطوا أمل وبأكدوا إنه مجتمعنا مليان طاقات وقدرات، وإنه رغم كل التحديات لسه في خير كثير. مشبك كانت مساحة للنمو والتطور، اكتسبت من خلالها مهارات جديدة، واكتشفت قدرات وجوانب بشخصيتي ما كنت أعرفها، وطورت من نفسي. والأهم إنها أعطتني مساحة أكون مبادرة، أشارك بمشاريع ومبادرات مجتمعية، وأكون ع قدّ التحدي. بالنسبة إلي، مشبك مش بس شبكة علاقات، هي بيت بنكبر فيه مع بعض وبنؤمن بقدرات بعض.",
+      "he": "בשבילי, משבק היא הבית שלי וחברי משבק הם המשפחה שלי. דרך משבק הכרתי אנשי מקצוע שאני גאה בהם, אנשים שנותנים תקווה ומוכיחים שהחברה שלנו מלאה באנרגיות וביכולות, ושלמרות כל האתגרים עדיין יש הרבה טוב. משבק הייתה מרחב לצמיחה ולהתפתחות. דרכה רכשתי מיומנויות חדשות, גיליתי יכולות וצדדים באישיות שלי שלא הכרתי, ופיתחתי את עצמי. והכי חשוב, היא נתנה לי מקום ליזום, לקחת חלק בפרויקטים וביוזמות קהילתיות, ולעמוד באתגר. בשבילי, משבק היא לא רק רשת קשרים, היא בית שבו אנחנו גדלים יחד ומאמינים זה ביכולות של זה.",
+      "en": "For me, Mashbak is my home and its members are my family. Through Mashbak I met professionals I am proud of, people who give hope and prove that our community is full of energy and ability, and that despite all the challenges there is still so much good. Mashbak has been a space for growth and development. Through it I gained new skills, discovered abilities and sides of my personality I didn't know, and developed myself. Most importantly, it gave me room to take initiative, to take part in community projects and initiatives, and to rise to the challenge. For me, Mashbak is not just a network of relationships, it is a home where we grow together and believe in each other's abilities."
+    },
+    "sort_order": 6,
+    "is_active": true
+  }
+]

@@ -1,0 +1,6782 @@
+{
+  "defaultCompanies": [
+    {
+      "slug": "amdocs",
+      "name": "Amdocs",
+      "name_ar": "أمدوكس",
+      "name_he": "אמדוקס",
+      "website": "https://amdocs.com",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "amdocs",
+        "أمدوكس",
+        "אמדוקס",
+        "amdocs.com",
+        "امدوكس"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "nvidia",
+      "name": "NVIDIA",
+      "name_ar": "إنفيديا",
+      "name_he": "אנבידיה",
+      "website": "https://nvidia.com",
+      "sector": "Semiconductors",
+      "careers_url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite",
+      "aliases": [
+        "nvidia",
+        "إنفيديا",
+        "אנבידיה",
+        "nvidia.com",
+        "نفيديا",
+        "انفيديا",
+        "mellanox",
+        "ميلانوكس",
+        "mellanox technologies (nvidia)"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "intel",
+      "name": "Intel",
+      "name_ar": "إنتل",
+      "name_he": "אינטל",
+      "website": "https://intel.com",
+      "sector": "Semiconductors",
+      "careers_url": "https://intel.wd1.myworkdayjobs.com/External",
+      "aliases": [
+        "intel",
+        "إنتل",
+        "אינטל",
+        "intel.com",
+        "انتل",
+        "intel corporation"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "salesforce",
+      "name": "Salesforce",
+      "name_ar": "سيلزفورس",
+      "name_he": "סיילספורס",
+      "website": "https://salesforce.com",
+      "sector": "Software",
+      "careers_url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site",
+      "aliases": [
+        "salesforce",
+        "سيلزفورس",
+        "סיילספורס",
+        "salesforce.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "applied-materials",
+      "name": "Applied Materials",
+      "name_ar": "أبلايد ماتيريالز",
+      "name_he": "אפלייד מטיריאלס",
+      "website": "https://appliedmaterials.com",
+      "sector": "Semiconductors",
+      "careers_url": "https://amat.wd1.myworkdayjobs.com/External",
+      "aliases": [
+        "applied materials",
+        "أبلايد ماتيريالز",
+        "אפלייד מטיריאלס",
+        "appliedmaterials.com",
+        "amat"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "microsoft",
+      "name": "Microsoft",
+      "name_ar": "مايكروسوفت",
+      "name_he": "מיקרוסופט",
+      "website": "https://microsoft.com",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "microsoft",
+        "مايكروسوفت",
+        "מיקרוסופט",
+        "microsoft.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "google",
+      "name": "Google",
+      "name_ar": "غوغل",
+      "name_he": "גוגל",
+      "website": "https://google.com",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "google",
+        "غوغل",
+        "גוגל",
+        "google.com",
+        "جوجل"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "apple",
+      "name": "Apple",
+      "name_ar": "أبل",
+      "name_he": "אפל",
+      "website": "https://apple.com",
+      "sector": "Hardware",
+      "careers_url": null,
+      "aliases": [
+        "apple",
+        "أبل",
+        "אפל",
+        "apple.com",
+        "ابل"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "meta",
+      "name": "Meta",
+      "name_ar": "ميتا",
+      "name_he": "מטא",
+      "website": "https://meta.com",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "meta",
+        "ميتا",
+        "מטא",
+        "meta.com",
+        "facebook",
+        "فيسبوك"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "wix",
+      "name": "Wix",
+      "name_ar": "ويكس",
+      "name_he": "וויקס",
+      "website": "https://wix.com",
+      "sector": "Software",
+      "careers_url": "https://jobs.smartrecruiters.com/Wix2",
+      "aliases": [
+        "wix",
+        "ويكس",
+        "וויקס",
+        "wix.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "monday",
+      "name": "monday.com",
+      "name_ar": "مانداي",
+      "name_he": "מאנדיי",
+      "website": "https://monday.com",
+      "sector": "Software",
+      "careers_url": "https://jobs.ashbyhq.com/monday.com",
+      "aliases": [
+        "monday.com",
+        "مانداي",
+        "מאנדיי",
+        "monday",
+        "مانداي.كوم"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "check-point",
+      "name": "Check Point",
+      "name_ar": "تشيك بوينت",
+      "name_he": "צ'ק פוינט",
+      "website": "https://checkpoint.com",
+      "sector": "Cybersecurity",
+      "careers_url": null,
+      "aliases": [
+        "check point",
+        "تشيك بوينت",
+        "צ'ק פוינט",
+        "checkpoint.com",
+        "checkpoint",
+        "צ׳ק פוינט",
+        "check point software"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "palo-alto-networks",
+      "name": "Palo Alto Networks",
+      "name_ar": "بالو ألتو نتوركس",
+      "name_he": "פאלו אלטו",
+      "website": "https://paloaltonetworks.com",
+      "sector": "Cybersecurity",
+      "careers_url": "https://paloaltonetworks.wd5.myworkdayjobs.com/en-US/panwexternalcareers",
+      "aliases": [
+        "palo alto networks",
+        "بالو ألتو نتوركس",
+        "פאלו אלטו",
+        "paloaltonetworks.com",
+        "palo alto"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "cyberark",
+      "name": "CyberArk",
+      "name_ar": "سايبر آرك",
+      "name_he": "סייברארק",
+      "website": "https://cyberark.com",
+      "sector": "Cybersecurity",
+      "careers_url": null,
+      "aliases": [
+        "cyberark",
+        "سايبر آرك",
+        "סייברארק",
+        "cyberark.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "fiverr",
+      "name": "Fiverr",
+      "name_ar": "فايفر",
+      "name_he": "פייבר",
+      "website": "https://fiverr.com",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "fiverr",
+        "فايفر",
+        "פייבר",
+        "fiverr.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "mobileye",
+      "name": "Mobileye",
+      "name_ar": "موبيلاي",
+      "name_he": "מובילאיי",
+      "website": "https://mobileye.com",
+      "sector": "Automotive tech",
+      "careers_url": null,
+      "aliases": [
+        "mobileye",
+        "موبيلاي",
+        "מובילאיי",
+        "mobileye.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "payoneer",
+      "name": "Payoneer",
+      "name_ar": "بايونير",
+      "name_he": "פיוניר",
+      "website": "https://payoneer.com",
+      "sector": "Fintech",
+      "careers_url": "https://boards.greenhouse.io/payoneer",
+      "aliases": [
+        "payoneer",
+        "بايونير",
+        "פיוניר",
+        "payoneer.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "cisco",
+      "name": "Cisco",
+      "name_ar": "سيسكو",
+      "name_he": "סיסקו",
+      "website": "https://cisco.com",
+      "sector": "Networking",
+      "careers_url": "https://cisco.wd5.myworkdayjobs.com/en-US/Cisco_Careers",
+      "aliases": [
+        "cisco",
+        "سيسكو",
+        "סיסקו",
+        "cisco.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "hp",
+      "name": "HP",
+      "name_ar": "إتش بي",
+      "name_he": "HP",
+      "website": "https://hp.com",
+      "sector": "Hardware",
+      "careers_url": "https://hp.wd5.myworkdayjobs.com/en-US/ExternalCareerSite",
+      "aliases": [
+        "hp",
+        "إتش بي",
+        "hp.com",
+        "hp indigo",
+        "hewlett packard",
+        "hp scitex"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "philips",
+      "name": "Philips",
+      "name_ar": "فيليبس",
+      "name_he": "פיליפס",
+      "website": "https://philips.com",
+      "sector": "Health tech",
+      "careers_url": "https://philips.wd3.myworkdayjobs.com/en-US/jobs-and-careers",
+      "aliases": [
+        "philips",
+        "فيليبس",
+        "פיליפס",
+        "philips.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "wolt",
+      "name": "Wolt",
+      "name_ar": "وولت",
+      "name_he": "וולט",
+      "website": "https://wolt.com",
+      "sector": "Delivery tech",
+      "careers_url": "https://boards.greenhouse.io/wolt",
+      "aliases": [
+        "wolt",
+        "وولت",
+        "וולט",
+        "wolt.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "teva",
+      "name": "Teva",
+      "name_ar": "تيفع",
+      "name_he": "טבע",
+      "website": "https://tevapharm.com",
+      "sector": "Pharma",
+      "careers_url": null,
+      "aliases": [
+        "teva",
+        "تيفع",
+        "טבע",
+        "tevapharm.com",
+        "teva pharmaceuticals",
+        "طيفع"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "strauss",
+      "name": "Strauss",
+      "name_ar": "شتراوس",
+      "name_he": "שטראוס",
+      "website": "https://strauss-group.com",
+      "sector": "Food",
+      "careers_url": null,
+      "aliases": [
+        "strauss",
+        "شتراوس",
+        "שטראוס",
+        "strauss-group.com",
+        "strauss group",
+        "strauss israel",
+        "strauss water"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "electra",
+      "name": "Electra",
+      "name_ar": "إلكترا",
+      "name_he": "אלקטרה",
+      "website": "https://electra.co.il",
+      "sector": "Industry",
+      "careers_url": null,
+      "aliases": [
+        "electra",
+        "إلكترا",
+        "אלקטרה",
+        "electra.co.il",
+        "الكترا"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "bank-hapoalim",
+      "name": "Bank Hapoalim",
+      "name_ar": "بنك هبوعليم",
+      "name_he": "בנק הפועלים",
+      "website": "https://bankhapoalim.co.il",
+      "sector": "Banking",
+      "careers_url": null,
+      "aliases": [
+        "bank hapoalim",
+        "بنك هبوعليم",
+        "בנק הפועלים",
+        "bankhapoalim.co.il",
+        "hapoalim",
+        "הפועלים",
+        "بنك العمال"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "bank-leumi",
+      "name": "Bank Leumi",
+      "name_ar": "بنك لئومي",
+      "name_he": "בנק לאומי",
+      "website": "https://leumi.co.il",
+      "sector": "Banking",
+      "careers_url": null,
+      "aliases": [
+        "bank leumi",
+        "بنك لئومي",
+        "בנק לאומי",
+        "leumi.co.il",
+        "leumi",
+        "לאומי",
+        "بنك لؤمي"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "discount-bank",
+      "name": "Discount Bank",
+      "name_ar": "بنك ديسكونت",
+      "name_he": "בנק דיסקונט",
+      "website": "https://discountbank.co.il",
+      "sector": "Banking",
+      "careers_url": null,
+      "aliases": [
+        "discount bank",
+        "بنك ديسكونت",
+        "בנק דיסקונט",
+        "discountbank.co.il",
+        "discount",
+        "דיסקונט",
+        "bank discount"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "mizrahi-tefahot",
+      "name": "Mizrahi Tefahot",
+      "name_ar": "بنك مزراحي طفحوت",
+      "name_he": "מזרחי טפחות",
+      "website": "https://mizrahi-tefahot.co.il",
+      "sector": "Banking",
+      "careers_url": null,
+      "aliases": [
+        "mizrahi tefahot",
+        "بنك مزراحي طفحوت",
+        "מזרחי טפחות",
+        "mizrahi-tefahot.co.il",
+        "mizrahi",
+        "מזרחי"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "clalit",
+      "name": "Clalit",
+      "name_ar": "كلاليت",
+      "name_he": "כללית",
+      "website": "https://clalit.co.il",
+      "sector": "Health",
+      "careers_url": "https://jobs.clalitapps.co.il/Positions",
+      "aliases": [
+        "clalit",
+        "كلاليت",
+        "כללית",
+        "clalit.co.il",
+        "clalit health services",
+        "שירותי בריאות כללית"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "maccabi",
+      "name": "Maccabi",
+      "name_ar": "مكابي",
+      "name_he": "מכבי",
+      "website": "https://maccabi4u.co.il",
+      "sector": "Health",
+      "careers_url": null,
+      "aliases": [
+        "maccabi",
+        "مكابي",
+        "מכבי",
+        "maccabi4u.co.il",
+        "maccabi healthcare",
+        "מכבי שירותי בריאות",
+        "maccabi health care services"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "deloitte",
+      "name": "Deloitte",
+      "name_ar": "ديلويت",
+      "name_he": "דלויט",
+      "website": "https://deloitte.com",
+      "sector": "Consulting",
+      "careers_url": null,
+      "aliases": [
+        "deloitte",
+        "ديلويت",
+        "דלויט",
+        "deloitte.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "pwc",
+      "name": "PwC",
+      "name_ar": "بي دبليو سي",
+      "name_he": "PwC",
+      "website": "https://pwc.com",
+      "sector": "Consulting",
+      "careers_url": null,
+      "aliases": [
+        "pwc",
+        "بي دبليو سي",
+        "pwc.com",
+        "pwc israel"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "kpmg",
+      "name": "KPMG",
+      "name_ar": "كي بي إم جي",
+      "name_he": "KPMG",
+      "website": "https://kpmg.com",
+      "sector": "Consulting",
+      "careers_url": null,
+      "aliases": [
+        "kpmg",
+        "كي بي إم جي",
+        "kpmg.com",
+        "kpmg israel"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "ey",
+      "name": "EY",
+      "name_ar": "إرنست ويونغ",
+      "name_he": "EY",
+      "website": "https://ey.com",
+      "sector": "Consulting",
+      "careers_url": null,
+      "aliases": [
+        "ey",
+        "إرنست ويونغ",
+        "ey.com",
+        "ernst & young"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "co-impact",
+      "name": "Co-Impact",
+      "name_ar": "كو-إمباكت",
+      "name_he": "קו-אימפקט",
+      "website": "https://co-impact.org.il",
+      "sector": "Nonprofit",
+      "careers_url": null,
+      "aliases": [
+        "co-impact",
+        "كو-إمباكت",
+        "קו-אימפקט",
+        "co-impact.org.il",
+        "كو إمباكت",
+        "coimpact",
+        "קו אימפקט"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "tnuva",
+      "name": "Tnuva",
+      "name_ar": "تنوفا",
+      "name_he": "תנובה",
+      "website": "https://tnuva.co.il",
+      "sector": "Food",
+      "careers_url": null,
+      "aliases": [
+        "tnuva",
+        "تنوفا",
+        "תנובה",
+        "tnuva.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "osem-nestle",
+      "name": "Osem-Nestlé",
+      "name_ar": "أوسم نستله",
+      "name_he": "אסם-נסטלה",
+      "website": "https://osem-nestle.co.il",
+      "sector": "Food",
+      "careers_url": null,
+      "aliases": [
+        "osem-nestlé",
+        "أوسم نستله",
+        "אסם-נסטלה",
+        "osem-nestle.co.il",
+        "osem",
+        "osem nestle",
+        "אסם",
+        "מטרנה (אסם)",
+        "מטרנה",
+        "nestle"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "coca-cola-israel",
+      "name": "Coca-Cola Israel",
+      "name_ar": "كوكا كولا إسرائيل",
+      "name_he": "החברה המרכזית (קוקה קולה)",
+      "website": "https://cocacola.co.il",
+      "sector": "Food",
+      "careers_url": null,
+      "aliases": [
+        "coca-cola israel",
+        "كوكا كولا إسرائيل",
+        "החברה המרכזית (קוקה קולה)",
+        "cbc",
+        "חברה מרכזית cbc",
+        "החברה המרכזית",
+        "קוקה קולה",
+        "coca-cola",
+        "coca cola",
+        "central bottling company",
+        "cbc - coca-cola israel",
+        "cocacola.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "kimberly-clark",
+      "name": "Kimberly-Clark",
+      "name_ar": "كيمبرلي كلارك",
+      "name_he": "קימברלי קלארק",
+      "website": "https://kimberly-clark.com",
+      "sector": "Consumer goods",
+      "careers_url": "https://kimberlyclark.wd1.myworkdayjobs.com/GLOBAL",
+      "aliases": [
+        "kimberly-clark",
+        "كيمبرلي كلارك",
+        "קימברלי קלארק",
+        "kimberly-clark.com",
+        "kimberly clark",
+        "חוגלה קימברלי",
+        "hogla kimberly"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "super-pharm",
+      "name": "Super-Pharm",
+      "name_ar": "سوبر فارم",
+      "name_he": "סופר-פארם",
+      "website": "https://super-pharm.co.il",
+      "sector": "Retail",
+      "careers_url": null,
+      "aliases": [
+        "super-pharm",
+        "سوبر فارم",
+        "סופר-פארם",
+        "super-pharm.co.il",
+        "super pharm",
+        "סופר פארם"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "keter",
+      "name": "Keter",
+      "name_ar": "كيتر",
+      "name_he": "כתר",
+      "website": "https://keter.com",
+      "sector": "Consumer goods",
+      "careers_url": null,
+      "aliases": [
+        "keter",
+        "كيتر",
+        "כתר",
+        "keter.com",
+        "keter group",
+        "כתר פלסטיק"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "johnson-and-johnson",
+      "name": "Johnson & Johnson",
+      "name_ar": "جونسون آند جونسون",
+      "name_he": "ג'ונסון אנד ג'ונסון",
+      "website": "https://jnj.com",
+      "sector": "Pharma",
+      "careers_url": null,
+      "aliases": [
+        "johnson & johnson",
+        "جونسون آند جونسون",
+        "ג'ונסון אנד ג'ונסון",
+        "jnj.com",
+        "j&j",
+        "johnson and johnson",
+        "jnj",
+        "biosense webster",
+        "johnson & johnson medtech"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "boston-scientific",
+      "name": "Boston Scientific",
+      "name_ar": "بوسطن ساينتفيك",
+      "name_he": "בוסטון סיינטיפיק",
+      "website": "https://bostonscientific.com",
+      "sector": "Health tech",
+      "careers_url": null,
+      "aliases": [
+        "boston scientific",
+        "بوسطن ساينتفيك",
+        "בוסטון סיינטיפיק",
+        "bostonscientific.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "ge-healthcare",
+      "name": "GE HealthCare",
+      "name_ar": "جي إي هيلث كير",
+      "name_he": "GE הלת'קייר",
+      "website": "https://gehealthcare.com",
+      "sector": "Health tech",
+      "careers_url": "https://gehc.wd5.myworkdayjobs.com/GEHC_ExternalSite",
+      "aliases": [
+        "ge healthcare",
+        "جي إي هيلث كير",
+        "GE הלת'קייר",
+        "gehealthcare.com",
+        "gehc"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "msd",
+      "name": "MSD",
+      "name_ar": "إم إس دي",
+      "name_he": "MSD",
+      "website": "https://msd.com",
+      "sector": "Pharma",
+      "careers_url": "https://msd.wd5.myworkdayjobs.com/SearchJobs",
+      "aliases": [
+        "msd",
+        "إم إس دي",
+        "MSD",
+        "msd.com",
+        "merck sharp & dohme",
+        "msd israel"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "medtronic",
+      "name": "Medtronic",
+      "name_ar": "مدترونيك",
+      "name_he": "מדטרוניק",
+      "website": "https://medtronic.com",
+      "sector": "Health tech",
+      "careers_url": "https://medtronic.wd1.myworkdayjobs.com/MedtronicCareers",
+      "aliases": [
+        "medtronic",
+        "مدترونيك",
+        "מדטרוניק",
+        "medtronic.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "abbott",
+      "name": "Abbott",
+      "name_ar": "أبوت",
+      "name_he": "אבוט",
+      "website": "https://abbott.com",
+      "sector": "Health tech",
+      "careers_url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers",
+      "aliases": [
+        "abbott",
+        "أبوت",
+        "אבוט",
+        "abbott.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "dexcel-pharma",
+      "name": "Dexcel Pharma",
+      "name_ar": "ديكسل فارما",
+      "name_he": "דקסל פארמה",
+      "website": "https://dexcel.com",
+      "sector": "Pharma",
+      "careers_url": null,
+      "aliases": [
+        "dexcel pharma",
+        "ديكسل فارما",
+        "דקסל פארמה",
+        "dexcel.com",
+        "dexcel",
+        "דקסל"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "mercantile-bank",
+      "name": "Mercantile Bank",
+      "name_ar": "بنك مركنتيل",
+      "name_he": "בנק מרכנתיל",
+      "website": "https://mercantile.co.il",
+      "sector": "Banking",
+      "careers_url": null,
+      "aliases": [
+        "mercantile bank",
+        "بنك مركنتيل",
+        "בנק מרכנתיל",
+        "mercantile.co.il",
+        "mercantile",
+        "מרכנתיל",
+        "مركنتيل"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "clal-insurance",
+      "name": "Clal Insurance",
+      "name_ar": "كلال للتأمين",
+      "name_he": "כלל ביטוח",
+      "website": "https://clalbit.co.il",
+      "sector": "Insurance",
+      "careers_url": null,
+      "aliases": [
+        "clal insurance",
+        "كلال للتأمين",
+        "כלל ביטוח",
+        "clalbit.co.il",
+        "clal",
+        "כלל ביטוח ופיננסים"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "migdal",
+      "name": "Migdal",
+      "name_ar": "مجدال",
+      "name_he": "מגדל",
+      "website": "https://migdal.co.il",
+      "sector": "Insurance",
+      "careers_url": null,
+      "aliases": [
+        "migdal",
+        "مجدال",
+        "מגדל",
+        "migdal.co.il",
+        "migdal insurance",
+        "מגדל ביטוח"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "menora-mivtachim",
+      "name": "Menora Mivtachim",
+      "name_ar": "منورا مفطاحيم",
+      "name_he": "מנורה מבטחים",
+      "website": "https://menoramivt.co.il",
+      "sector": "Insurance",
+      "careers_url": null,
+      "aliases": [
+        "menora mivtachim",
+        "منورا مفطاحيم",
+        "מנורה מבטחים",
+        "menoramivt.co.il",
+        "menora",
+        "מנורה"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "harel",
+      "name": "Harel",
+      "name_ar": "هرئيل",
+      "name_he": "הראל",
+      "website": "https://harel-group.co.il",
+      "sector": "Insurance",
+      "careers_url": null,
+      "aliases": [
+        "harel",
+        "هرئيل",
+        "הראל",
+        "harel-group.co.il",
+        "harel insurance",
+        "הראל ביטוחים",
+        "הראל ביטוח",
+        "harel insurance & finance"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "citi",
+      "name": "Citi",
+      "name_ar": "سيتي",
+      "name_he": "סיטי",
+      "website": "https://citigroup.com",
+      "sector": "Banking",
+      "careers_url": null,
+      "aliases": [
+        "citi",
+        "سيتي",
+        "סיטי",
+        "citigroup.com",
+        "citibank",
+        "citigroup",
+        "סיטיבנק"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "altshuler-shaham",
+      "name": "Altshuler Shaham",
+      "name_ar": "ألتشولر شاحم",
+      "name_he": "אלטשולר שחם",
+      "website": "https://as-invest.co.il",
+      "sector": "Finance",
+      "careers_url": null,
+      "aliases": [
+        "altshuler shaham",
+        "ألتشولر شاحم",
+        "אלטשולר שחם",
+        "as-invest.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "bdo",
+      "name": "BDO",
+      "name_ar": "بي دي أو",
+      "name_he": "BDO",
+      "website": "https://bdo.co.il",
+      "sector": "Consulting",
+      "careers_url": null,
+      "aliases": [
+        "bdo",
+        "بي دي أو",
+        "BDO",
+        "bdo.co.il",
+        "bdo israel",
+        "bdo זיו האפט",
+        "זיו האפט"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "gornitzky",
+      "name": "Gornitzky",
+      "name_ar": "غورنيتسكي",
+      "name_he": "גורניצקי ושות'",
+      "website": "https://gornitzky.com",
+      "sector": "Law",
+      "careers_url": null,
+      "aliases": [
+        "gornitzky",
+        "غورنيتسكي",
+        "גורניצקי ושות'",
+        "gornitzky.com",
+        "gornitzky & co",
+        "גורניצקי",
+        "gornitzky gny"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "agmon-tulchinsky",
+      "name": "Agmon with Tulchinsky",
+      "name_ar": "أغمون وتولتشينسكي",
+      "name_he": "אגמון עם טולצ'ינסקי",
+      "website": null,
+      "sector": "Law",
+      "careers_url": null,
+      "aliases": [
+        "agmon with tulchinsky",
+        "أغمون وتولتشينسكي",
+        "אגמון עם טולצ'ינסקי",
+        "agmon",
+        "אגמון ושות'",
+        "אגמון"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "herzog-fox-neeman",
+      "name": "Herzog Fox & Neeman",
+      "name_ar": "هرتسوغ فوكس نئمان",
+      "name_he": "הרצוג פוקס נאמן",
+      "website": "https://herzoglaw.co.il",
+      "sector": "Law",
+      "careers_url": null,
+      "aliases": [
+        "herzog fox & neeman",
+        "هرتسوغ فوكس نئمان",
+        "הרצוג פוקס נאמן",
+        "herzoglaw.co.il",
+        "herzog",
+        "hfn",
+        "הרצוג"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "fischer-fbc",
+      "name": "Fischer (FBC & Co.)",
+      "name_ar": "فيشر",
+      "name_he": "פישר בכר חן וול אוריון ושות'",
+      "website": "https://fbclawyers.com",
+      "sector": "Law",
+      "careers_url": null,
+      "aliases": [
+        "fischer (fbc & co.)",
+        "فيشر",
+        "פישר בכר חן וול אוריון ושות'",
+        "fbclawyers.com",
+        "fischer",
+        "fbc",
+        "פישר בכר חן וול אוריון ושות׳",
+        "פישר בכר חן",
+        "fischer behar chen well orion",
+        "fischer (fbc & co.); formerly fischer behar chen well orion & co"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "icl",
+      "name": "ICL",
+      "name_ar": "آي سي إل",
+      "name_he": "איי.סי.אל",
+      "website": "https://icl-group.com",
+      "sector": "Industry",
+      "careers_url": null,
+      "aliases": [
+        "icl",
+        "آي سي إل",
+        "איי.סי.אל",
+        "icl-group.com",
+        "icl group",
+        "כיל",
+        "israel chemicals",
+        "כימיקלים לישראל"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "haifa-group",
+      "name": "Haifa Group",
+      "name_ar": "مجموعة حيفا",
+      "name_he": "חיפה כימיקלים",
+      "website": "https://haifa-group.com",
+      "sector": "Industry",
+      "careers_url": null,
+      "aliases": [
+        "haifa group",
+        "مجموعة حيفا",
+        "חיפה כימיקלים",
+        "haifa-group.com",
+        "haifa chemicals",
+        "חיפה כימיקלים (haifa group)"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "bazan",
+      "name": "Bazan",
+      "name_ar": "بازان",
+      "name_he": "בז\"ן",
+      "website": "https://bazan.co.il",
+      "sector": "Energy",
+      "careers_url": null,
+      "aliases": [
+        "bazan",
+        "بازان",
+        "בז\"ן",
+        "bazan.co.il",
+        "bazan group",
+        "בזן",
+        "בתי זיקוק",
+        "oil refineries",
+        "bazan group oil refineries ltd"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "netafim",
+      "name": "Netafim",
+      "name_ar": "نطافيم",
+      "name_he": "נטפים",
+      "website": "https://netafim.com",
+      "sector": "Agritech",
+      "careers_url": null,
+      "aliases": [
+        "netafim",
+        "نطافيم",
+        "נטפים",
+        "netafim.com",
+        "orbia netafim"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "israel-electric",
+      "name": "Israel Electric",
+      "name_ar": "شركة الكهرباء",
+      "name_he": "חברת החשמל",
+      "website": "https://iec.co.il",
+      "sector": "Energy",
+      "careers_url": null,
+      "aliases": [
+        "israel electric",
+        "شركة الكهرباء",
+        "חברת החשמל",
+        "iec.co.il",
+        "iec",
+        "israel electric corporation",
+        "חברת החשמל לישראל"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "enlight",
+      "name": "Enlight Renewable Energy",
+      "name_ar": "إنلايت",
+      "name_he": "אנלייט אנרגיה מתחדשת",
+      "website": "https://enlightenergy.co.il",
+      "sector": "Energy",
+      "careers_url": "https://www.comeet.com/jobs/enlightenergy/99.006",
+      "aliases": [
+        "enlight renewable energy",
+        "إنلايت",
+        "אנלייט אנרגיה מתחדשת",
+        "enlightenergy.co.il",
+        "enlight",
+        "אנלייט",
+        "enlight renewable energy ltd (enlt)"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "zim",
+      "name": "ZIM",
+      "name_ar": "تسيم",
+      "name_he": "צים",
+      "website": "https://zim.com",
+      "sector": "Shipping",
+      "careers_url": null,
+      "aliases": [
+        "zim",
+        "تسيم",
+        "צים",
+        "zim.com",
+        "zim integrated shipping",
+        "צים (zim)",
+        "zim integrated shipping services"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "union-motors",
+      "name": "Union Motors",
+      "name_ar": "يونيون موتورز",
+      "name_he": "יוניון מוטורס",
+      "website": null,
+      "sector": "Automotive",
+      "careers_url": null,
+      "aliases": [
+        "union motors",
+        "يونيون موتورز",
+        "יוניון מוטורס",
+        "toyota israel",
+        "טויוטה",
+        "union automotive group"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "tel-aviv-university",
+      "name": "Tel Aviv University",
+      "name_ar": "جامعة تل أبيب",
+      "name_he": "אוניברסיטת תל אביב",
+      "website": "https://tau.ac.il",
+      "sector": "Academia",
+      "careers_url": null,
+      "aliases": [
+        "tel aviv university",
+        "جامعة تل أبيب",
+        "אוניברסיטת תל אביב",
+        "tau.ac.il",
+        "tau"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "university-of-haifa",
+      "name": "University of Haifa",
+      "name_ar": "جامعة حيفا",
+      "name_he": "אוניברסיטת חיפה",
+      "website": "https://haifa.ac.il",
+      "sector": "Academia",
+      "careers_url": null,
+      "aliases": [
+        "university of haifa",
+        "جامعة حيفا",
+        "אוניברסיטת חיפה",
+        "haifa.ac.il",
+        "haifa university"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "technion",
+      "name": "Technion",
+      "name_ar": "التخنيون",
+      "name_he": "הטכניון",
+      "website": "https://technion.ac.il",
+      "sector": "Academia",
+      "careers_url": null,
+      "aliases": [
+        "technion",
+        "التخنيون",
+        "הטכניון",
+        "technion.ac.il",
+        "טכניון",
+        "technion israel institute of technology"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "hebrew-university",
+      "name": "Hebrew University of Jerusalem",
+      "name_ar": "الجامعة العبرية",
+      "name_he": "האוניברסיטה העברית",
+      "website": "https://huji.ac.il",
+      "sector": "Academia",
+      "careers_url": null,
+      "aliases": [
+        "hebrew university of jerusalem",
+        "الجامعة العبرية",
+        "האוניברסיטה העברית",
+        "huji.ac.il",
+        "hebrew university",
+        "huji",
+        "האוניברסיטה העברית בירושלים",
+        "the hebrew university of jerusalem"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "israel-tax-authority",
+      "name": "Israel Tax Authority",
+      "name_ar": "سلطة الضرائب",
+      "name_he": "רשות המסים",
+      "website": "https://www.gov.il/he/departments/israel_tax_authority",
+      "sector": "Public sector",
+      "careers_url": null,
+      "aliases": [
+        "israel tax authority",
+        "سلطة الضرائب",
+        "רשות המסים",
+        "tax authority",
+        "רשות המיסים",
+        "רשות המסים בישראל israel tax authority"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "haifa-municipality",
+      "name": "Haifa Municipality",
+      "name_ar": "بلدية حيفا",
+      "name_he": "עיריית חיפה",
+      "website": "https://haifa.muni.il",
+      "sector": "Public sector",
+      "careers_url": null,
+      "aliases": [
+        "haifa municipality",
+        "بلدية حيفا",
+        "עיריית חיפה",
+        "haifa.muni.il",
+        "municipality of haifa"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "rothschild-partnerships",
+      "name": "Edmond de Rothschild Partnerships",
+      "name_ar": "شراكات إدموند دي روتشيلد",
+      "name_he": "שותפויות אדמונד דה רוטשילד",
+      "website": null,
+      "sector": "Nonprofit",
+      "careers_url": null,
+      "aliases": [
+        "edmond de rothschild partnerships",
+        "شراكات إدموند دي روتشيلد",
+        "שותפויות אדמונד דה רוטשילד",
+        "rothschild partnerships",
+        "שותפויות רוטשילד",
+        "תוכנית מסאר",
+        "תכנית מסאר שותפיות רוטשילד",
+        "masar"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "maoz",
+      "name": "Maoz",
+      "name_ar": "معوز",
+      "name_he": "מעוז",
+      "website": "https://maoz-il.org",
+      "sector": "Nonprofit",
+      "careers_url": null,
+      "aliases": [
+        "maoz",
+        "معوز",
+        "מעוז",
+        "ארגון מעוז",
+        "maoz israel",
+        "maoz-il.org"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "alfanar",
+      "name": "Alfanar",
+      "name_ar": "الفنار",
+      "name_he": "אלפנאר",
+      "website": "https://alfanar.org.il",
+      "sector": "Nonprofit",
+      "careers_url": null,
+      "aliases": [
+        "alfanar",
+        "الفنار",
+        "אלפנאר",
+        "al fanar",
+        "al-fanar",
+        "alfanar.org.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "tsofen",
+      "name": "Tsofen",
+      "name_ar": "تسوفن",
+      "name_he": "צופן",
+      "website": "https://tsofen.org",
+      "sector": "Nonprofit",
+      "careers_url": null,
+      "aliases": [
+        "tsofen",
+        "تسوفن",
+        "צופן",
+        "tsofen.org"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "hasoub",
+      "name": "Hasoub",
+      "name_ar": "حاسوب",
+      "name_he": "חאסוב",
+      "website": "https://hasoub.org",
+      "sector": "Nonprofit",
+      "careers_url": null,
+      "aliases": [
+        "hasoub",
+        "حاسوب",
+        "חאסוב",
+        "hasoub.org",
+        "חאסוב (hasoub)",
+        "hasoublabs"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "ajeec-nisped",
+      "name": "AJEEC-NISPED",
+      "name_ar": "أجيك معهد النقب",
+      "name_he": "אג'יק מכון הנגב",
+      "website": "https://ajeec-nisped.org.il",
+      "sector": "Nonprofit",
+      "careers_url": null,
+      "aliases": [
+        "ajeec-nisped",
+        "أجيك معهد النقب",
+        "אג'יק מכון הנגב",
+        "ajeec",
+        "אג'יק",
+        "אג'יק - מכון הנגב",
+        "أجيك",
+        "ajeec-nisped.org.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "jdc-tevet",
+      "name": "JDC-Tevet",
+      "name_ar": "جوينت تيفت",
+      "name_he": "ג'וינט תבת",
+      "website": "https://thejoint.org.il",
+      "sector": "Nonprofit",
+      "careers_url": null,
+      "aliases": [
+        "jdc-tevet",
+        "جوينت تيفت",
+        "ג'וינט תבת",
+        "joint tevet",
+        "jdc tevet",
+        "ג'וינט-תבת",
+        "תבת",
+        "thejoint.org.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "abbvie",
+      "name": "AbbVie",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://abbvie.com",
+      "sector": "Pharma",
+      "careers_url": null,
+      "aliases": [
+        "abbvie",
+        "abbvie.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "academic-college-tel-aviv-yafo",
+      "name": "Academic College of Tel Aviv-Yafo",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://mta.ac.il",
+      "sector": "Academia",
+      "careers_url": null,
+      "aliases": [
+        "academic college of tel aviv-yafo",
+        "academic college tel aviv-yafo",
+        "mta.ac.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "adama",
+      "name": "ADAMA",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://adama.com",
+      "sector": "Agritech",
+      "careers_url": null,
+      "aliases": [
+        "adama",
+        "adama.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "adidas",
+      "name": "Adidas",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://adidas.com",
+      "sector": "Retail",
+      "careers_url": null,
+      "aliases": [
+        "adidas",
+        "adidas.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "afifi-group",
+      "name": "Afifi Group",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://afifi-group.com",
+      "sector": "Industry",
+      "careers_url": null,
+      "aliases": [
+        "afifi group",
+        "afifi-group.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "aig",
+      "name": "AIG",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://aig.co.il",
+      "sector": "Insurance",
+      "careers_url": null,
+      "aliases": [
+        "aig",
+        "aig.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "akt",
+      "name": "AKT",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": null,
+      "careers_url": null,
+      "aliases": [
+        "akt"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "al-quds-university",
+      "name": "Al-Quds University",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://alquds.edu",
+      "sector": "Academia",
+      "careers_url": null,
+      "aliases": [
+        "al-quds university",
+        "alquds.edu"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "align-technology",
+      "name": "Align Technology",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://aligntech.com",
+      "sector": "Health tech",
+      "careers_url": null,
+      "aliases": [
+        "align technology",
+        "aligntech.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "alstom",
+      "name": "Alstom",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://alstom.com",
+      "sector": "Industry",
+      "careers_url": null,
+      "aliases": [
+        "alstom",
+        "alstom.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "amazon",
+      "name": "Amazon",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://amazon.com",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "amazon",
+        "amazon.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "amidar",
+      "name": "Amidar",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://amidar.co.il",
+      "sector": "Public sector",
+      "careers_url": null,
+      "aliases": [
+        "amidar",
+        "amidar.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "arincen",
+      "name": "Arincen",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://arincen.com",
+      "sector": "Fintech",
+      "careers_url": null,
+      "aliases": [
+        "arincen",
+        "arincen.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "assuta",
+      "name": "Assuta Medical Centers",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://assuta.co.il",
+      "sector": "Health",
+      "careers_url": null,
+      "aliases": [
+        "assuta medical centers",
+        "assuta.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "augmedics",
+      "name": "Augmedics",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://augmedics.com",
+      "sector": "Health tech",
+      "careers_url": null,
+      "aliases": [
+        "augmedics",
+        "augmedics.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "augury",
+      "name": "Augury",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://augury.com",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "augury",
+        "augury.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "ayyeka",
+      "name": "Ayyeka",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://ayyeka.com",
+      "sector": "Hardware",
+      "careers_url": null,
+      "aliases": [
+        "ayyeka",
+        "ayyeka.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "azorim",
+      "name": "Azorim",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://azorim.co.il",
+      "sector": "Real estate",
+      "careers_url": null,
+      "aliases": [
+        "azorim",
+        "azorim.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "azrieli-college-of-engineering",
+      "name": "Azrieli College of Engineering Jerusalem",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://jce.ac.il",
+      "sector": "Academia",
+      "careers_url": null,
+      "aliases": [
+        "azrieli college of engineering jerusalem",
+        "jerusalem college of engineering",
+        "jce.ac.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "bar-ilan-university",
+      "name": "Bar-Ilan University",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://biu.ac.il",
+      "sector": "Academia",
+      "careers_url": null,
+      "aliases": [
+        "bar-ilan university",
+        "biu.ac.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "barre-levie-architects",
+      "name": "Barre Levie Architects and Urban Planners",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Architecture",
+      "careers_url": null,
+      "aliases": [
+        "barre levie architects and urban planners"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "base44",
+      "name": "Base44",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://base44.com",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "base44",
+        "base44.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "beit-berl-college",
+      "name": "Beit Berl College",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://beitberl.ac.il",
+      "sector": "Academia",
+      "careers_url": null,
+      "aliases": [
+        "beit berl college",
+        "beitberl.ac.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "belgian-embassy",
+      "name": "Belgian Embassy Tel Aviv",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Public sector",
+      "careers_url": null,
+      "aliases": [
+        "belgian embassy tel aviv"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "israel-airports-authority",
+      "name": "Ben Gurion Airport (IAA)",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://iaa.gov.il",
+      "sector": "Public sector",
+      "careers_url": null,
+      "aliases": [
+        "ben gurion airport (iaa)",
+        "israel airports authority"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "bezalel",
+      "name": "Bezalel Academy of Arts and Design",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://bezalel.ac.il",
+      "sector": "Academia",
+      "careers_url": null,
+      "aliases": [
+        "bezalel academy of arts and design",
+        "bezalel academy of art and design",
+        "bezalel.ac.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "bmc-software",
+      "name": "BMC Software",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://bmc.com",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "bmc software",
+        "bmc.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "bokra",
+      "name": "Bokra Media Group",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://bokra.net",
+      "sector": "Media",
+      "careers_url": null,
+      "aliases": [
+        "bokra media group",
+        "bokra.net"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "british-embassy",
+      "name": "British Embassy Israel",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Public sector",
+      "careers_url": null,
+      "aliases": [
+        "british embassy israel"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "camtek",
+      "name": "Camtek",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://camtek.com",
+      "sector": "Semiconductors",
+      "careers_url": null,
+      "aliases": [
+        "camtek",
+        "camtek.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "cbre",
+      "name": "CBRE",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://cbre.com",
+      "sector": "Real estate",
+      "careers_url": null,
+      "aliases": [
+        "cbre",
+        "cbre.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "college-of-technology-nof-hagalil",
+      "name": "College of Technology - Nof HaGalil",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Academia",
+      "careers_url": null,
+      "aliases": [
+        "college of technology - nof hagalil"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "colmobil",
+      "name": "Colmobil",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://colmobil.co.il",
+      "sector": "Automotive",
+      "careers_url": null,
+      "aliases": [
+        "colmobil",
+        "colmobil.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "cross-israel-highway",
+      "name": "Cross Israel Highway",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Public sector",
+      "careers_url": null,
+      "aliases": [
+        "cross israel highway"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "crowdstrike",
+      "name": "CrowdStrike",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://crowdstrike.com",
+      "sector": "Cybersecurity",
+      "careers_url": null,
+      "aliases": [
+        "crowdstrike",
+        "crowdstrike.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "ministry-of-health",
+      "name": "Ministry of Health",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://www.gov.il/he/departments/ministry_of_health",
+      "sector": "Public sector",
+      "careers_url": null,
+      "aliases": [
+        "ministry of health",
+        "ministry of health israel",
+        "data and digital technology division, ministry of health"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "datumate",
+      "name": "Datumate",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://datumate.com",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "datumate",
+        "datumate.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "dell-technologies",
+      "name": "Dell Technologies",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://dell.com",
+      "sector": "Hardware",
+      "careers_url": null,
+      "aliases": [
+        "dell technologies",
+        "dell.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "deriva-ai",
+      "name": "Deriva.ai",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://deriva.ai",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "deriva.ai"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "direct-finance",
+      "name": "Direct Finance (Mimun Yashir)",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://5555.co.il",
+      "sector": "Finance",
+      "careers_url": null,
+      "aliases": [
+        "direct finance (mimun yashir)",
+        "מימון ישיר",
+        "5555.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "driivz",
+      "name": "Driivz",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://driivz.com",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "driivz",
+        "driivz.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "drive",
+      "name": "Drive",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": null,
+      "careers_url": null,
+      "aliases": [
+        "drive"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "el-al",
+      "name": "El Al",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://elal.com",
+      "sector": "Transport",
+      "careers_url": null,
+      "aliases": [
+        "el al",
+        "elal.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "elevation",
+      "name": "Elevation",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": null,
+      "careers_url": null,
+      "aliases": [
+        "elevation"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "estee-lauder",
+      "name": "Estée Lauder",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://elcompanies.com",
+      "sector": "Consumer goods",
+      "careers_url": null,
+      "aliases": [
+        "estée lauder",
+        "estee lauder",
+        "elcompanies.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "ex-libris",
+      "name": "Ex Libris (Clarivate)",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://exlibrisgroup.com",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "ex libris (clarivate)",
+        "ex libris",
+        "exlibrisgroup.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "grant-thornton-israel",
+      "name": "Fahn Kanne Grant Thornton Israel",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://grantthornton.co.il",
+      "sector": "Consulting",
+      "careers_url": null,
+      "aliases": [
+        "fahn kanne grant thornton israel",
+        "grant thornton israel",
+        "grantthornton.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "founder-institute",
+      "name": "Founder Institute",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://fi.co",
+      "sector": "Nonprofit",
+      "careers_url": null,
+      "aliases": [
+        "founder institute",
+        "fi.co"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "galil-software",
+      "name": "Galil Software",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://galilsoftware.com",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "galil software",
+        "galil software ltd.",
+        "galilsoftware.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "gat-foods",
+      "name": "Gat Foods",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://gatfoods.com",
+      "sector": "Food",
+      "careers_url": null,
+      "aliases": [
+        "gat foods",
+        "gatfoods.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "geocartography",
+      "name": "Geocartography Knowledge Group (GeoKG)",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Consulting",
+      "careers_url": null,
+      "aliases": [
+        "geocartography knowledge group (geokg)"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "gevasol",
+      "name": "Gevasol",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://gevasol.com",
+      "sector": "Industry",
+      "careers_url": null,
+      "aliases": [
+        "gevasol",
+        "gevasol.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "gitam-bbdo",
+      "name": "Gitam BBDO",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://gitam.co.il",
+      "sector": "Media",
+      "careers_url": null,
+      "aliases": [
+        "gitam bbdo",
+        "gitam.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "globes",
+      "name": "Globes",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://globes.co.il",
+      "sector": "Media",
+      "careers_url": null,
+      "aliases": [
+        "globes",
+        "globes.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "gong",
+      "name": "Gong",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://gong.io",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "gong",
+        "gong.io"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "gordon-college",
+      "name": "Gordon Academic College of Education",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://gordon.ac.il",
+      "sector": "Academia",
+      "careers_url": null,
+      "aliases": [
+        "gordon academic college of education",
+        "gordon.ac.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "green-frost",
+      "name": "Green Frost",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": null,
+      "careers_url": null,
+      "aliases": [
+        "green frost"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "h-and-m",
+      "name": "H&M",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://hm.com",
+      "sector": "Retail",
+      "careers_url": null,
+      "aliases": [
+        "h&m",
+        "hm.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "haat-delivery",
+      "name": "HAAT Delivery",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://haat.delivery",
+      "sector": "Delivery tech",
+      "careers_url": "https://careers.haat.delivery/",
+      "aliases": [
+        "haat delivery",
+        "haat",
+        "haat.delivery"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "hadassah-academic-college",
+      "name": "Hadassah Academic College",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://hac.ac.il",
+      "sector": "Academia",
+      "careers_url": null,
+      "aliases": [
+        "hadassah academic college",
+        "hac.ac.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "hailo",
+      "name": "Hailo",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://hailo.ai",
+      "sector": "Semiconductors",
+      "careers_url": null,
+      "aliases": [
+        "hailo",
+        "hailo.ai"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "hand-in-hand",
+      "name": "Hand in Hand",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://handinhandk12.org",
+      "sector": "Education",
+      "careers_url": null,
+      "aliases": [
+        "hand in hand",
+        "hand in hand high school",
+        "handinhandk12.org"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "ibi-investment-house",
+      "name": "IBI Investment House",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://ibi.co.il",
+      "sector": "Finance",
+      "careers_url": null,
+      "aliases": [
+        "ibi investment house",
+        "ibi.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "ibm",
+      "name": "IBM",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://ibm.com",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "ibm",
+        "ibm.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "icon-plc",
+      "name": "ICON plc",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://iconplc.com",
+      "sector": "Health",
+      "careers_url": null,
+      "aliases": [
+        "icon plc",
+        "iconplc.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "ie-university",
+      "name": "IE University",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://ie.edu",
+      "sector": "Academia",
+      "careers_url": null,
+      "aliases": [
+        "ie university",
+        "ie.edu"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "imperva",
+      "name": "Imperva",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://imperva.com",
+      "sector": "Cybersecurity",
+      "careers_url": null,
+      "aliases": [
+        "imperva",
+        "imperva.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "insightec",
+      "name": "Insightec",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://insightec.com",
+      "sector": "Health tech",
+      "careers_url": null,
+      "aliases": [
+        "insightec",
+        "insightec.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "integra-lifesciences",
+      "name": "Integra LifeSciences",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://integralife.com",
+      "sector": "Health tech",
+      "careers_url": null,
+      "aliases": [
+        "integra lifesciences",
+        "integralife.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "intuit",
+      "name": "Intuit",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://intuit.com",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "intuit",
+        "intuit.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "intuitive",
+      "name": "Intuitive",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://intuitive.com",
+      "sector": "Health tech",
+      "careers_url": null,
+      "aliases": [
+        "intuitive",
+        "intuitive israel",
+        "intuitive.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "ministry-of-finance",
+      "name": "Ministry of Finance",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://www.gov.il/he/departments/ministry_of_finance",
+      "sector": "Public sector",
+      "careers_url": null,
+      "aliases": [
+        "ministry of finance",
+        "israel ministry of finance"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "israel-railways",
+      "name": "Israel Railways",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://rail.co.il",
+      "sector": "Transport",
+      "careers_url": null,
+      "aliases": [
+        "israel railways",
+        "rail.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "ivtsan-netzer-wolecki",
+      "name": "Ivtsan Netzer Wolecki & Co. Law Office",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Law",
+      "careers_url": null,
+      "aliases": [
+        "ivtsan netzer wolecki & co. law office"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "jp-morgan",
+      "name": "J.P. Morgan",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://jpmorgan.com",
+      "sector": "Banking",
+      "careers_url": null,
+      "aliases": [
+        "j.p. morgan",
+        "jp morgan",
+        "jpmorgan.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "jfrog",
+      "name": "JFrog",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://jfrog.com",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "jfrog",
+        "jfrog.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "kaltura",
+      "name": "Kaltura",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://kaltura.com",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "kaltura",
+        "kaltura.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "kan",
+      "name": "KAN",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://kan.org.il",
+      "sector": "Media",
+      "careers_url": null,
+      "aliases": [
+        "kan",
+        "kan - israeli public broadcasting corporation",
+        "kan.org.il",
+        "כאן ערב",
+        "kan arab",
+        "makan",
+        "مكان"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "kla",
+      "name": "KLA",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://kla.com",
+      "sector": "Semiconductors",
+      "careers_url": null,
+      "aliases": [
+        "kla",
+        "kla.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "krb-law",
+      "name": "KRB - Krispin, Rubinstein, Blecher & Co.",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Law",
+      "careers_url": null,
+      "aliases": [
+        "krb - krispin, rubinstein, blecher & co."
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "lsz-engineers",
+      "name": "Levy, Shtark, Zilberstein Consulting Engineers",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Engineering",
+      "careers_url": null,
+      "aliases": [
+        "levy, shtark, zilberstein consulting engineers"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "localize",
+      "name": "Localize",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "localize"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "logz-io",
+      "name": "Logz.io",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://logz.io",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "logz.io"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "lumenis",
+      "name": "Lumenis",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://lumenis.com",
+      "sector": "Health tech",
+      "careers_url": null,
+      "aliases": [
+        "lumenis",
+        "lumenis.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "luthi",
+      "name": "Luthi & Co.",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Law",
+      "careers_url": null,
+      "aliases": [
+        "luthi & co."
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "madatech",
+      "name": "Madatech",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://madatech.org.il",
+      "sector": "Education",
+      "careers_url": null,
+      "aliases": [
+        "madatech",
+        "madatech - national museum of science technology and space, haifa",
+        "madatech.org.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "markman-tomashin",
+      "name": "Markman & Tomashin",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Law",
+      "careers_url": null,
+      "aliases": [
+        "markman & tomashin"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "mars",
+      "name": "Mars",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://mars.com",
+      "sector": "Consumer goods",
+      "careers_url": null,
+      "aliases": [
+        "mars",
+        "mars.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "mckinsey",
+      "name": "McKinsey & Company",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://mckinsey.com",
+      "sector": "Consulting",
+      "careers_url": null,
+      "aliases": [
+        "mckinsey & company",
+        "mckinsey",
+        "mckinsey.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "meitar",
+      "name": "Meitar Law Offices",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://meitar.com",
+      "sector": "Law",
+      "careers_url": null,
+      "aliases": [
+        "meitar law offices",
+        "meitar",
+        "meitar.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "merck-group",
+      "name": "Merck Group",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://merckgroup.com",
+      "sector": "Pharma",
+      "careers_url": null,
+      "aliases": [
+        "merck group",
+        "merckgroup.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "ministry-of-education",
+      "name": "Ministry of Education",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://edu.gov.il",
+      "sector": "Public sector",
+      "careers_url": null,
+      "aliases": [
+        "ministry of education"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "malam-team",
+      "name": "Malam Team",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://malamteam.com",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "malam team",
+        "mlam team",
+        "malamteam.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "motorad",
+      "name": "MotoRad",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Industry",
+      "careers_url": null,
+      "aliases": [
+        "motorad",
+        "motorad ltd."
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "nafas-ai",
+      "name": "Nafas.ai",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://nafas.ai",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "nafas.ai"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "nanovel",
+      "name": "Nanovel",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Agritech",
+      "careers_url": null,
+      "aliases": [
+        "nanovel",
+        "nanovel israel ltd"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "nazdaq",
+      "name": "Nazdaq",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "nazdaq"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "neopharm",
+      "name": "Neopharm",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://neopharmgroup.com",
+      "sector": "Pharma",
+      "careers_url": null,
+      "aliases": [
+        "neopharm",
+        "neopharmgroup.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "nespresso",
+      "name": "Nespresso",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://nespresso.com",
+      "sector": "Consumer goods",
+      "careers_url": null,
+      "aliases": [
+        "nespresso",
+        "nespresso.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "ness-technologies",
+      "name": "Ness Technologies",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://ness-tech.co.il",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "ness technologies",
+        "ness",
+        "ness-tech.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "neviot",
+      "name": "Neviot",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://neviot.co.il",
+      "sector": "Food",
+      "careers_url": null,
+      "aliases": [
+        "neviot",
+        "neviot.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "newcase-ai",
+      "name": "newcase.ai",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://newcase.ai",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "newcase.ai"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "nilit",
+      "name": "NILIT",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://nilit.com",
+      "sector": "Industry",
+      "careers_url": null,
+      "aliases": [
+        "nilit",
+        "nilit ltd",
+        "nilit.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "nite",
+      "name": "NITE",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://nite.org.il",
+      "sector": "Education",
+      "careers_url": null,
+      "aliases": [
+        "nite",
+        "nite.org.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "novolog",
+      "name": "Novolog",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://novolog.co.il",
+      "sector": "Health",
+      "careers_url": null,
+      "aliases": [
+        "novolog",
+        "novolog.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "nta",
+      "name": "NTA - Metropolitan Mass Transit",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://nta.co.il",
+      "sector": "Transport",
+      "careers_url": null,
+      "aliases": [
+        "nta - metropolitan mass transit",
+        "nta",
+        "nta.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "nurami-medical",
+      "name": "Nurami Medical",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Health tech",
+      "careers_url": null,
+      "aliases": [
+        "nurami medical"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "okta",
+      "name": "Okta",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://okta.com",
+      "sector": "Cybersecurity",
+      "careers_url": null,
+      "aliases": [
+        "okta",
+        "okta.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "oranim-college",
+      "name": "Oranim College of Education",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://oranim.ac.il",
+      "sector": "Academia",
+      "careers_url": null,
+      "aliases": [
+        "oranim college of education",
+        "oranim.ac.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "braude-college",
+      "name": "Braude College of Engineering",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://braude.ac.il",
+      "sector": "Academia",
+      "careers_url": null,
+      "aliases": [
+        "braude college of engineering",
+        "ort braude karmiel",
+        "braude college",
+        "braude.ac.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "pango",
+      "name": "Pango",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://pango.co.il",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "pango",
+        "pango.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "pendo",
+      "name": "Pendo",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://pendo.io",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "pendo",
+        "pendo.io"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "placemakingx",
+      "name": "PlacemakingX",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://placemakingx.org",
+      "sector": "Nonprofit",
+      "careers_url": null,
+      "aliases": [
+        "placemakingx",
+        "placemakingx.org"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "prigat",
+      "name": "Prigat",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://prigat.co.il",
+      "sector": "Food",
+      "careers_url": null,
+      "aliases": [
+        "prigat",
+        "prigat.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "priority-software",
+      "name": "Priority Software",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://priority-software.com",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "priority software",
+        "priority-software.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "procure-ps",
+      "name": "Procure.ps",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://procure.ps",
+      "sector": "Consulting",
+      "careers_url": null,
+      "aliases": [
+        "procure.ps",
+        "procure.ps for training & logistics services"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "progyny",
+      "name": "Progyny",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://progyny.com",
+      "sector": "Health",
+      "careers_url": null,
+      "aliases": [
+        "progyny",
+        "progyny, inc.",
+        "progyny.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "ptc",
+      "name": "PTC",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://ptc.com",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "ptc",
+        "ptc.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "qualitest",
+      "name": "Qualitest",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://qualitestgroup.com",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "qualitest",
+        "qualitestgroup.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "qudra",
+      "name": "Qudra قُدرة",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": null,
+      "careers_url": null,
+      "aliases": [
+        "qudra قُدرة"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "rambam",
+      "name": "Rambam Health Care Campus",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://rambam.org.il",
+      "sector": "Health",
+      "careers_url": null,
+      "aliases": [
+        "rambam health care campus",
+        "rambam",
+        "rambam.org.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "rayan-centers",
+      "name": "Rayan Centers",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Nonprofit",
+      "careers_url": null,
+      "aliases": [
+        "rayan centers"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "reichman-university",
+      "name": "Reichman University",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://runi.ac.il",
+      "sector": "Academia",
+      "careers_url": null,
+      "aliases": [
+        "reichman university",
+        "runi.ac.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "riverbed",
+      "name": "Riverbed Technology",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://riverbed.com",
+      "sector": "Networking",
+      "careers_url": null,
+      "aliases": [
+        "riverbed technology",
+        "riverbed.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "rjm",
+      "name": "RJM",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": null,
+      "careers_url": null,
+      "aliases": [
+        "rjm"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "rotec",
+      "name": "ROTEC",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Industry",
+      "careers_url": null,
+      "aliases": [
+        "rotec",
+        "rotec - reverse osmosis technologies"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "saint-vincent-de-paul-hospital",
+      "name": "Saint Vincent De Paul Hospital",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Health",
+      "careers_url": null,
+      "aliases": [
+        "saint vincent de paul hospital"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "sanmina",
+      "name": "Sanmina",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://sanmina.com",
+      "sector": "Hardware",
+      "careers_url": null,
+      "aliases": [
+        "sanmina",
+        "sanmina il",
+        "sanmina.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "sap",
+      "name": "SAP",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://sap.com",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "sap",
+        "sap.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "sayari",
+      "name": "Sayari",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://sayari.com",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "sayari",
+        "sayari.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "shamir-optical",
+      "name": "Shamir Optical",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://shamir.com",
+      "sector": "Industry",
+      "careers_url": null,
+      "aliases": [
+        "shamir optical",
+        "shamir",
+        "shamir.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "shefaram-municipality",
+      "name": "Shefar'am Municipality",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Public sector",
+      "careers_url": null,
+      "aliases": [
+        "shefar'am municipality"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "shufersal",
+      "name": "Shufersal",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://shufersal.co.il",
+      "sector": "Retail",
+      "careers_url": null,
+      "aliases": [
+        "shufersal",
+        "shufersal.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "simplivia",
+      "name": "Simplivia Healthcare",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://simplivia.com",
+      "sector": "Health tech",
+      "careers_url": null,
+      "aliases": [
+        "simplivia healthcare",
+        "simplivia healthcare ltd.",
+        "simplivia.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "sofwave",
+      "name": "Sofwave",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://sofwave.com",
+      "sector": "Health tech",
+      "careers_url": null,
+      "aliases": [
+        "sofwave",
+        "sofwave.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "solaredge",
+      "name": "SolarEdge",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://solaredge.com",
+      "sector": "Energy",
+      "careers_url": null,
+      "aliases": [
+        "solaredge",
+        "solaredge technologies",
+        "solaredge.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "solcon-igel",
+      "name": "Solcon-IGEL",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Industry",
+      "careers_url": null,
+      "aliases": [
+        "solcon-igel"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "solel-boneh",
+      "name": "Solel Boneh Group",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Construction",
+      "careers_url": null,
+      "aliases": [
+        "solel boneh group"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "spectrum-dynamics",
+      "name": "Spectrum Dynamics Medical",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://spectrum-dynamics.com",
+      "sector": "Health tech",
+      "careers_url": null,
+      "aliases": [
+        "spectrum dynamics medical",
+        "spectrum-dynamics.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "sun-pharma",
+      "name": "Sun Pharma",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://sunpharma.com",
+      "sector": "Pharma",
+      "careers_url": null,
+      "aliases": [
+        "sun pharma",
+        "sunpharma.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "tag-medical",
+      "name": "TAG Medical Products",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Health tech",
+      "careers_url": null,
+      "aliases": [
+        "tag medical products",
+        "tag medical products corporation ltd."
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "tambour",
+      "name": "Tambour",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://tambour.co.il",
+      "sector": "Industry",
+      "careers_url": null,
+      "aliases": [
+        "tambour",
+        "tambour.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "tapi",
+      "name": "TAPI",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://tapi.com",
+      "sector": "Pharma",
+      "careers_url": null,
+      "aliases": [
+        "tapi",
+        "tapi.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "tasc",
+      "name": "TASC Consulting & Capital",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://tasc-consulting.com",
+      "sector": "Consulting",
+      "careers_url": null,
+      "aliases": [
+        "tasc consulting & capital",
+        "tasc",
+        "tasc-consulting.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "tel-hai",
+      "name": "Tel-Hai University",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://telhai.ac.il",
+      "sector": "Academia",
+      "careers_url": null,
+      "aliases": [
+        "tel-hai university",
+        "tel-hai university of kiryat shmona in the galilee",
+        "tel-hai college",
+        "telhai.ac.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "cet",
+      "name": "The Center for Educational Technology (CET)",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://cet.ac.il",
+      "sector": "Education",
+      "careers_url": null,
+      "aliases": [
+        "the center for educational technology (cet)",
+        "cet",
+        "cet.ac.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "leading-edge-alliance",
+      "name": "The Leading Edge Alliance",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://leaglobal.com",
+      "sector": "Consulting",
+      "careers_url": null,
+      "aliases": [
+        "the leading edge alliance",
+        "leaglobal.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "the-phoenix",
+      "name": "The Phoenix",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://fnx.co.il",
+      "sector": "Insurance",
+      "careers_url": null,
+      "aliases": [
+        "the phoenix",
+        "the phoenix (hafenix)",
+        "הפניקס",
+        "fnx.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "theator",
+      "name": "Theator",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://theator.io",
+      "sector": "Health tech",
+      "careers_url": null,
+      "aliases": [
+        "theator",
+        "theator.io"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "tidhar",
+      "name": "Tidhar",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://tidhar.co.il",
+      "sector": "Real estate",
+      "careers_url": null,
+      "aliases": [
+        "tidhar",
+        "tidhar.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "tikshoov",
+      "name": "Tikshoov",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://tikshoov.co.il",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "tikshoov",
+        "tikshoov.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "toluna",
+      "name": "Toluna",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://tolunacorporate.com",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "toluna",
+        "tolunacorporate.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "topaz-lighting",
+      "name": "Topaz Electrical and Architectural Lighting Engineering",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Engineering",
+      "careers_url": null,
+      "aliases": [
+        "topaz electrical and architectural lighting engineering",
+        "topaz electrical and architctual lighting engineering company"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "tosaf",
+      "name": "Tosaf",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://tosaf.com",
+      "sector": "Industry",
+      "careers_url": null,
+      "aliases": [
+        "tosaf",
+        "tosaf compounds",
+        "tosaf.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "tower-semiconductor",
+      "name": "Tower Semiconductor",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://towersemi.com",
+      "sector": "Semiconductors",
+      "careers_url": null,
+      "aliases": [
+        "tower semiconductor",
+        "towersemi.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "tradeview-markets",
+      "name": "Tradeview Markets",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Fintech",
+      "careers_url": null,
+      "aliases": [
+        "tradeview markets"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "transmit-security",
+      "name": "Transmit Security",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://transmitsecurity.com",
+      "sector": "Cybersecurity",
+      "careers_url": null,
+      "aliases": [
+        "transmit security",
+        "transmitsecurity.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "ultra-clean-technology",
+      "name": "Ultra Clean Technology",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://uct.com",
+      "sector": "Semiconductors",
+      "careers_url": null,
+      "aliases": [
+        "ultra clean technology",
+        "uct.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "unilever",
+      "name": "Unilever",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://unilever.com",
+      "sector": "Consumer goods",
+      "careers_url": null,
+      "aliases": [
+        "unilever",
+        "unilever.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": true
+    },
+    {
+      "slug": "unuth-tech",
+      "name": "Unuth.tech - أنوثتِك",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://unuth.tech",
+      "sector": "Health tech",
+      "careers_url": null,
+      "aliases": [
+        "unuth.tech - أنوثتِك",
+        "unuth.tech"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "md-anderson",
+      "name": "UT MD Anderson",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://mdanderson.org",
+      "sector": "Health",
+      "careers_url": null,
+      "aliases": [
+        "ut md anderson",
+        "mdanderson.org"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "variscite",
+      "name": "Variscite",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://variscite.com",
+      "sector": "Hardware",
+      "careers_url": null,
+      "aliases": [
+        "variscite",
+        "variscite ltd.",
+        "variscite.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "wiliot",
+      "name": "Wiliot",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://wiliot.com",
+      "sector": "Hardware",
+      "careers_url": null,
+      "aliases": [
+        "wiliot",
+        "wiliot.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "x-trodes",
+      "name": "X-trodes",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://x-trodes.com",
+      "sector": "Health tech",
+      "careers_url": null,
+      "aliases": [
+        "x-trodes",
+        "x-trodes.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "yashar-architects",
+      "name": "Yashar Architects",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Architecture",
+      "careers_url": null,
+      "aliases": [
+        "yashar architects"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "zemah-schneider",
+      "name": "Zemah Schneider & Partners, Advocates",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Law",
+      "careers_url": null,
+      "aliases": [
+        "zemah schneider & partners, advocates"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "bank-of-jerusalem",
+      "name": "בנק ירושלים",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://bankjerusalem.co.il",
+      "sector": "Banking",
+      "careers_url": null,
+      "aliases": [
+        "בנק ירושלים",
+        "bank of jerusalem",
+        "bankjerusalem.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "gav-systems",
+      "name": "גב מערכות",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://gav.co.il",
+      "sector": "Software",
+      "careers_url": null,
+      "aliases": [
+        "גב מערכות",
+        "gav systems",
+        "gav.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "mashcal",
+      "name": "החברה למשק וכלכלה (משכ\"ל)",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://mashcal.co.il",
+      "sector": "Public sector",
+      "careers_url": null,
+      "aliases": [
+        "החברה למשק וכלכלה (משכ\"ל)",
+        "משכ\"ל",
+        "mashcal.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "iacc",
+      "name": "החברה למתנ\"סים",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://matnasim.org.il",
+      "sector": "Public sector",
+      "careers_url": null,
+      "aliases": [
+        "החברה למתנ\"סים",
+        "החברה למתנ\"סים | iacc",
+        "iacc",
+        "matnasim.org.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "cognitive-accessibility-institute",
+      "name": "המכון הישראלי להנגשה קוגניטיבית",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Nonprofit",
+      "careers_url": null,
+      "aliases": [
+        "המכון הישראלי להנגשה קוגניטיבית"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "herzliya-medical-center",
+      "name": "הרצליה מדיקל סנטר",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://hmc.co.il",
+      "sector": "Health",
+      "careers_url": null,
+      "aliases": [
+        "הרצליה מדיקל סנטר",
+        "herzliya medical center",
+        "hmc.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "minorities-economic-development-authority",
+      "name": "הרשות לפיתוח כלכלי של מגזר המיעוטים",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Public sector",
+      "careers_url": null,
+      "aliases": [
+        "הרשות לפיתוח כלכלי של מגזר המיעוטים"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "jerusalem-ramallah-bus",
+      "name": "חברת האוטובוסים ירושלים-רמאללה",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Transport",
+      "careers_url": null,
+      "aliases": [
+        "חברת האוטובוסים ירושלים-רמאללה"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "daliyat-al-karmel-council",
+      "name": "מועצה מקומית דאלית אל כרמל",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Public sector",
+      "careers_url": null,
+      "aliases": [
+        "מועצה מקומית דאלית אל כרמל"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "majd-al-krum-council",
+      "name": "מועצה מקומית מג׳ד אל כרום",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Public sector",
+      "careers_url": null,
+      "aliases": [
+        "מועצה מקומית מג׳ד אל כרום"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "achord-center",
+      "name": "מרכז אקורד",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://achord.huji.ac.il",
+      "sector": "Nonprofit",
+      "careers_url": null,
+      "aliases": [
+        "מרכז אקורד",
+        "achord center",
+        "achord.huji.ac.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "kinneret-innovation-center",
+      "name": "מרכז חדשנות כנרת",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Nonprofit",
+      "careers_url": null,
+      "aliases": [
+        "מרכז חדשנות כנרת"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "nazareth-municipality",
+      "name": "עיריית נצרת",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://nazareth.muni.il",
+      "sector": "Public sector",
+      "careers_url": null,
+      "aliases": [
+        "עיריית נצרת",
+        "עיריית נצרת / בתי ספר",
+        "nazareth municipality",
+        "nazareth.muni.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "amal-and-beyond",
+      "name": "עמל ומעבר",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Health",
+      "careers_url": null,
+      "aliases": [
+        "עמל ומעבר"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "moriah-group",
+      "name": "קבוצת מוריה - רשת בתי אבות",
+      "name_ar": null,
+      "name_he": null,
+      "website": null,
+      "sector": "Health",
+      "careers_url": null,
+      "aliases": [
+        "קבוצת מוריה - רשת בתי אבות"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "radio-ashams",
+      "name": "רדיו א-שמס",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://ashams.com",
+      "sector": "Media",
+      "careers_url": null,
+      "aliases": [
+        "רדיו א-שמס",
+        "radio ashams",
+        "ashams.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "shenkar",
+      "name": "שנקר",
+      "name_ar": null,
+      "name_he": null,
+      "website": "https://shenkar.ac.il",
+      "sector": "Academia",
+      "careers_url": null,
+      "aliases": [
+        "שנקר",
+        "shenkar",
+        "shenkar.ac.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "alpha-omega",
+      "name": "Alpha Omega",
+      "name_ar": "ألفا أوميغا",
+      "name_he": "אלפא אומגה",
+      "website": "https://www.alphaomega-eng.com",
+      "sector": "Health tech",
+      "careers_url": "https://www.alphaomega-eng.com/Careers",
+      "aliases": [
+        "alpha omega",
+        "alphaomega",
+        "alpha omega engineering",
+        "ألفا أوميغا",
+        "אלפא אומגה",
+        "alphaomega-eng.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": true,
+      "is_partner": false
+    },
+    {
+      "slug": "nice",
+      "name": "NICE",
+      "name_ar": "نايس",
+      "name_he": "נייס",
+      "website": "https://www.nice.com",
+      "sector": "Software",
+      "careers_url": "https://www.nice.com/careers",
+      "aliases": [
+        "nice",
+        "نايس",
+        "נייס",
+        "nice.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "radware",
+      "name": "Radware",
+      "name_ar": "رادوير",
+      "name_he": "רדוור",
+      "website": "https://www.radware.com",
+      "sector": "Cybersecurity",
+      "careers_url": "https://www.radware.com/careers/",
+      "aliases": [
+        "radware",
+        "رادوير",
+        "רדוור",
+        "radware.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "sentinelone",
+      "name": "SentinelOne",
+      "name_ar": "سنتينل وان",
+      "name_he": "סנטינל וואן",
+      "website": "https://www.sentinelone.com",
+      "sector": "Cybersecurity",
+      "careers_url": "https://www.sentinelone.com/jobs/",
+      "aliases": [
+        "sentinelone",
+        "سنتينل وان",
+        "סנטינל וואן",
+        "sentinelone.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "wiz",
+      "name": "Wiz",
+      "name_ar": "ويز",
+      "name_he": "וויז",
+      "website": "https://www.wiz.io",
+      "sector": "Cybersecurity",
+      "careers_url": "https://www.wiz.io/careers",
+      "aliases": [
+        "wiz",
+        "ويز",
+        "וויז",
+        "wiz.io"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "snyk",
+      "name": "Snyk",
+      "name_ar": "سنيك",
+      "name_he": "סניק",
+      "website": "https://snyk.io",
+      "sector": "Cybersecurity",
+      "careers_url": "https://snyk.io/careers/",
+      "aliases": [
+        "snyk",
+        "سنيك",
+        "סניק",
+        "snyk.io"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "cato-networks",
+      "name": "Cato Networks",
+      "name_ar": "كاتو نتوركس",
+      "name_he": "קאטו נטוורקס",
+      "website": "https://www.catonetworks.com",
+      "sector": "Cybersecurity",
+      "careers_url": "https://www.catonetworks.com/careers/",
+      "aliases": [
+        "cato networks",
+        "كاتو نتوركس",
+        "קאטו נטוורקס",
+        "catonetworks.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "armis",
+      "name": "Armis",
+      "name_ar": "أرميس",
+      "name_he": "ארמיס",
+      "website": "https://www.armis.com",
+      "sector": "Cybersecurity",
+      "careers_url": "https://www.armis.com/armis-careers/",
+      "aliases": [
+        "armis",
+        "أرميس",
+        "ארמיס",
+        "armis.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "rapyd",
+      "name": "Rapyd",
+      "name_ar": "رابيد",
+      "name_he": "ראפיד",
+      "website": "https://www.rapyd.net",
+      "sector": "Fintech",
+      "careers_url": "https://www.rapyd.net/company/careers/",
+      "aliases": [
+        "rapyd",
+        "رابيد",
+        "ראפיד",
+        "rapyd.net"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "papaya-global",
+      "name": "Papaya Global",
+      "name_ar": "بابايا جلوبال",
+      "name_he": "פפאיה גלובל",
+      "website": "https://www.papayaglobal.com",
+      "sector": "Software",
+      "careers_url": "https://www.papayaglobal.com/careers/",
+      "aliases": [
+        "papaya global",
+        "بابايا جلوبال",
+        "פפאיה גלובל",
+        "papayaglobal.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "melio",
+      "name": "Melio",
+      "name_ar": "ميليو",
+      "name_he": "מליו",
+      "website": "https://meliopayments.com",
+      "sector": "Fintech",
+      "careers_url": "https://www.lifeatmelio.com/",
+      "aliases": [
+        "melio",
+        "ميليو",
+        "מליו",
+        "meliopayments.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "tipalti",
+      "name": "Tipalti",
+      "name_ar": "تيبالتي",
+      "name_he": "טיפלטי",
+      "website": "https://tipalti.com",
+      "sector": "Fintech",
+      "careers_url": "https://tipalti.com/company/careers/",
+      "aliases": [
+        "tipalti",
+        "تيبالتي",
+        "טיפלטי",
+        "tipalti.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "varonis",
+      "name": "Varonis",
+      "name_ar": "فارونيس",
+      "name_he": "ורוניס",
+      "website": "https://www.varonis.com",
+      "sector": "Cybersecurity",
+      "careers_url": "https://careers.varonis.com/",
+      "aliases": [
+        "varonis",
+        "فارونيس",
+        "ורוניס",
+        "varonis.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "riskified",
+      "name": "Riskified",
+      "name_ar": "ريسكيفايد",
+      "name_he": "ריסקיפייד",
+      "website": "https://www.riskified.com",
+      "sector": "Software",
+      "careers_url": "https://www.riskified.com/careers/",
+      "aliases": [
+        "riskified",
+        "ريسكيفايد",
+        "ריסקיפייד",
+        "riskified.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "forter",
+      "name": "Forter",
+      "name_ar": "فورتر",
+      "name_he": "פורטר",
+      "website": "https://www.forter.com",
+      "sector": "Software",
+      "careers_url": "https://www.forter.com/careers/",
+      "aliases": [
+        "forter",
+        "فورتر",
+        "פורטר",
+        "forter.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "lemonade",
+      "name": "Lemonade",
+      "name_ar": "ليمونيد",
+      "name_he": "למונייד",
+      "website": "https://www.lemonade.com",
+      "sector": "Insurance",
+      "careers_url": "https://makers.lemonade.com/",
+      "aliases": [
+        "lemonade",
+        "ليمونيد",
+        "למונייד",
+        "lemonade.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "similarweb",
+      "name": "Similarweb",
+      "name_ar": "سيميلار ويب",
+      "name_he": "סימילרווב",
+      "website": "https://www.similarweb.com",
+      "sector": "Software",
+      "careers_url": "https://www.similarweb.com/corp/careers/",
+      "aliases": [
+        "similarweb",
+        "سيميلار ويب",
+        "סימילרווב",
+        "similarweb.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "taboola",
+      "name": "Taboola",
+      "name_ar": "تابولا",
+      "name_he": "טאבולה",
+      "website": "https://www.taboola.com",
+      "sector": "Software",
+      "careers_url": "https://www.taboola.com/careers",
+      "aliases": [
+        "taboola",
+        "تابولا",
+        "טאבולה",
+        "taboola.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "teads",
+      "name": "Teads (Outbrain)",
+      "name_ar": "تيدز (أوتبرين)",
+      "name_he": "טידס (אאוטבריין)",
+      "website": "https://www.teads.com",
+      "sector": "Software",
+      "careers_url": "https://www.teads.com/teads-careers/",
+      "aliases": [
+        "teads (outbrain)",
+        "تيدز (أوتبرين)",
+        "טידס (אאוטבריין)",
+        "teads.com",
+        "outbrain",
+        "أوتبرين",
+        "אאוטבריין"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "appsflyer",
+      "name": "AppsFlyer",
+      "name_ar": "آبس فلاير",
+      "name_he": "אפספלייר",
+      "website": "https://www.appsflyer.com",
+      "sector": "Software",
+      "careers_url": "https://careers.appsflyer.com/",
+      "aliases": [
+        "appsflyer",
+        "آبس فلاير",
+        "אפספלייר",
+        "appsflyer.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "playtika",
+      "name": "Playtika",
+      "name_ar": "بلايتيكا",
+      "name_he": "פלייטיקה",
+      "website": "https://www.playtika.com",
+      "sector": "Software",
+      "careers_url": "https://www.playtika.com/careers/",
+      "aliases": [
+        "playtika",
+        "بلايتيكا",
+        "פלייטיקה",
+        "playtika.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "moon-active",
+      "name": "Moon Active",
+      "name_ar": "مون أكتيف",
+      "name_he": "מון אקטיב",
+      "website": "https://www.moonactive.com",
+      "sector": "Software",
+      "careers_url": "https://www.moonactive.com/careers/",
+      "aliases": [
+        "moon active",
+        "مون أكتيف",
+        "מון אקטיב",
+        "moonactive.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "nuvei",
+      "name": "Nuvei",
+      "name_ar": "نوفي",
+      "name_he": "נובאי",
+      "website": "https://www.nuvei.com",
+      "sector": "Fintech",
+      "careers_url": "https://www.nuvei.com/careers",
+      "aliases": [
+        "nuvei",
+        "نوفي",
+        "נובאי",
+        "nuvei.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "etoro",
+      "name": "eToro",
+      "name_ar": "إي تورو",
+      "name_he": "איטורו",
+      "website": "https://www.etoro.com",
+      "sector": "Fintech",
+      "careers_url": "https://www.etoro.com/en-us/about/careers/",
+      "aliases": [
+        "etoro",
+        "إي تورو",
+        "איטורו",
+        "etoro.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "pagaya",
+      "name": "Pagaya",
+      "name_ar": "باجايا",
+      "name_he": "פגאיה",
+      "website": "https://www.pagaya.com",
+      "sector": "Fintech",
+      "careers_url": "https://pagaya.com/careers",
+      "aliases": [
+        "pagaya",
+        "باجايا",
+        "פגאיה",
+        "pagaya.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "yotpo",
+      "name": "Yotpo",
+      "name_ar": "يوتبو",
+      "name_he": "יוטפו",
+      "website": "https://www.yotpo.com",
+      "sector": "Software",
+      "careers_url": "https://www.yotpo.com/careers/",
+      "aliases": [
+        "yotpo",
+        "يوتبو",
+        "יוטפו",
+        "yotpo.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "walkme",
+      "name": "WalkMe",
+      "name_ar": "ووك مي",
+      "name_he": "ווקמי",
+      "website": "https://www.walkme.com",
+      "sector": "Software",
+      "careers_url": "https://www.walkme.com/careers/",
+      "aliases": [
+        "walkme",
+        "ووك مي",
+        "ווקמי",
+        "walkme.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "fireblocks",
+      "name": "Fireblocks",
+      "name_ar": "فايربلوكس",
+      "name_he": "פיירבלוקס",
+      "website": "https://www.fireblocks.com",
+      "sector": "Fintech",
+      "careers_url": "https://www.fireblocks.com/careers",
+      "aliases": [
+        "fireblocks",
+        "فايربلوكس",
+        "פיירבלוקס",
+        "fireblocks.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "sapiens",
+      "name": "Sapiens",
+      "name_ar": "سابينس",
+      "name_he": "סאפיינס",
+      "website": "https://sapiens.com",
+      "sector": "Software",
+      "careers_url": "https://sapiens.careers.hibob.com/",
+      "aliases": [
+        "sapiens",
+        "سابينس",
+        "סאפיינס",
+        "sapiens.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "nova",
+      "name": "Nova",
+      "name_ar": "نوفا",
+      "name_he": "נובה",
+      "website": "https://www.novami.com",
+      "sector": "Semiconductors",
+      "careers_url": "https://www.novami.com/careers/working-at-nova/",
+      "aliases": [
+        "nova",
+        "نوفا",
+        "נובה",
+        "novami.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "kornit-digital",
+      "name": "Kornit Digital",
+      "name_ar": "كورنيت ديجيتال",
+      "name_he": "קורניט דיגיטל",
+      "website": "https://www.kornit.com",
+      "sector": "Hardware",
+      "careers_url": "https://careers.kornit.com/",
+      "aliases": [
+        "kornit digital",
+        "كورنيت ديجيتال",
+        "קורניט דיגיטל",
+        "kornit.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "stratasys",
+      "name": "Stratasys",
+      "name_ar": "ستراتاسيس",
+      "name_he": "סטרטסיס",
+      "website": "https://www.stratasys.com",
+      "sector": "Hardware",
+      "careers_url": "https://www.stratasys.com/en/careers/",
+      "aliases": [
+        "stratasys",
+        "ستراتاسيس",
+        "סטרטסיס",
+        "stratasys.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "audiocodes",
+      "name": "AudioCodes",
+      "name_ar": "أوديو كودز",
+      "name_he": "אודיוקודס",
+      "website": "https://www.audiocodes.com",
+      "sector": "Networking",
+      "careers_url": "https://www.audiocodes.com/careers",
+      "aliases": [
+        "audiocodes",
+        "أوديو كودز",
+        "אודיוקודס",
+        "audiocodes.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "redis",
+      "name": "Redis",
+      "name_ar": "ريديس",
+      "name_he": "רדיס",
+      "website": "https://redis.io",
+      "sector": "Software",
+      "careers_url": "https://redis.io/company/careers/",
+      "aliases": [
+        "redis",
+        "ريديس",
+        "רדיס",
+        "redis.io"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "hibob",
+      "name": "HiBob",
+      "name_ar": "هاي بوب",
+      "name_he": "הייבוב",
+      "website": "https://www.hibob.com",
+      "sector": "Software",
+      "careers_url": "https://www.hibob.com/careers/",
+      "aliases": [
+        "hibob",
+        "هاي بوب",
+        "הייבוב",
+        "hibob.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "aidoc",
+      "name": "Aidoc",
+      "name_ar": "أيدوك",
+      "name_he": "איידוק",
+      "website": "https://www.aidoc.com",
+      "sector": "Health tech",
+      "careers_url": "https://www.aidoc.com/about/careers/",
+      "aliases": [
+        "aidoc",
+        "أيدوك",
+        "איידוק",
+        "aidoc.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "qualcomm",
+      "name": "Qualcomm",
+      "name_ar": "كوالكوم",
+      "name_he": "קוואלקום",
+      "website": "https://www.qualcomm.com",
+      "sector": "Semiconductors",
+      "careers_url": "https://careers.qualcomm.com/careers",
+      "aliases": [
+        "qualcomm",
+        "كوالكوم",
+        "קוואלקום",
+        "qualcomm.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "broadcom",
+      "name": "Broadcom",
+      "name_ar": "برودكوم",
+      "name_he": "ברודקום",
+      "website": "https://www.broadcom.com",
+      "sector": "Semiconductors",
+      "careers_url": "https://www.broadcom.com/company/careers",
+      "aliases": [
+        "broadcom",
+        "برودكوم",
+        "ברודקום",
+        "broadcom.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "marvell",
+      "name": "Marvell",
+      "name_ar": "مارفل",
+      "name_he": "מרוול",
+      "website": "https://www.marvell.com",
+      "sector": "Semiconductors",
+      "careers_url": "https://www.marvell.com/company/careers.html",
+      "aliases": [
+        "marvell",
+        "مارفل",
+        "מרוול",
+        "marvell.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "samsung",
+      "name": "Samsung",
+      "name_ar": "سامسونج",
+      "name_he": "סמסונג",
+      "website": "https://www.samsung.com",
+      "sector": "Hardware",
+      "careers_url": "https://www.samsung.com/il/about-us/careers/",
+      "aliases": [
+        "samsung",
+        "سامسونج",
+        "סמסונג",
+        "samsung.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "oracle",
+      "name": "Oracle",
+      "name_ar": "أوراكل",
+      "name_he": "אורקל",
+      "website": "https://www.oracle.com",
+      "sector": "Software",
+      "careers_url": "https://www.oracle.com/careers/",
+      "aliases": [
+        "oracle",
+        "أوراكل",
+        "אורקל",
+        "oracle.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "red-hat",
+      "name": "Red Hat",
+      "name_ar": "ريد هات",
+      "name_he": "רד האט",
+      "website": "https://www.redhat.com",
+      "sector": "Software",
+      "careers_url": "https://www.redhat.com/en/jobs",
+      "aliases": [
+        "red hat",
+        "ريد هات",
+        "רד האט",
+        "redhat.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "siemens",
+      "name": "Siemens",
+      "name_ar": "سيمنز",
+      "name_he": "סימנס",
+      "website": "https://www.siemens.com",
+      "sector": "Industry",
+      "careers_url": "https://jobs.siemens.com/en_US/externaljobs",
+      "aliases": [
+        "siemens",
+        "سيمنز",
+        "סימנס",
+        "siemens.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "bosch",
+      "name": "Bosch",
+      "name_ar": "بوش",
+      "name_he": "בוש",
+      "website": "https://www.bosch.com",
+      "sector": "Industry",
+      "careers_url": "https://www.bosch.com/careers/",
+      "aliases": [
+        "bosch",
+        "بوش",
+        "בוש",
+        "bosch.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "general-motors",
+      "name": "General Motors",
+      "name_ar": "جنرال موتورز",
+      "name_he": "ג'נרל מוטורס",
+      "website": "https://www.gm.com",
+      "sector": "Automotive",
+      "careers_url": "https://search-careers.gm.com/en/",
+      "aliases": [
+        "general motors",
+        "جنرال موتورز",
+        "ג'נרל מוטורס",
+        "gm.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "ebay",
+      "name": "eBay",
+      "name_ar": "إي باي",
+      "name_he": "איביי",
+      "website": "https://www.ebayinc.com",
+      "sector": "Software",
+      "careers_url": "https://careers.ebayinc.com/",
+      "aliases": [
+        "ebay",
+        "إي باي",
+        "איביי",
+        "ebayinc.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "paypal",
+      "name": "PayPal",
+      "name_ar": "باي بال",
+      "name_he": "פייפאל",
+      "website": "https://www.paypal.com",
+      "sector": "Fintech",
+      "careers_url": "https://careers.pypl.com/home/default.aspx",
+      "aliases": [
+        "paypal",
+        "باي بال",
+        "פייפאל",
+        "paypal.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "autodesk",
+      "name": "Autodesk",
+      "name_ar": "أوتوديسك",
+      "name_he": "אוטודסק",
+      "website": "https://www.autodesk.com",
+      "sector": "Software",
+      "careers_url": "https://www.autodesk.com/careers/overview",
+      "aliases": [
+        "autodesk",
+        "أوتوديسك",
+        "אוטודסק",
+        "autodesk.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "akamai",
+      "name": "Akamai",
+      "name_ar": "أكاماي",
+      "name_he": "אקמאי",
+      "website": "https://www.akamai.com",
+      "sector": "Networking",
+      "careers_url": "https://www.akamai.com/careers",
+      "aliases": [
+        "akamai",
+        "أكاماي",
+        "אקמאי",
+        "akamai.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "fortinet",
+      "name": "Fortinet",
+      "name_ar": "فورتينت",
+      "name_he": "פורטינט",
+      "website": "https://www.fortinet.com",
+      "sector": "Cybersecurity",
+      "careers_url": "https://www.fortinet.com/corporate/careers",
+      "aliases": [
+        "fortinet",
+        "فورتينت",
+        "פורטינט",
+        "fortinet.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "western-digital",
+      "name": "Western Digital",
+      "name_ar": "ويسترن ديجيتال",
+      "name_he": "וסטרן דיגיטל",
+      "website": "https://www.westerndigital.com",
+      "sector": "Hardware",
+      "careers_url": "https://www.westerndigital.com/careers",
+      "aliases": [
+        "western digital",
+        "ويسترن ديجيتال",
+        "וסטרן דיגיטל",
+        "westerndigital.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "synopsys",
+      "name": "Synopsys",
+      "name_ar": "سينوبسيس",
+      "name_he": "סינופסיס",
+      "website": "https://www.synopsys.com",
+      "sector": "Semiconductors",
+      "careers_url": "https://careers.synopsys.com/",
+      "aliases": [
+        "synopsys",
+        "سينوبسيس",
+        "סינופסיס",
+        "synopsys.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "cadence",
+      "name": "Cadence",
+      "name_ar": "كادينس",
+      "name_he": "קיידנס",
+      "website": "https://www.cadence.com",
+      "sector": "Semiconductors",
+      "careers_url": "https://www.cadence.com/en_US/home/company/life-at-cadence/careers.html",
+      "aliases": [
+        "cadence",
+        "كادينس",
+        "קיידנס",
+        "cadence.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "arm",
+      "name": "Arm",
+      "name_ar": "آرم",
+      "name_he": "ARM",
+      "website": "https://www.arm.com",
+      "sector": "Semiconductors",
+      "careers_url": "https://careers.arm.com/",
+      "aliases": [
+        "arm",
+        "آرم",
+        "ARM",
+        "arm.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "amd",
+      "name": "AMD",
+      "name_ar": "إيه إم دي",
+      "name_he": "AMD",
+      "website": "https://www.amd.com",
+      "sector": "Semiconductors",
+      "careers_url": "https://careers.amd.com/careers-home/jobs",
+      "aliases": [
+        "amd",
+        "إيه إم دي",
+        "AMD",
+        "amd.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "lam-research",
+      "name": "Lam Research",
+      "name_ar": "لام ريسيرتش",
+      "name_he": "לאם ריסרץ'",
+      "website": "https://www.lamresearch.com",
+      "sector": "Semiconductors",
+      "careers_url": "https://careers.lamresearch.com/",
+      "aliases": [
+        "lam research",
+        "لام ريسيرتش",
+        "לאם ריסרץ'",
+        "lamresearch.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "mastercard",
+      "name": "Mastercard",
+      "name_ar": "ماستركارد",
+      "name_he": "מאסטרקארד",
+      "website": "https://www.mastercard.com",
+      "sector": "Fintech",
+      "careers_url": "https://careers.mastercard.com/us/en/",
+      "aliases": [
+        "mastercard",
+        "ماستركارد",
+        "מאסטרקארד",
+        "mastercard.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "visa",
+      "name": "Visa",
+      "name_ar": "فيزا",
+      "name_he": "ויזה",
+      "website": "https://www.visa.com",
+      "sector": "Fintech",
+      "careers_url": "https://corporate.visa.com/en/jobs/",
+      "aliases": [
+        "visa",
+        "فيزا",
+        "ויזה",
+        "visa.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "first-international-bank",
+      "name": "First International Bank",
+      "name_ar": "البنك الدولي الأول",
+      "name_he": "הבנק הבינלאומי",
+      "website": "https://www.fibi.co.il",
+      "sector": "Banking",
+      "careers_url": "https://www.fibi.co.il/private/general/about/jobs/",
+      "aliases": [
+        "first international bank",
+        "البنك الدولي الأول",
+        "הבנק הבינלאומי",
+        "fibi.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "isracard",
+      "name": "Isracard",
+      "name_ar": "يسراكارت",
+      "name_he": "ישראכרט",
+      "website": "https://www.isracard.co.il",
+      "sector": "Finance",
+      "careers_url": "https://www.isracard.co.il/career",
+      "aliases": [
+        "isracard",
+        "يسراكارت",
+        "ישראכרט",
+        "isracard.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "max",
+      "name": "Max",
+      "name_ar": "ماكس",
+      "name_he": "מקס",
+      "website": "https://www.max.co.il",
+      "sector": "Finance",
+      "careers_url": "https://www.max.co.il/career/lobby",
+      "aliases": [
+        "max",
+        "ماكس",
+        "מקס",
+        "max.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "cal",
+      "name": "Cal",
+      "name_ar": "كال",
+      "name_he": "כאל",
+      "website": "https://www.cal-online.co.il",
+      "sector": "Finance",
+      "careers_url": "https://www.cal-online.co.il/about/jobs/",
+      "aliases": [
+        "cal",
+        "كال",
+        "כאל",
+        "cal-online.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "matrix",
+      "name": "Matrix",
+      "name_ar": "ماتريكس",
+      "name_he": "מטריקס",
+      "website": "https://www.matrix.co.il",
+      "sector": "Software",
+      "careers_url": "https://www.matrix.co.il/jobs",
+      "aliases": [
+        "matrix",
+        "ماتريكس",
+        "מטריקס",
+        "matrix.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "hilan",
+      "name": "Hilan",
+      "name_ar": "حيلان",
+      "name_he": "חילן",
+      "website": "https://www.hilan.co.il",
+      "sector": "Software",
+      "careers_url": "https://www.hilan.co.il/%D7%A7%D7%A8%D7%99%D7%99%D7%A8%D7%94/",
+      "aliases": [
+        "hilan",
+        "حيلان",
+        "חילן",
+        "hilan.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "bank-of-israel",
+      "name": "Bank of Israel",
+      "name_ar": "بنك إسرائيل",
+      "name_he": "בנק ישראל",
+      "website": "https://www.boi.org.il",
+      "sector": "Public sector",
+      "careers_url": "https://careers.boi.org.il/",
+      "aliases": [
+        "bank of israel",
+        "بنك إسرائيل",
+        "בנק ישראל",
+        "boi.org.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "meitav",
+      "name": "Meitav",
+      "name_ar": "ميطاف",
+      "name_he": "מיטב",
+      "website": "https://www.meitav.co.il",
+      "sector": "Finance",
+      "careers_url": "https://www.meitav.co.il/jobs/",
+      "aliases": [
+        "meitav",
+        "ميطاف",
+        "מיטב",
+        "meitav.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "direct-insurance",
+      "name": "Direct Insurance",
+      "name_ar": "دايركت للتأمين",
+      "name_he": "ביטוח ישיר",
+      "website": "https://www.555.co.il",
+      "sector": "Insurance",
+      "careers_url": "https://www.555.co.il/about/career.html",
+      "aliases": [
+        "direct insurance",
+        "دايركت للتأمين",
+        "ביטוח ישיר",
+        "555.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "cellcom",
+      "name": "Cellcom",
+      "name_ar": "سيلكوم",
+      "name_he": "סלקום",
+      "website": "https://www.cellcom.co.il",
+      "sector": "Telecom",
+      "careers_url": "https://cellcom.co.il/jobs/Careers/",
+      "aliases": [
+        "cellcom",
+        "سيلكوم",
+        "סלקום",
+        "cellcom.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "pelephone",
+      "name": "Pelephone",
+      "name_ar": "بيليفون",
+      "name_he": "פלאפון",
+      "website": "https://www.pelephone.co.il",
+      "sector": "Telecom",
+      "careers_url": "https://www.pelephone.co.il/digitalsite/heb/jobs/",
+      "aliases": [
+        "pelephone",
+        "بيليفون",
+        "פלאפון",
+        "pelephone.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "hot",
+      "name": "HOT",
+      "name_ar": "هوت",
+      "name_he": "הוט",
+      "website": "https://www.hot.net.il",
+      "sector": "Telecom",
+      "careers_url": "https://www.hot.net.il/heb/CareerMain/",
+      "aliases": [
+        "hot",
+        "هوت",
+        "הוט",
+        "hot.net.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "yes",
+      "name": "yes",
+      "name_ar": "يس",
+      "name_he": "yes",
+      "website": "https://www.yes.co.il",
+      "sector": "Media",
+      "careers_url": "https://career.yes.co.il/",
+      "aliases": [
+        "yes",
+        "يس",
+        "yes.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "reshet-13",
+      "name": "Reshet 13",
+      "name_ar": "ريشت 13",
+      "name_he": "רשת 13",
+      "website": "https://13tv.co.il",
+      "sector": "Media",
+      "careers_url": "https://13tv.co.il/item/general/jobs-13529/",
+      "aliases": [
+        "reshet 13",
+        "ريشت 13",
+        "רשת 13",
+        "13tv.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "bezeq",
+      "name": "Bezeq",
+      "name_ar": "بيزك",
+      "name_he": "בזק",
+      "website": "https://www.bezeq.co.il",
+      "sector": "Telecom",
+      "careers_url": "https://www.bezeq.co.il/career/",
+      "aliases": [
+        "bezeq",
+        "بيزك",
+        "בזק",
+        "bezeq.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "partner",
+      "name": "Partner",
+      "name_ar": "بارتنر",
+      "name_he": "פרטנר",
+      "website": "https://www.partner.co.il",
+      "sector": "Telecom",
+      "careers_url": "https://www.partner.co.il/n/miniapps/jobs",
+      "aliases": [
+        "partner",
+        "بارتنر",
+        "פרטנר",
+        "partner.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "rami-levy",
+      "name": "Rami Levy",
+      "name_ar": "رامي ليفي",
+      "name_he": "רמי לוי",
+      "website": "https://www.rami-levy.co.il",
+      "sector": "Retail",
+      "careers_url": "https://jobs.rami-levy.co.il/",
+      "aliases": [
+        "rami levy",
+        "رامي ليفي",
+        "רמי לוי",
+        "rami-levy.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "castro",
+      "name": "Castro",
+      "name_ar": "كاسترو",
+      "name_he": "קסטרו",
+      "website": "https://www.castro.com",
+      "sector": "Retail",
+      "careers_url": "https://www.castro.com/jobs",
+      "aliases": [
+        "castro",
+        "كاسترو",
+        "קסטרו",
+        "castro.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "delta-galil",
+      "name": "Delta Galil",
+      "name_ar": "دلتا جليل",
+      "name_he": "דלתא גליל",
+      "website": "https://www.deltagalil.com",
+      "sector": "Consumer goods",
+      "careers_url": "https://www.career.deltagalil.com/",
+      "aliases": [
+        "delta galil",
+        "دلتا جليل",
+        "דלתא גליל",
+        "deltagalil.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "ikea-israel",
+      "name": "IKEA Israel",
+      "name_ar": "إيكيا",
+      "name_he": "איקאה",
+      "website": "https://www.ikea.com/il/he/",
+      "sector": "Retail",
+      "careers_url": "https://www.ikea.com/il/he/this-is-ikea/work-with-us/",
+      "aliases": [
+        "ikea israel",
+        "إيكيا",
+        "איקאה",
+        "ikea.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "ksp",
+      "name": "KSP",
+      "name_ar": "كي إس بي",
+      "name_he": "KSP",
+      "website": "https://ksp.co.il",
+      "sector": "Retail",
+      "careers_url": "https://ksp.co.il/web/jobs",
+      "aliases": [
+        "ksp",
+        "كي إس بي",
+        "KSP",
+        "ksp.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "aroma",
+      "name": "Aroma",
+      "name_ar": "أروما",
+      "name_he": "ארומה",
+      "website": "https://www.aroma.co.il",
+      "sector": "Food",
+      "careers_url": "https://aroma.dbur.co.il/city",
+      "aliases": [
+        "aroma",
+        "أروما",
+        "ארומה",
+        "aroma.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "mcdonalds-israel",
+      "name": "McDonald's Israel",
+      "name_ar": "ماكدونالدز",
+      "name_he": "מקדונלד'ס",
+      "website": "https://www.mcdonalds.co.il",
+      "sector": "Food",
+      "careers_url": "https://www.mcdonalds.co.il/%D7%93%D7%A8%D7%95%D7%A9%D7%99%D7%9D",
+      "aliases": [
+        "mcdonald's israel",
+        "ماكدونالدز",
+        "מקדונלד'ס",
+        "mcdonalds.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "sugat",
+      "name": "Sugat",
+      "name_ar": "سوجات",
+      "name_he": "סוגת",
+      "website": "https://www.sugat.com",
+      "sector": "Food",
+      "careers_url": "https://www.sugat.com/jobs",
+      "aliases": [
+        "sugat",
+        "سوجات",
+        "סוגת",
+        "sugat.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "diplomat",
+      "name": "Diplomat",
+      "name_ar": "دبلومات",
+      "name_he": "דיפלומט",
+      "website": "https://www.diplomat-global.com",
+      "sector": "Consumer goods",
+      "careers_url": "https://www.diplomat-global.com/careers/",
+      "aliases": [
+        "diplomat",
+        "دبلومات",
+        "דיפלומט",
+        "diplomat-global.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "sodastream",
+      "name": "SodaStream",
+      "name_ar": "صودا ستريم",
+      "name_he": "סודהסטרים",
+      "website": "https://www.sodastream.com",
+      "sector": "Consumer goods",
+      "careers_url": "https://www.pepsicojobs.com/sodastream",
+      "aliases": [
+        "sodastream",
+        "صودا ستريم",
+        "סודהסטרים",
+        "sodastream.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "delek-motors",
+      "name": "Delek Motors",
+      "name_ar": "ديلك موتورز",
+      "name_he": "דלק מוטורס",
+      "website": "https://www.delek-motors.co.il",
+      "sector": "Automotive",
+      "careers_url": "https://www.delek-motors.co.il/%d7%a7%d7%a8%d7%99%d7%99%d7%a8%d7%94/",
+      "aliases": [
+        "delek motors",
+        "ديلك موتورز",
+        "דלק מוטורס",
+        "delek-motors.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "champion-motors",
+      "name": "Champion Motors",
+      "name_ar": "تشامبيون موتورز",
+      "name_he": "שמפיון מוטורס",
+      "website": "https://www.championmotors.co.il",
+      "sector": "Automotive",
+      "careers_url": "https://www.championmotors.co.il/careers/",
+      "aliases": [
+        "champion motors",
+        "تشامبيون موتورز",
+        "שמפיון מוטורס",
+        "championmotors.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "meuhedet",
+      "name": "Meuhedet",
+      "name_ar": "مؤحيدت",
+      "name_he": "מאוחדת",
+      "website": "https://www.meuhedet.co.il",
+      "sector": "Health",
+      "careers_url": "https://www.meuhedet.co.il/%D7%93%D7%A8%D7%95%D7%A9%D7%99%D7%9D/",
+      "aliases": [
+        "meuhedet",
+        "مؤحيدت",
+        "מאוחדת",
+        "meuhedet.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "leumit",
+      "name": "Leumit",
+      "name_ar": "لئوميت",
+      "name_he": "לאומית",
+      "website": "https://www.leumit.co.il",
+      "sector": "Health",
+      "careers_url": "https://www.leumit.co.il/jobs/work-in-leumit/",
+      "aliases": [
+        "leumit",
+        "لئوميت",
+        "לאומית",
+        "leumit.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "sheba",
+      "name": "Sheba Medical Center",
+      "name_ar": "مركز شيبا الطبي",
+      "name_he": "המרכז הרפואי שיבא",
+      "website": "https://www.sheba.co.il",
+      "sector": "Health",
+      "careers_url": "https://www.sheba.co.il/general/guides/career",
+      "aliases": [
+        "sheba medical center",
+        "مركز شيبا الطبي",
+        "המרכז הרפואי שיבא",
+        "sheba.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "ichilov",
+      "name": "Tel Aviv Sourasky Medical Center (Ichilov)",
+      "name_ar": "مستشفى إيخيلوف",
+      "name_he": "איכילוב",
+      "website": "https://www.tasmc.org.il",
+      "sector": "Health",
+      "careers_url": "https://www.tasmc.org.il/career/",
+      "aliases": [
+        "tel aviv sourasky medical center (ichilov)",
+        "مستشفى إيخيلوف",
+        "איכילוב",
+        "tasmc.org.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "hadassah-medical-center",
+      "name": "Hadassah Medical Center",
+      "name_ar": "مستشفى هداسا",
+      "name_he": "הדסה",
+      "website": "https://he.hadassah.org.il",
+      "sector": "Health",
+      "careers_url": "https://he.hadassah.org.il/wanted/careers",
+      "aliases": [
+        "hadassah medical center",
+        "مستشفى هداسا",
+        "הדסה",
+        "he.hadassah.org.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "shaare-zedek",
+      "name": "Shaare Zedek Medical Center",
+      "name_ar": "مستشفى شعاري تسيدك",
+      "name_he": "שערי צדק",
+      "website": "https://www.szmc.org.il",
+      "sector": "Health",
+      "careers_url": "https://szmc.hunterhrms.com/",
+      "aliases": [
+        "shaare zedek medical center",
+        "مستشفى شعاري تسيدك",
+        "שערי צדק",
+        "szmc.org.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "rafa",
+      "name": "Rafa",
+      "name_ar": "رفا",
+      "name_he": "רפא",
+      "website": "https://www.rafa.co.il",
+      "sector": "Pharma",
+      "careers_url": "https://www.rafa.co.il/careers",
+      "aliases": [
+        "rafa",
+        "رفا",
+        "רפא",
+        "rafa.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "perrigo",
+      "name": "Perrigo",
+      "name_ar": "بيريجو",
+      "name_he": "פריגו",
+      "website": "https://www.perrigo.com",
+      "sector": "Pharma",
+      "careers_url": "https://careers.perrigo.com/",
+      "aliases": [
+        "perrigo",
+        "بيريجو",
+        "פריגו",
+        "perrigo.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "novartis",
+      "name": "Novartis",
+      "name_ar": "نوفارتس",
+      "name_he": "נוברטיס",
+      "website": "https://www.novartis.com",
+      "sector": "Pharma",
+      "careers_url": "https://www.novartis.com/careers",
+      "aliases": [
+        "novartis",
+        "نوفارتس",
+        "נוברטיס",
+        "novartis.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "pfizer",
+      "name": "Pfizer",
+      "name_ar": "فايزر",
+      "name_he": "פייזר",
+      "website": "https://www.pfizer.com",
+      "sector": "Pharma",
+      "careers_url": "https://www.pfizer.com/about/careers",
+      "aliases": [
+        "pfizer",
+        "فايزر",
+        "פייזר",
+        "pfizer.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "roche",
+      "name": "Roche",
+      "name_ar": "روش",
+      "name_he": "רוש",
+      "website": "https://www.roche.com",
+      "sector": "Pharma",
+      "careers_url": "https://careers.roche.com/",
+      "aliases": [
+        "roche",
+        "روش",
+        "רוש",
+        "roche.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "astrazeneca",
+      "name": "AstraZeneca",
+      "name_ar": "أسترازينيكا",
+      "name_he": "אסטרהזניקה",
+      "website": "https://www.astrazeneca.com",
+      "sector": "Pharma",
+      "careers_url": "https://careers.astrazeneca.com/",
+      "aliases": [
+        "astrazeneca",
+        "أسترازينيكا",
+        "אסטרהזניקה",
+        "astrazeneca.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "sanofi",
+      "name": "Sanofi",
+      "name_ar": "سانوفي",
+      "name_he": "סאנופי",
+      "website": "https://www.sanofi.com",
+      "sector": "Pharma",
+      "careers_url": "https://jobs.sanofi.com/en",
+      "aliases": [
+        "sanofi",
+        "سانوفي",
+        "סאנופי",
+        "sanofi.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "gsk",
+      "name": "GSK",
+      "name_ar": "جي إس كي",
+      "name_he": "GSK",
+      "website": "https://www.gsk.com",
+      "sector": "Pharma",
+      "careers_url": "https://www.gsk.com/en-gb/careers/",
+      "aliases": [
+        "gsk",
+        "جي إس كي",
+        "GSK",
+        "gsk.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "soroka",
+      "name": "Soroka Medical Center",
+      "name_ar": "مستشفى سوروكا",
+      "name_he": "סורוקה",
+      "website": "https://www.clalit.co.il",
+      "sector": "Health",
+      "careers_url": "https://jobs.clalitapps.co.il/Positions",
+      "aliases": [
+        "soroka medical center",
+        "مستشفى سوروكا",
+        "סורוקה",
+        "soroka"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "rabin-medical-center",
+      "name": "Rabin Medical Center",
+      "name_ar": "مركز رابين الطبي",
+      "name_he": "המרכז הרפואי רבין",
+      "website": "https://www.clalit.co.il",
+      "sector": "Health",
+      "careers_url": "https://jobs.clalitapps.co.il/Positions",
+      "aliases": [
+        "rabin medical center",
+        "مركز رابين الطبي",
+        "המרכז הרפואי רבין",
+        "בילינסון",
+        "beilinson",
+        "مستشفى بيلينسون"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "bayer",
+      "name": "Bayer",
+      "name_ar": "باير",
+      "name_he": "באייר",
+      "website": "https://www.bayer.com",
+      "sector": "Pharma",
+      "careers_url": "https://www.bayer.com/en/careers",
+      "aliases": [
+        "bayer",
+        "باير",
+        "באייר",
+        "bayer.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "novo-nordisk",
+      "name": "Novo Nordisk",
+      "name_ar": "نوفو نورديسك",
+      "name_he": "נובו נורדיסק",
+      "website": "https://www.novonordisk.com",
+      "sector": "Pharma",
+      "careers_url": "https://www.novonordisk.com/careers.html",
+      "aliases": [
+        "novo nordisk",
+        "نوفو نورديسك",
+        "נובו נורדיסק",
+        "novonordisk.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "paz",
+      "name": "Paz",
+      "name_ar": "باز",
+      "name_he": "פז",
+      "website": "https://www.paz.co.il",
+      "sector": "Energy",
+      "careers_url": "https://www.paz.co.il/jobs",
+      "aliases": [
+        "paz",
+        "باز",
+        "פז",
+        "paz.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "sonol",
+      "name": "Sonol",
+      "name_ar": "سونول",
+      "name_he": "סונול",
+      "website": "https://www.sonol.co.il",
+      "sector": "Energy",
+      "careers_url": "https://www.sonol.co.il/job/",
+      "aliases": [
+        "sonol",
+        "سونول",
+        "סונול",
+        "sonol.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "dor-alon",
+      "name": "Dor Alon",
+      "name_ar": "دور ألون",
+      "name_he": "דור אלון",
+      "website": "https://www.doralon.co.il",
+      "sector": "Energy",
+      "careers_url": "https://www.doralon.co.il/%d7%93%d7%a8%d7%95%d7%a9%d7%99%d7%9d-2/",
+      "aliases": [
+        "dor alon",
+        "دور ألون",
+        "דור אלון",
+        "doralon.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "energean",
+      "name": "Energean",
+      "name_ar": "إنرجيان",
+      "name_he": "אנרג'יאן",
+      "website": "https://www.energean.com",
+      "sector": "Energy",
+      "careers_url": "https://www.energean.com/careers/",
+      "aliases": [
+        "energean",
+        "إنرجيان",
+        "אנרג'יאן",
+        "energean.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "ide-technologies",
+      "name": "IDE Technologies",
+      "name_ar": "آي دي إي",
+      "name_he": "IDE טכנולוגיות",
+      "website": "https://www.ide-tech.com",
+      "sector": "Industry",
+      "careers_url": "https://ide-tech.com/en/join-us/",
+      "aliases": [
+        "ide technologies",
+        "آي دي إي",
+        "IDE טכנולוגיות",
+        "ide-tech.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "opc-energy",
+      "name": "OPC Energy",
+      "name_ar": "أو بي سي للطاقة",
+      "name_he": "OPC אנרגיה",
+      "website": "https://www.opc-energy.com",
+      "sector": "Energy",
+      "careers_url": "https://opc-energy.com/careers/",
+      "aliases": [
+        "opc energy",
+        "أو بي سي للطاقة",
+        "OPC אנרגיה",
+        "opc-energy.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "mekorot",
+      "name": "Mekorot",
+      "name_ar": "مكوروت",
+      "name_he": "מקורות",
+      "website": "https://www.mekorot.co.il",
+      "sector": "Public sector",
+      "careers_url": "https://careers.mekorot.co.il/",
+      "aliases": [
+        "mekorot",
+        "مكوروت",
+        "מקורות",
+        "mekorot.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "shikun-binui",
+      "name": "Shikun & Binui",
+      "name_ar": "شيكون وبينوي",
+      "name_he": "שיכון ובינוי",
+      "website": "https://www.shikunbinui.com",
+      "sector": "Construction",
+      "careers_url": "https://careers.shikunbinui.com/",
+      "aliases": [
+        "shikun & binui",
+        "شيكون وبينوي",
+        "שיכון ובינוי",
+        "shikunbinui.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "ashtrom",
+      "name": "Ashtrom",
+      "name_ar": "أشتروم",
+      "name_he": "אשטרום",
+      "website": "https://www.ashtrom.co.il",
+      "sector": "Construction",
+      "careers_url": "https://www.ashtrom.co.il/career/",
+      "aliases": [
+        "ashtrom",
+        "أشتروم",
+        "אשטרום",
+        "ashtrom.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "melisron",
+      "name": "Melisron",
+      "name_ar": "ميليسرون",
+      "name_he": "מליסרון",
+      "website": "https://www.melisron.co.il",
+      "sector": "Real estate",
+      "careers_url": "https://www.melisron.co.il/career/",
+      "aliases": [
+        "melisron",
+        "ميليسرون",
+        "מליסרון",
+        "melisron.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "netivei-israel",
+      "name": "Netivei Israel",
+      "name_ar": "نتيفي يسرائيل",
+      "name_he": "נתיבי ישראל",
+      "website": "https://www.iroads.co.il",
+      "sector": "Public sector",
+      "careers_url": "https://www.iroads.co.il/%D7%A2%D7%9C-%D7%94%D7%97%D7%91%D7%A8%D7%94/jobs-page/",
+      "aliases": [
+        "netivei israel",
+        "نتيفي يسرائيل",
+        "נתיבי ישראל",
+        "iroads.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "ashdod-port",
+      "name": "Ashdod Port",
+      "name_ar": "ميناء أشدود",
+      "name_he": "נמל אשדוד",
+      "website": "https://www.ashdodport.co.il",
+      "sector": "Transport",
+      "careers_url": "https://www.ashdodport.co.il/about/careers/",
+      "aliases": [
+        "ashdod port",
+        "ميناء أشدود",
+        "נמל אשדוד",
+        "ashdodport.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "egged",
+      "name": "Egged",
+      "name_ar": "إيجد",
+      "name_he": "אגד",
+      "website": "https://www.egged.co.il",
+      "sector": "Transport",
+      "careers_url": "https://www.egged.co.il/career/headquarters",
+      "aliases": [
+        "egged",
+        "إيجد",
+        "אגד",
+        "egged.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "dan",
+      "name": "Dan",
+      "name_ar": "دان",
+      "name_he": "דן",
+      "website": "https://www.dan.co.il",
+      "sector": "Transport",
+      "careers_url": "https://www.dan.co.il/work",
+      "aliases": [
+        "dan",
+        "دان",
+        "דן",
+        "dan.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "kavim",
+      "name": "Kavim",
+      "name_ar": "كافيم",
+      "name_he": "קווים",
+      "website": "https://www.kavim-t.com",
+      "sector": "Transport",
+      "careers_url": "https://www.kavim-t.com/career/positions",
+      "aliases": [
+        "kavim",
+        "كافيم",
+        "קווים",
+        "kavim-t.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "israel-post",
+      "name": "Israel Post",
+      "name_ar": "بريد إسرائيل",
+      "name_he": "דואר ישראל",
+      "website": "https://www.israelpost.co.il",
+      "sector": "Public sector",
+      "careers_url": "https://israelpost.co.il/%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D/%D7%93%D7%A8%D7%95%D7%A9%D7%99%D7%9D-%D7%95%D7%9E%D7%A9%D7%A8%D7%95%D7%AA-%D7%A4%D7%A0%D7%95%D7%99%D7%95%D7%AA/",
+      "aliases": [
+        "israel post",
+        "بريد إسرائيل",
+        "דואר ישראל",
+        "israelpost.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "mifal-hapais",
+      "name": "Mifal HaPais",
+      "name_ar": "مفعال هبايس",
+      "name_he": "מפעל הפיס",
+      "website": "https://www.pais.co.il",
+      "sector": "Public sector",
+      "careers_url": "https://www.pais.co.il/info/careers.aspx",
+      "aliases": [
+        "mifal hapais",
+        "مفعال هبايس",
+        "מפעל הפיס",
+        "pais.co.il"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "ormat",
+      "name": "Ormat",
+      "name_ar": "أورمات",
+      "name_he": "אורמת",
+      "website": "https://www.ormat.com",
+      "sector": "Energy",
+      "careers_url": "https://www.ormat.com/en/company/careers/main/",
+      "aliases": [
+        "ormat",
+        "أورمات",
+        "אורמת",
+        "ormat.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    },
+    {
+      "slug": "doral-energy",
+      "name": "Doral Energy",
+      "name_ar": "دورال للطاقة",
+      "name_he": "דורל אנרגיה",
+      "website": "https://doral-energy.com",
+      "sector": "Energy",
+      "careers_url": "https://doral-energy.com/career/",
+      "aliases": [
+        "doral energy",
+        "دورال للطاقة",
+        "דורל אנרגיה",
+        "doral-energy.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": false
+    }
+  ]
+}
