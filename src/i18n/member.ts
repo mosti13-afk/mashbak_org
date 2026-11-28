@@ -61,7 +61,10 @@ const ar = {
     title: "الأعضاء", sub: "مهنيون عرب قريبون ومستعدون للمساعدة.", search: "ابحث بالاسم، المسمى، الشركة أو المهارة", chats: "متاحون للتشبيك", mentors: "مرشدون",
     canHelp: "يمكنني المساعدة في", helped: "ساعد {n} أعضاء", requestChat: "أرسل طلب تشبيك", chatPh: "ماذا تودّ أن تسأل؟ مثلًا: كيف انتقلت إلى دور إداري؟", empty: "لا نتائج.",
     sendChat: "إرسال", chatSent: "أرسلنا طلب التشبيك.", connected: "متصلون", pendingChat: "الطلب بانتظار الرد",
-    profileHint: "ملفك ناقص: أضف صورتك ومسمّاك ليعرفوا من يطلب التشبيك",
+    profileHint: {
+      photoRole: "ملفك ناقص: أضف صورتك ومسمّاك ليعرفوا من يطلب التشبيك", photo: "ملفك ناقص: أضف صورتك ليعرفوا من يطلب التشبيك",
+      role: "ملفك ناقص: أضف مسمّاك الوظيفي وشركتك ليعرفوا من يطلب التشبيك", help: "ملفك ناقص: اكتب بماذا يمكنك المساعدة ليعرفوا من يطلب التشبيك",
+    },
   },
   badges: { referrer: "موصٍ", connector: "صانع روابط", helper: "سند", hire: "صنع تعيينًا", mentor: "مرشد" },
   profile: {
@@ -134,7 +137,10 @@ const en: MemberDict = {
     title: "Members", sub: "Arab professionals who are close and happy to help.", search: "Search by name, title, company or skill", chats: "Open to networking", mentors: "Mentors",
     canHelp: "Can help with", helped: "Helped {n} members", requestChat: "Send a networking request", chatPh: "What would you like to ask? e.g. How did you move into management?", empty: "No results.",
     sendChat: "Send", chatSent: "Networking request sent.", connected: "Connected", pendingChat: "Request pending",
-    profileHint: "Your profile is incomplete: add your photo and job title so members know who is sending the networking request",
+    profileHint: {
+      photoRole: "Your profile is incomplete: add your photo and job title so members know who is sending the networking request", photo: "Your profile is incomplete: add your photo so members know who is sending the networking request",
+      role: "Your profile is incomplete: add your job title and company so members know who is sending the networking request", help: "Your profile is incomplete: add what you can help with so members know who is sending the networking request",
+    },
   },
   badges: { referrer: "Referrer", connector: "Connector", helper: "Helper", hire: "Made a hire", mentor: "Mentor" },
   profile: {
@@ -205,7 +211,10 @@ const he: MemberDict = {
     title: "חברים", sub: "אנשי ונשות מקצוע ערבים, קרובים ושמחים לעזור.", search: "חיפוש לפי שם, תפקיד, חברה או מיומנות", chats: "פתוחים לנטוורקינג", mentors: "מנטורים",
     canHelp: "יכול/ה לעזור ב", helped: "עזר/ה ל-{n} חברים", requestChat: "שליחת בקשת נטוורקינג", chatPh: "מה תרצו לשאול? למשל: איך עברת לתפקיד ניהולי?", empty: "אין תוצאות.",
     sendChat: "שליחה", chatSent: "בקשת הנטוורקינג נשלחה.", connected: "מחוברים", pendingChat: "הבקשה ממתינה",
-    profileHint: "הפרופיל שלכם חסר: הוסיפו תמונה ותפקיד כדי שידעו מי שולח את בקשת הנטוורקינג",
+    profileHint: {
+      photoRole: "הפרופיל שלכם חסר: הוסיפו תמונה ותפקיד כדי שידעו מי שולח את בקשת הנטוורקינג", photo: "הפרופיל שלכם חסר: הוסיפו תמונה כדי שידעו מי שולח את בקשת הנטוורקינג",
+      role: "הפרופיל שלכם חסר: הוסיפו תפקיד וחברה כדי שידעו מי שולח את בקשת הנטוורקינג", help: "הפרופיל שלכם חסר: כתבו במה תוכלו לעזור כדי שידעו מי שולח את בקשת הנטוורקינג",
+    },
   },
   badges: { referrer: "ממליץ/ה", connector: "מחבר/ת", helper: "עוזר/ת", hire: "הביא/ה לגיוס", mentor: "מנטור/ית" },
   profile: {

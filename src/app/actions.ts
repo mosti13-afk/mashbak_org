@@ -410,8 +410,8 @@ const snoozeSchema = z.object({ locale: z.enum(locales) });
 export async function snoozeProfileChecklist(f: FormData) {
   const parsed = snoozeSchema.safeParse({ locale: str(f, "locale") });
   const locale = parsed.success ? parsed.data.locale : "ar";
-  await requireMember(locale);
-  (await cookies()).set(CHECKLIST_COOKIE, checklistHiddenUntil(), {
+  const v = await requireMember(locale);
+  (await cookies()).set(CHECKLIST_COOKIE, checklistHiddenUntil(v.id), {
     path: "/", httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", maxAge: 60 * 60 * 24 * CHECKLIST_SNOOZE_DAYS,
   });
   revalidatePath(`/${locale}/app`);

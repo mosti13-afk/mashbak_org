@@ -284,6 +284,9 @@ export const demoRepo: Repo = {
       notify(c.requester_id, "connection_accepted", { ar: `${n.ar} وافق/ت على طلب التواصل`, en: `${n.en} accepted your connection request`, he: `${n.he} אישר/ה את בקשת הקשר` }, {}, "/app/connections");
     }
   },
+  async hasSentConnection(viewerId) {
+    return db().connections.some((c) => c.requester_id === viewerId);
+  },
   async listConnections(viewerId) {
     return db().connections
       .filter((c) => c.requester_id === viewerId || c.recipient_id === viewerId)

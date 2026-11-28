@@ -255,6 +255,11 @@ export const supabaseRepo: Repo = {
     check(await s.from("connections").update({ status: accept ? "accepted" : "declined", responded_at: new Date().toISOString() })
       .eq("id", id).eq("recipient_id", viewerId).eq("status", "pending"));
   },
+  async hasSentConnection(viewerId) {
+    const s = await sb();
+    const rows = check(await s.from("connections").select("id").eq("requester_id", viewerId).limit(1)) as { id: string }[];
+    return rows.length > 0;
+  },
   async listConnections(viewerId) {
     const s = await sb();
     const rows = check(await s.from("connections")

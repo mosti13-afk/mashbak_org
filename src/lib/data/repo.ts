@@ -89,6 +89,8 @@ export interface Repo {
   requestConnection(from: string, to: string, message: string): Promise<void>;
   respondConnection(id: string, viewerId: string, accept: boolean): Promise<void>;
   listConnections(viewerId: string): Promise<ConnectionWithPeople[]>;
+  /** Has this member ever sent a networking request (any status)? */
+  hasSentConnection(viewerId: string): Promise<boolean>;
 
   // jobs & referrals
   listJobs(opts: { viewerId: string; q?: string; managerialOnly?: boolean; includeClosed?: boolean; companyId?: string; companyIds?: string[]; source?: "member" | "careers"; mine?: boolean; limit?: number }): Promise<JobWithPoster[]>;

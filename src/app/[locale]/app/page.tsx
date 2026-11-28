@@ -51,7 +51,7 @@ export default async function Home({ params }: LocaleParams) {
   const next = events[0];
   const first = displayName(v, locale).split(" ")[0];
   const checklist = profileChecklist(v);
-  const showChecklist = !checklist.complete && !isChecklistSnoozed((await cookies()).get(CHECKLIST_COOKIE)?.value);
+  const showChecklist = !checklist.complete && !isChecklistSnoozed((await cookies()).get(CHECKLIST_COOKIE)?.value, v.id);
 
   return (
     <div>
