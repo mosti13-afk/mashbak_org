@@ -138,7 +138,7 @@ export function NotificationList({ notes, locale }: { notes: Notification[]; loc
             <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full ${n.read_at ? "bg-haze text-mist" : "bg-navy text-white"}`}><Bell className="h-[18px] w-[18px]" aria-hidden /></span>
             <span className="min-w-0 flex-1">
               <span className="block break-words text-[16px] font-bold leading-6 text-ink" dir="auto">{tr(n.title, locale)}</span>
-              {tr(n.body, locale) && <span className="line-clamp-2 block break-words text-[14px] text-ink-2" dir="auto">{tr(n.body, locale)}</span>}
+              {tr(n.body, locale) && <span className="line-clamp-2 break-words text-[14px] text-ink-2" dir="auto">{tr(n.body, locale)}</span>}
               <span className="t-small block">{fmtRelative(n.created_at, locale)}</span>
             </span>
           </button>

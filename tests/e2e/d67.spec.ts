@@ -12,7 +12,7 @@ const HELP = onboarding.ar.help.options;
 
 test.beforeEach(clearRateLimits);
 
-/** On a phone the Members lists open under one "Filter" button (review 16 Nov 2026, UX-11); from sm they are shown. */
+/** On a phone the Members lists (and the Jobs ones, D101) open under one "Filter" button (review 16 Nov 2026, UX-11); from sm they are shown. */
 async function openFilters(page: import("@playwright/test").Page) {
   const fold = page.getByTestId("filters-fold");
   if (await fold.isVisible() && (await fold.getAttribute("aria-expanded")) !== "true") await fold.click();
@@ -117,12 +117,14 @@ test.describe("jobs", () => {
       await page.goto(`/ar/app/jobs?q=${tag}`);
       const rows = page.getByTestId("job-list").locator("a.row");
       await expect(rows).toHaveCount(2);
+      await openFilters(page); // D101: the Jobs lists fold on a phone too
       await page.getByTestId("filter-field").selectOption("finance");
       await expect(page).toHaveURL(new RegExp(`\\?q=${tag}&fld=finance$`));
       await expect(rows).toHaveCount(1);
       await expect(rows.first()).toContainText("Senior Accountant");
       await page.getByTestId("filter-field").selectOption("");
       await expect(rows).toHaveCount(2);
+      await openFilters(page);
       await page.getByTestId("filter-region").selectOption("centre");
       await expect(rows).toHaveCount(1);
       await expect(rows.first()).toContainText("Backend Developer");

@@ -76,8 +76,8 @@
     },
     "programs": {
       "badge": "برامجنا",
-      "titleA": "برامج صُمّمت لترفع",
-      "titleB": "السقف",
+      "titleA": "برامج",
+      "titleB": "مشبك",
       "body": "مجموعة من البرامج والمسارات التي تساعدك على التعلم والنمو وبناء علاقات مهنية أعمق.",
       "all": "كل البرامج",
       "sessions": "جلسات",
@@ -93,10 +93,10 @@
     },
     "reviews": {
       "badge": "آراء الأعضاء",
-      "titleA": "قصص نجاح",
-      "titleB": "بدأت",
-      "titleC": "من هنا",
-      "body": "أعضاء يحكون بكلماتهم ماذا تغيّر عندهم منذ دخلوا مشبك.",
+      "titleA": "بكلمات الأعضاء",
+      "titleB": "",
+      "titleC": "",
+      "body": "ماذا تغيّر عندهم منذ دخلوا مشبك.",
       "more": "المزيد",
       "less": "عرض أقل",
       "prev": "السابق",
@@ -113,7 +113,14 @@
       "titleA": "فعاليات",
       "titleB": "قادمة",
       "body": "لقاءات، ورشات وبرامج قريبة. معظم الفعاليات للأعضاء.",
-      "all": "كل الفعاليات"
+      "all": "كل الفعاليات",
+      "coming": {
+        "badge": "قريبًا",
+        "title": "المؤتمر السنوي لمشبك",
+        "month": "يناير",
+        "year": "2027",
+        "note": "التفاصيل قريبًا. التسجيل لم يُفتح بعد، وسيكون للأعضاء من هنا."
+      }
     },
     "contact": {
       "badge": "للتواصل",
@@ -374,8 +381,8 @@
     },
     "programs": {
       "badge": "Our programs",
-      "titleA": "Programs built to raise",
-      "titleB": "the ceiling",
+      "titleA": "Mashbak",
+      "titleB": "programs",
       "body": "A set of programs and tracks that help you learn, grow and build deeper professional relationships.",
       "all": "Browse all programs",
       "sessions": "sessions",
@@ -391,10 +398,10 @@
     },
     "reviews": {
       "badge": "Member voices",
-      "titleA": "Success stories",
-      "titleB": "that started",
-      "titleC": "here",
-      "body": "Members tell in their own words what changed for them since they joined Mashbak.",
+      "titleA": "In members' words",
+      "titleB": "",
+      "titleC": "",
+      "body": "What changed for them since they joined Mashbak.",
       "more": "Read more",
       "less": "Show less",
       "prev": "Previous",
@@ -411,7 +418,14 @@
       "titleA": "Upcoming",
       "titleB": "events",
       "body": "Meetups, workshops and programs coming up. Most events are for members.",
-      "all": "All events"
+      "all": "All events",
+      "coming": {
+        "badge": "Coming soon",
+        "title": "Mashbak annual conference",
+        "month": "January",
+        "year": "2027",
+        "note": "Details soon. Registration is not open yet, and it will be for members, from here."
+      }
     },
     "contact": {
       "badge": "Contact",
@@ -672,8 +686,8 @@
     },
     "programs": {
       "badge": "התוכניות שלנו",
-      "titleA": "תוכניות שמרימות את",
-      "titleB": "הרף",
+      "titleA": "התוכניות של",
+      "titleB": "משבק",
       "body": "מגוון תוכניות ומסלולים שעוזרים ללמוד, לצמוח ולבנות קשרים מקצועיים עמוקים יותר.",
       "all": "לכל התוכניות",
       "sessions": "מפגשים",
@@ -689,10 +703,10 @@
     },
     "reviews": {
       "badge": "חברים מספרים",
-      "titleA": "סיפורי הצלחה",
-      "titleB": "שהתחילו",
-      "titleC": "כאן",
-      "body": "חברות וחברי קהילה מספרים במילים שלהם מה השתנה אצלם מאז שהצטרפו למשבק.",
+      "titleA": "במילים של החברות והחברים",
+      "titleB": "",
+      "titleC": "",
+      "body": "מה השתנה אצלם מאז שהצטרפו למשבק.",
       "more": "קראו עוד",
       "less": "פחות",
       "prev": "הקודם",
@@ -709,7 +723,14 @@
       "titleA": "אירועים",
       "titleB": "קרובים",
       "body": "מפגשים, סדנאות ותוכניות בקרוב. רוב האירועים לחברים.",
-      "all": "לכל האירועים"
+      "all": "לכל האירועים",
+      "coming": {
+        "badge": "בקרוב",
+        "title": "הכנס השנתי של משבק",
+        "month": "ינואר",
+        "year": "2027",
+        "note": "הפרטים בקרוב. ההרשמה עדיין לא נפתחה, והיא תהיה לחברות ולחברים, מכאן."
+      }
     },
     "contact": {
       "badge": "יצירת קשר",

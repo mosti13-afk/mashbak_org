@@ -23,6 +23,7 @@ import { pageLocale, sp, type SearchParams } from "@/lib/page";
 import { num } from "@/lib/settings";
 import { requireMember } from "@/lib/session";
 import type { Connection } from "@/lib/types";
+import { MashbakniMark } from "@/components/app/MashbakniButton";
 import { requestConnection } from "@/server/actions/community";
 import { localeOf } from "@/lib/member-titles";
 import { answerIn, placeLabels } from "@/lib/member-labels";
@@ -124,6 +125,12 @@ export default async function MemberPage({ params, searchParams }: { params: Pro
           <ChatMessageField memberId={m.id} placeholder={M.members.chatPh} draftNote={guidance[locale].mashbakni.drafted} initial={offerText} />
         </label>
         <SubmitButton className="btn btn-primary btn-lg w-full">{M.members.sendChat}</SubmitButton>
+        {/* D101: the same help as on the referral box and the home suggestion. Mashbakni writes a first draft and its
+            answer comes back here with the text filled in (?draft=1). */}
+        {!offer && (
+          <Link href={`${b}/mashbakni?q=${encodeURIComponent(guidance[locale].next.introAsk.replace("{name}", name))}`} data-testid="chat-draft"
+            className="flex min-h-11 items-center justify-center gap-2 text-[14px] font-bold text-navy hover:underline"><MashbakniMark className="h-5 w-5" />{guidance[locale].next.introCta}</Link>
+        )}
       </KeptForm>
     </Dialog>
   );
@@ -190,7 +197,7 @@ export default async function MemberPage({ params, searchParams }: { params: Pro
               {company ? <Link href={`${b}/companies/${company.slug}`} className="tap-44 inline-flex min-w-0 items-center gap-1.5 text-navy hover:underline"><CompanyLogo c={company} size={20} className="rounded-[6px]" /><span className="truncate">{companyName(company, locale)}</span></Link>
                 : m.company && <span className="inline-flex min-w-0 items-center gap-1"><Building2 className="h-3.5 w-3.5 shrink-0" /><span className="truncate" dir="auto">{m.company}</span></span>}
               {m.city && <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5" /><span dir="auto" lang={langOf(place.city)}>{place.city}</span></span>}
-              {m.years_experience != null && <span>{count(locale, "year", m.years_experience)}</span>}
+              {m.years_experience != null && <span data-testid="member-experience">{fmt(extra[locale].experience, { x: count(locale, "year", m.years_experience) })}</span>}
             </p>
             {m.sector && (
               <p className="t-small mt-1 flex flex-wrap items-center justify-center gap-x-3 sm:justify-start" data-testid="member-meta">

@@ -12,9 +12,6 @@ import { Badges, badgesFor, helpedCount } from "@/components/v2";
 import { locales, type Locale } from "@/i18n/config";
 import { count } from "@/i18n/count";
 import { memberDict } from "@/i18n/member";
-import guidance from "@/i18n/messages/guidance.json";
-import { InviteRow } from "@/components/app/Invite";
-import { SITE_URL } from "@/lib/env";
 import { shellDict } from "@/i18n/shell";
 import { siteDict } from "@/i18n/site";
 import { repo } from "@/lib/data";
@@ -51,7 +48,6 @@ export default async function Account({ params }: { params: Promise<{ locale: st
   const M = memberDict[locale];
   const S = shellDict[locale];
   const A = S.acc;
-  const G = guidance[locale];
   const v = await requireMember(locale);
   const [stats, cons] = await Promise.all([repo.memberStats([v.id]), repo.listConnections(v.id)]);
   const st = stats[v.id];
@@ -86,8 +82,6 @@ export default async function Account({ params }: { params: Promise<{ locale: st
         {/* PLAN D91: the app tour again, over this page (the navigation it points at is on every page) */}
         <LinkRow href={`${b}/account?tour=1`} icon={<Compass className="h-[18px] w-[18px]" />} label={tour[locale].replay} />
         <LinkRow href={`${b}/connections`} icon={<Users className="h-[18px] w-[18px]" />} label={A.network} end={network ? <span className="text-[14px] text-ink-2" dir="ltr">{network}</span> : null} />
-        {/* Invite a colleague (product review 11 Nov 2026): the application link, through the share sheet */}
-        <InviteRow url={`${SITE_URL.replace(/\/+$/, "")}/${locale}/application`} text={G.invite.text} title={G.invite.title} sub={G.invite.sub} copied={G.invite.copied} />
       </div>
 
 

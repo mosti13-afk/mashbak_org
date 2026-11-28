@@ -1,7 +1,7 @@
-import { Plus, SlidersHorizontal } from "lucide-react";
+import { Plus } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { EmptyState, FilterChips, Filters, PageTitle, ResultStatus, SearchBox, SectionTabs } from "@/components/shell/page";
+import { EmptyState, Filters, PageTitle, ResultStatus, SearchBox, SectionTabs } from "@/components/shell/page";
 import { count } from "@/i18n/count";
 import { JobRow } from "@/components/v2";
 import guidance from "@/i18n/messages/guidance.json";
@@ -103,19 +103,6 @@ export default async function Jobs({ params, searchParams }: { params: Promise<{
     <div className="mx-auto max-w-3xl">
       <PageTitle title={S.jobs} action={<Link href={`${b}/jobs/new`} className="btn btn-primary max-sm:px-3.5"><Plus className="h-5 w-5" aria-hidden />{M.jobs.share}</Link>} />
       <SectionTabs items={[{ href: `${b}/jobs`, label: S.jobs, active: true }, { href: `${b}/companies`, label: S.companies, active: false }]} />
-      {/* Yes or no, asked here until it is answered (Mostafa, 15 Nov 2026). Private; "no" moves jobs down on the home
-          page and keeps them out of the weekly email. The answer can be changed in the profile. */}
-      {!v.job_search && plain && (
-        <form action={setJobSearch} className="mb-4 rounded-[20px] border border-line bg-white p-4" data-testid="jobs-question">
-          <input type="hidden" name="locale" value={locale} /><input type="hidden" name="back" value="jobs" />
-          <p className="text-[16px] font-bold leading-6 text-ink">{N.jobSearch.q}</p>
-          <p className="mt-0.5 text-[14px] leading-6 text-ink-2">{N.jobSearch.hint}</p>
-          <div className="mt-3 flex gap-2">
-            <button name="job_search" value="yes" className="btn btn-secondary min-w-24 flex-1 sm:flex-none">{N.jobSearch.options[0]}</button>
-            <button name="job_search" value="no" className="btn btn-outline min-w-24 flex-1 sm:flex-none">{N.jobSearch.options[1]}</button>
-          </div>
-        </form>
-      )}
       <SearchBox defaultValue={query} placeholder={M.jobs.search} hidden={kept} clear={F.clearSearch} />
       {/* One row: the yes-or-no choices as chips, field and region as lists; the other four open under "Filter" (site
           review, 13 Nov 2026). The group stays open while one of its filters is on, so the active filter is in view. */}
@@ -131,20 +118,17 @@ export default async function Jobs({ params, searchParams }: { params: Promise<{
           { label: F.region, value: region ?? "", testid: "filter-region", options: [{ value: "", label: F.allRegions, href: href({ r: "" }) }, ...REGIONS.map((r) => ({ value: r, label: N.regions[r], href: href({ r }) }))] },
         ]}
         clear={f !== "all" || narrowed ? { href: href({ f: "all", fld: "", r: "", p: "" }), label: F.clear } : null}
+        // D101: on a phone the two lists and the four other choices open with one button, so the first job is on the
+        // first screen (before: at 720 of 844 px); from sm they are all in view. Open while one of them is on.
+        fold={{ label: M.jobs.moreFilters, open: !!field || !!region || more4.includes(f) }}
+        extra={(
+          <div className="no-scrollbar fade-end -mx-4 mt-2 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0" data-testid="more-filters">
+            {([["mgr", M.jobs.managerial], ["members", M.jobs.members], ["careers", M.jobs.careers], ["mine", M.jobs.mine]] as const).map(([k, label]) => (
+              <Link key={k} href={href({ f: f === k ? "all" : k })} scroll={false} aria-current={f === k ? "page" : undefined} className="chip shrink-0">{label}</Link>
+            ))}
+          </div>
+        )}
       />
-      <details className="-mt-2 mb-4" open={more4.includes(f)} data-testid="more-filters">
-        <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-full px-1 text-[14px] font-bold text-navy [&::-webkit-details-marker]:hidden">
-          <SlidersHorizontal className="h-4 w-4" aria-hidden />{M.jobs.moreFilters}
-        </summary>
-        <div className="mt-2">
-          <FilterChips items={[
-            { href: href({ f: "mgr" }), label: M.jobs.managerial, on: f === "mgr" },
-            { href: href({ f: "members" }), label: M.jobs.members, on: f === "members" },
-            { href: href({ f: "careers" }), label: M.jobs.careers, on: f === "careers" },
-            { href: href({ f: "mine" }), label: M.jobs.mine, on: f === "mine" },
-          ]} />
-        </div>
-      </details>
       <ResultStatus count={(query || narrowed || f !== "all") && sorted.length > 0 && !w.hasMore(rows.length) ? count(locale, "job", sorted.length) : undefined}
         empty={sorted.length ? undefined : searching ? M.jobs.noMatch : f === "following" ? M.home.noFollow : M.jobs.empty} />
       {forYou.length > 0 && (
@@ -177,6 +161,20 @@ export default async function Jobs({ params, searchParams }: { params: Promise<{
             <Link href={`${b}/profile/edit/looking`} className="flex min-h-11 items-center text-[14px] font-bold text-navy hover:underline" data-testid="update-interests">{F.updateInterests}</Link>
           </div>
         </section>
+      )}
+      {/* Yes or no, asked here until it is answered (Mostafa, 15 Nov 2026). Private; "no" moves jobs down on the home
+          page and keeps them out of the weekly email. The answer can be changed in the profile. D101: under the
+          recommended job, not above the search (it pushed the first job off a phone's first screen). */}
+      {!v.job_search && plain && (
+        <form action={setJobSearch} className="mb-5 rounded-[20px] border border-line bg-white p-4" data-testid="jobs-question">
+          <input type="hidden" name="locale" value={locale} /><input type="hidden" name="back" value="jobs" />
+          <p className="text-[16px] font-bold leading-6 text-ink">{N.jobSearch.q}</p>
+          <p className="mt-0.5 text-[14px] leading-6 text-ink-2">{N.jobSearch.hint}</p>
+          <div className="mt-3 flex gap-2">
+            <button name="job_search" value="yes" className="btn btn-secondary min-w-24 flex-1 sm:flex-none">{N.jobSearch.options[0]}</button>
+            <button name="job_search" value="no" className="btn btn-outline min-w-24 flex-1 sm:flex-none">{N.jobSearch.options[1]}</button>
+          </div>
+        </form>
       )}
       {mixed && f === "all" && !narrowed && sorted.length > 0 && (
         <div data-testid="jobs-mix-head">

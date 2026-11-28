@@ -66,7 +66,7 @@ describe("MSG-06: in-app items without the email greeting", () => {
   it("prepareNotification writes the in-app item without the greeting, the email keeps it", () => {
     const p = prepareNotification("event_registered", recipientFromRow(row()), { event: "لقاء", when: "الخميس", where: "حيفا", eventId: "e1" }, new Map())!;
     expect(p.inApp?.body.ar?.startsWith("حجزنا مقعدك")).toBe(true);
-    expect(p.inApp?.body.en?.startsWith("You are registered")).toBe(true);
+    expect(p.inApp?.body.en?.startsWith("Your seat at")).toBe(true);
     expect(p.rows.find((r) => r.channel === "email")?.body?.startsWith("أهلًا رنا،")).toBe(true);
   });
 });

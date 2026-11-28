@@ -126,7 +126,7 @@ describe("hooks write one in-app row and an email in the recipient's language", 
     expect((await repo.registerForEvent(ev, b)).result).toBe("waitlist");
     await onEventRegistered(ev, b, "waitlist");
     const [r] = await emails(a, "event_registered");
-    expect(r.subject).toBe("You're registered: Meetup");
+    expect(r.subject).toBe("Your seat is booked: Meetup");
     // Asia/Jerusalem (UTC+2 in March 2030 before the DST switch). With the year: the event is in another year than
     // today's (D96, B3)
     expect(r.body).toContain("When: Thursday, 14 March 2030 at 18:00");

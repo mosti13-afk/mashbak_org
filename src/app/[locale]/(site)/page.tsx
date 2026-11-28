@@ -6,7 +6,7 @@ import { pagesDict } from "@/i18n/pages";
 import { repo } from "@/lib/data";
 import { pageLocale, type LocaleParams } from "@/lib/page";
 import { siteJsonLd, staticPageMetadata } from "@/lib/seo";
-import { contact, hero, heroFacts } from "@/lib/settings";
+import { contact, hero, heroFacts, comingEvent } from "@/lib/settings";
 
 export async function generateMetadata({ params }: LocaleParams) {
   const { locale } = await pageLocale(params);
@@ -39,7 +39,7 @@ export default async function Home({ params }: LocaleParams) {
       <JsonLd data={site} />
       <Hero locale={locale} L={L} faces={faces} facts={facts} />
       <WhatIs L={L} />
-      <HomeEvents events={events.length ? events : pastEvents} locale={locale} past={!events.length} />
+      <HomeEvents events={events.length ? events : comingEvent(settings) ? [] : pastEvents} locale={locale} past={!events.length && !comingEvent(settings)} coming={comingEvent(settings)} />
       {/* Every active story is in the rail: three show at a time and the rest come by swipe or the arrows (decision of
           10 Nov 2026). A limit of three here (13 Nov) left the other stories nowhere on the site (Mostafa, 15 Nov). */}
       <ReviewsSection reviews={reviews} locale={locale} />

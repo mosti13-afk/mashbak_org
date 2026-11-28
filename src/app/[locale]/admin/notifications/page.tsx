@@ -35,7 +35,7 @@ import { templateCatalog } from "@/server/notify/meta-templates";
 import { listThreads, markRead, threadItems, unreadCount } from "@/server/notify/inbox";
 import { canReply } from "@/server/notify/inbox-rules";
 import { META_TEMPLATES } from "@/server/notify/whatsapp-templates";
-import { TEMPLATES, TEMPLATE_KEYS, TEMPLATE_VARS, waName, type TemplateKey } from "@/server/notify/templates";
+import { TEMPLATES, TEMPLATE_KEYS, TEMPLATE_VARS, templateLabel, waName, type TemplateKey } from "@/server/notify/templates";
 
 // Admin notifications, email part (D8, D3 email part, CL-15), ported from H/06-source-code/src/app/[locale]/admin/notifications/page.tsx.
 // The reference's inline copy moved to admin.json (decision 12). M4 (docs/plans/M4.md decision 11, task A1.4): the broadcast card,
@@ -301,7 +301,7 @@ export default async function AdminNotifications({ params, searchParams }: { par
             <select name="status" defaultValue={status ?? ""} className="select"><option value="">{U.all}</option>{STATUSES.map((s) => <option key={s} value={s}>{L.statuses[s]}</option>)}</select>
           </label>
           <label><span className="label">{L.template}</span>
-            <select name="template" defaultValue={template ?? ""} className="select" dir="ltr"><option value="">{U.all}</option>{TEMPLATE_KEYS.map((k) => <option key={k} value={k}>{k}</option>)}</select>
+            <select name="template" defaultValue={template ?? ""} className="select"><option value="">{U.all}</option>{TEMPLATE_KEYS.map((k) => <option key={k} value={k}>{templateLabel(k, locale)}</option>)}</select>
           </label>
           <button className="btn btn-outline self-end">{U.filter}</button>
         </form>
@@ -317,7 +317,7 @@ export default async function AdminNotifications({ params, searchParams }: { par
               <time key="w" dateTime={r.created_at} title={`${fmtDate(r.created_at, locale)} ${fmtTime(r.created_at, locale)}`} className="whitespace-nowrap text-ink-2">{fmtRelative(r.created_at, locale)}</time>,
               <span key="c" className="flex items-center gap-1.5">{icon(r)}<span>{L.channels[r.channel]}</span>{r.provider && <span className="text-[12px] text-ink-2" dir="ltr">{r.provider}</span>}</span>,
               <div key="t" className="min-w-0">
-                <code className="text-[12px]" dir="ltr">{r.template ?? "-"}</code>
+                <span className="break-words text-[14px]" dir="auto" title={r.template ?? undefined}>{templateLabel(r.template, locale)}</span>
                 {hide ? <p className="mt-1 max-w-xs text-[12px] leading-5 text-ink-2" data-testid="log-private">{opsDict[locale].log.private}</p>
                 : (r.subject || r.body || r.payload) && (
                   <details className="mt-1">

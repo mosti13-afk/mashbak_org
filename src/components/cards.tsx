@@ -4,6 +4,7 @@ import { ArrowRight, Building2, CalendarDays, Cpu, Crown, MapPin, Network, Quote
 import Link from "next/link";
 import type { Dict, Locale } from "@/i18n";
 import { tr } from "@/i18n/config";
+import extra from "@/i18n/messages/member-extra.json";
 import { displayName, fmtDayMonth, fmtTileDay, fmtTime } from "@/lib/format";
 import type { EventWithStats, MemberReview, Program } from "@/lib/types";
 import type { MemberCard as MemberCardT } from "@/lib/data/repo";
@@ -108,7 +109,7 @@ export function MemberTile({ m, locale, t }: { m: MemberCardT; locale: Locale; t
       </div>
       <div className="mt-4 flex flex-wrap gap-1.5">
         {m.sector && <span className="badge badge-gray">{m.sector}</span>}
-        {m.years_experience != null && <span className="badge badge-gray">{count(locale, "year", m.years_experience)}</span>}
+        {m.years_experience != null && <span className="badge badge-gray">{extra[locale].experience.replace("{x}", count(locale, "year", m.years_experience))}</span>}
         {m.open_to_mentoring && <span className="badge badge-mint">{t.app.members.mentor}</span>}
         {st === "accepted" && <span className="badge badge-navy"><Users className="h-3 w-3" />{t.app.members.connected}</span>}
         {st === "pending" && <span className="badge badge-amber">{t.app.members.pending}</span>}

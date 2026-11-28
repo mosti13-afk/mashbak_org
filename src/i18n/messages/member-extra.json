@@ -11,7 +11,16 @@
       "cancelRegBody": "يُتاح مقعدك لمن ينتظر، وقد لا يعود متاحًا.",
       "withdrawTitle": "سحب طلب التوصية؟",
       "withdrawBody": "يُلغى الطلب ولا يبقى بانتظار الرد. يمكن إرسال طلب جديد لاحقًا من صفحة الوظيفة."
-    }
+    },
+    "accepted": {
+      "conTitle": "موافقتك وصلت إلى {name}",
+      "conBody": "الخطوة التالية رسالة قصيرة على واتساب للاتفاق على موعد. النص جاهز، ويمكن تعديله قبل الإرسال.",
+      "conNoPhone": "أصبحت طريقة التواصل معك ظاهرة في صفحتك، والخطوة التالية عند {name}.",
+      "refTitle": "موافقتك على التوصية وصلت إلى {name}",
+      "refBody": "الوظيفة والسيرة الذاتية هنا، لتقديم التوصية داخل شركتك.",
+      "profile": "صفحة {name}"
+    },
+    "experience": "الخبرة: {x}"
   },
   "en": {
     "profile": {
@@ -25,7 +34,16 @@
       "cancelRegBody": "Your seat goes to the waitlist and may not come back.",
       "withdrawTitle": "Withdraw this referral request?",
       "withdrawBody": "The request is cancelled and no longer waits for an answer. You can send a new one later from the job page."
-    }
+    },
+    "accepted": {
+      "conTitle": "You accepted {name}'s request",
+      "conBody": "Next comes a short WhatsApp message to agree on a time. The text is ready, and you can change it before sending.",
+      "conNoPhone": "How to reach you now shows on your profile, and the next step is with {name}.",
+      "refTitle": "You accepted {name}'s referral request",
+      "refBody": "The job and the CV are here, for the referral inside your company.",
+      "profile": "{name}'s profile"
+    },
+    "experience": "Experience: {x}"
   },
   "he": {
     "profile": {
@@ -39,6 +57,15 @@
       "cancelRegBody": "המקום יעבור לרשימת ההמתנה ואולי לא יתפנה שוב.",
       "withdrawTitle": "למשוך את בקשת ההמלצה?",
       "withdrawBody": "הבקשה תבוטל ולא תמתין עוד לתשובה. אפשר לשלוח בקשה חדשה מאוחר יותר מדף המשרה."
-    }
+    },
+    "accepted": {
+      "conTitle": "ההסכמה שלך נשלחה אל {name}",
+      "conBody": "השלב הבא: הודעה קצרה בוואטסאפ לתיאום מועד. הנוסח מוכן, ואפשר לשנות אותו לפני השליחה.",
+      "conNoPhone": "דרך יצירת הקשר איתך מופיעה עכשיו בפרופיל שלך, והצעד הבא אצל {name}.",
+      "refTitle": "ההסכמה שלך להמלצה נשלחה אל {name}",
+      "refBody": "המשרה וקורות החיים כאן, להגשת ההמלצה בתוך החברה שלך.",
+      "profile": "הפרופיל של {name}"
+    },
+    "experience": "ניסיון: {x}"
   }
 }

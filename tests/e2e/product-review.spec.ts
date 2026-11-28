@@ -127,12 +127,14 @@ test.describe("member area after the review", () => {
     await page.context().close();
   });
 
-  test("the account page offers to invite a colleague", async ({ browser }, info) => {
+  // D101 (28 Nov 2026): the row is gone. Mashbak does not ask members to bring people in.
+  test("the account page does not ask the member to invite anyone", async ({ browser }, info) => {
     const email = e2eEmail("review", info, "invite");
     await createMember(email);
     const page = await signInAs(browser, email);
     await page.goto("/ar/app/account");
-    await expect(page.getByTestId("invite")).toContainText(G.invite.title);
+    await expect(page.getByTestId("account-view")).toBeVisible();
+    await expect(page.getByTestId("invite")).toHaveCount(0);
     await page.context().close();
   });
 

@@ -39,7 +39,7 @@ export default async function Groups({ params }: LocaleParams) {
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-white" style={{ background: g.color }} aria-hidden><Users className="h-5 w-5" /></span>
               <span className="min-w-0 flex-1">
                 <span className="row-title block" dir="auto">{tr(g.title, locale)}</span>
-                <span className="row-sub line-clamp-2 block" dir="auto">{tr(g.summary, locale)}</span>
+                <span className="row-sub line-clamp-2" dir="auto">{tr(g.summary, locale)}</span>
                 <span className="mt-1 flex flex-wrap items-center gap-1.5">
                   {g.members >= MIN_GROUP && <span className="badge badge-gray"><bdi>{fmt(N.members, { n: g.members })}</bdi></span>}
                   {g.group_closed !== false && <span className="badge badge-navy">{N.closed}</span>}

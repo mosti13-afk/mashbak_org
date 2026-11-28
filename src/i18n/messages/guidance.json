@@ -9,12 +9,6 @@
       "showAll": "عرض كل الشركات ({n})",
       "showActive": "عرض الشركات التي فيها أعضاء أو وظائف فقط"
     },
-    "invite": {
-      "title": "دعوة زميل أو زميلة",
-      "sub": "كل عضو جديد يقرّب المجتمع من شركة أخرى.",
-      "text": "أنصحك بالتقديم إلى مشبك، مجتمع مهني يجمع مهنيين ومهنيات عربًا:",
-      "copied": "تم نسخ الرابط"
-    },
     "empty": {
       "members": "يمكن تجربة اسم شركة أو مجال آخر، أو سؤال مشبكني عن أشخاص مناسبين.",
       "askMashbakni": "سؤال مشبكني",
@@ -404,12 +398,6 @@
       "showAll": "Show all companies ({n})",
       "showActive": "Show only companies with members or jobs"
     },
-    "invite": {
-      "title": "Invite a colleague",
-      "sub": "Every new member brings the community closer to one more company.",
-      "text": "I recommend applying to Mashbak, a professional community of Arab professionals:",
-      "copied": "Link copied"
-    },
     "empty": {
       "members": "Try another company name or field, or ask Mashbakni to suggest people.",
       "askMashbakni": "Ask Mashbakni",
@@ -798,12 +786,6 @@
     "companies": {
       "showAll": "הצגת כל החברות ({n})",
       "showActive": "הצגת חברות עם חברים או משרות בלבד"
-    },
-    "invite": {
-      "title": "הזמנת קולגה",
-      "sub": "כל הצטרפות חדשה מקרבת את הקהילה למקום עבודה נוסף.",
-      "text": "המלצה ממני: כדאי להגיש בקשה למשבק, קהילה מקצועית של אנשי ונשות מקצוע ערבים:",
-      "copied": "הקישור הועתק"
     },
     "empty": {
       "members": "אפשר לנסות שם חברה או תחום אחר, או לבקש ממשבקני להציע אנשים.",

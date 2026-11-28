@@ -15,6 +15,7 @@ import { pageLocale, sp, type SearchParams } from "@/lib/page";
 import { requireAdmin } from "@/lib/session";
 import { adminEditMember } from "@/server/actions/admin-member";
 import { memberDetail } from "@/server/admin/member-detail";
+import { templateLabel } from "@/server/notify/templates";
 
 type Params = { params: Promise<{ locale: string; id: string }> };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -138,7 +139,7 @@ export default async function AdminMember({ params, searchParams }: Params & { s
             cells: [
               <time key="w" dateTime={r.created_at} className="whitespace-nowrap text-ink-2">{fmtRelative(r.created_at, locale)}</time>,
               <span key="c">{(L.channels as Record<string, string>)[r.channel] ?? r.channel}</span>,
-              <span key="t" className="break-all" dir="ltr">{r.template ?? "-"}</span>,
+              <span key="t" className="break-words" dir="auto" title={r.template ?? undefined}>{templateLabel(r.template, locale)}</span>,
               <span key="s" className={`badge ${statusTone[r.status] ?? "badge-gray"}`}>{(L.statuses as Record<string, string>)[r.status] ?? r.status}</span>,
               r.error ? <span key="e" className="break-words text-xs text-ink-2" dir="ltr">{r.error.slice(0, 200)}</span> : null,
             ],

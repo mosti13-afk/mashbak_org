@@ -36,7 +36,7 @@ export function AskThread({ ask: a, replies, viewerId, locale, A, E }: {
         {a.author ? <Link href={`${b}/members/${a.member_id}`} className="flex min-h-11 items-center gap-3">{head}</Link>
           : <div className="flex min-h-11 items-center gap-3">{head}</div>}
         <div className="mt-4 flex items-center gap-2">
-          <span className={`badge ${a.kind === "ask" ? "badge-amber" : "badge-mint"}`}>{a.kind === "ask" ? A.asks : A.offers}</span>
+          <span className={`badge ${a.kind === "ask" ? "badge-navy" : "badge-mint"}`}>{a.kind === "ask" ? A.asks : A.offers}</span>
           {a.status === "closed" && <span className="badge badge-gray">{A.closed}</span>}
         </div>
         <h1 className="mt-2 break-words t-h1" dir="auto">{a.title}</h1>

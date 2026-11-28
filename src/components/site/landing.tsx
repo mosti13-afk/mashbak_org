@@ -12,7 +12,7 @@ import site from "@/i18n/messages/public-site.json";
 import { getDict } from "@/i18n";
 import type { EventWithStats } from "@/lib/types";
 import { COIMPACT_URL, CoImpactLogo } from "@/components/ui";
-import { EventRow } from "@/components/v2";
+import { ComingEvent, EventRow } from "@/components/v2";
 import { BubbleBand, ClipFrame } from "./brand";
 import { HeroDemo } from "./HeroDemo";
 import { RotatingFaces, VideoCard } from "./interactive";
@@ -164,7 +164,7 @@ export function MashbakniBand({ L }: { L: LandingDict }) {
 
 export function HowToJoin({ L, locale }: { L: LandingDict; locale: Locale }) {
   return (
-    <section id="how" data-landing-section="how" className="bg-white py-16 md:py-24">
+    <section id="how" data-landing-section="how" className="bg-sky py-16 md:py-24">
       <div className="container-x">
         <h2 className="text-balance text-[28px] font-bold leading-[1.3] text-navy-ink md:text-[40px]">{L.how.title}</h2>
         <ol className="mt-10 grid gap-8 md:grid-cols-3 md:gap-6">
@@ -204,20 +204,29 @@ export function FinalCta({ L, locale }: { L: LandingDict; locale: Locale }) {
 
 /** Upcoming events with their photos and the way to register (public event pages). With no upcoming event the page
     passes the latest past ones (`past`), so the section never stands empty; it renders nothing only when there are none at all. */
-export function HomeEvents({ events, locale, past }: { events: EventWithStats[]; locale: Locale; past?: boolean }) {
+export function HomeEvents({ events, locale, past, coming }: { events: EventWithStats[]; locale: Locale; past?: boolean; coming?: boolean }) {
   const t = getDict(locale);
-  if (!events.length) return null;
+  if (!events.length && !coming) return null;
   const labels = { registered: t.events.registered, online: t.events.online, waitlist: t.events.waitlisted };
   return (
     <section data-landing-section="events" className="bg-white py-16 md:py-24">
-      <div className="container-x max-w-3xl">
-        <h2 className="text-balance text-center text-[28px] font-bold leading-[1.3] text-navy-ink md:text-[40px]">{t.events.title}</h2>
-        <p className="mx-auto mt-3 max-w-xl text-center text-[16px] leading-8 text-ink-2 md:text-[20px]">{t.events.sub}</p>
-        {past && <p className="mt-6 text-center text-[14px] font-bold text-green-deep" data-testid="home-events-past">{t.events.past}</p>}
-        <div className={clsx("list", past ? "mt-3" : "mt-8")} data-testid="home-events">
-          {events.slice(0, 3).map((e) => <EventRow key={e.id} e={e} locale={locale} href={`/${locale}/events/${e.id}`} labels={labels} />)}
+      <div className="container-x">
+        {/* D101: on the page's edge like every other section, with the link at the end of the heading row */}
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="text-balance text-[28px] font-bold leading-[1.3] text-navy-ink md:text-[40px]">{t.events.title}</h2>
+            <p className="mt-3 max-w-xl text-[16px] leading-8 text-ink-2 md:text-[20px]">{t.events.sub}</p>
+          </div>
+          <Link href={`/${locale}/events`} className="btn btn-outline max-sm:hidden">{site[locale].events.all}</Link>
         </div>
-        <div className="mt-6 flex justify-center"><Link href={`/${locale}/events`} className="btn btn-outline btn-lg">{site[locale].events.all}</Link></div>
+        {past && <p className="mt-6 text-[14px] font-bold text-green-deep" data-testid="home-events-past">{t.events.past}</p>}
+        {events.length > 0 && (
+          <div className={clsx("list max-w-3xl", past ? "mt-3" : "mt-8")} data-testid="home-events">
+            {events.slice(0, coming ? 2 : 3).map((e) => <EventRow key={e.id} e={e} locale={locale} href={`/${locale}/events/${e.id}`} labels={labels} />)}
+          </div>
+        )}
+        {coming && <ComingEvent locale={locale} className={clsx("max-w-3xl", events.length ? "mt-3" : "mt-8")} />}
+        <div className="mt-6 sm:hidden"><Link href={`/${locale}/events`} className="btn btn-outline btn-lg">{site[locale].events.all}</Link></div>
       </div>
     </section>
   );

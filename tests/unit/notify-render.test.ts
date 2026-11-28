@@ -23,7 +23,23 @@ describe("notification rendering", () => {
     expect(r.html).toContain('href="https://mashbak.org/en/our_programs"');
     expect(r.text).toContain("https://mashbak.org/en/our_programs");
     expect(r.html).toContain("https://mashbak.org/brand/logo_color.png");
-    expect(r.html).toContain("https://mashbak.org/en/app/account/notifications");
+    // D101: an applicant cannot sign in, so that footer has no settings link; a member's email has it
+    expect(r.html).not.toContain("https://mashbak.org/en/app/account/notifications");
+    expect(renderTemplate("connection_accepted", "en", { name: "Lina", from: "Sami", fromId: "x" }, { site: SITE }).html).toContain("https://mashbak.org/en/app/account/notifications");
+  });
+
+  it("D101: the inbox preview line, the team's closing lines and the footer by reader", () => {
+    const r = renderTemplate("application_received", "ar", { name: "رنا" }, { site: SITE });
+    // the hidden first line is the first sentence after the greeting
+    expect(r.html).toContain("display:none");
+    expect(r.html.indexOf("شكرًا على طلب الانضمام إلى مشبك")).toBeLessThan(r.html.indexOf("<h1"));
+    expect(r.html).toContain("مع التحية،<br>فريق مشبك");
+    expect(r.text.endsWith("مع التحية،\nفريق مشبك")).toBe(true);
+    // the team's own notices, a typed reply and a broadcast are not signed twice
+    for (const k of ["admin_new_application", "contact_reply", "broadcast"] as const) {
+      expect(renderTemplate(k, "ar", { name: "رنا", message: "نص", title: "عنوان", pending: 1 }, { site: SITE }).html).not.toContain("مع التحية");
+    }
+    expect(renderTemplate("admin_new_contact", "ar", { from: "رنا" }, { site: SITE }).html).toContain("رسالة داخلية لفريق مشبك.");
   });
 
   it("escapes user text in the HTML", () => {

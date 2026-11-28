@@ -66,6 +66,10 @@ test.describe("programs, events, FAQ (P3 to P5, V2)", () => {
     const list = page.getByTestId("event-list");
     await expect(list.locator(`a[href="/en/events/${open}"]`)).toBeVisible();
     await expect(list.locator(`a[href="/en/events/${membersOnly}"]`)).toBeVisible();
+    // D101: the annual conference shows as "coming soon": a card with no link, so nobody can register yet
+    const coming = page.getByTestId("coming-event");
+    await expect(coming).toContainText("Mashbak annual conference");
+    await expect(coming.locator("a, button")).toHaveCount(0);
   });
 
   test("a members-only event shows Sign in to register and no online link to visitors (Q24)", async ({ page }) => {

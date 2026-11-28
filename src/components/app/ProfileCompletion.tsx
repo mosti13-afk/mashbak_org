@@ -7,8 +7,24 @@ export type CompletionCopy = { title: string; why: string; missing: string; done
 
 /** The profile completion bar (PLAN D81): how full the profile is, why it matters, and the first things missing.
  *  `href` makes the whole card a link (home page); without it the card sits on the profile editor. */
-export function ProfileCompletion({ percent, missing, copy, href, sep }: { percent: number; missing: CompletionItem[]; copy: CompletionCopy; href?: string; sep: string }) {
+export function ProfileCompletion({ percent, missing, copy, href, sep, slim }: { percent: number; missing: CompletionItem[]; copy: CompletionCopy; href?: string; sep: string; slim?: boolean }) {
   const full = percent >= 100;
+  // The home page (D101): one line under the greeting, where it is seen, in place of a card at the end of the page
+  if (slim && href) {
+    return (
+      <Link href={href} className="mb-4 block rounded-xl border border-line bg-white px-4 py-2.5 text-ink hover:border-navy" data-testid="profile-completion">
+        <span className="flex items-center gap-2">
+          <span className="min-w-0 flex-1 text-[14px] font-bold leading-6 text-ink">{copy.title}</span>
+          <span className="shrink-0 text-[14px] font-bold text-navy" dir="ltr" data-testid="completion-percent">{percent}%</span>
+          <Chevron />
+        </span>
+        <span className="block text-[14px] leading-6 text-ink-2" data-testid="completion-missing">{copy.missing.replace("{x}", missing.slice(0, 2).map((k) => copy.items[k]).join(sep))}</span>
+        <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-sky" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100} aria-label={copy.title}>
+          <span className="block h-full rounded-full bg-green-deep" style={{ width: `${Math.max(percent, 4)}%` }} />
+        </span>
+      </Link>
+    );
+  }
   const body = (
     <>
       <div className="flex items-center gap-3">

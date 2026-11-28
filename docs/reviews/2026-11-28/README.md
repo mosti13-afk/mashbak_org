@@ -47,6 +47,19 @@ Asked by Mostafa on 28 Nov 2026, the day before the launch to members (Sun 29 No
 - `npm run test:int`: 627 of 629. The two that fail do so on `main` too in the review workspace: `health.test.ts` (the local database trusted every password, so "wrong password" still connected) and, only in a full run, a count in `seeds.test.ts` that another test file's row can raise while it runs.
 - Playwright with the system Chrome (no bundled Chromium in the workspace; WebKit not run): desktop, the whole suite, 255 passed and 3 skipped; phone size, six specs (public, product review, onboarding, apply, home, audit round 1), 42 passed.
 
+## Second round the same day (D101)
+
+Mostafa asked for the inside findings (A to N), the emails and WhatsApp messages, and a home page that feels premium.
+
+- **Inside, fixed:** A (what comes after a yes), C (Jobs on a phone), E (Home: completion line under the greeting, the WhatsApp question in two columns), F, G, H, I (one bar on editing screens), J (order of the notification settings; the per-channel choices stay, D91), L, M, N.
+- **Not a product fault after all:** D. The demo seed wrote whole letters into Activity; production already wrote them without the greeting. The seed now does the same. What was really wrong there: two-line clamps that never clamped (`line-clamp` beside `block`), in 12 places.
+- **Already as recommended:** K. The Groups tab shows only on the Groups page itself; nothing links to it for a member in no group.
+- **His call, untouched:** B (who is in the room on the first day).
+- **Emails:** one frame, preview line, footer by reader, the team's closing lines, the sign-in code email in the same design, templates reworded in three languages.
+- **WhatsApp:** the texts are Meta-approved templates and are not in this repository. Editing an approved template sends it back to review, and it cannot be sent while it waits, so nothing was changed the day before the launch.
+- **Home:** shorter hero text, plain titles, one set of edges, alternating grounds.
+- **Coming soon (asked later the same day):** a card for the annual conference, January 2027, on the Events pages and the home page. Not an event, so nobody can register. Setting `COMING_EVENT`, on by default.
+
 ## Lessons for the next review
 
 - **Ask what a limit counts.** "10 an hour per IP" read as generous until the unit was a hall, not a person.

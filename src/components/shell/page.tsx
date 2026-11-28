@@ -64,11 +64,13 @@ export function FilterChips({ items }: { items: { href: string; label: string; o
  * once and keeps the search and the other filters.
  * `fold`: on a phone the lists open under one "Filter" button (review 16 Nov 2026, UX-11), open while one is chosen.
  */
-export function Filters({ chips, selects = [], clear, fold }: {
+export function Filters({ chips, selects = [], clear, fold, extra }: {
   chips: { href: string; label: string; on: boolean; testid?: string }[];
   selects?: { label: string; value: string; options: { value: string; label: string; href: string }[]; testid?: string }[];
   clear?: { href: string; label: string } | null;
   fold?: { label: string; open: boolean };
+  /** More choices under the lists; with `fold` a phone opens them with the same button (the Jobs page, D101). */
+  extra?: ReactNode;
 }) {
   const lists = (selects.length > 0 || clear) && (
     <div className="mt-2 flex min-w-0 items-center gap-2 overflow-hidden">
@@ -86,7 +88,7 @@ export function Filters({ chips, selects = [], clear, fold }: {
       <div className="no-scrollbar fade-end -mx-4 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
         {chips.map((i) => <Link key={i.href + i.label} href={i.href} scroll={false} aria-current={i.on ? "page" : undefined} className="chip shrink-0" data-testid={i.testid}>{i.label}</Link>)}
       </div>
-      {lists && fold ? <FoldOnPhone label={fold.label} open={fold.open}>{lists}</FoldOnPhone> : lists}
+      {(lists || extra) && fold ? <FoldOnPhone label={fold.label} open={fold.open}>{lists}{extra}</FoldOnPhone> : <>{lists}{extra}</>}
     </div>
   );
 }

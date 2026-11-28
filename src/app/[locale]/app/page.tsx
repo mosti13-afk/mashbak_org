@@ -263,7 +263,7 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
           search, Mashbakni and the two post buttons sat alone on one side). The field: Enter searches the members
           directory (names, companies, fields, cities); the Mashbakni button sends the same words as a question. On a
           phone the two post buttons stay at the end of the page. */}
-      <div className="mb-6 flex items-center gap-3 lg:mb-8" data-testid="home-bar">
+      <div className="mb-4 flex items-center gap-3 lg:mb-6" data-testid="home-bar">
         <form role="search" action={`${b}/members`} className="flex min-w-0 flex-1 gap-2 lg:gap-3" data-testid="home-field">
           <label className="relative block min-w-0 flex-1">
             <Search className="pointer-events-none absolute start-4 top-1/2 h-5 w-5 -translate-y-1/2 text-mist" aria-hidden />
@@ -277,6 +277,10 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
         </form>
         <div className="hidden shrink-0 gap-3 lg:flex" data-testid="home-post-wide">{post(true)}</div>
       </div>
+
+      {completion.percent < 100 && (
+        <ProfileCompletion slim percent={completion.percent} missing={completion.missing} copy={N.completion} href={`${b}/profile/edit/${COMPLETION_SECTION[completion.missing[0]] ?? "basics"}`} sep={sep} />
+      )}
 
       {welcomed && <div role="status" className="mb-4"><Notice>{W.saved}</Notice></div>}
       {(newsWaDone === "yes" || newsWaDone === "no") && <div className="mb-4" data-testid="news-wa-done"><Notice>{newsWaDone === "yes" ? H.newsWa.doneYes : H.newsWa.doneNo}</Notice></div>}
@@ -346,7 +350,7 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
                 <Avatar src={lead.m.avatar_url} name={displayName(lead.m, locale)} size={44} />
                 <span className="min-w-0">
                   <span className="block truncate text-[16px] font-bold leading-6">{displayName(lead.m, locale)}</span>
-                  <span className="bidi line-clamp-2 block text-[12px] leading-5 text-white/80" dir="auto">{personLine(lead.m)}</span>
+                  <span className="bidi line-clamp-2 text-[12px] leading-5 text-white/80" dir="auto">{personLine(lead.m)}</span>
                 </span>
               </Link>
               {(say(lead.why) || helpLine(lead.m)) && <p className="bidi mt-3 text-[14px] leading-6" dir="auto" data-testid="why">{say(lead.why) || helpLine(lead.m)}</p>}
@@ -433,16 +437,12 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
                   <p className="mt-0.5 text-[14px] leading-6 text-ink-2">{H.newsWa.body}</p>
                 </div>
               </div>
-              <form action={answerNewsWhatsApp} className="mt-4 grid gap-2">
+              <form action={answerNewsWhatsApp} className="mt-3 grid grid-cols-2 gap-2">
                 <input type="hidden" name="locale" value={locale} />
-                <button name="answer" value="yes" className="h-12 rounded-xl bg-navy px-3 text-[16px] font-bold text-white hover:bg-navy/90" data-testid="news-wa-yes">{H.newsWa.yes}</button>
-                <button name="answer" value="no" className="h-12 rounded-xl border border-line bg-white px-3 text-[16px] font-bold text-navy hover:border-navy" data-testid="news-wa-no">{H.newsWa.no}</button>
+                <button name="answer" value="yes" className="min-h-12 rounded-xl bg-navy px-2 text-[14px] font-bold leading-5 text-white hover:bg-navy/90 sm:text-[16px]" data-testid="news-wa-yes">{H.newsWa.yes}</button>
+                <button name="answer" value="no" className="min-h-12 rounded-xl border border-line bg-white px-2 text-[14px] font-bold leading-5 text-navy hover:border-navy sm:text-[16px]" data-testid="news-wa-no">{H.newsWa.no}</button>
               </form>
             </section>
-          )}
-
-          {completion.percent < 100 && (
-            <ProfileCompletion percent={completion.percent} missing={completion.missing} copy={N.completion} href={`${b}/profile/edit/${COMPLETION_SECTION[completion.missing[0]] ?? "basics"}`} sep={sep} />
           )}
         </div>
       </div>
@@ -475,8 +475,8 @@ function WeekRow({ href, testid, label, icon, title, meta, reason, tone }: {
       {icon}
       <span className="min-w-0 flex-1">
         <span className={`block text-[12px] font-bold leading-5 ${tone === "sand" ? "text-navy" : "text-ink-2"}`} dir="auto">{label}</span>
-        <span className="line-clamp-2 block text-[16px] font-bold leading-6 text-ink" dir="auto">{title}</span>
-        {meta && <span className="line-clamp-2 block text-[14px] leading-6 text-ink-2" dir="auto">{meta}</span>}
+        <span className="line-clamp-2 text-[16px] font-bold leading-6 text-ink" dir="auto">{title}</span>
+        {meta && <span className="line-clamp-2 text-[14px] leading-6 text-ink-2" dir="auto">{meta}</span>}
         {reason && <span className="mt-0.5 flex items-start gap-1 text-[14px] leading-6 text-green-deep" data-testid="why"><Sparkles className="mt-1 h-3.5 w-3.5 shrink-0" aria-hidden /><span className="line-clamp-2 min-w-0" dir="auto">{reason}</span></span>}
       </span>
       <Chevron />

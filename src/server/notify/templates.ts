@@ -1,4 +1,4 @@
-import type { L10n } from "@/i18n/config";
+import type { L10n, Locale } from "@/i18n/config";
 import type { TemplateCategory } from "@/lib/notify/prefs";
 import templatesJson from "./templates.json";
 
@@ -18,6 +18,18 @@ export interface Template {
 export const TEMPLATES = templatesJson as Record<keyof typeof templatesJson, Template>;
 export type TemplateKey = keyof typeof templatesJson;
 export const TEMPLATE_KEYS = Object.keys(TEMPLATES) as TemplateKey[];
+
+/**
+ * A template's name for a person reading a message list (D101; the Admin lists showed `connection_request`): its
+ * subject in the reader's language with each placeholder as "…" ("طلب تشبيك من …"), a leading name dropped. A subject
+ * that is only a placeholder (broadcast) and a name that is not one of ours (a Meta campaign template) stay as the key.
+ */
+export function templateLabel(key: string | null | undefined, locale: Locale): string {
+  if (!key) return "-";
+  const def = (TEMPLATES as Record<string, Template | undefined>)[key];
+  const text = def?.subject[locale]?.replace(/\{\w+\}/g, "…").replace(/^…[،,:]?\s*/, "").trim();
+  return text && text !== "…" ? text : key;
+}
 
 /** Reference lib/notify/index.ts: "account" templates ignore the member's category preferences. */
 export const TEMPLATE_CATEGORY: Record<TemplateKey, TemplateCategory> = {

@@ -20,13 +20,6 @@ export function fill(text: string, vars: Vars): string {
     .trim();
 }
 
-// Moved verbatim from the reference lib/notify/render.ts (FOOTER).
-const FOOTER: Record<Locale, string> = {
-  ar: "تصلك هذه الرسالة لأنك على تواصل مع مجتمع مشبك. يمكنك تغيير تفضيلات الإشعارات من ملفك الشخصي.",
-  en: "You are receiving this because you are in touch with the Mashbak community. You can change notification preferences from your profile.",
-  he: "ההודעה הזו נשלחה אליך כחלק מהקשר עם קהילת משבק. אפשר לשנות את העדפות ההתראות בפרופיל.", // no slash form (16 Nov review, MSG-12)
-};
-
 const BRAND: Record<Locale, string> = { ar: "مشبك", en: "Mashbak", he: "משבק" };
 
 // Mashbak is a Co-Impact community (Mostafa, 14 Nov 2026): one quiet signature line and the logo close every email.
@@ -58,6 +51,9 @@ export const TEMPLATE_KIND: Record<TemplateKey, EmailKind> = {
   event_registered: "event", event_waitlisted: "event", event_promoted: "event", event_reminder: "event", event_survey: "event",
   event_cancelled: "event", event_changed: "event", broadcast: "news",
 };
+
+/** Emails that do not end with the team's closing lines (see renderTemplate). */
+const UNSIGNED: readonly TemplateKey[] = ["contact_reply", "weekly_digest", "broadcast"];
 
 /** The paragraph that stands for a block of ready HTML in the body (the summary's sections): never typed by a person. */
 const RICH = (k: string) => `\u0001${k}\u0001`;
@@ -121,6 +117,67 @@ export function bodyBlocks(body: string, o: { align: "left" | "right"; rich?: Re
   return html + markers.filter((m) => !used.has(m)).map((m) => o.rich![m]).join("");
 }
 
+/** Who an email is written to: decides the footer line (a member can change what arrives; an applicant or someone who
+ *  wrote to the team cannot sign in, so that footer has no settings link) and whether the team signs it. */
+export type EmailAudience = "member" | "public" | "admin";
+
+/** The first words an inbox shows beside the subject: the body's first sentence after the greeting, on one line. */
+export function preheaderOf(body: string): string {
+  const parts = body.replace(/\r\n?/g, "\n").split(/\n{2,}/).map((x) => x.trim()).filter(Boolean);
+  const first = parts[0] ?? "";
+  const greeting = parts.length > 1 && !first.includes("\n") && first.length <= 60 && /[،,!]$/.test(first);
+  const text = (greeting ? parts[1] : first).replace(/\s+/g, " ").replace(/^[«“]|[»”]$/g, "");
+  return text.length > 140 ? `${text.slice(0, 139).trimEnd()}…` : text;
+}
+
+/**
+ * The frame every email shares (D101): the logo, one navy line, the content, and the footer with why the reader gets
+ * this email, the two addresses and the Co-Impact line. `inner` is ready HTML. `preheader` is the hidden first line an
+ * inbox shows beside the subject. The sign-in code email uses the same frame (auth/code-email.ts).
+ */
+export function emailFrame(o: {
+  locale: Locale; subject: string; inner: string; site: string; preheader?: string; audience?: EmailAudience;
+  unsubscribe?: { label: string; url: string }; pixel?: string;
+  /** The footer's first line when none of the three audiences says it (the sign-in code). Plain text. */
+  why?: string;
+}): string {
+  const dir = dirOf(o.locale);
+  const align = dir === "rtl" ? "right" : "left";
+  const font = FONT[o.locale];
+  const site = o.site.replace(/\/$/, "");
+  const E = notifyVars[o.locale].email;
+  const small = "margin:0 0 6px;font-size:12px;line-height:1.7;color:#4A5A66";
+  const why = o.why ? esc(o.why) : o.audience === "admin" ? esc(E.footerTeam)
+    : o.audience === "public" ? esc(E.footerPublic)
+    : `${esc(E.footerMember)} <a href="${esc(`${site}/${o.locale}/app/account/notifications`)}" style="color:#0A476D;text-decoration:underline">${esc(E.footerSettings)}</a>`;
+  // Hidden in the body, read by the inbox list; the run of spaces keeps the body text out of the preview
+  const preheader = o.preheader
+    ? `<div style="display:none;max-height:0;max-width:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:#F4F7F9">${esc(o.preheader)}${"&nbsp;&zwnj;".repeat(40)}</div>`
+    : "";
+  return `<!doctype html><html lang="${o.locale}" dir="${dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(o.subject)}</title></head>
+<body style="margin:0;padding:0;background:#F4F7F9">
+${preheader}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F4F7F9;padding:24px 12px"><tr><td align="center">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:20px;overflow:hidden;border:1px solid #E3E9EE" dir="${dir}">
+    <tr><td style="background:#ffffff;padding:24px 32px 20px" align="${align}">
+      <img src="${site}/brand/logo_color.png" alt="${BRAND[o.locale]}" height="44" style="display:block;height:44px;border:0">
+    </td></tr>
+    <tr><td style="height:4px;background:#0A476D;line-height:4px;font-size:0">&nbsp;</td></tr>
+    <tr><td style="padding:32px 32px 28px;font-family:${font};text-align:${align}" dir="${dir}">
+      ${o.inner}
+    </td></tr>
+    <tr><td style="padding:20px 32px 26px;background:#FAFBFC;border-top:1px solid #E3E9EE;font-family:${font};text-align:${align}" dir="${dir}">
+      <p style="${small}">${why}</p>
+      ${o.unsubscribe ? `<p style="${small}"><a href="${esc(o.unsubscribe.url)}" style="color:#4A5A66;text-decoration:underline">${esc(o.unsubscribe.label)}</a></p>` : ""}
+      <p style="margin:0;font-size:12px;line-height:1.7;color:#4A5A66"><a href="${site}" dir="ltr" style="color:#0A476D;text-decoration:none">mashbak.org</a> · <a href="mailto:info@mashbak.org" dir="ltr" style="color:#0A476D;text-decoration:none">info@mashbak.org</a></p>
+      <p style="margin:14px 0 0;font-size:12px;line-height:1.7;color:#4A5A66">${esc(SIGNATURE[o.locale])}</p>
+      <a href="${COIMPACT_URL}" style="display:inline-block;margin-top:6px;text-decoration:none"><img src="${site}/brand/coimpact_navy.png" alt="Co-Impact" height="18" style="display:block;height:18px;width:auto;border:0"></a>
+      ${o.pixel ?? ""}
+    </td></tr>
+  </table>
+</td></tr></table>
+</body></html>`;
+}
+
 /** Branded, table-based HTML email (Gmail, Outlook, Apple Mail), RTL for ar and he. unsubscribe: footer line with the
  *  signed one-click link (bulk templates only, docs/plans/M4.md decision 13). */
 export function emailHtml(o: {
@@ -130,6 +187,10 @@ export function emailHtml(o: {
   kind?: EmailKind;
   /** Ready HTML for a marker paragraph of the body (the summary's sections). */
   rich?: Record<string, string>;
+  /** Decides the footer line; a member by default. */
+  audience?: EmailAudience;
+  /** The team's closing lines under the button ("مع التحية،" and "فريق مشبك"). */
+  signoff?: string;
 }): string {
   const dir = dirOf(o.locale);
   const align = dir === "rtl" ? "right" : "left";
@@ -148,37 +209,21 @@ export function emailHtml(o: {
       </tr></table>`
     : "";
   const button = o.cta
-    ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:12px 0 4px"><tr><td style="background:#0A476D;border-radius:14px">
-        <a href="${esc(href)}" style="display:inline-block;padding:14px 30px;color:#ffffff;font-weight:700;font-size:16px;text-decoration:none;font-family:${font}">${esc(o.cta.label)}</a>
+    ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 4px"><tr><td style="background:#0A476D;border-radius:12px">
+        <a href="${esc(href)}" style="display:inline-block;padding:14px 32px;color:#ffffff;font-weight:700;font-size:16px;line-height:1.4;text-decoration:none;font-family:${font}">${esc(o.cta.label)}</a>
       </td></tr></table>`
     : "";
-  const prefs = `${site}/${o.locale}/app/account/notifications`;
-  return `<!doctype html><html lang="${o.locale}" dir="${dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(o.subject)}</title></head>
-<body style="margin:0;padding:0;background:#F4F7F9">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F4F7F9;padding:24px 12px"><tr><td align="center">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:24px;overflow:hidden;border:1px solid #E3E9EE" dir="${dir}">
-    <tr><td style="background:#ffffff;padding:22px 28px" align="${align}">
-      <img src="${site}/brand/logo_color.png" alt="${BRAND[o.locale]}" height="44" style="display:block;height:44px;border:0">
-    </td></tr>
-    <tr><td style="height:6px;background:#0A476D;line-height:6px;font-size:0">&nbsp;</td></tr>
-    <tr><td style="height:3px;background:#78BF98;line-height:3px;font-size:0">&nbsp;</td></tr>
-    <tr><td style="padding:28px 28px 24px;font-family:${font};text-align:${align}" dir="${dir}">
-      ${kind}
+  const signoff = o.signoff
+    ? `<p style="margin:${o.cta ? "24px" : "8px"} 0 0;font-size:15px;line-height:1.8;color:#4A5A66">${esc(o.signoff).replace(/\n/g, "<br>")}</p>`
+    : "";
+  const inner = `${kind}
       <h1 style="margin:0 0 20px;font-size:22px;line-height:1.5;color:#0A476D">${esc(o.subject)}</h1>
       ${paras}
       ${button}
-    </td></tr>
-    <tr><td style="padding:18px 28px 26px;border-top:1px solid #E3E9EE;font-family:${font};text-align:${align}" dir="${dir}">
-      <p style="margin:0 0 6px;font-size:12px;line-height:1.7;color:#4A5A66"><a href="${esc(prefs)}" style="color:#4A5A66;text-decoration:underline">${FOOTER[o.locale]}</a></p>
-      ${o.unsubscribe ? `<p style="margin:0 0 6px;font-size:12px;line-height:1.7;color:#4A5A66"><a href="${esc(o.unsubscribe.url)}" style="color:#4A5A66;text-decoration:underline">${esc(o.unsubscribe.label)}</a></p>` : ""}
-      <p style="margin:0;font-size:12px;color:#4A5A66"><a href="${site}" dir="ltr" style="color:#0A476D;text-decoration:none">mashbak.org</a> · <a href="mailto:info@mashbak.org" dir="ltr" style="color:#0A476D;text-decoration:none">info@mashbak.org</a></p>
-      <p style="margin:14px 0 0;font-size:12px;line-height:1.7;color:#4A5A66">${esc(SIGNATURE[o.locale])}</p>
-      <a href="${COIMPACT_URL}" style="display:inline-block;margin-top:6px;text-decoration:none"><img src="${site}/brand/coimpact_navy.png" alt="Co-Impact" height="18" style="display:block;height:18px;width:auto;border:0"></a>
-      ${pixel}
-    </td></tr>
-  </table>
-</td></tr></table>
-</body></html>`;
+      ${signoff}`;
+  // The marker of a rich block never reaches the preview line
+  const preheader = o.rich ? "" : preheaderOf(o.body);
+  return emailFrame({ locale: o.locale, subject: o.subject, inner, site, preheader, audience: o.audience, unsubscribe: o.unsubscribe, pixel });
 }
 
 /** The button link of a tracked email: /api/e/c/<track>?p=<page path>. Links to another site, or without a track id,
@@ -233,14 +278,18 @@ export function renderTemplate(
   const path = t.cta ? (o.ctaPath || fill(t.cta.path, vars)) : "";
   const cta = t.cta ? { label: t.cta.label[locale] || t.cta.label.en || "", url: `${site}/${locale}${path}`, path } : undefined;
   const unsubscribe = o.unsubscribeUrl ? { label: notifyVars[locale].unsubscribe.footer, url: o.unsubscribeUrl } : undefined;
-  const text = cta ? `${body}\n\n${cta.label}: ${cta.url}` : body;
+  // The team signs what it writes to one person (D101). Not its own notices, not a reply an admin types and signs,
+  // not the summary, and not a broadcast (the admin's own text ends as the admin chose).
+  const signoff = t.audience !== "admin" && !UNSIGNED.includes(key) ? notifyVars[locale].email.signoff : undefined;
+  const withCta = cta ? `${body}\n\n${cta.label}: ${cta.url}` : body;
+  const text = signoff ? `${withCta}\n\n${signoff}` : withCta;
   return {
     subject,
     body,
     text: unsubscribe ? `${text}\n\n${unsubscribe.label}: ${unsubscribe.url}` : text,
     html: emailHtml({
       locale, subject, body: rich ? fill(bodyTemplate, { ...vars, digest: RICH("digest") }) : body, cta, site, unsubscribe, track: o.track,
-      kind: TEMPLATE_KIND[key], rich,
+      kind: TEMPLATE_KIND[key], rich, audience: t.audience, signoff,
     }),
     short: shortText(locale, subject, cta?.url),
     cta,

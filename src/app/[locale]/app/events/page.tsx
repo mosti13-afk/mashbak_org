@@ -6,10 +6,11 @@ import Link from "next/link";
 import { EventCover } from "@/components/EventCover";
 import { voteEventTopic } from "@/server/actions/community";
 import { EmptyState, PageTitle } from "@/components/shell/page";
-import { EventRow } from "@/components/v2";
+import { ComingEvent, EventRow } from "@/components/v2";
 import { shellDict } from "@/i18n/shell";
 import { tr } from "@/i18n/config";
 import { repo } from "@/lib/data";
+import { comingEvent } from "@/lib/settings";
 import { fmtDate, fmtTime } from "@/lib/format";
 import { pageLocale, sp, type SearchParams } from "@/lib/page";
 import { requireMember } from "@/lib/session";
@@ -35,6 +36,7 @@ export default async function AppEvents({ params, searchParams }: { params: Prom
     return keep ? e : { ...e, my_registration: null };
   });
   const list = events;
+  const coming = !past && comingEvent(await repo.getSettings());
   const b = `/${locale}/app`;
   // Product decision 10 Nov 2026: the next upcoming event leads the page as a large card with the registration call.
   const lead = !past ? list[0] : undefined;
@@ -57,6 +59,8 @@ export default async function AppEvents({ params, searchParams }: { params: Prom
           { href: `${b}/events?f=past`, label: t.events.past, on: past },
         ].map((i) => <Link key={i.href} href={i.href} aria-current={i.on ? "page" : undefined} className={clsx("chip h-11 px-4 text-[14px]", i.on && "chip-on")}>{i.label}</Link>)}
       </nav>
+      {/* Coming soon (D101): alone at the top when nothing is scheduled, after the dated events otherwise (it is the latest) */}
+      {coming && !lead && <ComingEvent locale={locale} className="mb-4" />}
       {lead && (
         // On a wide screen the photo sits beside the text at a fixed height (Mostafa, 17 Nov 2026: one event filled the
         // whole screen); on a phone it stays above, a little lower than before
@@ -106,6 +110,7 @@ export default async function AppEvents({ params, searchParams }: { params: Prom
             </>
           )
           : <EmptyState title={t.events.noEvents} text={G.empty.events} action={<Link href={`${b}/events?f=past`} className="btn btn-secondary">{G.empty.eventsPast}</Link>} />)}
+      {coming && lead && <ComingEvent locale={locale} className="mt-4" />}
     </div>
   );
 }

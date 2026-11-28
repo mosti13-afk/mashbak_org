@@ -43,6 +43,16 @@ export default async function NotificationSettings({ params, searchParams }: { p
   const offer = { email: true, whatsapp: channelOffered("whatsapp"), sms: channelOffered("sms") };
   const prefs = resolvePrefs(v.notify_prefs);
 
+  // The phone card leads only while a code is being entered or its result is shown (the page comes back with ?verify=)
+  const phoneFirst = !!pending || !!sp(q.verify);
+  const phoneCard = (
+    <section className={phoneFirst ? "mb-2" : "mt-2"} id="phone">
+      <h2 className={phoneFirst ? "list-label mt-0" : "list-label"}>{L.phone}</h2>
+      <PhoneVerify locale={locale} C={C} P={L} phone={v.phone} verified={verified} reverify={verified && !smsOk} channels={verifyChannels()} nonce={randomUUID()}
+        pending={pending ? { phone: pending.phone, simulatedCode: pending.simulatedCode } : null} />
+    </section>
+  );
+
   return (
     <div className="mx-auto max-w-2xl pb-28 lg:pb-0">
       <BackLink href={`/${locale}/app/account/settings`} label={S.acc.more} />
@@ -55,14 +65,16 @@ export default async function NotificationSettings({ params, searchParams }: { p
         </div>
       )}
 
-      <section>
-        <h2 className="list-label mt-0">{L.phone}</h2>
-        <PhoneVerify locale={locale} C={C} P={L} phone={v.phone} verified={verified} reverify={verified && !smsOk} channels={verifyChannels()} nonce={randomUUID()}
-          pending={pending ? { phone: pending.phone, simulatedCode: pending.simulatedCode } : null} />
-      </section>
+      {phoneFirst && phoneCard}
 
       <form action={saveNotificationPrefs}>
         <input type="hidden" name="locale" value={locale} />
+        {/* D101: the choices first (what reaches the member), then the channels, then the phone number; before, the
+            phone card filled the first screen */}
+        <h2 className={phoneFirst ? "list-label" : "list-label mt-0"}>{L.what}</h2>
+        <PrefsGrid prefs={prefs} L={L} can={{ email: true, whatsapp: hasPhone, sms: smsOk }} show={offer} />
+        <p className="mt-3 flex items-center gap-2 text-[14px] text-ink-2"><AppWindow className="h-4 w-4 shrink-0" aria-hidden />{L.inapp}</p>
+
         <h2 className="list-label">{L.channels}</h2>
         <div className="list">
           <ChannelRow icon={<Mail className="h-5 w-5" />} title={L.email} sub={<span dir="ltr">{v.email}</span>}>
@@ -84,9 +96,6 @@ export default async function NotificationSettings({ params, searchParams }: { p
           )}
         </div>
 
-        <h2 className="list-label">{L.what}</h2>
-        <PrefsGrid prefs={prefs} L={L} can={{ email: true, whatsapp: hasPhone, sms: smsOk }} show={offer} />
-        <p className="mt-3 flex items-center gap-2 text-[14px] text-ink-2"><AppWindow className="h-4 w-4 shrink-0" aria-hidden />{L.inapp}</p>
 
         {/* "An example WhatsApp message": only where WhatsApp is offered */}
         {offer.whatsapp && (
@@ -99,10 +108,12 @@ export default async function NotificationSettings({ params, searchParams }: { p
           </section>
         )}
 
-        <div className="fixed inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom))] z-20 border-t border-line bg-white/95 px-3 pb-9 pt-3 backdrop-blur lg:static lg:mt-6 lg:border-0 lg:bg-transparent lg:p-0">
+        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white/95 px-4 pb-[calc(12px+env(safe-area-inset-bottom))] pt-3 backdrop-blur lg:static lg:mt-6 lg:border-0 lg:bg-transparent lg:p-0">
           <SubmitButton className="btn btn-primary btn-lg w-full lg:w-auto">{L.save}</SubmitButton>
         </div>
       </form>
+
+      {!phoneFirst && phoneCard}
     </div>
   );
 }

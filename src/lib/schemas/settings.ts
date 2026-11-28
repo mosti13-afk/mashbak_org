@@ -98,6 +98,9 @@ const sections = {
     buttonIconSvg: svg.optional(),
   }),
   CLIENT_REGISTRATION_OPEN: z.boolean(),
+  // D101: the "coming soon" card for the annual conference on the Events pages and the home page. Not an event row:
+  // nobody can register. Turn it off (false) when the real event is published.
+  COMING_EVENT: z.boolean(),
   DEFAULT_LANGUAGE: z.enum(["ar", "en", "he"]),
   MAX_CLIENT_CONNECTIONS: int(0, 10_000),
   CONTACT_REQUEST_COOLDOWN_DAYS: int(0, 365),
@@ -137,7 +140,7 @@ export type SettingGroup = "home" | "about" | "contact" | "limits" | "other";
 
 /** The settings page, grouped and in reading order (UI-02): where on the site each key shows. */
 export const SETTING_GROUPS: { group: Exclude<SettingGroup, "other">; keys: string[] }[] = [
-  { group: "home", keys: ["HERO_FACTS", "HERO_SECTION"] },
+  { group: "home", keys: ["HERO_FACTS", "HERO_SECTION", "COMING_EVENT"] },
   { group: "about", keys: ["ABOUT_PLATFORM_SECTION", "VISION_MISSION_SECTION", "PRINCIPLES_SECTION", "OUR_VALUES_SECTION", "WHY_MASHBEK_SECTION"] },
   { group: "contact", keys: ["CONTACT_INFO", "WORKING_HOURS"] },
   { group: "limits", keys: ["CONTACT_REQUEST_COOLDOWN_DAYS", "CANCELLATION_DEADLINE_HOURS"] },

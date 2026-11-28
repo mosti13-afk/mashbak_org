@@ -7,6 +7,7 @@
 import { createHash } from "node:crypto";
 import type { Db } from "@/server/db";
 import { fmtDate } from "@/lib/format";
+import { greetingName, inAppBody } from "@/server/notify/in-app";
 import { fill } from "@/server/notify/render";
 import templatesJson from "@/server/notify/templates.json";
 import { DEMO_ADMIN_EMAIL, DEMO_MEMBER_EMAIL } from "./demo-accounts";
@@ -324,8 +325,10 @@ function notifications() {
   const yousef = { ar: "يوسف نصّار", en: "Yousef Nassar", he: "Yousef Nassar" };
   const n = (key: string, kind: string, vars: Record<string, Record<string, string> | string>, days: number, read: boolean) => {
     const v = (l: "ar" | "en" | "he") =>
-      Object.fromEntries(Object.entries({ name: yousef, ...vars }).map(([k, x]) => [k, typeof x === "string" ? x : x[l]]));
-    const per = (field: "subject" | "body") => L(fill(t[kind][field].ar, v("ar")), fill(t[kind][field].en, v("en")), fill(t[kind][field].he, v("he")));
+      Object.fromEntries(Object.entries({ name: yousef, ...vars }).map(([k, x]) => [k, k === "name" ? greetingName(typeof x === "string" ? x : x[l]) : typeof x === "string" ? x : x[l]]));
+    // The app shows the text without its greeting line, as notify() writes it (in-app.ts)
+    const one = (field: "subject" | "body", l: "ar" | "en" | "he") => { const s = fill(t[kind][field][l], v(l)); return field === "body" ? inAppBody(s) : s; };
+    const per = (field: "subject" | "body") => L(one(field, "ar"), one(field, "en"), one(field, "he"));
     return { id: id(key), member_id: me, kind, title: per("subject"), body: per("body"), link: t[kind].cta ? fill(t[kind].cta!.path, v("en")) : null,
       read_at: read ? ago(days - 0.5) : null, created_at: ago(days) };
   };

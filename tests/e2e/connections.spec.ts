@@ -45,6 +45,8 @@ test.describe.serial("connections: chat request, WhatsApp after acceptance, cool
     await expect(row).toBeVisible();
     await row.getByRole("button", { name: t.accept }).click();
     await expect(pb).toHaveURL(/\/ar\/app\/activity$/);
+    // D101: the yes is followed by what comes next (the box with the WhatsApp message), not by an unchanged list
+    await expect(pb.getByTestId("accepted-next")).toBeVisible();
     await expect.poll(async () => (await sql("select 1 from notifications where member_id = $1 and kind = 'connection_accepted'", [a])).length).toBeGreaterThan(0);
 
     for (const path of ["/ar/app/connections", "/ar/app/activity?tab=sent"]) {

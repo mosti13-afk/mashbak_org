@@ -202,7 +202,11 @@
       "code_email": {
         "subject": "رمز الدخول إلى مشبك",
         "preheader": "الرمز صالح لمدة 10 دقائق.",
-        "body": "رمز دخولك إلى مشبك: {code}. صالح لمدة 10 دقائق. إذا لم يكن الطلب منك، يمكن تجاهل هذه الرسالة."
+        "body": "رمز دخولك إلى مشبك: {code}\n\nالرمز صالح لمدة 10 دقائق، ولمرة واحدة. إذا لم تطلب هذا الرمز، يمكن تجاهل هذه الرسالة.",
+        "lead": "رمز دخولك إلى مشبك:",
+        "valid": "الرمز صالح لمدة 10 دقائق، ولمرة واحدة.",
+        "ignore": "إذا لم تطلب هذا الرمز، يمكن تجاهل هذه الرسالة. لن يدخل أحد إلى حسابك من دونه.",
+        "why": "تصلك هذه الرسالة لأن رمز دخول إلى مشبك طُلب لهذا البريد الإلكتروني."
       }
     },
     "app": {
@@ -663,7 +667,11 @@
       "code_email": {
         "subject": "Your Mashbak sign-in code",
         "preheader": "The code is valid for 10 minutes.",
-        "body": "Your sign-in code is {code}. It expires in 10 minutes. If you did not ask for it, ignore this email."
+        "body": "Your sign-in code for Mashbak: {code}\n\nThe code is valid for 10 minutes and works once. If you did not ask for it, you can ignore this email.",
+        "lead": "Your sign-in code for Mashbak:",
+        "valid": "The code is valid for 10 minutes and works once.",
+        "ignore": "If you did not ask for this code, you can ignore this email. Nobody can sign in to your account without it.",
+        "why": "You are receiving this email because a Mashbak sign-in code was requested for this address."
       }
     },
     "app": {
@@ -1124,7 +1132,11 @@
       "code_email": {
         "subject": "קוד הכניסה שלך למשבק",
         "preheader": "הקוד בתוקף למשך 10 דקות.",
-        "body": "קוד הכניסה שלך הוא {code}. הקוד יפוג בעוד 10 דקות. אם לא ביקשת אותו, אפשר להתעלם מהמייל הזה."
+        "body": "קוד הכניסה שלך למשבק: {code}\n\nהקוד בתוקף למשך 10 דקות, לשימוש חד-פעמי. אם לא ביקשת אותו, אפשר להתעלם מהמייל הזה.",
+        "lead": "קוד הכניסה שלך למשבק:",
+        "valid": "הקוד בתוקף למשך 10 דקות, לשימוש חד-פעמי.",
+        "ignore": "אם לא ביקשת את הקוד, אפשר להתעלם מהמייל הזה. אי אפשר להיכנס לחשבון שלך בלעדיו.",
+        "why": "המייל הזה נשלח כי התבקש קוד כניסה למשבק עבור הכתובת הזו."
       }
     },
     "app": {

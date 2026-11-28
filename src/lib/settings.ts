@@ -71,6 +71,9 @@ export function workingHours(s: SiteSettings) {
   return (s.WORKING_HOURS ?? []) as { title: L10n; value: L10n; valueHexColor?: string }[];
 }
 
+/** The "coming soon" card for the annual conference is on (COMING_EVENT, D101). Off when the key is missing. */
+export const comingEvent = (s: SiteSettings) => s.COMING_EVENT === true;
+
 export function num(s: SiteSettings, key: string, fallback: number): number {
   const v = Number(s[key]);
   return Number.isFinite(v) ? v : fallback;

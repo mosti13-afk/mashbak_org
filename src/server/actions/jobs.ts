@@ -15,7 +15,7 @@ import { normalizeJobUrl } from "@/server/careers";
 import { syncCompany } from "@/server/careers/sync";
 import { withViewer } from "@/server/db";
 import { onReferralRequested, onReferralResponded } from "@/server/notify/hooks";
-import { backPath } from "./back";
+import { backPath, withFlags } from "./back";
 
 // Jobs, referrals and companies (M3 workstream A1, tasks A1.5 and A1.6; M4 workstream A2, tasks A2.5 and A2.6), ported
 // from the reference actions (H/06-source-code/src/app/actions.ts lines 241 to 320). Each one: zod parse, requireMember, repo call, hook after the
@@ -115,7 +115,7 @@ export async function respondReferral(f: FormData): Promise<void> {
   const ok = await repo.respondReferral(r.data.id, v.id, r.data.accept, r.data.note);
   if (ok) await safely(onReferralResponded(r.data.id));
   done();
-  redirect(to);
+  redirect(ok && r.data.accept ? withFlags(`/${locale}/app/activity`, { referred: r.data.id }) : to);
 }
 
 const IdSchema = z.object({ id: uuid });

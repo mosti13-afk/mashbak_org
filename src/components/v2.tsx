@@ -9,6 +9,7 @@ import { Avatar } from "@/components/ui";
 import type { Locale } from "@/i18n";
 import { tr } from "@/i18n/config";
 import guidance from "@/i18n/messages/guidance.json";
+import publicSite from "@/i18n/messages/public-site.json";
 import { fmt, type MemberDict } from "@/i18n/member";
 import { distinctOffers } from "@/lib/onboarding-answers";
 import { answerIn } from "@/lib/member-labels";
@@ -80,7 +81,7 @@ export function JobRow({ j, locale, M, reason }: { j: JobWithPoster; locale: Loc
     <Link href={`/${locale}/app/jobs/${j.id}`} className="row items-start py-4">
       <CompanyLogo c={c} size={46} />
       <span className="min-w-0 flex-1">
-        <span className="line-clamp-2 block text-[16px] font-bold leading-6 text-ink" dir="auto" lang={langOf(j.title)}>{j.title}</span>
+        <span className="line-clamp-2 text-[16px] font-bold leading-6 text-ink" dir="auto" lang={langOf(j.title)}>{j.title}</span>
         <span className="row-sub block" dir="auto"><span lang={langOf(coName)}>{coName}</span>{where ? <> · <span lang={langOf(where)}>{where}</span></> : ""}{j.is_managerial ? ` · ${M.jobs.managerialTag}` : ""}</span>
         {reason && <span className="mt-1 flex items-center gap-1 text-[14px] font-bold text-green-deep" data-testid="why"><Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden /><span className="min-w-0" dir="auto">{reason}</span></span>}
         <span className="mt-1.5 flex flex-wrap items-center gap-1.5">
@@ -117,7 +118,7 @@ export function PersonRow({ m, locale, M, stats, right, reason, field, city, hre
           {st === "accepted" && <span className="badge badge-navy shrink-0 py-0">{M.members.connected}</span>}
           {you && <span className="badge badge-mint shrink-0 py-0" data-testid="person-you">{you}</span>}
         </span>
-        {m.headline && <span className="line-clamp-2 block text-[14px] font-bold leading-6 text-ink-2" dir="auto" lang={langOf(m.headline)} data-testid="person-role">{m.headline}</span>}
+        {m.headline && <span className="line-clamp-2 text-[14px] font-bold leading-6 text-ink-2" dir="auto" lang={langOf(m.headline)} data-testid="person-role">{m.headline}</span>}
         {(m.company || sector || place) && (
           <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[14px] leading-6 text-ink-2" data-testid="person-facts">
             {m.company && <span className="inline-flex min-w-0 max-w-full items-center gap-1"><Building2 className="h-3.5 w-3.5 shrink-0 text-mist" aria-hidden /><bdi className="truncate" lang={langOf(m.company)}>{m.company}</bdi></span>}
@@ -127,7 +128,7 @@ export function PersonRow({ m, locale, M, stats, right, reason, field, city, hre
         )}
         {reason ? <span className="mt-1 flex items-start gap-1 text-[14px] font-bold leading-5 text-green-deep" data-testid="why"><Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0" /><span className="line-clamp-2 min-w-0" dir="auto">{reason}</span></span>
           : (offers.length > 0 || helped > 0) && (
-          <span className="mt-1 line-clamp-2 block text-[14px] leading-6 text-green-deep" data-testid="person-more">
+          <span className="mt-1 line-clamp-2 text-[14px] leading-6 text-green-deep" data-testid="person-more">
             {offers.length > 0 ? <bdi>{fmt(guidance[locale].find.helpsWith, { x: offers.slice(0, 2).join(locale === "ar" ? "، " : ", ") })}</bdi> : count(locale, "helped", helped)}
           </span>
         )}
@@ -149,7 +150,7 @@ export function AskRow({ a, locale, M, noName, reason }: { a: AskWithAuthor; loc
           {a.status === "closed" && <span className="badge badge-gray">{M.asks.closed}</span>}
           <span className="min-w-0 text-[12px] text-ink-2"><span dir="auto">{a.author ? name.split(" ")[0] : name}</span> · {fmtRelative(a.created_at, locale)}</span>
         </span>
-        <span className="mt-1 line-clamp-2 block text-[16px] font-bold leading-6 text-ink" dir="auto">{a.title}</span>
+        <span className="mt-1 line-clamp-2 text-[16px] font-bold leading-6 text-ink" dir="auto">{a.title}</span>
         {reason && <span className="mt-0.5 flex items-start gap-1 text-[14px] font-bold leading-5 text-green-deep" data-testid="why"><Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0" /><span className="line-clamp-2 min-w-0" dir="auto">{reason}</span></span>}
         {/* No "No replies yet" (UX review 13 Nov 2026, item 2): a count only from the first reply */}
         {(a.replies > 0 || a.my_reply) && <span className="t-small block">{[a.replies > 0 ? count(locale, "reply", a.replies) : "", a.my_reply ? M.asks.youReplied : ""].filter(Boolean).join(" · ")}</span>}
@@ -177,7 +178,7 @@ export function EventRow({ e, locale, href, labels, reason }: { e: EventWithStat
         <span className="relative text-center leading-none"><span className="block text-[20px] font-bold">{day}</span><span className="block text-[12px] text-white/90">{mon}</span></span>
       </span>
       <span className="min-w-0 flex-1">
-        <span className="line-clamp-2 block text-[16px] font-bold leading-6 text-ink">{tr(e.title, locale)}</span>
+        <span className="line-clamp-2 text-[16px] font-bold leading-6 text-ink">{tr(e.title, locale)}</span>
         <span className="block text-[14px] leading-6 text-ink-2"><bdi>{time}</bdi></span>
         <span className="flex items-start gap-1 text-[14px] leading-6 text-ink-2"><MapPin className="mt-1 h-3.5 w-3.5 shrink-0" aria-hidden /><span className="line-clamp-2 min-w-0" dir="auto">{e.is_online ? labels.online : tr(e.location, locale)}</span></span>
         {reason && <span className="mt-1 flex items-center gap-1 text-[14px] font-bold text-green-deep" data-testid="why"><Sparkles className="h-3.5 w-3.5 shrink-0" /><span className="line-clamp-2 min-w-0" dir="auto">{reason}</span></span>}
@@ -220,4 +221,26 @@ export const helpedCount = (s?: MemberStats) => (s ? s.referrals + s.chats + s.a
 export function LocationLine({ text }: { text?: string | null }) {
   if (!text) return null;
   return <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5" /><span dir="auto">{text}</span></span>;
+}
+
+/**
+ * "Coming soon" (D101, Mostafa 28 Nov 2026: "a placeholder where people cannot register yet, for the annual conference,
+ * with not much details, so people can see there is an event coming"). A card, not an event: it has no page and no
+ * registration. Shown while the site setting COMING_EVENT is true; the copy is `public-site` events.coming.
+ */
+export function ComingEvent({ locale, className }: { locale: Locale; className?: string }) {
+  const C = publicSite[locale].events.coming;
+  return (
+    <div className={clsx("flex items-center gap-4 rounded-[20px] border border-line bg-white p-4 sm:p-5", className)} data-testid="coming-event">
+      <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-navy text-center leading-none text-white" aria-hidden>
+        <span><span className="block text-[14px] font-bold">{C.month}</span><span className="mt-1 block text-[14px] text-white/90" dir="ltr">{C.year}</span></span>
+      </span>
+      <div className="min-w-0 flex-1">
+        <span className="badge badge-mint">{C.badge}</span>
+        <p className="mt-1 text-balance text-[18px] font-bold leading-7 text-navy-ink sm:text-[20px]">{C.title}</p>
+        <p className="sr-only">{C.month} <span dir="ltr">{C.year}</span></p>
+        <p className="mt-0.5 text-[14px] leading-6 text-ink-2">{C.note}</p>
+      </div>
+    </div>
+  );
 }

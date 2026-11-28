@@ -1,9 +1,10 @@
 import guidance from "@/i18n/messages/guidance.json";
 import { PageHero } from "@/components/site/sections";
 import { EmptyState, SectionTabs } from "@/components/shell/page";
-import { EventRow } from "@/components/v2";
+import { ComingEvent, EventRow } from "@/components/v2";
 import { repo } from "@/lib/data";
 import { pageLocale, sp, type SearchParams } from "@/lib/page";
+import { comingEvent } from "@/lib/settings";
 import { pagesDict } from "@/i18n/pages";
 import { pageMetadata, staticPageMetadata } from "@/lib/seo";
 
@@ -23,7 +24,8 @@ export async function generateMetadata({ params, searchParams }: { params: Promi
 export default async function Events({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: SearchParams }) {
   const { locale, t } = await pageLocale(params);
   const when = sp((await searchParams).when) === "past" ? "past" : "upcoming";
-  const events = await repo.listEvents({ when });
+  const [events, settings] = await Promise.all([repo.listEvents({ when }), repo.getSettings()]);
+  const coming = when === "upcoming" && comingEvent(settings);
   const labels = { registered: t.events.registered, online: t.events.online, waitlist: t.events.waitlisted };
   return (
     <>
@@ -35,7 +37,9 @@ export default async function Events({ params, searchParams }: { params: Promise
         ]} />
         {events.length ? (
           <div className="list" data-testid="event-list">{events.map((e) => <EventRow key={e.id} e={e} locale={locale} href={`/${locale}/events/${e.id}`} labels={labels} />)}</div>
-        ) : <EmptyState title={when === "past" ? guidance[locale].empty.noPastEvents : t.events.noEvents} />}
+        ) : !coming && <EmptyState title={when === "past" ? guidance[locale].empty.noPastEvents : t.events.noEvents} />}
+        {/* Coming soon (D101): after the dated events, as the latest on the list; alone when nothing is scheduled */}
+        {coming && <ComingEvent locale={locale} className={events.length ? "mt-4" : undefined} />}
       </section>
     </>
   );

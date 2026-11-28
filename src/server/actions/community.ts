@@ -11,7 +11,7 @@ import { ConnectionSchema, RespondConnectionSchema } from "@/lib/schemas/communi
 import { formInput, uuid } from "@/lib/schemas/shared";
 import { requireMember } from "@/lib/session";
 import { onConnectionRequested, onConnectionResponded, onEventRegistered, onWaitlistPromoted } from "@/server/notify/hooks";
-import { backPath } from "./back";
+import { backPath, withFlags } from "./back";
 
 // Chats, events and Activity (workstream A2, docs/plans/M3.md section 2 and decisions 3, 5, 8).
 // Each action: zod parse, requireMember, repo call (a security definer function decides), hook after the commit, revalidate, redirect.
@@ -56,9 +56,11 @@ export async function respondConnection(f: FormData): Promise<void> {
   const parsed = RespondConnectionSchema.safeParse(formInput(f));
   if (!parsed.success) redirect(to);
   const { id, accept } = parsed.data;
-  if (await repo.respondConnection(id, v.id, accept)) await quietly(onConnectionResponded(id, accept));
+  const ok = await repo.respondConnection(id, v.id, accept);
+  if (ok) await quietly(onConnectionResponded(id, accept));
   revalidatePath("/", "layout");
-  redirect(to);
+  // After a yes the member lands on Activity, where the next step (the WhatsApp message) is one tap away (D101)
+  redirect(ok && accept ? withFlags(`/${locale}/app/activity`, { accepted: id }) : to);
 }
 
 /** Register for an event or join its waitlist (spec 7.8, decision 5, Q24 A: members only). */

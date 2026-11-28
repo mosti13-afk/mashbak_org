@@ -99,6 +99,11 @@ export function TopBar({ base, S, badge, me }: { base: string; S: ShellDict; bad
   );
 }
 
+/** Screens where the member is filling something in and saving it (a profile part, the notification settings): the
+ *  save bar is the only bar at the bottom there (D101; before, the save bar sat on top of the tabs, 140 px of a phone
+ *  screen). The way back is the link at the top of the page. */
+const EDITING = /\/app\/(profile\/edit\/|account\/notifications)/;
+
 export function BottomBar({ base, S }: { base: string; S: ShellDict }) {
   const path = usePathname();
   const s = SECTIONS(base);
@@ -112,6 +117,7 @@ export function BottomBar({ base, S }: { base: string; S: ShellDict }) {
     );
   };
   const mb = s.mashbakni.match(path);
+  if (EDITING.test(path)) return null;
   return (
     <nav aria-label={S.home} className="fixed inset-x-0 bottom-0 z-30 grid h-[calc(64px+env(safe-area-inset-bottom))] grid-cols-5 items-center rounded-t-[22px] bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_24px_rgba(10,40,70,0.08)] lg:hidden">
       {tab("home", House)}

@@ -53,7 +53,7 @@ describe("content seed", () => {
   });
 
   it("adds the admin-editable HERO_FACTS key: 500+ members, 300+ companies, since 2017 (decision 13, Q23)", async () => {
-    expect(Object.keys(settings)).toHaveLength(29); // 28 from M1 plus HERO_FACTS
+    expect(Object.keys(settings)).toHaveLength(30); // 28 from M1 plus HERO_FACTS and COMING_EVENT (D101)
     const facts = (await service<{ value: { members: Record<string, string>; companies: Record<string, string>; since: string } }>(
       "select value from site_settings where key = 'HERO_FACTS'",
     )).rows[0].value;

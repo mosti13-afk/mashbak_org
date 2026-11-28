@@ -284,7 +284,7 @@ export function ProfileSectionForm({ section, v, locale, t, M, O, companies, sec
         </div>
       )}
 
-      <div className="fixed inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom))] z-20 border-t border-line bg-white/95 px-4 pb-8 pt-3 backdrop-blur lg:static lg:mt-6 lg:border-0 lg:bg-transparent lg:p-0">
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white/95 px-4 pb-[calc(12px+env(safe-area-inset-bottom))] pt-3 backdrop-blur lg:static lg:mt-6 lg:border-0 lg:bg-transparent lg:p-0">
         <SubmitButton className="btn btn-primary btn-lg w-full lg:w-auto">{G.save}</SubmitButton>
       </div>
     </KeptForm>

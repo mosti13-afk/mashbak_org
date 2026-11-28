@@ -20,6 +20,9 @@ describe("site settings sections (D11)", () => {
 
   it("rejects a wrong type", () => {
     expect(validateSetting("CLIENT_REGISTRATION_OPEN", "yes").ok).toBe(false);
+    // D101: the coming-soon card is a plain yes or no
+    expect(validateSetting("COMING_EVENT", false).ok).toBe(true);
+    expect(validateSetting("COMING_EVENT", "soon").ok).toBe(false);
     expect(validateSetting("CANCELLATION_DEADLINE_HOURS", 12.5).ok).toBe(false);
     expect(validateSetting("CANCELLATION_DEADLINE_HOURS", -1).ok).toBe(false);
     expect(validateSetting("DEFAULT_LANGUAGE", "fr").ok).toBe(false);

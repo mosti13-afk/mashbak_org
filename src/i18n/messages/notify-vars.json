@@ -68,6 +68,13 @@
       "summary": "ملخص مشبك",
       "message": "رسالة",
       "team": "لفريق مشبك"
+    },
+    "email": {
+      "signoff": "مع التحية،\nفريق مشبك",
+      "footerMember": "تصلك هذه الرسالة لأنك عضو في مشبك.",
+      "footerSettings": "إعدادات الإشعارات",
+      "footerPublic": "تصلك هذه الرسالة لأنك قدّمت طلب انضمام إلى مشبك أو راسلت فريقه.",
+      "footerTeam": "رسالة داخلية لفريق مشبك."
     }
   },
   "en": {
@@ -139,6 +146,13 @@
       "summary": "Your Mashbak summary",
       "message": "Message",
       "team": "For the Mashbak team"
+    },
+    "email": {
+      "signoff": "Best regards,\nThe Mashbak team",
+      "footerMember": "You are receiving this email because you are a member of Mashbak.",
+      "footerSettings": "Notification settings",
+      "footerPublic": "You are receiving this email because you applied to join Mashbak or wrote to its team.",
+      "footerTeam": "An internal message for the Mashbak team."
     }
   },
   "he": {
@@ -210,6 +224,13 @@
       "summary": "הסיכום שלך במשבק",
       "message": "הודעה",
       "team": "לצוות משבק"
+    },
+    "email": {
+      "signoff": "בברכה,\nצוות משבק",
+      "footerMember": "המייל הזה נשלח אליך במסגרת החברות שלך במשבק.",
+      "footerSettings": "הגדרות ההתראות",
+      "footerPublic": "המייל הזה נשלח אליך בעקבות בקשת הצטרפות למשבק או פנייה לצוות.",
+      "footerTeam": "הודעה פנימית לצוות משבק."
     }
   }
 }

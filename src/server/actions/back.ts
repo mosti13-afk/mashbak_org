@@ -10,7 +10,7 @@ export type Area = "app" | "admin";
 export const PATH_HEADER = "x-mashbak-path";
 
 const BASE = "http://mashbak.invalid";
-const FLAG_KEYS = ["saved", "deleted", "updated", "error", "promoted", "result", "name", "code", "sent", "reg"] as const;
+const FLAG_KEYS = ["saved", "deleted", "updated", "error", "promoted", "result", "name", "code", "sent", "reg", "accepted", "referred"] as const;
 
 /**
  * A same-origin path inside `/<locale>/<area>` (one of `areas`), checked AFTER URL normalisation, so dot segments,

@@ -75,7 +75,7 @@ export function ProgramsStrip({ programs, locale, limit = 3 }: { programs: Progr
   const t = siteDict[locale].programs;
   if (!programs.length) return null;
   return (
-    <section data-landing-section="programs" className="bg-sky py-14 md:py-20">
+    <section data-landing-section="programs" className="bg-white py-16 md:py-24">
       <div className="container-x">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="max-w-3xl text-balance text-[28px] font-bold leading-[1.3] text-navy-ink md:text-[40px]">{[t.titleA, t.titleB].filter(Boolean).join(" ")}</h2>
@@ -91,7 +91,7 @@ export function ProgramsStrip({ programs, locale, limit = 3 }: { programs: Progr
                 </span>
                 <span className="min-w-0">
                   <span className="block text-balance text-[16px] font-bold leading-6 text-navy-ink sm:text-[20px]" dir="auto">{tr(p.title, locale)}</span>
-                  {tr(p.summary, locale) && <span className="mt-1 line-clamp-3 block text-[14px] leading-6 text-ink-2 sm:text-[16px] sm:leading-7" dir="auto" data-testid="program-summary">{tr(p.summary, locale)}</span>}
+                  {tr(p.summary, locale) && <span className="mt-1 line-clamp-3 text-[14px] leading-6 text-ink-2 sm:text-[16px] sm:leading-7" dir="auto" data-testid="program-summary">{tr(p.summary, locale)}</span>}
                 </span>
               </Link>
             </li>
@@ -124,7 +124,7 @@ export function ReviewsSection({ reviews, locale, limit = reviews.length }: { re
               <figcaption className="mt-5 flex items-center gap-3 px-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {r.photo_url ? <img src={r.photo_url} alt="" width={44} height={44} className="h-11 w-11 rounded-full object-cover" loading="lazy" /> : <span className="h-11 w-11 rounded-full bg-haze" />}
-                <span className="min-w-0"><span className="block font-bold text-ink">{tr(r.name, locale)}</span><span className="bidi line-clamp-2 block text-[14px] leading-5 text-ink-2" dir="auto">{[tr(r.role_title, locale), r.organization].filter(Boolean).join(" · ")}</span></span>
+                <span className="min-w-0"><span className="block font-bold text-ink">{tr(r.name, locale)}</span><span className="bidi line-clamp-2 text-[14px] leading-5 text-ink-2" dir="auto">{[tr(r.role_title, locale), r.organization].filter(Boolean).join(" · ")}</span></span>
               </figcaption>
             </figure>
           ))}
@@ -138,12 +138,27 @@ export function ReviewsSection({ reviews, locale, limit = reviews.length }: { re
 export function FaqSection({ faqs, locale, limit, more, nested }: { faqs: FaqT[]; locale: Locale; limit?: number; more?: boolean; nested?: boolean }) {
   const t = siteDict[locale].faq;
   return (
-    <section data-landing-section={nested ? undefined : "faq"} className={nested ? "bg-white pb-16 md:pb-24" : "bg-sky py-16 md:py-24"}>
-      <div className="container-x max-w-3xl">
-        <SectionHead a={t.titleA} b={t.titleB} center={false} />
-        <div className="mt-8"><Faq items={faqs.slice(0, limit ?? faqs.length).map((f) => ({ q: tr(f.question, locale), a: tr(f.answer, locale) }))} /></div>
-        {more && limit && faqs.length > limit && <div className="mt-6 text-center"><Link href={`/${locale}/faq`} className="btn btn-outline">{t.all}</Link></div>}
-      </div>
+    <section data-landing-section={nested ? undefined : "faq"} className={nested ? "bg-white py-16 md:py-24" : "bg-sky py-16 md:py-24"}>
+      {nested ? (
+        // Home (D101): the heading on one side and the questions on the other, on the same edges as every other
+        // section; before, this was the only centred block of the page
+        <div className="container-x grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <div>
+            <SectionHead a={t.titleA} b={t.titleB} center={false} />
+            {more && limit && faqs.length > limit && <Link href={`/${locale}/faq`} className="btn btn-outline mt-6 max-lg:hidden">{t.all}</Link>}
+          </div>
+          <div>
+            <Faq items={faqs.slice(0, limit ?? faqs.length).map((f) => ({ q: tr(f.question, locale), a: tr(f.answer, locale) }))} />
+            {more && limit && faqs.length > limit && <div className="mt-6 lg:hidden"><Link href={`/${locale}/faq`} className="btn btn-outline">{t.all}</Link></div>}
+          </div>
+        </div>
+      ) : (
+        <div className="container-x max-w-3xl">
+          <SectionHead a={t.titleA} b={t.titleB} center={false} />
+          <div className="mt-8"><Faq items={faqs.slice(0, limit ?? faqs.length).map((f) => ({ q: tr(f.question, locale), a: tr(f.answer, locale) }))} /></div>
+          {more && limit && faqs.length > limit && <div className="mt-6 text-center"><Link href={`/${locale}/faq`} className="btn btn-outline">{t.all}</Link></div>}
+        </div>
+      )}
     </section>
   );
 }
