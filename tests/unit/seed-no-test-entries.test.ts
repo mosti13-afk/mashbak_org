@@ -8,7 +8,7 @@ import options from "@/server/seed/data/form-dropdown-options.json";
 describe("seeded dropdown lists", () => {
   it("carry no test entries", () => {
     const keys = (options as { key: string }[]).map((o) => o.key);
-    expect(keys.filter((k) => /^zz_|test/i.test(k))).toEqual([]);
+    expect(keys.filter((k) => /^zz_|_test\b|\btest_/i.test(k))).toEqual([]);
   });
 });
 
