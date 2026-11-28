@@ -53,11 +53,20 @@ export function liveEnv(service) {
       out.push(`${name}=${value}`);
     }
   }
+  // Staging-only settings never belong on production; refuse rather than carry or drop them.
+  const stagingOnly = ["DEMO_LOGIN", "STAGING_BASIC_AUTH", "SEND_ALLOWLIST"].filter((n) => names.has(n));
+  if (stagingOnly.length) throw new Error(`live service has staging-only settings: ${stagingOnly.join(", ")}`);
   if (unknown.length) {
     throw new Error(`live service has settings deploy.sh does not set (a deploy would drop them): ${unknown.sort().join(", ")}`);
   }
   // WhatsApp connected (token bound) but no sending number: the last deploy paused it (D89); keep it paused.
-  if (names.has("WHATSAPP_TOKEN") && !names.has("WHATSAPP_PHONE_NUMBER_ID")) out.push("WHATSAPP_PAUSED=1");
+  if (names.has("WHATSAPP_TOKEN") && !names.has("WHATSAPP_PHONE_NUMBER_ID")) {
+    // deploy.sh needs the Dualhook number id even while paused; a paused Dualhook setup must be deployed by hand.
+    if (names.has("WHATSAPP_VIA")) throw new Error("WhatsApp is paused on Dualhook: deploy by hand with WHATSAPP_PAUSED=1 and the Dualhook ids");
+    out.push("WHATSAPP_PAUSED=1");
+  }
+  // Mashbakni on Vertex (deploy.sh sets VERTEX_REGION only when AI_LIVE=1 and there is no Anthropic key): keep it on.
+  if (names.has("VERTEX_REGION") && !names.has("ANTHROPIC_API_KEY")) out.push("AI_LIVE=1");
   return out;
 }
 

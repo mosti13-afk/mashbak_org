@@ -39,6 +39,12 @@ describe("deploy workflow", () => {
   });
 });
 
+describe("the auth action's credentials file", () => {
+  it("is never committed, uploaded to Cloud Build or copied into the image", () => {
+    for (const f of [".gitignore", ".dockerignore", ".gcloudignore"]) expect(readFileSync(f, "utf8"), f).toMatch(/^gha-creds-\*\.json$/m);
+  });
+});
+
 describe("setup-github-deploy.sh", () => {
   it("trusts only this repository's main branch, the deploy workflow and the production environment", () => {
     expect(setup).toMatch(/REPO="mosti13-afk\/mashbak_org"/);

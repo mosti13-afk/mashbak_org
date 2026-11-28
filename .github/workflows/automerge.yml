@@ -8,7 +8,7 @@
 #   - Settings > Branches: rule on main requiring the "checks" status.
 #   - Secret AUTOMERGE_TOKEN: a fine-grained token (this repo; Contents and Pull requests: write).
 #     A merge made with the built-in GITHUB_TOKEN does not start other workflows, so CI and
-#     Deploy would not run on main; the Cloud Build trigger would still deploy.
+#     Deploy would not run on main, so nothing would deploy.
 #   - Variable MERGE_APPROVERS (optional): GitHub logins allowed to approve, comma separated.
 #     Default: mosti13-afk.
 name: Auto-merge on approval

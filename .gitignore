@@ -58,3 +58,6 @@ next-env.d.ts
 # local storage driver for uploads (docs/plans/M3.md decision 9)
 /.uploads/
 /.playwright-mcp/
+
+# Google sign-in file written by google-github-actions/auth in the deploy workflow: never commit, upload or build it
+gha-creds-*.json

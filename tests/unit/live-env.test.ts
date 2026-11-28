@@ -42,6 +42,13 @@ describe("liveEnv", () => {
     expect(() => liveEnv(svc([{ name: "GCAL_ACCOUNT", value: "a@b.c,EVIL=1" }]))).toThrow(/GCAL_ACCOUNT/);
   });
 
+  it("keeps Mashbakni on Vertex and refuses staging-only settings or a paused Dualhook setup", () => {
+    expect(liveEnv(svc([{ name: "GOOGLE_CLOUD_PROJECT", value: "mashbak-514315" }, { name: "VERTEX_REGION", value: "global" }]))).toEqual(["AI_LIVE=1"]);
+    expect(liveEnv(svc([{ name: "VERTEX_REGION", value: "global" }, secret("ANTHROPIC_API_KEY")]))).toEqual([]);
+    expect(() => liveEnv(svc([{ name: "DEMO_LOGIN", value: "1" }]))).toThrow(/staging-only/);
+    expect(() => liveEnv(svc([secret("WHATSAPP_TOKEN"), { name: "WHATSAPP_VIA", value: "dualhook" }]))).toThrow(/by hand/);
+  });
+
   it("refuses a service without a container environment", () => {
     expect(() => liveEnv({})).toThrow();
   });
@@ -63,6 +70,7 @@ describe("deploy.sh and live-env stay in sync", () => {
   });
 
   it("every carried setting is one deploy.sh reads from the environment", () => {
-    for (const k of CARRIED) expect(sh).toMatch(new RegExp(`\\$\\{!?${k}|\\b${k}\\b`));
+    const viaLoop = [...sh.matchAll(/for v in ([A-Z_ ]+); do/g)].flatMap((m) => m[1].trim().split(/\s+/));
+    for (const k of CARRIED) expect(sh.includes(`\${${k}:-`) || viaLoop.includes(k), k).toBe(true);
   });
 });

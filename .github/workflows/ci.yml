@@ -10,7 +10,8 @@ on:
 
 concurrency:
   group: ci-${{ github.workflow_ref }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name != 'workflow_call' }}
+  # When deploy.yml calls this workflow, its own group (deploy-production) runs deploys one at a time.
+  cancel-in-progress: true
 
 permissions:
   contents: read
