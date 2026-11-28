@@ -1,0 +1,215 @@
+{
+  "ar": {
+    "referral": {
+      "accepted": "وصلت الموافقة على طلب التوصية، وسيصلك تواصل من العضو قريبًا.",
+      "declined": "تعذّرت التوصية هذه المرة. يمكنك طلبها من شخص آخر في الشركة نفسها."
+    },
+    "soon": {
+      "h24": "غدًا",
+      "h2": "بعد ساعتين"
+    },
+    "online": "أونلاين",
+    "changed": {
+      "registered": "مقعدك ما زال محجوزًا، ويمكنك إلغاء التسجيل من صفحة الفعالية.",
+      "waitlist": "ما زلت في قائمة الانتظار، ويمكنك إلغاء التسجيل من صفحة الفعالية."
+    },
+    "digest": {
+      "waiting": "طلبات بانتظار ردك: {n}",
+      "waitingLink": "الرد على الطلبات",
+      "peopleTitle": "تعارف مقترح لك",
+      "person": "تعارف مقترح: {p}",
+      "personLink": "عرض الملف",
+      "eventTitle": "فعالية قادمة",
+      "eventMineTitle": "تذكير: فعاليتك القادمة",
+      "event": "الفعالية القادمة: {e}",
+      "eventMine": "تذكير: فعاليتك القادمة {e}",
+      "eventSeat": "مقعدك محجوز.",
+      "eventWait": "أنت في قائمة الانتظار.",
+      "eventLink": "التفاصيل والتسجيل",
+      "eventMineLink": "عرض التذكرة",
+      "eventWaitLink": "تفاصيل الفعالية",
+      "jobsTitle": "وظائف مفتوحة تناسبك",
+      "jobs": "وظائف جديدة في الشركات المتابَعة:",
+      "fitJobs": "وظائف جديدة تناسب ملفك:",
+      "jobFollowed": "من الشركات المتابَعة",
+      "jobsLink": "كل الوظائف",
+      "postTitle": "سؤال قد تكون لديك إجابته",
+      "post": "سؤال قد تكون لديك إجابته: «{t}»",
+      "postLink": "الرد على السؤال"
+    },
+    "monthly": {
+      "chats": "لقاءات تشبيك مع أعضاء: {n}",
+      "referrals": "توصيات لوظائف: {n}",
+      "replies": "ردود على أسئلة المجتمع: {n}"
+    },
+    "unsubscribe": {
+      "footer": "إيقاف هذه الرسائل",
+      "title": "إيقاف الرسائل",
+      "body": "إيقاف استلام {category} عبر البريد الإلكتروني؟ تبقى الإشعارات داخل مشبك كما هي، ويمكن إعادة تفعيل البريد من إعدادات الإشعارات.",
+      "confirm": "إيقاف هذه الرسائل",
+      "done": "تم. لن نرسل {category} عبر البريد الإلكتروني بعد الآن.",
+      "settings": "إعدادات الإشعارات",
+      "invalid": "هذا الرابط لم يعد صالحًا. يمكن تغيير الرسائل التي تصلك من إعدادات الإشعارات.",
+      "error": "لم نتمكن من حفظ التغيير. يمكن المحاولة مرة أخرى.",
+      "categories": {
+        "digest": "الملخص كل أسبوعين والتذكيرات",
+        "news": "أخبار المجتمع وإعلاناته"
+      }
+    },
+    "kind": {
+      "people": "تشبيك",
+      "event": "فعاليات",
+      "jobs": "وظائف وتوصيات",
+      "question": "أسئلة المجتمع",
+      "request": "طلباتك",
+      "news": "من فريق مشبك",
+      "account": "طلب الانضمام",
+      "thanks": "شكرًا لك",
+      "summary": "ملخص مشبك",
+      "message": "رسالة",
+      "team": "لفريق مشبك"
+    }
+  },
+  "en": {
+    "referral": {
+      "accepted": "Great news! They agreed to refer you and will be in touch soon.",
+      "declined": "They couldn't refer you this time. You can ask another member at the same company."
+    },
+    "soon": {
+      "h24": "tomorrow",
+      "h2": "in 2 hours"
+    },
+    "online": "Online",
+    "changed": {
+      "registered": "Your seat is still held; you can cancel from the event page.",
+      "waitlist": "You are still on the waitlist; you can cancel from the event page."
+    },
+    "digest": {
+      "waiting": "Requests waiting for your reply: {n}",
+      "waitingLink": "Answer the requests",
+      "peopleTitle": "People to meet",
+      "person": "Someone to meet: {p}",
+      "personLink": "View profile",
+      "eventTitle": "Upcoming event",
+      "eventMineTitle": "Reminder: your next event",
+      "event": "Next event: {e}",
+      "eventMine": "Reminder: your next event, {e}",
+      "eventSeat": "Your seat is saved.",
+      "eventWait": "You are on the waitlist.",
+      "eventLink": "Details and registration",
+      "eventMineLink": "View ticket",
+      "eventWaitLink": "Event details",
+      "jobsTitle": "Open jobs that fit you",
+      "jobs": "New jobs at companies you follow:",
+      "fitJobs": "New jobs that fit your profile:",
+      "jobFollowed": "At a company you follow",
+      "jobsLink": "All jobs",
+      "postTitle": "A question you may be able to answer",
+      "post": "A question you may be able to answer: «{t}»",
+      "postLink": "Answer the question"
+    },
+    "monthly": {
+      "chats": "Chats with members: {n}",
+      "referrals": "Job referrals: {n}",
+      "replies": "Replies to community questions: {n}"
+    },
+    "unsubscribe": {
+      "footer": "Stop these emails",
+      "title": "Stop emails",
+      "body": "Stop receiving {category} by email? Notifications in the app stay on, and you can turn email back on in your notification settings.",
+      "confirm": "Stop these emails",
+      "done": "Done. We will no longer send {category} by email.",
+      "settings": "Notification settings",
+      "invalid": "This link is no longer valid. You can choose which emails you receive in your notification settings.",
+      "error": "We could not save the change. Please try again.",
+      "categories": {
+        "digest": "the summary every two weeks and reminders",
+        "news": "community news and announcements"
+      }
+    },
+    "kind": {
+      "people": "Chats",
+      "event": "Events",
+      "jobs": "Jobs and referrals",
+      "question": "Community questions",
+      "request": "Your requests",
+      "news": "From the Mashbak team",
+      "account": "Your application",
+      "thanks": "Thank you",
+      "summary": "Your Mashbak summary",
+      "message": "Message",
+      "team": "For the Mashbak team"
+    }
+  },
+  "he": {
+    "referral": {
+      "accepted": "חדשות מעולות! הסכימו להמליץ עליך ויצרו קשר בקרוב.",
+      "declined": "לא התאפשרה המלצה הפעם. אפשר לפנות לאדם אחר מהקהילה באותה חברה."
+    },
+    "soon": {
+      "h24": "מחר",
+      "h2": "בעוד שעתיים"
+    },
+    "online": "אונליין",
+    "changed": {
+      "registered": "המקום שלך עדיין שמור, ואפשר לבטל בדף האירוע.",
+      "waitlist": "עדיין יש לך מקום ברשימת ההמתנה, ואפשר לבטל בדף האירוע."
+    },
+    "digest": {
+      "waiting": "בקשות שמחכות לתשובה שלך: {n}",
+      "waitingLink": "מענה לבקשות",
+      "peopleTitle": "היכרויות מוצעות",
+      "person": "היכרות מוצעת: {p}",
+      "personLink": "לפרופיל",
+      "eventTitle": "אירוע קרוב",
+      "eventMineTitle": "תזכורת: האירוע הבא שלך",
+      "event": "האירוע הבא: {e}",
+      "eventMine": "תזכורת: האירוע הבא שלך, {e}",
+      "eventSeat": "המקום שלך שמור.",
+      "eventWait": "יש לך מקום ברשימת ההמתנה.",
+      "eventLink": "פרטים והרשמה",
+      "eventMineLink": "לכרטיס",
+      "eventWaitLink": "פרטי האירוע",
+      "jobsTitle": "משרות פתוחות שמתאימות לך",
+      "jobs": "משרות חדשות בחברות שבמעקב שלך:",
+      "fitJobs": "משרות חדשות שמתאימות לפרופיל שלך:",
+      "jobFollowed": "בחברה שבמעקב שלך",
+      "jobsLink": "לכל המשרות",
+      "postTitle": "שאלה שאולי יש לך תשובה עליה",
+      "post": "שאלה שאולי יש לך תשובה עליה: «{t}»",
+      "postLink": "מענה לשאלה"
+    },
+    "monthly": {
+      "chats": "שיחות עם חברות וחברים: {n}",
+      "referrals": "המלצות למשרות: {n}",
+      "replies": "תגובות לשאלות לקהילה: {n}"
+    },
+    "unsubscribe": {
+      "footer": "הפסקת המיילים האלה",
+      "title": "הפסקת מיילים",
+      "body": "להפסיק לקבל את {category} במייל? ההתראות באפליקציה נשארות, ואפשר להפעיל שוב את המייל בהגדרות ההתראות.",
+      "confirm": "הפסקת המיילים האלה",
+      "done": "בוצע. לא נשלח יותר את {category} במייל.",
+      "settings": "הגדרות התראות",
+      "invalid": "הקישור הזה כבר לא בתוקף. אפשר לבחור אילו מיילים לקבל בהגדרות ההתראות.",
+      "error": "לא הצלחנו לשמור את השינוי. נסו שוב.",
+      "categories": {
+        "digest": "הסיכום הדו-שבועי והתזכורות",
+        "news": "החדשות וההודעות של הקהילה"
+      }
+    },
+    "kind": {
+      "people": "שיחות",
+      "event": "אירועים",
+      "jobs": "משרות והמלצות",
+      "question": "שאלות הקהילה",
+      "request": "הבקשות שלך",
+      "news": "מצוות משבק",
+      "account": "בקשת ההצטרפות",
+      "thanks": "תודה",
+      "summary": "הסיכום שלך במשבק",
+      "message": "הודעה",
+      "team": "לצוות משבק"
+    }
+  }
+}

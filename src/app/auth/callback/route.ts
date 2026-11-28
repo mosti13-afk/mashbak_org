@@ -1,21 +1,33 @@
-import { NextResponse, type NextRequest } from "next/server";
-import { siteUrl } from "@/lib/site-url";
-import { supabaseServer } from "@/lib/supabase/server";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import type { NextRequest } from "next/server";
+import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
+import { homeFor } from "@/server/auth/finish";
+import { signInWithIdentity } from "@/server/auth/identity";
+import { exchangeLinkedinCode, LINKEDIN_COOKIE, linkedinEnabled, linkedinRedirectUri, verifyLinkedinIdToken } from "@/server/auth/linkedin";
+import { safeEqual } from "@/server/auth/oidc";
+import { createSession } from "@/server/auth/session";
 
-/** OAuth (Google / LinkedIn) and email-link landing: exchange the code, then send members to the app. */
+// LinkedIn callback (docs/plans/M2.md decision 3): state check, code exchange, ID token check, then the same
+// identity rules as Google (decision 4). A provider failure lands on the login page with ?error=oauth; the sign-in
+// gate's own answers keep their name (notfound, suspended, or pending for an application still under review).
 export async function GET(req: NextRequest) {
-  const url = new URL(req.url);
-  const code = url.searchParams.get("code");
-  const raw = url.searchParams.get("next") ?? "/ar/app";
-  const next = raw.startsWith("/") && !raw.startsWith("//") ? raw : "/ar/app";
-  const base = await siteUrl();
-  const locale = next.split("/")[1] || "ar";
-  if (!code) return NextResponse.redirect(new URL(`/${locale}/login?error=oauth`, base));
-  const s = await supabaseServer();
-  const { data, error } = await s.auth.exchangeCodeForSession(code);
-  if (error || !data.user) return NextResponse.redirect(new URL(`/${locale}/login?error=oauth`, base));
-  const { data: me } = await s.from("profiles").select("role,status").eq("id", data.user.id).maybeSingle();
-  if (me?.role === "admin") return NextResponse.redirect(new URL(`/${locale}/admin`, base));
-  if (me?.status !== "active") return NextResponse.redirect(new URL(`/${locale}/login`, base));
-  return NextResponse.redirect(new URL(next, base));
+  const q = req.nextUrl.searchParams;
+  const jar = await cookies();
+  const [state = "", nonce = "", l = ""] = (jar.get(LINKEDIN_COOKIE)?.value ?? "").split(".");
+  const locale: Locale = isLocale(l) ? l : defaultLocale;
+  jar.delete({ name: LINKEDIN_COOKIE, path: "/auth" });
+  const fail: (error?: string) => never = (error = "oauth") => redirect(`/${locale}/login?error=${error}`);
+
+  if (q.get("provider") !== "linkedin" || !linkedinEnabled()) fail();
+  const code = q.get("code");
+  if (!code || !state || !nonce || !safeEqual(q.get("state") ?? "", state)) fail();
+  const redirectUri = linkedinRedirectUri();
+  const token = await exchangeLinkedinCode(code, redirectUri);
+  const id = token ? await verifyLinkedinIdToken(token, { clientId: process.env.LINKEDIN_CLIENT_ID ?? "", nonce }) : null;
+  if (!id) fail();
+  const result = await signInWithIdentity("linkedin", id.sub, id.email);
+  if (typeof result === "string") fail(result);
+  await createSession(result.userId);
+  redirect(`/${locale}/${await homeFor(result.userId)}`);
 }

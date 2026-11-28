@@ -1,0 +1,15 @@
+{
+ "jobPostingInfo": {
+  "id": "abc",
+  "title": "Senior Engineer",
+  "jobDescription": "<p>Design &amp; build.</p>",
+  "location": "Israel, Tel Aviv",
+  "jobReqId": "R1001",
+  "timeType": "Full time",
+  "startDate": "2026-11-01",
+  "externalUrl": "https://acme.wd3.myworkdayjobs.com/External/job/Tel-Aviv/Senior-Engineer_R1001"
+ },
+ "hiringOrganization": {
+  "name": "Acme Ltd"
+ }
+}

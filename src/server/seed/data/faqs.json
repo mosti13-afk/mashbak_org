@@ -1,0 +1,122 @@
+[
+  {
+    "id": "019e2d03-0ac2-7604-8822-9db275096a60",
+    "question": {
+      "ar": "ما هو مشبك؟",
+      "he": "מה זה משבק?",
+      "en": "What is Mashbak?"
+    },
+    "answer": {
+      "ar": "مشبك مجتمع مهني يجمع مهنيين ومهنيات عربًا من مجالات مختلفة، ليبنوا علاقات مهنية حقيقية، ويتعلّموا، ويصلوا إلى فرص مهنية ومواقع قيادية.",
+      "he": "משבק היא קהילה מקצועית של אנשי ונשות מקצוע ערבים מתחומים שונים, שנועדה ליצור קשרים בעלי ערך, למידה וגישה להזדמנויות מקצועיות ולתפקידי מנהיגות.",
+      "en": "Mashbak is a professional community of Arab professionals from a range of fields, built to create valuable relationships, learning, and access to career opportunities and leadership roles."
+    },
+    "sort_order": 1,
+    "is_active": true
+  },
+  {
+    "id": "01a00fc2-ef49-775d-93aa-b8adf17ce592",
+    "question": {
+      "ar": "من يمكنه التقديم؟",
+      "he": "מי יכול להגיש מועמדות?",
+      "en": "Who can apply?"
+    },
+    "answer": {
+      "ar": "المهنيون والمهنيات العرب من أصحاب الخبرة المتوسطة والمتقدمة، من مختلف التخصصات والمجالات.",
+      "he": "אנשי ונשות מקצוע ערבים בדרגים בינוניים עד בכירים, מתחומים ותעשיות מגוונים.",
+      "en": "Arab professionals at mid to senior levels, from a wide range of fields and industries."
+    },
+    "sort_order": 2,
+    "is_active": true
+  },
+  {
+    "id": "019e2d03-2cde-7fd1-a7b8-aca56c32eb21",
+    "question": {
+      "ar": "كيف أقدّم طلبًا؟",
+      "he": "איך מגישים בקשה?",
+      "en": "How do I apply?"
+    },
+    "answer": {
+      "ar": "بالزر «تقديم طلب انضمام». النموذج قصير من خطوتين: عملك وخبرتك، ثم بياناتك الأساسية، ويستغرق بضع دقائق.",
+      "he": "דרך כפתור „הגישו בקשת הצטרפות”. זה טופס קצר בשני שלבים: העבודה והניסיון שלך, ואז הפרטים הבסיסיים, וזה לוקח כמה דקות.",
+      "en": "Use the “Apply to join” button. It is a short form in two steps (your work and experience, then your basic details) that takes a few minutes."
+    },
+    "sort_order": 3,
+    "is_active": true
+  },
+  {
+    "id": "019e2d03-4ae1-7d3e-afab-8d82e73646e8",
+    "question": {
+      "ar": "هل الانضمام تلقائي بعد التقديم؟",
+      "he": "האם ההצטרפות אוטומטית לאחר ההגשה?",
+      "en": "Is joining automatic after applying?"
+    },
+    "answer": {
+      "ar": "لا. يراجع فريق مشبك كل طلب قبل القبول، حفاظًا على طبيعة المجتمع وأهدافه.",
+      "he": "לא. הבקשות נבדקות כדי לוודא התאמה לאופי הקהילה ולמטרותיה.",
+      "en": "No. Applications are reviewed to make sure they fit the nature and goals of the community."
+    },
+    "sort_order": 4,
+    "is_active": true
+  },
+  {
+    "id": "01a19c9f-ade1-76a8-b4b5-fdf2bb6ba36b",
+    "question": {
+      "ar": "كيف أعرف نتيجة طلبي؟",
+      "he": "איך אדע מה תוצאת הבקשה שלי?",
+      "en": "How will I know the result of my application?"
+    },
+    "answer": {
+      "ar": "نبلغك بالنتيجة خلال 5 إلى 7 أيام عمل عبر البريد الإلكتروني وواتساب، وعند القبول يصلك رابط الدخول إلى مشبك.",
+      "he": "נעדכן אותך בתוצאה בתוך 5 עד 7 ימי עבודה, במייל ובוואטסאפ. אם הבקשה תתקבל, יישלח אליך קישור לכניסה למשבק.",
+      "en": "We tell you the result within 5 to 7 working days, by email and WhatsApp. If accepted, you receive a link to sign in to Mashbak."
+    },
+    "sort_order": 5,
+    "is_active": true
+  },
+  {
+    "id": "019e2d03-987a-7561-8f4d-c21b4ae4d9af",
+    "question": {
+      "ar": "ما نوع الفعاليات والبرامج التي يقدمها مشبك؟",
+      "he": "אילו אירועים ותוכניות משבק מציעה?",
+      "en": "What kind of events and programs does Mashbak offer?"
+    },
+    "answer": {
+      "ar": "فعاليات تشبيك، مجموعات تبادل خبرات، برامج تطوير مهني، لقاءات مع مدراء تنفيذيين وخبراء، برنامج الإرشاد (Mentoring)، ومساحات متخصصة مثل نتAccount وتكLEAD.",
+      "he": "אירועי נטוורקינג, קבוצות למידת עמיתים, תוכניות פיתוח מקצועי, מפגשים עם מנכ״לים ומומחים, תכנית המנטורינג, ומרחבים ייעודיים כמו AccountNet ו-LeadTech.",
+      "en": "Networking events, peer-learning groups, professional development programs, meetings with CEOs and experts, the Mentoring Program, and dedicated spaces such as AccountNet and LeadTech."
+    },
+    "sort_order": 6,
+    "is_active": true
+  },
+  {
+    "id": "01a19c9f-ae5b-701b-ab46-07d32d8afd0b",
+    "question": {
+      "ar": "ما علاقة مشبك بكو-إمباكت؟",
+      "he": "מה הקשר בין משבק לקו-אימפקט?",
+      "en": "How is Mashbak related to Co-Impact?"
+    },
+    "answer": {
+      "ar": "مشبك هو مجتمع كو-إمباكت المهني. كو-إمباكت هي الشراكة لتعزيز العمل في المجتمع العربي، وتعمل منذ 2013 مع شركات القطاع الخاص.",
+      "he": "משבק היא הקהילה המקצועית של קו-אימפקט, הפועלת מאז 2013 עם חברות במגזר הפרטי לקידום תעסוקה בחברה הערבית.",
+      "en": "Mashbak is the professional community by Co-Impact, which has worked with private-sector companies since 2013 to advance Arab employment."
+    },
+    "sort_order": 7,
+    "is_active": true
+  },
+  {
+    "id": "019e2d03-697c-74e7-a8ba-f571a65e4b35",
+    "question": {
+      "ar": "هل توجد رسوم عضوية؟",
+      "he": "האם יש דמי חבר?",
+      "en": "Are there membership fees?"
+    },
+    "answer": {
+      "ar": "لا توجد رسوم عضوية. القبول بحسب الملاءمة المهنية، والمشاركة في البرامج تتطلب التزامًا بالحضور.",
+      "he": "אין דמי חבר. הקבלה מבוססת על התאמה מקצועית, והשתתפות בתוכניות מחייבת התחייבות להגיע.",
+      "en": "There are no membership fees. Acceptance is based on professional fit, and taking part in programs requires a commitment to attend."
+    },
+    "sort_order": 8,
+    "is_active": true
+  }
+]

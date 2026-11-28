@@ -1,0 +1,191 @@
+{
+  "ar": {
+    "eventCancelled": "أُلغيت هذه الفعالية.",
+    "pastEventsSeo": { "title": "فعاليات مشبك السابقة: لقاءات وورشات", "description": "لقاءات وورشات أقامها مشبك للمهنيين والمهنيات العرب، مع ملخص ما دار فيها وصور من بعضها." },
+    "programSeo": {
+      "career-boost": { "title": "Career Boost: تدريب مكثّف للمدراء والمديرات الجدد", "description": "" },
+      "ceo-session": { "title": "جلسة CEO: لقاءات مع مدراء ومديرات تنفيذيين", "description": "" },
+      "qahwa-mashbak": { "title": "قهوة مشبك: مجموعات صغيرة لتبادل الخبرات", "description": "" },
+      "mashbak-connects": { "title": "مشبك Connects: لقاء تشبيك تفاعلي", "description": "" },
+      "workshop": { "title": "ورشات ومحاضرات في الإدارة والمسيرة المهنية", "description": "" },
+      "challenge-circle": { "title": "عَ قدّ التحدّي: حلول جماعية لتحديات العمل", "description": "" },
+      "annual-conference": { "title": "المؤتمر السنوي: أكبر لقاء تشبيك في مشبك", "description": "" },
+      "accountnet-accounting-hub": { "title": "ملتقى المحاسبين والمحاسبات AccountNet", "description": "" },
+      "mentoring-program": { "title": "برنامج الإرشاد: مرافقة من قيادات القطاع الخاص", "description": "" }
+    },
+    "programMeta": { "suffix": "برنامج من مشبك، مجتمع المهنيين والمهنيات العرب." },
+    "eventMeta": { "fallback": "{title}: {when}، {where}. فعالية من مشبك، مجتمع المهنيين والمهنيات العرب.", "online": "أونلاين" },
+    "seo": {
+      "home": { "title": "مشبك | مجتمع مهني يفتح لك الأبواب", "description": "مشبك مجتمع كو-إمباكت للمهنيين والمهنيات العرب من مختلف المجالات: لقاءات وبرامج، توصيات من داخل الشركات، وخطوات نحو الإدارة والقيادة." },
+      "about": { "title": "عن مشبك: مجتمع المهنيين والمهنيات العرب", "description": "مشبك هو مجتمع كو-إمباكت المهني، يجمع منذ 2017 مهنيين ومهنيات عربًا من مختلف المجالات حول الفعاليات والبرامج والتوصيات من داخل الشركات." },
+      "programs": { "title": "برامج مشبك: تطوير مهني، قيادة وتشبيك", "description": "برامج مشبك المهنية: مسارات تساعد على الترقية وتغيير المسار المهني وزيادة التأثير." },
+      "events": { "title": "فعاليات مشبك: لقاءات وورشات مهنية", "description": "لقاءات وورشات ومحاضرات من مشبك للمهنيين والمهنيات العرب، حضوريًا وأونلاين. هنا التواريخ والأماكن وطريقة التسجيل. معظمها للأعضاء." },
+      "faq": { "title": "أسئلة شائعة عن الانضمام والعضوية", "description": "إجابات عن الأسئلة الشائعة حول مشبك: الانضمام، العضوية، البرامج والفعاليات." },
+      "contact": { "title": "التواصل مع فريق مشبك", "description": "للتواصل مع فريق مشبك بالبريد الإلكتروني أو الهاتف أو النموذج، بخصوص العضوية والبرامج والفعاليات والشراكات." },
+      "policy": { "title": "سياسة الخصوصية", "description": "كيف يجمع مشبك المعلومات ويستخدمها ويحميها، ومدة الاحتفاظ بها، وحقوقك في الاطلاع عليها وحذفها." },
+      "accessibility": { "title": "بيان إمكانية الوصول", "description": "كيف نعمل على أن يكون موقع مشبك متاحًا للجميع، وطرق التواصل مع مسؤول إمكانية الوصول." },
+      "application": { "title": "طلب الانضمام إلى مشبك", "description": "طلب الانضمام إلى مشبك، مجتمع كو-إمباكت للمهنيين والمهنيات العرب. تعبئة الطلب تستغرق بضع دقائق." },
+      "login": { "title": "تسجيل الدخول", "description": "دخول الأعضاء إلى منصة مشبك." }
+    },
+    "footer": { "accessibility": "بيان إمكانية الوصول" },
+    "a11y": { "skip": "الانتقال إلى المحتوى الرئيسي" },
+    "contact": { "rateLimited": "وصلتنا رسائل كثيرة منك خلال وقت قصير. يمكن المحاولة مرة أخرى بعد ساعة." },
+    "policy": {
+      "lastUpdated": "2026-11-22",
+      "sections": [
+        { "h": "المعلومات التي نجمعها", "p": "نجمع المعلومات اللازمة لعضويتك في مشبك ولاستخدامه:", "li": ["الاسم الكامل", "البريد الإلكتروني", "رقم الهاتف", "السيرة الذاتية (إن رفعتها)", "الصورة الشخصية (إن رفعتها)", "الجنس وتاريخ الميلاد (من طلب الانضمام)", "إجاباتك عن أسئلة الترحيب واختياراتك في الملف الشخصي (هدفك الحالي، مجالات العمل والأدوار التي تبحث عنها، تحدّياتك، وكيف يمكنك المساعدة)", "المعلومات المهنية والخبرات", "بيانات الاستخدام داخل المنصة"] },
+        { "h": "كيف نستخدم المعلومات", "li": ["مراجعة طلب العضوية والتواصل معك بشأنه", "تخصيص تجربتك واقتراح أعضاء وفعاليات وبرامج ملائمة، استنادًا أيضًا إلى إجاباتك عن أسئلة الترحيب", "إبلاغك بالفعاليات واللقاءات والبرامج الجديدة", "تسهيل التواصل بين الأعضاء: يمكن لكل عضو أن يتلقى طلبات تشبيك من أعضاء آخرين، ويمكن الموافقة على كل طلب أو الاعتذار عنه", "الحفاظ على سلامة المنصة وأمانها"] },
+        { "h": "مشاركة المعلومات", "p": "يرى الأعضاء المعتمدون ملفك: الاسم والصورة، المسمّى الوظيفي، الشركة، المدينة، مجال العمل، سنوات الخبرة، ورابط LinkedIn، وما يُضاف إلى الملف اختياريًا: النبذة، مجالات الخبرة وما يمكنك المساعدة فيه. ويرون أيضًا الأسئلة التي تنشرها للمجتمع، وعدد لقاءات التشبيك والتوصيات والردود التي ساعدت بها أعضاء آخرين. أهدافك المهنية، واهتماماتك، وتحدّياتك، ومجالات العمل والأدوار التي تبحث عنها، وجوابك عن عروض العمل لا تظهر للأعضاء. نستعملها لنقترح عليك أشخاصًا وفعاليات ووظائف، وقد يذكر الاقتراح أن بين عضوين اهتمامات مشتركة دون تسميتها. وقد نقترحك على عضو تفيدك خبرته في ما تبحث عنه، دون ذكر هدفك، ونستثني من ذلك الأعضاء المسجّلين في الشركة نفسها. البحث عن وظيفة جديدة لا يُستعمل في هذا الاقتراح أبدًا. كل عضو يعمل في شركة يظهر في وظائفها ضمن من يمكن طلب توصية منهم. بريدك الإلكتروني وتاريخ ميلادك لا يظهران للأعضاء. لا يظهر رقم هاتفك إلا للأعضاء الذين بينك وبينهم طلب تشبيك تمت الموافقة عليه، منك أو منهم، وهذا يسري على كل الأعضاء. يمكن حذف الرقم من الملف في أي وقت. لا يرى سيرتك الذاتية إلا الأعضاء الذين تطلب منهم توصية، وفريق مشبك. في حال عدم رفع صورة شخصية، يرى الأعضاء صورة افتراضية تطابق الجنس المذكور في طلب الانضمام. لا نبيع بياناتك ولا نشاركها لأغراض تسويقية، ولا نكشفها إلا بطلب قانوني. بعد كل فعالية، يرى الحاضرون قائمة الأعضاء الآخرين الذين حضروا لمدة 14 يومًا." },
+        { "h": "مزوّدو الخدمة", "p": "نستعين بمزوّدي خدمة موثوقين لتشغيل المنصة فقط، ولا يستخدمون بياناتك لأي غرض آخر:", "li": ["Google Cloud في منطقة europe-west1 (بلجيكا): استضافة المنصة وقاعدة البيانات والملفات", "Anthropic (نموذج Claude): تشغيل مشبكني", "Microsoft 365: إرسال رسائل البريد الإلكتروني", "Meta (WhatsApp Cloud API): إرسال رسائل الواتساب. الموافقة على رسائل البريد الإلكتروني والواتساب تتم عند تقديم الطلب. يمكن إيقاف رسائل البريد من إعدادات الإشعارات. الواتساب يحمل الرسائل المهمة ولا يُوقف من داخل التطبيق؛ لإيقاف رسائل الواتساب يكفي الرد على أي رسالة منها بكلمة STOP", "Twilio: الرسائل النصية القصيرة والتحقق من رقم الهاتف", "Google Workspace (حساب كو-إمباكت): دعوات التقويم للفعاليات عند التسجيل فيها، وتصل إلى Google عناوين البريد الإلكتروني للمسجّلين وتفاصيل الفعالية"] },
+        { "h": "مشبكني، المساعد الذكي", "p": "مشبكني يساعدك في البحث داخل المجتمع وكتابة الرسائل. لا نحفظ محادثاتك معه، ولا يرسل أي شيء باسمك، ولا يقرر في قبول الطلبات أو التوصيات. عند ذكر العمل المطلوب لمشبكني (المنطقة، نمط العمل، نوع التوظيف، إدارة أشخاص) يُحفظ ذلك في الجزء الخاص من ملفك، مع ملاحظة في المحادثة، ويمكن تعديله أو مسحه من \"ما أبحث عنه\". النبذة التي يقترحها مشبكني لا تُحفظ في ملفك إلا عند الضغط على \"حفظ في ملفي\". لمنع مشبكني من اقتراحك على أعضاء آخرين، يمكنك تفعيل خيار \"لا تقترحني في مشبكني\" في ملفك الشخصي. للإجابة، يرسل مشبكني إلى Anthropic سؤالك وملفك الشخصي (ومعه ما تبحث عنه وتحدّياتك) وتسجيلاتك في الفعاليات، ومقتطفًا قصيرًا من سيرتك الذاتية عند رفعها، والملفات الظاهرة للأعضاء الذين قد يناسبون السؤال، دون أرقام هواتف أو عناوين بريد إلكتروني." },
+        { "h": "مدة الاحتفاظ بالمعلومات", "li": ["نحتفظ بطلبات الانضمام المرفوضة لنتمكن من مراجعة طلب لاحق، ويمكن طلب حذف الطلب في أي وقت عبر صفحة التواصل", "عند طلب حذف الحساب نحذفه خلال 30 يومًا، وتبقى منشوراتك في المجتمع دون اسمك", "نحتفظ بسجل إرسال الرسائل والإشعارات دون مدة محددة للتأكد من وصولها، ويُحذف ما يخص العضو مع حذف حسابه", "قد نحتفظ ببيانات مجهّلة الهوية لأغراض إحصائية", "رسائل الواتساب المرسلة إلى رقم مشبك يقرأها فريق مشبك للرد عليها، وتُحفظ حاليًا دون مدة محددة، وتُحذف رسائل العضو مع حذف حسابه"] },
+        { "h": "أمن المعلومات", "p": "نستخدم تشفيرًا وصلاحيات وصول دقيقة لحماية بياناتك. ومع ذلك لا يمكن ضمان حماية مطلقة لأي نظام." },
+        { "h": "حقوقك", "p": "لممارسة هذه الحقوق، يمكنك مراسلتنا على info@mashbak.org.", "li": ["الاطلاع على المعلومات المحفوظة عنك", "طلب تصحيح المعلومات غير الدقيقة", "طلب حذف حسابك ومعلوماتك", "إيقاف رسائل البريد من إعدادات الحساب، وإيقاف رسائل الواتساب بالرد عليها بكلمة STOP"] },
+        { "h": "رسائل البريد التي نرسلها", "p": "رسائل البريد التي يرسلها مشبك إلى الأعضاء تتضمن صورة صغيرة وروابط، تسجّل ما إذا فُتحت الرسالة وما إذا ضُغط زرّها أو أحد روابطها. لا ننظر إلا إلى الأرقام الإجمالية، لنعرف أي الرسائل مفيدة للأعضاء. رموز تسجيل الدخول والردود على طلبات الانضمام لا تُقاس." },
+        { "h": "ملفات تعريف الارتباط (Cookies)", "p": "نستخدم فقط ملفات تعريف الارتباط الضرورية: جلسة تسجيل الدخول، واللغة، وخطوة تسجيل الدخول. إحصاءات الزيارات عندنا لا تستخدم ملفات تعريف الارتباط ولا تحفظ عنوان IP. يمكنك تعطيل ملفات تعريف الارتباط من إعدادات المتصفح، لكن ذلك قد يمنع تسجيل الدخول. صفحة الدخول تعرض زر الدخول من Google، وتقدّمه Google وفق سياستها." },
+        { "h": "تحديثات السياسة", "p": "قد نحدّث هذه السياسة من وقت لآخر. عند إجراء تغييرات جوهرية نبلغك عبر البريد أو داخل المنصة." }
+      ]
+    },
+    "accessibility": {
+      "title": "بيان إمكانية الوصول",
+      "sub": "نريد أن يتمكن كل شخص من استخدام موقع مشبك ومنصته بسهولة.",
+      "lastUpdated": "2026-11-16",
+      "sections": [
+        { "h": "التزامنا", "p": "يعمل مشبك على أن يكون الموقع ومنصة الأعضاء متاحين للأشخاص ذوي الإعاقة، على الهاتف وعلى الحاسوب، باللغات العربية والإنجليزية والعبرية." },
+        { "h": "المعيار", "p": "يهدف الموقع إلى الالتزام بالمعيار الإسرائيلي IS 5568، المبني على إرشادات WCAG 2.1 بمستوى AA." },
+        { "h": "ما قمنا به", "li": ["التنقل الكامل باستخدام لوحة المفاتيح", "إطار تركيز واضح على العناصر التفاعلية", "تباين ألوان كافٍ بين النص والخلفية", "دعم كامل لاتجاه الكتابة من اليمين إلى اليسار في العربية والعبرية", "احترام إعداد تقليل الحركة في الجهاز", "نص بديل للصور ذات المعنى", "عنوان واضح لكل حقل في النماذج", "إمكانية تكبير الصفحة دون فقدان المحتوى"] },
+        { "h": "قيود معروفة", "li": ["فيديو التعريف في صفحة «عن مشبك» بلا ترجمة نصية بعد", "زر الدخول عبر Google ترسمه Google ولا يمكننا تعديل إمكانية الوصول فيه", "قد لا يكون كل محتوى يضيفه الأعضاء متاحًا بالكامل"] },
+        { "h": "للتواصل", "p": "لأي صعوبة في استخدام الموقع أو اقتراح للتحسين، يمكنك التواصل مع مسؤول إمكانية الوصول، وسنرد خلال أيام العمل. لطلب ترتيب يسهّل حضور فعالية، مثل الوصول بكرسي متحرك أو حضور مرافق، يمكن التواصل مع مسؤول إمكانية الوصول قبل الفعالية." }
+      ],
+      "coordinatorTitle": "مسؤول إمكانية الوصول",
+      "coordinatorName": "مصطفى بكري",
+      "generalContact": "التواصل العام"
+    }
+  },
+  "en": {
+    "eventCancelled": "This event was cancelled.",
+    "pastEventsSeo": { "title": "Past Mashbak events: meetups and workshops", "description": "Meetups and workshops Mashbak has held for Arab professionals, with a recap of what happened and photos from some of them." },
+    "programSeo": {
+      "career-boost": { "title": "Career Boost: training for new managers", "description": "" },
+      "ceo-session": { "title": "CEO Session: meet the CEOs of leading companies", "description": "Mashbak members meet CEOs of leading companies, learn how they lead, and build a direct connection with them." },
+      "qahwa-mashbak": { "title": "Qahwa Mashbak: small peer-learning groups", "description": "" },
+      "mashbak-connects": { "title": "Mashbak Connects: interactive networking", "description": "" },
+      "workshop": { "title": "Workshops and talks on management and careers", "description": "Workshops, talks and learning sessions all year, for members and professionals from outside, on new skills and tools in management and careers." },
+      "challenge-circle": { "title": "Challenge Circle: peer problem-solving", "description": "Members bring real challenges from their workplaces, often shared, and work through them together in a structured way to reach practical solutions." },
+      "annual-conference": { "title": "Annual Conference: Mashbak's yearly gathering", "description": "" },
+      "accountnet-accounting-hub": { "title": "AccountNet: the accountants' forum", "description": "" },
+      "mentoring-program": { "title": "Mentoring Program: guidance from business leaders", "description": "" }
+    },
+    "programMeta": { "suffix": "A program by Mashbak, the community of Arab professionals." },
+    "eventMeta": { "fallback": "{title}: {when}, {where}. An event by Mashbak, the community of Arab professionals.", "online": "online" },
+    "seo": {
+      "home": { "title": "Mashbak | The professional community that opens doors", "description": "Co-Impact's community of Arab professionals in Israel, from every field: events, programs, referrals from inside companies and a path to leadership." },
+      "about": { "title": "About Mashbak, the community of Arab professionals", "description": "Mashbak is a professional community by Co-Impact. Since 2017 it brings together Arab professionals from all fields: events, programs and referrals." },
+      "programs": { "title": "Mashbak programs: career growth and leadership", "description": "Mashbak's professional programs: tracks designed for promotion, career moves and greater impact." },
+      "events": { "title": "Mashbak events: professional meetups and workshops", "description": "Meetups, workshops and talks by Mashbak for Arab professionals, in person and online. Dates, places and how to register. Most are for members." },
+      "faq": { "title": "FAQ: joining and membership", "description": "Answers to common questions about Mashbak: joining, membership, programs and events." },
+      "contact": { "title": "Contact the Mashbak team", "description": "Contact the Mashbak team by email, phone or the form, about membership, programs, events and partnerships." },
+      "policy": { "title": "Privacy policy", "description": "How Mashbak collects, uses and protects information, how long it is kept, and your rights." },
+      "accessibility": { "title": "Accessibility statement", "description": "How we work to make the Mashbak site accessible to everyone, and how to reach our accessibility coordinator." },
+      "application": { "title": "Apply to join Mashbak", "description": "Apply to join Mashbak, the community of Arab professionals by Co-Impact. The form takes a few minutes." },
+      "login": { "title": "Sign in", "description": "Member sign-in to the Mashbak platform." }
+    },
+    "footer": { "accessibility": "Accessibility statement" },
+    "a11y": { "skip": "Skip to main content" },
+    "contact": { "rateLimited": "We received several messages from you in a short time. Please try again in an hour." },
+    "policy": {
+      "lastUpdated": "2026-11-22",
+      "sections": [
+        { "h": "Information we collect", "p": "We collect what we need to give you a complete professional experience at Mashbak:", "li": ["Full name", "Email", "Phone number", "CV (if you upload one)", "Profile photo (if you upload one)", "Gender and date of birth (from your application)", "Your answers to the welcome questions and your choices on your profile (what you are looking for, the fields and roles you want to work in, your challenges, how you can help)", "Professional information and experience", "Usage data inside the platform"] },
+        { "h": "How we use it", "li": ["Reviewing your membership application and contacting you about it", "Personalizing your experience and suggesting relevant members, events and programs, also from your answers to the welcome questions", "Letting you know about new events, meetups and programs", "Helping members connect: every member can receive chat requests from other members, and each request can be accepted or declined", "Keeping the platform safe and secure"] },
+        { "h": "Sharing", "p": "Approved members see your profile: your name and photo, job title, company, city, field, years of experience, your LinkedIn link, and what you add yourself: your introduction, your areas of expertise and what you can help with. They also see the questions you post to the community, and how many chats, referrals and replies you helped other members with. Your career goals, your interests, your challenges, the fields and roles you are looking for and your answer about job offers are not shown to members. We use them to suggest people, events and jobs to you, and a suggestion may say that two members share interests without naming them. We may also suggest you to a member whose experience can help with what you are looking for, without saying your goal; members listed at the same company as you are left out, and the goal of finding a new job is never used for this. Every member who works at a company is shown on its jobs as someone who can be asked for a referral. Your email address and date of birth are not shown to members. Your phone number is shown only to members you share an accepted chat request with, whichever of you sent it; this applies to every member. You can remove the number from your profile at any time. Your CV is visible only to the insiders you ask for a referral and to the Mashbak admin team. If you have not uploaded a profile photo, members see a default picture that matches the gender you gave in your application. We never sell your data or share it for marketing, and we disclose it only when required by law. After an event, members who attended see the other attendees for 14 days." },
+        { "h": "Service providers", "p": "We use trusted service providers only to run the platform; they do not use your data for anything else:", "li": ["Google Cloud in europe-west1 (Belgium): hosting, database and files", "Anthropic (Claude model): running Mashbakni", "Microsoft 365: sending email", "Meta (WhatsApp Cloud API): WhatsApp messages. You agree to email and WhatsApp messages when you apply. Email can be turned off in your notification settings. WhatsApp carries the important messages and has no off switch in the app; to stop WhatsApp messages, reply STOP to any of them", "Twilio: SMS and phone number verification", "Google Workspace (Co-Impact's account): calendar invitations to the events you register for. Google receives your email address and the event details"] },
+        { "h": "Mashbakni, the AI assistant", "p": "Mashbakni helps you search the community and write messages. We do not store your conversations with it, it never sends anything on your behalf, and it never decides on applications or referrals. When you tell Mashbakni what work you want (region, work mode, employment type, managing people), it saves that to the private part of your profile, shows a note in the chat, and you can change or clear it under \"What I'm looking for\". An About me that Mashbakni suggests is saved to your profile only when you press \"Save to my profile\". If you prefer not to be suggested to other members by Mashbakni, turn on \"Don't suggest me in Mashbakni\" in your profile. To answer, Mashbakni sends Anthropic your question, your profile (with what you are looking for and your challenges) and the events you registered for, a short excerpt of your CV if you uploaded one, and the profiles members can see of people who may fit; never phone numbers or email addresses." },
+        { "h": "Retention", "li": ["We keep rejected applications so we can look at a later application again; you can ask us to delete yours at any time through the contact page", "When you ask us to delete your account, we delete it within 30 days; your community posts stay without your name", "Message and notification delivery logs are kept with no fixed end date, to check that messages arrived; a member's entries are deleted with their account", "Anonymized data may be kept for statistics", "Messages sent to Mashbak's WhatsApp number are read by the Mashbak team to answer them. For now they are kept with no fixed end date; a member's messages are deleted with their account"] },
+        { "h": "Security", "p": "We use encryption and strict access controls to protect your data. No system can be guaranteed to be completely secure." },
+        { "h": "Your rights", "p": "To use these rights, write to us at info@mashbak.org.", "li": ["See the information we hold about you", "Ask us to correct inaccurate information", "Ask us to delete your account and data", "Turn off email messages in your account settings, and stop WhatsApp messages by replying STOP"] },
+        { "h": "Emails we send", "p": "The emails Mashbak sends to members include a small image and links that record whether the email was opened and whether its button or one of its links was tapped. We look at this as totals only, to learn which emails are useful to members. Sign-in codes and answers to applications are not measured." },
+        { "h": "Cookies", "p": "We use essential cookies only: your sign-in session, your language and the sign-in step. Our visit statistics use no cookies and store no IP address. You can disable cookies in your browser, but you may then be unable to sign in. The sign-in page loads Google's sign-in button, which Google provides under its own policy." },
+        { "h": "Updates", "p": "We may update this policy from time to time. We'll let you know by email or in the platform about significant changes." }
+      ]
+    },
+    "accessibility": {
+      "title": "Accessibility statement",
+      "sub": "We want everyone to be able to use the Mashbak site and platform with ease.",
+      "lastUpdated": "2026-11-16",
+      "sections": [
+        { "h": "Our commitment", "p": "Mashbak works to make its site and member platform accessible to people with disabilities, on phones and computers, in Arabic, English and Hebrew." },
+        { "h": "Standard", "p": "The site aims to meet Israeli Standard IS 5568, which is based on WCAG 2.1 level AA." },
+        { "h": "What we did", "li": ["Full keyboard navigation", "A clear focus outline on interactive elements", "Sufficient color contrast between text and background", "Full right-to-left support for Arabic and Hebrew", "Respect for the device's reduced motion setting", "Text alternatives for meaningful images", "A clear label for every form field", "Zooming the page without losing content"] },
+        { "h": "Known limitations", "li": ["The introduction video on the About page has no captions yet", "The Google sign-in button is drawn by Google, and we cannot change its accessibility", "Some content added by members may not be fully accessible"] },
+        { "h": "Contact us", "p": "If something on the site is hard to use, or you have a suggestion, contact our accessibility coordinator and we will reply within a few working days. To ask for an arrangement that makes an event easier to attend, such as wheelchair access or a companion, contact the accessibility coordinator before the event." }
+      ],
+      "coordinatorTitle": "Accessibility coordinator",
+      "coordinatorName": "Mustafa Bakri",
+      "generalContact": "General contact"
+    }
+  },
+  "he": {
+    "eventCancelled": "האירוע בוטל.",
+    "pastEventsSeo": { "title": "אירועי משבק שהתקיימו: מפגשים וסדנאות", "description": "מפגשים וסדנאות שמשבק קיימה לאנשי ונשות מקצוע ערבים, עם סיכום של מה שהיה ותמונות מחלקם." },
+    "programSeo": {
+      "career-boost": { "title": "קרייר בוסט: הכשרה למנהלות ולמנהלים בתחילת הדרך", "description": "" },
+      "ceo-session": { "title": "מפגש CEO: היכרות עם מנכ״לים ומנכ״ליות", "description": "" },
+      "qahwa-mashbak": { "title": "קפה משבק: קבוצות קטנות ללמידת עמיתים", "description": "" },
+      "mashbak-connects": { "title": "משבק Connects: מפגש נטוורקינג אינטראקטיבי", "description": "" },
+      "workshop": { "title": "סדנאות והרצאות בניהול ובקריירה", "description": "" },
+      "challenge-circle": { "title": "מעגל האתגר: פתרון אתגרי עבודה בקבוצה", "description": "מפגש להצגת אתגרים אמיתיים ממקום העבודה, שלרוב משותפים לרבים, ולדיון קבוצתי ושיטתי בהם עד לפתרונות מעשיים." },
+      "annual-conference": { "title": "הכנס השנתי: המפגש השנתי הגדול של משבק", "description": "" },
+      "accountnet-accounting-hub": { "title": "AccountNet: פורום רואות ורואי החשבון", "description": "" },
+      "mentoring-program": { "title": "תוכנית המנטורינג: ליווי ממובילות ומובילי המגזר העסקי", "description": "" }
+    },
+    "programMeta": { "suffix": "תוכנית של משבק, קהילת אנשי ונשות המקצוע הערבים." },
+    "eventMeta": { "fallback": "{title}: {when}, {where}. אירוע של משבק, קהילת אנשי ונשות המקצוע הערבים.", "online": "אונליין" },
+    "seo": {
+      "home": { "title": "משבק | הקהילה המקצועית שפותחת דלתות", "description": "משבק היא קהילת אנשי ונשות מקצוע ערבים מבית קו-אימפקט, מכל התחומים: מפגשים ותוכניות, המלצות מתוך החברות ודרך לתפקידי ניהול והובלה." },
+      "about": { "title": "על משבק: קהילת אנשי ונשות המקצוע הערבים", "description": "משבק היא קהילה מקצועית מבית קו-אימפקט. מאז 2017 היא מחברת אנשי ונשות מקצוע ערבים מכל התחומים: אירועים, תוכניות והמלצות." },
+      "programs": { "title": "תוכניות משבק: פיתוח קריירה ומנהיגות", "description": "התוכניות המקצועיות של משבק לאנשי ונשות מקצוע ערבים: מסלולים לקידום, מעבר תפקיד והגדלת השפעה." },
+      "events": { "title": "אירועי משבק: מפגשים וסדנאות מקצועיות", "description": "מפגשים, סדנאות והרצאות של משבק לאנשי ונשות מקצוע ערבים, פנים אל פנים ואונליין. תאריכים, מקומות ואופן ההרשמה. רובם לחברות ולחברי הקהילה." },
+      "faq": { "title": "שאלות נפוצות: הצטרפות וחברות", "description": "תשובות לשאלות נפוצות על משבק: הצטרפות, חברות בקהילה, תוכניות, אירועים והקשר לקו-אימפקט." },
+      "contact": { "title": "יצירת קשר עם צוות משבק", "description": "יצירת קשר עם צוות משבק באימייל, בטלפון או בטופס, בנושאי חברות, תוכניות, אירועים ושותפויות." },
+      "policy": { "title": "מדיניות פרטיות", "description": "איך משבק אוספת מידע, משתמשת בו ומגינה עליו, כמה זמן הוא נשמר ומהן הזכויות שלכם." },
+      "accessibility": { "title": "הצהרת נגישות", "description": "איך אנחנו פועלים כדי שאתר משבק יהיה נגיש לכולם, ואיך לפנות לרכז הנגישות." },
+      "application": { "title": "בקשת הצטרפות למשבק", "description": "בקשת הצטרפות למשבק, קהילת אנשי ונשות המקצוע הערבים מבית קו-אימפקט. מילוי הטופס לוקח כמה דקות." },
+      "login": { "title": "כניסה", "description": "כניסת חברות וחברים לפלטפורמת משבק." }
+    },
+    "footer": { "accessibility": "הצהרת נגישות" },
+    "a11y": { "skip": "דילוג לתוכן הראשי" },
+    "contact": { "rateLimited": "קיבלנו מכם הודעות רבות בזמן קצר. נסו שוב בעוד שעה." },
+    "policy": {
+      "lastUpdated": "2026-11-22",
+      "sections": [
+        { "h": "המידע שאנחנו אוספים", "p": "אנחנו אוספים את מה שנדרש כדי לתת לכם חוויה מקצועית מלאה במשבק:", "li": ["שם מלא", "אימייל", "מספר טלפון", "קורות חיים (אם העליתם)", "תמונת פרופיל (אם העליתם)", "מגדר ותאריך לידה (מתוך בקשת ההצטרפות)", "התשובות שלכם לשאלות הפתיחה והבחירות שלכם בפרופיל (מה אתם מחפשים, התחומים והתפקידים שבהם תרצו לעבוד, האתגרים שלכם ואיך אתם יכולים לעזור)", "מידע מקצועי וניסיון", "נתוני שימוש בפלטפורמה"] },
+        { "h": "איך אנחנו משתמשים במידע", "li": ["בדיקת בקשת החברות ויצירת קשר בנושא", "התאמה אישית והמלצה על חברים, אירועים ותוכניות, גם לפי התשובות שלכם לשאלות הפתיחה", "עדכונים על אירועים, מפגשים ותוכניות חדשות", "חיבור בין חברים: כל חבר וחברה יכולים לקבל בקשות שיחה מחברים אחרים, ואפשר לאשר כל בקשה או לסרב לה", "שמירה על בטיחות ואבטחת הפלטפורמה"] },
+        { "h": "שיתוף מידע", "p": "חברים מאושרים רואים את הפרופיל שלכם: שם ותמונה, תפקיד, חברה, עיר, תחום, שנות ניסיון, קישור ללינקדאין, ומה שהוספתם בעצמכם: היכרות קצרה, תחומי מומחיות ובמה אפשר לקבל מכם עזרה. הם רואים גם את השאלות שפרסמתם לקהילה, ואת מספר השיחות, ההמלצות והתגובות שבהן עזרתם לחברות ולחברים אחרים. המטרות המקצועיות, תחומי העניין, האתגרים שלכם, התחומים והתפקידים שאתם מחפשים והתשובה שלכם לגבי הצעות עבודה אינם מוצגים לחברים. אנחנו משתמשים בהם כדי להציע לכם אנשים, אירועים ומשרות, והצעה עשויה לציין שיש לשני חברים תחומי עניין משותפים בלי לפרט אותם. ייתכן גם שנציע אתכם למי שהניסיון שלהם יכול לעזור במה שאתם מחפשים, בלי לציין את המטרה שלכם, ולא למי שרשומים באותה חברה כמוכם. חיפוש עבודה חדשה לעולם אינו משמש להצעה כזו. מי שעובדים בחברה מופיעים במשרות שלה כמי שאפשר לבקש מהם המלצה. כתובת האימייל ותאריך הלידה אינם מוצגים לחברים. מספר הטלפון מוצג רק למי שיש ביניכם בקשת שיחה שאושרה, שלכם או שלהם, וכך אצל כל החברות והחברים. אפשר למחוק את המספר מהפרופיל בכל עת. קורות החיים גלויים רק לחברים מתוך החברות שמהם ביקשתם המלצה ולצוות הניהול של משבק. אם לא העליתם תמונת פרופיל, החברים רואים תמונת ברירת מחדל התואמת את המגדר שציינתם בבקשת ההצטרפות. איננו מוכרים מידע ואיננו משתפים אותו לשיווק, ואנחנו מוסרים אותו רק לפי דרישת חוק. אחרי אירוע, מי שהגיעו אליו רואים במשך 14 יום מי עוד הגיע." },
+        { "h": "ספקי שירות", "p": "אנחנו נעזרים בספקי שירות מהימנים רק כדי להפעיל את הפלטפורמה, והם אינם משתמשים במידע לשום מטרה אחרת:", "li": ["Google Cloud באזור europe-west1 (בלגיה): אירוח, מסד נתונים וקבצים", "Anthropic (מודל Claude): הפעלת משבקני", "Microsoft 365: שליחת אימיילים", "Meta (WhatsApp Cloud API): הודעות וואטסאפ. בהגשת הבקשה אתם מסכימים לקבל הודעות באימייל ובוואטסאפ. את האימייל אפשר לכבות בהגדרות ההתראות. וואטסאפ נושא את ההודעות החשובות ואין לו מתג כיבוי באפליקציה; כדי להפסיק הודעות וואטסאפ, אפשר להשיב STOP לכל אחת מהן", "Twilio: הודעות SMS ואימות מספר טלפון", "Google Workspace (החשבון של קו-אימפקט): הזמנות ליומן לאירועים שנרשמתם אליהם. Google מקבלת את כתובת האימייל ואת פרטי האירוע"] },
+        { "h": "משבקני, העוזר החכם", "p": "משבקני עוזר לחפש בקהילה ולנסח הודעות. איננו שומרים את השיחות שלכם איתו, הוא אף פעם לא שולח דבר בשמכם ואינו מחליט על בקשות או המלצות. כשמספרים למשבקני איזו עבודה מחפשים (אזור, אופן עבודה, סוג העסקה, ניהול אנשים), הדבר נשמר בחלק הפרטי של הפרופיל, מופיעה על כך הערה בשיחה, ואפשר לשנות או למחוק זאת תחת \"מה חשוב לי למצוא\". תיאור שמשבקני מציע נשמר בפרופיל רק בלחיצה על \"שמירה בפרופיל שלי\". אם אינכם רוצים שמשבקני יציע אתכם לחברים אחרים, הפעילו את האפשרות \"אל תציעו אותי במשבקני\" בפרופיל. כדי לענות, משבקני שולח ל-Anthropic את השאלה, את הפרופיל שלכם (כולל מה שאתם מחפשים והאתגרים שלכם) ואת האירועים שנרשמתם אליהם, קטע קצר מקורות החיים אם העליתם, ואת הפרופילים הגלויים של חברות וחברים שעשויים להתאים, בלי מספרי טלפון וכתובות אימייל." },
+        { "h": "שמירת מידע", "li": ["בקשות הצטרפות שנדחו נשמרות כדי שנוכל לעיין שוב בבקשה נוספת, ואפשר לבקש את מחיקתן בכל עת דרך עמוד יצירת הקשר", "כשמבקשים למחוק חשבון, אנחנו מוחקים אותו תוך 30 יום; הפוסטים בקהילה נשארים בלי השם שלכם", "יומן שליחת ההודעות וההתראות נשמר בלי מועד מחיקה קבוע, כדי לבדוק שההודעות הגיעו, והרשומות של חברה או חבר נמחקות יחד עם החשבון", "מידע אנונימי עשוי להישמר לצרכים סטטיסטיים", "הודעות וואטסאפ שנשלחות למספר של משבק נקראות על ידי צוות משבק כדי לענות עליהן. כרגע הן נשמרות בלי מועד מחיקה קבוע, והודעות של חברה או חבר נמחקות יחד עם החשבון"] },
+        { "h": "אבטחת מידע", "p": "אנחנו משתמשים בהצפנה ובהרשאות גישה מוקפדות. אין מערכת שאבטחתה מובטחת לחלוטין." },
+        { "h": "הזכויות שלכם", "p": "כדי לממש את הזכויות האלה כתבו לנו ל-info@mashbak.org.", "li": ["לעיין במידע השמור עליכם", "לבקש תיקון של מידע שגוי", "לבקש מחיקת החשבון והמידע", "לכבות הודעות אימייל בהגדרות החשבון, ולהפסיק הודעות וואטסאפ בתשובה STOP"] },
+        { "h": "הודעות האימייל שאנחנו שולחים", "p": "הודעות האימייל שמשבק שולחת לחברות ולחברים כוללות תמונה קטנה וקישורים, שרושמים אם ההודעה נפתחה ואם לחצו על הכפתור או על אחד הקישורים שבה. אנחנו מסתכלים על זה כמספרים כוללים בלבד, כדי לדעת אילו הודעות מועילות. קודי כניסה ותשובות לבקשות הצטרפות אינם נמדדים." },
+        { "h": "עוגיות (Cookies)", "p": "אנחנו משתמשים רק בעוגיות חיוניות: סשן הכניסה, השפה ושלב הכניסה. סטטיסטיקת הביקורים שלנו אינה משתמשת בעוגיות ואינה שומרת כתובת IP. אפשר לכבות עוגיות בדפדפן, אך אז ייתכן שלא תוכלו להיכנס. עמוד הכניסה טוען את כפתור הכניסה של Google, ש-Google מספקת לפי המדיניות שלה." },
+        { "h": "עדכונים", "p": "ייתכן שנעדכן את המדיניות מעת לעת. על שינויים מהותיים נעדכן במייל או בפלטפורמה." }
+      ]
+    },
+    "accessibility": {
+      "title": "הצהרת נגישות",
+      "sub": "אנחנו רוצים שכל אחת ואחד יוכלו להשתמש באתר ובפלטפורמה של משבק בקלות.",
+      "lastUpdated": "2026-11-16",
+      "sections": [
+        { "h": "המחויבות שלנו", "p": "משבק פועלת כדי שהאתר ופלטפורמת החברים יהיו נגישים לאנשים עם מוגבלות, בטלפון ובמחשב, בערבית, באנגלית ובעברית." },
+        { "h": "התקן", "p": "האתר שואף לעמוד בתקן הישראלי IS 5568, המבוסס על הנחיות WCAG 2.1 ברמה AA." },
+        { "h": "מה עשינו", "li": ["ניווט מלא באמצעות המקלדת", "מסגרת מיקוד ברורה על רכיבים אינטראקטיביים", "ניגודיות צבעים מספקת בין טקסט לרקע", "תמיכה מלאה בכתיבה מימין לשמאל בערבית ובעברית", "כיבוד הגדרת הפחתת התנועה במכשיר", "טקסט חלופי לתמונות בעלות משמעות", "תווית ברורה לכל שדה בטפסים", "הגדלת הדף בלי לאבד תוכן"] },
+        { "h": "מגבלות ידועות", "li": ["לסרטון ההיכרות בעמוד «על משבק» עדיין אין כתוביות", "כפתור הכניסה עם Google מוצג על ידי Google, ואיננו יכולים לשנות את הנגישות שלו", "ייתכן שחלק מהתוכן שחברים מוסיפים אינו נגיש במלואו"] },
+        { "h": "יצירת קשר", "p": "אם משהו באתר קשה לשימוש או שיש לכם הצעה לשיפור, פנו לרכז הנגישות ונחזור אליכם תוך כמה ימי עבודה. לבקשת התאמה שתקל על ההגעה לאירוע, למשל גישה בכיסא גלגלים או מלווה, אפשר לפנות לרכז הנגישות לפני האירוע." }
+      ],
+      "coordinatorTitle": "רכז הנגישות",
+      "coordinatorName": "מוסטפא בכרי",
+      "generalContact": "פניות כלליות"
+    }
+  }
+}

@@ -1,92 +1,160 @@
-import { CalendarDays, ExternalLink, MapPin, Users, Video } from "lucide-react";
+import guidance from "@/i18n/messages/guidance.json";
+import { seatNote } from "@/i18n/count";
+import { CalendarDays, ChevronLeft, ExternalLink, MapPin, Users, Video } from "lucide-react";
 import Link from "next/link";
-import QRCode from "qrcode";
 import type { ReactNode } from "react";
-import { cancelEvent, registerEvent } from "@/app/actions";
-import { BackLink } from "@/components/shell/page";
+import { Ticket } from "@/components/app/Ticket";
+import { EventCover } from "@/components/EventCover";
+import { Notice } from "@/components/ui";
+import { ConfirmButton, SubmitButton } from "@/components/ui/client";
+import extra from "@/i18n/messages/member-extra.json";
 import type { Dict, Locale } from "@/i18n";
 import { tr } from "@/i18n/config";
-import { siteUrl } from "@/lib/site-url";
-import { fmtDate, fmtTime } from "@/lib/format";
+import { fmt, type CommunityDict } from "@/i18n/member";
+import { siteDict } from "@/i18n/site";
+import { displayName, fmtDate, fmtTime } from "@/lib/format";
 import type { EventWithStats, Profile } from "@/lib/types";
-import { SubmitButton } from "./ui/client";
+import { loginPath } from "@/server/actions/back";
+import { cancelEvent, registerEvent } from "@/server/actions/community";
+
+// Ported from H/06-source-code/src/components/EventDetail.tsx.
+// Public page (docs/plans/M2.md decision 14): visitors get "Sign in to register" (which returns to the member event page
+// after sign-in) plus the apply invitation; no online link. Signed-in members are redirected to the member page.
+// Member mode (/app/events/[id], docs/plans/M3.md decision 5 and 6, A9, M7): register or join the waitlist, cancel until the
+// deadline, result notices from ?reg=, the online link for registered or attended members, and the QR ticket.
+
+export type RegNotice = "registered" | "waitlist" | "full" | "closed" | "cancelled" | "deadline";
+export interface MemberMode { C: CommunityDict; notice?: RegNotice | null }
 
 function Fact({ icon, children }: { icon: ReactNode; children: ReactNode }) {
-  return <div className="row min-h-[56px]"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-sky text-navy">{icon}</span><span className="text-[15px] text-ink">{children}</span></div>;
+  return <div className="row min-h-[56px]"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-sky text-navy" aria-hidden>{icon}</span><span className="min-w-0 text-[14px] text-ink">{children}</span></div>;
 }
 
-export async function EventDetail({ e, locale, t, viewer, backHref }: { e: EventWithStats; locale: Locale; t: Dict; viewer: Profile | null; backHref: string }) {
-  const past = Date.parse(e.ends_at) < Date.now();
-  const left = e.capacity ? Math.max(0, e.capacity - e.registered_count) : null;
-  const reg = e.my_registration;
-  const isMember = viewer && (viewer.status === "active" || viewer.role === "admin");
-  const inApp = backHref.includes("/app/");
-  const here = `/${locale}/${inApp ? "app/" : ""}events/${e.id}`;
-  const qr = reg && reg.status !== "waitlist"
-    ? await QRCode.toDataURL(`${await siteUrl()}/${locale}/admin/events/${e.id}?code=${reg.checkin_code}`, { margin: 1, width: 360, color: { dark: "#062a40", light: "#ffffff" } })
-    : null;
-  const hidden = <><input type="hidden" name="locale" value={locale} /><input type="hidden" name="event_id" value={e.id} /><input type="hidden" name="redirect" value={here} /></>;
+/** Server components render per request, so reading the clock here is intended. */
+const isPast = (iso: string) => Date.parse(iso) < Date.now();
 
-  const action = past ? null : !viewer ? (
-    <Link href={`/${locale}/login`} className="btn btn-primary btn-lg w-full">{t.events.loginToRegister}</Link>
-  ) : !isMember ? null : reg ? (
-    <form action={cancelEvent} className="flex items-center gap-3">{hidden}
-      <span className="flex-1 font-bold text-green-deep">{reg.status === "waitlist" ? t.events.waitlisted : t.events.registered}</span>
-      <SubmitButton className="btn btn-ghost btn-sm">{t.events.cancel}</SubmitButton>
+/** Member action: registration state and the one button that changes it. */
+function memberAction(e: EventWithStats, locale: Locale, t: Dict, C: CommunityDict, left: number | null): ReactNode {
+  const reg = e.my_registration && e.my_registration.status !== "cancelled" ? e.my_registration : null;
+  const hidden = <><input type="hidden" name="locale" value={locale} /><input type="hidden" name="event_id" value={e.id} /></>;
+  const hours = e.cancellation_deadline_hours ?? 12;
+  if (reg?.status === "attended") return <p className="font-bold text-green-deep" data-testid="reg-status">{t.events.attended}</p>;
+  if (reg) {
+    const waiting = reg.status === "waitlist";
+    const locked = !waiting && Date.now() > Date.parse(e.starts_at) - hours * 3600_000;
+    const X = extra[locale].confirm;
+    // A held seat goes to the waitlist at once, so cancelling it asks first (review 16 Nov 2026, CON-05); leaving the
+    // waitlist gives nothing away and stays one tap
+    return (
+      <div className="space-y-1.5">
+        <div className="flex items-center gap-3">
+          <span className="min-w-0 flex-1 font-bold text-green-deep" data-testid="reg-status">{waiting ? t.events.waitlisted : t.events.registered}</span>
+          {locked
+            ? <form action={cancelEvent}>{hidden}<button type="submit" disabled className="btn btn-ghost btn-sm h-11 shrink-0 opacity-50 sm:h-9">{t.events.cancel}</button></form>
+            : waiting
+              ? <form action={cancelEvent}>{hidden}<SubmitButton className="btn btn-ghost btn-sm h-11 shrink-0 sm:h-9">{t.events.cancel}</SubmitButton></form>
+              : <ConfirmButton action={cancelEvent} fields={{ locale, event_id: e.id }} label={t.events.cancel} title={X.cancelRegTitle} body={X.cancelRegBody}
+                  cancel={X.keep} triggerClass="btn btn-ghost btn-sm h-11 shrink-0 sm:h-9" confirmClass="btn btn-danger" />}
+        </div>
+        <p className="t-small" data-testid="reg-hint">
+          {waiting ? C.events.waitlistHint : locked ? fmt(C.events.notice.deadline, { hours }) : fmt(C.events.deadlineHint, { hours })}
+        </p>
+      </div>
+    );
+  }
+  const closed = Date.now() >= Date.parse(e.starts_at) || (!!e.registration_ends_at && Date.now() > Date.parse(e.registration_ends_at));
+  if (closed) return <p className="text-center font-bold text-ink-2" data-testid="reg-closed">{C.events.notice.closed}</p>;
+  if (left === 0 && e.waitlist_enabled === false) return <p className="text-center font-bold text-ink-2" data-testid="reg-full">{C.events.notice.full}</p>;
+  return (
+    <form action={registerEvent}>{hidden}
+      <SubmitButton className="btn btn-primary btn-lg w-full">{left === 0 ? t.events.joinWaitlist : t.events.register}</SubmitButton>
     </form>
-  ) : (
-    <form action={registerEvent}>{hidden}<SubmitButton className="btn btn-primary btn-lg w-full">{left === 0 ? t.events.joinWaitlist : t.events.register}</SubmitButton></form>
   );
+}
+
+export async function EventDetail({ e, locale, t, viewer, backHref, member, extra }: {
+  e: EventWithStats; locale: Locale; t: Dict; viewer: Profile | null; backHref: string; member?: MemberMode;
+  /** Shown under the ticket and above the room kept for the phone's action bar, so the bar never covers it (the door
+   *  helper's link was hidden under the waitlist bar on a phone: D97) */
+  extra?: ReactNode;
+}) {
+  const past = isPast(e.ends_at);
+  // R24: a cancelled event shows a notice and no registration actions, ticket or online link
+  const off = e.status === "cancelled";
+  const left = e.capacity ? Math.max(0, e.capacity - e.registered_count) : null;
+  const s = siteDict[locale];
+  const reg = member && e.my_registration && e.my_registration.status !== "cancelled" ? e.my_registration : null;
+  const holds = !off && (reg?.status === "registered" || reg?.status === "attended");
+
+  const action = past || off ? null : member ? memberAction(e, locale, t, member.C, left) : viewer ? null : (
+    <div className="space-y-2">
+      <Link href={loginPath(locale, `/${locale}/app/events/${e.id}`)} className="btn btn-primary btn-lg w-full">{t.events.loginToRegister}</Link>
+      <p className="text-center text-[14px] text-ink-2">
+        {s.login.notMember} <Link href={`/${locale}/application`} className="inline-flex min-h-11 items-center font-bold text-navy underline-offset-4 hover:underline">{s.apply}</Link>
+      </p>
+    </div>
+  );
+  const notice = member?.notice ? fmt(member.C.events.notice[member.notice], { hours: e.cancellation_deadline_hours ?? 12 }) : null;
+  const tone = member?.notice === "registered" || member?.notice === "waitlist" || member?.notice === "cancelled" ? "mint" : "amber";
 
   return (
     <div className="mx-auto max-w-3xl">
-      <BackLink href={backHref} label={t.common.back} />
-      {e.cover_url && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={e.cover_url} alt="" className="mb-5 aspect-[2/1] w-full rounded-[24px] object-cover" />
-      )}
+      <Link href={backHref} className="mb-4 inline-flex h-11 items-center gap-1 rounded-full pe-3 text-[14px] text-ink-2 hover:text-navy">
+        <ChevronLeft className="h-5 w-5 rtl:rotate-180" aria-hidden /><span className="-ms-0.5">{t.common.back}</span>
+      </Link>
+      {off && member && <div role="status" data-testid="event-cancelled"><Notice tone="amber">{member.C.events.eventCancelled}</Notice></div>}
+      {notice && !off && <div role="status" data-testid="reg-notice"><Notice tone={tone}>{notice}</Notice></div>}
+      {e.cover_url && <EventCover src={e.cover_url} className="mb-5 rounded-[24px]" />}
       <div className="mb-2 flex flex-wrap gap-1.5">
-        <span className="badge badge-navy">{e.is_online ? <Video className="h-3 w-3" /> : <MapPin className="h-3 w-3" />}{e.is_online ? t.events.online : t.events.inPerson}</span>
-        {e.members_only && <span className="badge badge-gray">{t.events.membersOnly}</span>}
+        <span className="badge badge-navy">{e.is_online ? <Video className="h-3 w-3" aria-hidden /> : <MapPin className="h-3 w-3" aria-hidden />}{e.is_online ? t.events.online : t.events.inPerson}</span>
+        {e.members_only && <span className="badge badge-gray" data-testid="members-only">{t.events.membersOnly}</span>}
       </div>
-      <h1 className="t-h1">{tr(e.title, locale)}</h1>
+      <h1 className="t-h1 break-words" dir="auto">{tr(e.title, locale)}</h1>
 
       <div className="list mt-5">
         <Fact icon={<CalendarDays className="h-[18px] w-[18px]" />}>
           {fmtDate(e.starts_at, locale, { weekday: "long", day: "numeric", month: "long" })} · <span dir="ltr">{fmtTime(e.starts_at, locale)} - {fmtTime(e.ends_at, locale)}</span>
         </Fact>
         <Fact icon={e.is_online ? <Video className="h-[18px] w-[18px]" /> : <MapPin className="h-[18px] w-[18px]" />}>{e.is_online ? t.events.online : tr(e.location, locale)}</Fact>
-        {e.capacity != null && (
+        {/* Seats (UX review 13 Nov 2026, item 1): "full", a few seats left, or how many registered; never a large number of empty seats */}
+        {!past && !off && (left === 0 || seatNote(locale, e.capacity, e.registered_count)) && (
           <Fact icon={<Users className="h-[18px] w-[18px]" />}>
-            {e.registered_count} / {e.capacity}{!past && <span className="ms-2 text-[13px] text-green-deep">{left === 0 ? t.events.full : `${left} ${t.events.seatsLeft}`}</span>}
+            <span className="text-green-deep">{left === 0 ? t.events.full : seatNote(locale, e.capacity, e.registered_count)}</span>
           </Fact>
         )}
       </div>
-      {e.is_online && e.online_url && reg?.status === "registered" && (
-        <a href={e.online_url} target="_blank" rel="noopener noreferrer" className="btn btn-outline mt-3 w-full"><ExternalLink className="h-4 w-4" />{t.events.joinOnline}</a>
+
+      {member && holds && e.is_online && e.online_url && (
+        <a href={e.online_url} target="_blank" rel="noopener noreferrer" className="btn btn-outline mt-3 w-full" data-testid="online-link">
+          <ExternalLink className="h-4 w-4" aria-hidden />{t.events.joinOnline}
+        </a>
       )}
 
       {action && <div className="mt-5 hidden lg:block">{action}</div>}
 
-      <p className="mt-6 whitespace-pre-line text-[16px] leading-8 text-ink-2">{tr(e.description, locale)}</p>
-
-      {qr && reg && (
-        <div className="mx-auto mt-8 max-w-sm overflow-hidden rounded-[24px] bg-white ring-1 ring-line">
-          <div className="bg-navy px-6 py-4 text-white">
-            <p className="text-[12px] text-mint">{t.events.ticket}</p>
-            <p className="font-bold">{tr(e.title, locale)}</p>
-          </div>
-          <div className="flex flex-col items-center p-6">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={qr} alt="QR" className="h-52 w-52" />
-            <p className="mt-3 text-[13px] tracking-widest text-mist" dir="ltr">{reg.checkin_code}</p>
-            <p className="mt-2 text-center text-[14px] text-ink-2">{reg.status === "attended" ? t.events.attended : t.events.ticketHint}</p>
-          </div>
-        </div>
+      <p className="mt-6 whitespace-pre-line break-words text-[16px] leading-8 text-ink-2" dir="auto">{tr(e.description, locale)}</p>
+      {/* The team's recap after the event (UX review 13 Nov 2026, item 31) */}
+      {past && !!e.recap?.trim() && (
+        <section className="mt-6 rounded-[18px] bg-mint-soft p-4" data-testid="event-recap">
+          <h2 className="text-[16px] font-bold text-green-deep">{guidance[locale].next.recap.label}</h2>
+          <p className="mt-1 whitespace-pre-line break-words text-[14px] leading-7 text-ink" dir="auto">{e.recap}</p>
+        </section>
       )}
 
+      {member && viewer && reg && holds && (
+        <Ticket e={e} reg={reg} locale={locale} name={displayName(viewer, locale)}
+          labels={{ ticket: t.events.ticket, hint: t.events.ticketHint, attended: t.events.attended, code: member.C.events.code, qrAlt: member.C.events.qrAlt, online: t.events.online }} />
+      )}
+
+      {extra}
+
       {action && (
-        <div className={`fixed inset-x-0 z-20 border-t border-line bg-white/95 p-3 backdrop-blur lg:hidden ${inApp ? "bottom-[calc(64px+env(safe-area-inset-bottom))]" : "bottom-0 pb-[calc(12px+env(safe-area-inset-bottom))]"}`}>{action}</div>
+        <>
+          <div className={member ? "h-40 lg:hidden" : "h-32 lg:hidden"} aria-hidden />
+          <div className={member
+            ? "fixed inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom))] z-20 border-t border-line bg-white/95 px-3 pb-9 pt-3 backdrop-blur lg:hidden"
+            : "fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white/95 p-3 pb-[calc(12px+env(safe-area-inset-bottom))] backdrop-blur lg:hidden"}>{action}</div>
+        </>
       )}
     </div>
   );

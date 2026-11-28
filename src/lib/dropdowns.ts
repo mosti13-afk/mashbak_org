@@ -1,6 +1,8 @@
 import type { Locale } from "@/i18n/config";
 import type { DropdownOption } from "./types";
 
+// Ported from H/06-source-code/src/lib/dropdowns.ts (labels for the admin-editable dropdown lists).
+
 // Readable labels for the few English keys the old platform stored (bug report #22)
 const KNOWN: Record<string, Record<Locale, string>> = {
   bachelor: { ar: "بكالوريوس", en: "Bachelor's", he: "תואר ראשון" },
@@ -28,6 +30,11 @@ export function optionsFor(all: DropdownOption[], type: string, locale: Locale) 
     .filter((o) => o.type === type && o.is_active && o.status === "approved")
     .sort((a, b) => a.sort_order - b.sort_order)
     .map((o) => ({ value: o.key, label: labelOf(o, locale) }));
+}
+
+/** True when key is an approved, active option of this list (server-side check of submitted values). */
+export function isApprovedKey(all: DropdownOption[], type: string, key: string | null | undefined): boolean {
+  return !!key && all.some((o) => o.type === type && o.key === key && o.is_active && o.status === "approved");
 }
 
 export function labelFor(all: DropdownOption[], type: string, key: string | null | undefined, locale: Locale): string {

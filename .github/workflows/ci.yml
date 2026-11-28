@@ -1,15 +1,16 @@
-# Checks every pull request and every push to main.
-# Make the "checks" status a required status check on main (Settings > Branches) so nothing merges red.
+# Checks every push and pull request; deploy.yml runs it again on main before a production deploy.
+# Make "checks" and "integration" required status checks on main (Settings > Branches) so nothing merges red.
 name: CI
 
 on:
   pull_request:
   push:
-    branches: [main]
+    branches-ignore: [main] # main is checked by deploy.yml, which calls this workflow before deploying
+  workflow_call:
 
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.workflow_ref }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_call' }}
 
 permissions:
   contents: read
@@ -17,7 +18,7 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,7 +27,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Typecheck
-        run: npx tsc --noEmit
+        run: npm run typecheck
       - name: Lint
         run: npm run lint
       - name: Unit tests
@@ -35,3 +36,27 @@ jobs:
         run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: "1"
+
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      db:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports: ["5444:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 2s --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Roles and databases (same as the local Docker volume)
+        run: psql "postgres://postgres:postgres@localhost:5444/postgres" -v ON_ERROR_STOP=1 -f db/bootstrap/local-init.sql
+      - name: Integration tests
+        run: npm run test:int

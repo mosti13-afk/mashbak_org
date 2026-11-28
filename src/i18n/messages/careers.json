@@ -1,0 +1,68 @@
+{
+  "ar": {
+    "share": {
+      "exists": "هذه الوظيفة منشورة في مشبك. هذه صفحتها.",
+      "url": "يجب أن يكون الرابط كاملًا ويبدأ بـ https://",
+      "rate": "جلبت روابط كثيرة خلال الساعة الأخيرة. يمكن المحاولة لاحقًا أو كتابة التفاصيل يدويًا."
+    },
+    "companies": {
+      "careersHint": "رابط يبدأ بـ https://، مثل صفحة الشركة على Workday أو Greenhouse أو Lever.",
+      "careersError": "يجب أن يبدأ رابط صفحة الوظائف بـ https://",
+      "rate": "أضفت اليوم 3 شركات مع رابط صفحة وظائف. يمكن المحاولة مجددًا غدًا."
+    },
+    "admin": {
+      "syncing": "نزامن…",
+      "lastSync": "آخر مزامنة {date}",
+      "imported": "الوظائف المستوردة: {n}",
+      "status": "الحالة",
+      "ok": "تعمل ({platform})",
+      "error": "فشلت آخر مزامنة",
+      "details": "التفاصيل",
+      "off": "المزامنة التلقائية متوقفة"
+    }
+  },
+  "en": {
+    "share": {
+      "exists": "This job is already on Mashbak. Here is its page.",
+      "url": "Paste a full link that starts with https://",
+      "rate": "You fetched many links in the last hour. Try again later or write the details yourself."
+    },
+    "companies": {
+      "careersHint": "A link that starts with https://, like the company's Workday, Greenhouse or Lever page.",
+      "careersError": "Enter a careers page link that starts with https://",
+      "rate": "You added 3 companies with a careers page link today. Try again tomorrow."
+    },
+    "admin": {
+      "syncing": "Syncing…",
+      "lastSync": "Last sync {date}",
+      "imported": "Jobs imported: {n}",
+      "status": "Status",
+      "ok": "Working ({platform})",
+      "error": "Last sync failed",
+      "details": "Details",
+      "off": "Automatic sync is off"
+    }
+  },
+  "he": {
+    "share": {
+      "exists": "המשרה הזו כבר נמצאת במשבק. זה העמוד שלה.",
+      "url": "הדביקו קישור מלא שמתחיל ב-https://",
+      "rate": "משכתם הרבה קישורים בשעה האחרונה. נסו שוב מאוחר יותר או כתבו את הפרטים בעצמכם."
+    },
+    "companies": {
+      "careersHint": "קישור שמתחיל ב-https://, כמו עמוד החברה ב-Workday, Greenhouse או Lever.",
+      "careersError": "הזינו קישור לעמוד משרות שמתחיל ב-https://",
+      "rate": "הוספתם היום 3 חברות עם קישור לעמוד משרות. אפשר לנסות שוב מחר."
+    },
+    "admin": {
+      "syncing": "מסנכרנים…",
+      "lastSync": "סנכרון אחרון {date}",
+      "imported": "משרות שיובאו: {n}",
+      "status": "סטטוס",
+      "ok": "פועל ({platform})",
+      "error": "הסנכרון האחרון נכשל",
+      "details": "פרטים",
+      "off": "הסנכרון האוטומטי כבוי"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "ar": {
+    "heroAlt": "أعضاء من مجتمع مشبك في لقاء في الهواء الطلق",
+    "community": {
+      "title": "مجتمع يلتقي ويتعاون على مدار السنة",
+      "body": "مهنيون ومهنيات عرب من شركات ومجالات متنوّعة، يجمعهم مشبك في لقاءات وبرامج وعلاقات مهنية تدوم.",
+      "coimpact": "مشبك هو مجتمع كو-إمباكت منذ {year}.",
+      "about": "المزيد عن مشبك",
+      "alt1": "صورة جماعية لأعضاء مشبك بعد لقاء"
+    },
+    "platform": {
+      "title": "منصّة تخدم المجتمع",
+      "sub": "بين لقاء وآخر، يبقى الأعضاء والفرص على بُعد خطوة منك."
+    }
+  },
+  "en": {
+    "heroAlt": "Mashbak community members at an outdoor gathering",
+    "community": {
+      "title": "A community that meets and helps each other all year",
+      "body": "Arab professionals from many companies and fields, brought together by Mashbak in meetups, programs and lasting professional relationships.",
+      "coimpact": "Mashbak is a Co-Impact community, since {year}.",
+      "about": "About Mashbak",
+      "alt1": "Group photo of Mashbak members after a meetup"
+    },
+    "platform": {
+      "title": "A platform that serves the community",
+      "sub": "Between one meetup and the next, the platform keeps you close to the members and the opportunities."
+    }
+  },
+  "he": {
+    "heroAlt": "חברות וחברי קהילת משבק במפגש בחוץ",
+    "community": {
+      "title": "קהילה שנפגשת ועוזרת זה לזו לאורך כל השנה",
+      "body": "אנשי ונשות מקצוע ערבים ממגוון חברות ותחומים, שמשבק מחברת ביניהם במפגשים, בתוכניות ובקשרים מקצועיים לאורך זמן.",
+      "coimpact": "משבק היא קהילה של קו-אימפקט מאז {year}.",
+      "about": "על משבק",
+      "alt1": "תמונה קבוצתית של חברות וחברי משבק אחרי מפגש"
+    },
+    "platform": {
+      "title": "פלטפורמה שמשרתת את הקהילה",
+      "sub": "בין מפגש למפגש, הפלטפורמה שומרת אותך קרוב לחברים ולהזדמנויות."
+    }
+  }
+}

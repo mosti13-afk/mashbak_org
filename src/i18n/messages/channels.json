@@ -1,0 +1,65 @@
+{
+  "ar": {
+    "send": "إرسال رمز التحقق",
+    "via": "إرسال الرمز عبر",
+    "code": "رمز التحقق",
+    "codeSent": "أرسلنا رمزًا مكوّنًا من 6 أرقام إلى",
+    "confirm": "تأكيد الرقم",
+    "cancel": "إلغاء",
+    "sim": "وضع تجريبي: خدمة الرسائل غير مربوطة بعد، لذلك يظهر الرمز هنا:",
+    "change": "تغيير الرقم",
+    "status": {
+      "invalid": "رقم الهاتف غير صالح.",
+      "bad": "الرمز غير صحيح أو انتهت صلاحيته.",
+      "expired": "انتهت صلاحية الطلب. يمكن طلب رمز جديد.",
+      "done": "تم توثيق رقم هاتفك.",
+      "rate": "أُرسلت رموز كثيرة في وقت قصير. يمكن طلب رمز جديد بعد قليل.",
+      "locked": "انتهت المحاولات المسموحة لهذا الرمز. يمكن طلب رمز جديد.",
+      "failed": "تعذّر إرسال الرمز الآن. يمكن المحاولة مرة أخرى بعد قليل."
+    },
+    "reverify": "توثيق الرقم من جديد",
+    "verifyFirst": "يجب توثيق رقم الهاتف أولًا."
+  },
+  "en": {
+    "send": "Send verification code",
+    "via": "Send the code via",
+    "code": "Verification code",
+    "codeSent": "We sent a 6-digit code to",
+    "confirm": "Confirm number",
+    "cancel": "Cancel",
+    "sim": "Test mode: the messaging service isn't connected yet, so the code is shown here:",
+    "change": "Change number",
+    "status": {
+      "invalid": "That phone number isn't valid.",
+      "bad": "The code is wrong or has expired.",
+      "expired": "The request expired. Send a new code.",
+      "done": "Your phone number is verified.",
+      "rate": "Too many codes were sent. You can ask for a new code later.",
+      "locked": "Too many wrong tries for this code. You can ask for a new code.",
+      "failed": "We couldn't send the code right now. Please try again shortly."
+    },
+    "reverify": "Verify again",
+    "verifyFirst": "Verify your phone number first."
+  },
+  "he": {
+    "send": "שליחת קוד אימות",
+    "via": "שליחת הקוד דרך",
+    "code": "קוד אימות",
+    "codeSent": "שלחנו קוד בן 6 ספרות אל",
+    "confirm": "אישור המספר",
+    "cancel": "ביטול",
+    "sim": "מצב בדיקה: שירות ההודעות עוד לא מחובר, לכן הקוד מוצג כאן:",
+    "change": "שינוי מספר",
+    "status": {
+      "invalid": "מספר הטלפון לא תקין.",
+      "bad": "הקוד שגוי או שפג תוקפו.",
+      "expired": "תוקף הבקשה פג. שלחו קוד חדש.",
+      "done": "מספר הטלפון אומת.",
+      "rate": "נשלחו יותר מדי קודים. אפשר לבקש קוד חדש מאוחר יותר.",
+      "locked": "יותר מדי ניסיונות שגויים לקוד הזה. אפשר לבקש קוד חדש.",
+      "failed": "לא הצלחנו לשלוח את הקוד כרגע. אפשר לנסות שוב בעוד כמה דקות."
+    },
+    "reverify": "אימות מחדש",
+    "verifyFirst": "יש לאמת את מספר הטלפון קודם."
+  }
+}

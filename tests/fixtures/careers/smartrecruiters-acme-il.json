@@ -1,0 +1,48 @@
+{
+ "offset": 0,
+ "limit": 100,
+ "totalFound": 3,
+ "content": [
+  {
+   "id": "744000001",
+   "name": "Software Engineer",
+   "releasedDate": "2026-10-30T08:00:00.000Z",
+   "location": {
+    "city": "Petah Tikva",
+    "country": "il",
+    "remote": false,
+    "fullLocation": "Petah Tikva, Israel"
+   },
+   "typeOfEmployment": {
+    "label": "Full-time"
+   }
+  },
+  {
+   "id": "744000002",
+   "name": "Team Lead, Support",
+   "releasedDate": "2026-10-30T08:00:00.000Z",
+   "location": {
+    "city": "Jerusalem",
+    "country": "il",
+    "remote": false,
+    "fullLocation": "Jerusalem, Israel"
+   },
+   "typeOfEmployment": {
+    "label": "Full-time"
+   }
+  },
+  {
+   "id": "744000003",
+   "name": "Temporary Analyst",
+   "releasedDate": "2026-10-30T08:00:00.000Z",
+   "location": {
+    "city": "Yokneam",
+    "country": "il",
+    "remote": false
+   },
+   "typeOfEmployment": {
+    "label": "Temporary"
+   }
+  }
+ ]
+}

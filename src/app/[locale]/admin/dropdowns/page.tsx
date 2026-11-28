@@ -1,65 +1,68 @@
-import { Check as CheckIcon, Plus, Trash2, X } from "lucide-react";
-import { approveDropdown, removeDropdown, saveDropdown } from "@/app/actions";
+import { Check as CheckIcon, Plus, X } from "lucide-react";
+import { DeleteButton } from "@/components/admin/DeleteButton";
+import { Flash } from "@/components/admin/Flash";
+import { Pager } from "@/components/admin/Pager";
 import { L10nFields } from "@/components/admin/L10nFields";
-import { Check, Field, Notice, PageHeader, Tabs } from "@/components/ui";
+import { EmptyState } from "@/components/shell/page";
+import { Check, Field, PageHeader, Tabs } from "@/components/ui";
 import { SubmitButton } from "@/components/ui/client";
+import { adminDict } from "@/i18n/admin";
+import { adminTitle } from "@/lib/admin-meta";
 import type { Locale } from "@/i18n/config";
 import { repo } from "@/lib/data";
-import { labelOf } from "@/lib/dropdowns";
-import { pageLocale, sp, type SearchParams } from "@/lib/page";
+import { pageLocale, pageSlice, sp, type SearchParams } from "@/lib/page";
 import { requireAdmin } from "@/lib/session";
+import type { DropdownOption } from "@/lib/types";
+import { approveDropdown, removeDropdown, saveDropdown } from "@/server/actions/admin";
 
-const TYPES: Record<string, Record<Locale, string>> = {
-  CITY: { ar: "المدن", en: "Cities", he: "ערים" },
-  WORK_SECTOR: { ar: "مجالات العمل", en: "Work sectors", he: "תחומי עבודה" },
-  ORGANIZATION: { ar: "المؤسسات", en: "Organizations", he: "ארגונים" },
-  INDUSTRY: { ar: "الصناعات", en: "Industries", he: "תעשיות" },
-  ACADEMIC_TITLE: { ar: "الألقاب الأكاديمية", en: "Academic titles", he: "תארים" },
-  YEARS_OF_EXPERIENCE: { ar: "سنوات الخبرة", en: "Years of experience", he: "שנות ניסיון" },
-  CAREER_GOAL: { ar: "الأهداف المهنية", en: "Career goals", he: "מטרות קריירה" },
-  CURRENT_INTERESTS: { ar: "الاهتمامات الحالية", en: "Current interests", he: "תחומי עניין" },
-  TOP_CAREER_CHALLENGE: { ar: "التحديات المهنية", en: "Career challenges", he: "אתגרי קריירה" },
-  INTERESTED_OPPORTUNITIES_ACTIVITIES: { ar: "الفرص والأنشطة", en: "Opportunities & activities", he: "הזדמנויות ופעילויות" },
-  INTERESTED_IN_MENTORING: { ar: "الإرشاد", en: "Mentoring", he: "מנטורינג" },
-};
+// Admin dropdown lists (D10), ported from H/06-source-code/src/app/[locale]/admin/dropdowns/page.tsx. The admin view lists inactive
+// and pending options too (listDropdowns({ all: true }), no built-in fallback). REFERRAL_SOURCE is new (Q29).
+const TYPES = [
+  "CITY", "WORK_SECTOR", "ORGANIZATION", "INDUSTRY", "ACADEMIC_TITLE", "YEARS_OF_EXPERIENCE", "CAREER_GOAL", "CURRENT_INTERESTS",
+  "TOP_CAREER_CHALLENGE", "INTERESTED_OPPORTUNITIES_ACTIVITIES", "INTERESTED_IN_MENTORING", "REFERRAL_SOURCE",
+] as const;
 
-const C = {
-  ar: { pending: "اقتراحات بانتظار الموافقة", pendingHint: "قيم كتبها المتقدمون أو الأعضاء وليست في القائمة.", add: "إضافة قيم", addHint: "قيمة في كل سطر. يمكن لصق قائمة كاملة من Excel.", value: "القيمة", order: "الترتيب", active: "مفعّل", save: "حفظ", inactive: "غير مفعّل", total: "قيمة", seed: "هذه القوائم الافتراضية لم تُحفظ بعد في قاعدة البيانات. اضغط \"تثبيت المحتوى الافتراضي\" في صفحة النظرة العامة لتتمكن من تعديلها." },
-  en: { pending: "Suggestions waiting for approval", pendingHint: "Values typed by applicants or members that are not in the list yet.", add: "Add values", addHint: "One value per line. You can paste a whole column from Excel.", value: "Value", order: "Order", active: "Active", save: "Save", inactive: "Inactive", total: "values", seed: "These are the built-in lists and are not saved in the database yet. Press \"Install defaults\" on the overview page to edit them." },
-  he: { pending: "הצעות שממתינות לאישור", pendingHint: "ערכים שמועמדים או חברים הקלידו ועדיין לא ברשימה.", add: "הוספת ערכים", addHint: "ערך אחד בכל שורה. אפשר להדביק עמודה שלמה מאקסל.", value: "ערך", order: "סדר", active: "פעיל", save: "שמירה", inactive: "לא פעיל", total: "ערכים", seed: "אלה הרשימות המובנות והן עדיין לא נשמרו במסד הנתונים. לחצו על \"התקנת ברירות מחדל\" בעמוד הסקירה כדי לערוך אותן." },
-};
+const labelOf = (d: DropdownOption, locale: Locale) => d.label?.[locale] || d.label?.ar || d.key;
+
+export const generateMetadata = adminTitle((t) => t.admin.nav.dropdowns);
 
 export default async function AdminDropdowns({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: SearchParams }) {
   const { locale, t } = await pageLocale(params);
   await requireAdmin(locale);
   const q = await searchParams;
-  const L = C[locale];
-  const all = await repo.listDropdowns();
-  const types = [...new Set([...Object.keys(TYPES), ...all.map((d) => d.type)])];
-  const type = sp(q.type) && types.includes(sp(q.type)!) ? sp(q.type)! : types[0];
+  const A = adminDict[locale];
+  const L = A.dropdowns;
+  const typeName = (ty: string) => (L.types as Record<string, string>)[ty] ?? ty;
+  const all = await repo.listDropdowns({ all: true });
+  const types = [...new Set<string>([...TYPES, ...all.map((d) => d.type)])];
+  const type = types.find((ty) => ty === sp(q.type)) ?? types[0];
   const b = `/${locale}/admin/dropdowns`;
   const pending = all.filter((d) => d.status === "pending");
   const items = all.filter((d) => d.type === type && d.status === "approved").sort((a, z) => a.sort_order - z.sort_order);
-  const hidden = <><input type="hidden" name="locale" value={locale} /><input type="hidden" name="type" value={type} /></>;
+  // 30 a page (site review, 13 Nov 2026): a list such as cities or skills runs to hundreds of rows, each with its form
+  const pg = pageSlice(items, sp(q.page));
+  const hidden = (ty = type) => <><input type="hidden" name="locale" value={locale} /><input type="hidden" name="type" value={ty} /></>;
 
   return (
     <>
       <PageHeader title={t.admin.nav.dropdowns} />
-      {all.some((d) => d.id < 0) && <Notice tone="red">{L.seed}</Notice>}
+      <Flash q={q} A={A} />
       {pending.length > 0 && (
-        <section className="card mb-5 p-5">
-          <h2 className="font-bold">{L.pending} <span className="badge badge-red ms-1">{pending.length}</span></h2>
-          <p className="mb-3 text-xs text-mist">{L.pendingHint}</p>
+        <section className="card mb-5 p-4 sm:p-5" aria-labelledby="pending-title">
+          <h2 id="pending-title" className="flex items-center gap-2 font-bold">{L.pending}<span className="badge badge-amber" dir="ltr">{pending.length}</span></h2>
+          <p className="mb-3 text-xs text-ink-2">{L.pendingHint}</p>
           <ul className="divide-y divide-line">
             {pending.map((d) => (
-              <li key={d.id} className="flex flex-wrap items-center gap-2 py-2">
-                <span className="badge badge-gray">{TYPES[d.type]?.[locale] ?? d.type}</span>
-                <span className="flex-1 font-semibold" dir="auto">{d.key}</span>
-                {["1", "0"].map((a) => (
+              <li key={d.id} className="flex flex-wrap items-center gap-2 py-2" data-testid="pending-option">
+                <span className="badge badge-gray">{typeName(d.type)}</span>
+                <span className="min-w-0 flex-1 break-words font-semibold" dir="auto">{d.key}</span>
+                {(["1", "0"] as const).map((a) => (
                   <form key={a} action={approveDropdown}>
-                    <input type="hidden" name="locale" value={locale} /><input type="hidden" name="type" value={d.type} />
+                    {hidden(d.type)}
                     <input type="hidden" name="id" value={d.id} /><input type="hidden" name="key" value={d.key} /><input type="hidden" name="approve" value={a} />
-                    <SubmitButton className={a === "1" ? "btn btn-primary btn-sm" : "btn btn-ghost btn-sm"}>{a === "1" ? <CheckIcon className="h-4 w-4" /> : <X className="h-4 w-4" />}</SubmitButton>
+                    <SubmitButton className={a === "1" ? "btn btn-secondary btn-sm max-lg:h-11" : "btn btn-outline btn-sm max-lg:h-11"}>
+                      {a === "1" ? <CheckIcon className="h-4 w-4" aria-hidden /> : <X className="h-4 w-4" aria-hidden />}{a === "1" ? L.approve : L.reject}
+                    </SubmitButton>
                   </form>
                 ))}
               </li>
@@ -68,45 +71,52 @@ export default async function AdminDropdowns({ params, searchParams }: { params:
         </section>
       )}
 
-      <Tabs items={types.map((ty) => ({ href: `${b}?type=${encodeURIComponent(ty)}`, label: TYPES[ty]?.[locale] ?? ty, active: ty === type, count: all.filter((d) => d.type === ty && d.status === "approved").length }))} />
+      <Tabs items={types.map((ty) => ({ href: `${b}?type=${encodeURIComponent(ty)}`, label: typeName(ty), active: ty === type, count: all.filter((d) => d.type === ty && d.status === "approved").length }))} />
 
-      <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
-        <ul className="card divide-y divide-line overflow-hidden">
-          {items.map((d) => (
-            <li key={d.id}>
-              <details>
-                <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3">
-                  <span className="w-8 text-xs text-mist">#{d.sort_order}</span>
-                  <span className="flex-1 font-semibold" dir="auto">{labelOf(d, locale)}</span>
-                  {!d.is_active && <span className="badge badge-gray">{L.inactive}</span>}
-                </summary>
-                <form action={saveDropdown} className="space-y-3 border-t border-line bg-sky/50 p-4">
-                  {hidden}<input type="hidden" name="id" value={d.id} />
-                  <div className="grid gap-3 sm:grid-cols-[1fr_100px]">
-                    <Field label={L.value}><input name="key" defaultValue={d.key} className="input" dir="auto" /></Field>
-                    <Field label={L.order}><input name="sort_order" type="number" defaultValue={d.sort_order} className="input" dir="ltr" /></Field>
+      <div className="grid gap-5 lg:grid-cols-[1fr_320px] [&>*]:min-w-0">
+        <div>
+        {items.length ? (
+          <ul className="card divide-y divide-line overflow-hidden">
+            {pg.rows.map((d) => (
+              <li key={d.id}>
+                <details>
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 px-4 py-3">
+                    <span className="w-8 shrink-0 text-xs text-ink-2" dir="ltr">#{d.sort_order}</span>
+                    <span className="min-w-0 flex-1 break-words font-semibold" dir="auto">{labelOf(d, locale)}</span>
+                    {!d.is_active && <span className="badge badge-gray">{L.inactive}</span>}
+                  </summary>
+                  <form action={saveDropdown} className="space-y-3 border-t border-line bg-sky/50 p-4">
+                    {hidden()}<input type="hidden" name="id" value={d.id} />
+                    <div className="grid gap-3 sm:grid-cols-[1fr_100px] [&>*]:min-w-0">
+                      <Field label={L.value}><input name="key" required maxLength={120} defaultValue={d.key} className="input" dir="auto" /></Field>
+                      <Field label={L.order}><input name="sort_order" type="number" inputMode="numeric" defaultValue={d.sort_order} className="input" dir="ltr" /></Field>
+                    </div>
+                    <L10nFields name="label" labels={["AR", "EN", "HE"]} value={{ ar: d.label?.ar ?? "", en: d.label?.en ?? "", he: d.label?.he ?? "" }} maxLength={120} />
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <Check name="is_active" label={L.active} defaultChecked={d.is_active} />
+                      <SubmitButton className="btn btn-primary btn-sm max-lg:h-11">{L.save}</SubmitButton>
+                    </div>
+                  </form>
+                  <div className="bg-sky/50 px-4 pb-3 text-end">
+                    <DeleteButton action={removeDropdown} fields={{ locale, type, id: d.id }} label={t.common.delete} title={A.ui.deleteTitle} body={A.ui.deleteBody} cancel={t.common.cancel} />
                   </div>
-                  <L10nFields name="label" labels={["AR", "EN", "HE"]} value={{ ar: d.label?.ar ?? "", en: d.label?.en ?? "", he: d.label?.he ?? "" }} />
-                  <div className="flex items-center justify-between gap-3">
-                    <Check name="is_active" label={L.active} defaultChecked={d.is_active} />
-                    <SubmitButton className="btn btn-primary btn-sm">{L.save}</SubmitButton>
-                  </div>
-                </form>
-                <form action={removeDropdown} className="bg-sky/50 px-4 pb-3 text-end">
-                  {hidden}<input type="hidden" name="id" value={d.id} />
-                  <SubmitButton className="btn btn-ghost btn-sm text-[#b3261e]" confirm={`${t.common.delete}?`}><Trash2 className="h-4 w-4" />{t.common.delete}</SubmitButton>
-                </form>
-              </details>
-            </li>
-          ))}
-        </ul>
+                </details>
+              </li>
+            ))}
+          </ul>
+        ) : <EmptyState title={L.empty} />}
+          <Pager locale={locale} p={pg} href={(page) => `${b}?type=${encodeURIComponent(type)}${page > 1 ? `&page=${page}` : ""}`} />
+        </div>
 
         <form action={saveDropdown} className="card h-fit space-y-3 p-5">
-          {hidden}
-          <h2 className="flex items-center gap-2 font-bold"><Plus className="h-4 w-4" />{L.add}</h2>
-          <textarea name="keys" rows={6} required className="textarea" dir="auto" />
-          <p className="text-xs text-mist">{L.addHint}</p>
-          <Field label={L.order}><input name="sort_order" type="number" defaultValue={(items.at(-1)?.sort_order ?? 0) + 1} className="input" dir="ltr" /></Field>
+          {hidden()}
+          <h2 className="flex items-center gap-2 font-bold"><Plus className="h-4 w-4" aria-hidden />{L.add}</h2>
+          <label className="block">
+            <span className="sr-only">{L.add}</span>
+            <textarea name="keys" rows={6} required className="textarea" dir="auto" />
+          </label>
+          <p className="text-xs text-ink-2">{L.addHint}</p>
+          <Field label={L.order}><input name="sort_order" type="number" inputMode="numeric" defaultValue={(items.at(-1)?.sort_order ?? 0) + 1} className="input" dir="ltr" /></Field>
           <SubmitButton className="btn btn-primary w-full">{L.save}</SubmitButton>
         </form>
       </div>

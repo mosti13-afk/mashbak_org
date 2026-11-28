@@ -1,0 +1,106 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+import { defaultLocale, locales, type Locale } from "@/i18n/config";
+import { repo } from "@/lib/data";
+import { ALWAYS_WHATSAPP, CATEGORIES, resolvePrefs, type NotifyPrefs } from "@/lib/notify/prefs";
+import { LocaleSchema, PrefsSchema } from "@/lib/schemas/community";
+import { formInput } from "@/lib/schemas/shared";
+import { toE164 } from "@/lib/phone";
+import { requireMember } from "@/lib/session";
+import { withService } from "@/server/db";
+import { smsAllowed } from "@/server/notify";
+import { onAccountDeletionRequested } from "@/server/notify/hooks";
+import { channelOffered } from "@/server/notify/providers/select";
+
+// Account, language and notification settings, deletion request (workstream A2, docs/plans/M3.md decision 12, A11, A12, Q31).
+
+const LocaleField = z.enum(locales).catch(defaultLocale);
+const loc = (f: FormData): Locale => LocaleField.parse(String(f.get("locale") ?? ""));
+
+/** Notification settings (A12, A3). Channels the member cannot use yet keep their stored values: SMS needs smsAllowed
+ *  (a verified phone; verified through Twilio when SMS is real), WhatsApp a phone. */
+export async function saveNotificationPrefs(f: FormData): Promise<void> {
+  const locale = loc(f);
+  const v = await requireMember(locale);
+  const parsed = PrefsSchema.safeParse(formInput(f));
+  // R28: tampered input is a notice, not an error page
+  if (!parsed.success) redirect(`/${locale}/app/account/notifications?error=1`);
+  const p = parsed.data;
+  const stored = resolvePrefs(v.notify_prefs);
+  // M5 decision 9: verified, and through Twilio once SMS is real. A channel not offered (production before it is
+  // connected, channelOffered) is not on the page, so its stored values are kept rather than read as "off".
+  const smsOk = channelOffered("sms") && smsAllowed({ phone: v.phone ?? null, phone_verified_at: v.phone_verified_at ?? null, phone_verified_via: v.phone_verified_via ?? null });
+  const waOk = channelOffered("whatsapp") && !!v.phone;
+  const prefs: NotifyPrefs = Object.fromEntries(
+    CATEGORIES.map((c) => [c, {
+      email: p.notify_prefs[c]?.email ?? false,
+      whatsapp: ALWAYS_WHATSAPP.includes(c) || (waOk ? (p.notify_prefs[c]?.whatsapp ?? false) : stored[c].whatsapp),
+      sms: smsOk ? (p.notify_prefs[c]?.sms ?? false) : stored[c].sms,
+    }]),
+  );
+  await repo.updateProfile(v.id, {
+    notify_email: p.notify_email,
+    // Always on with a phone (PLAN D91): no switch; after a STOP reply only the "turn back on" button sets it again
+    notify_whatsapp: waOk ? v.notify_whatsapp !== false || f.get("wa_on") === "1" : v.notify_whatsapp !== false,
+    notify_sms: smsOk ? p.notify_sms : !!v.notify_sms,
+    notify_prefs: prefs,
+  });
+  // WhatsApp turned back on: the member's own earlier opt-out no longer blocks pasted-list sends (PLAN D87)
+  const e164 = waOk && v.notify_whatsapp === false && f.get("wa_on") === "1" ? toE164(v.phone ?? "") : null;
+  if (e164) await withService((c) => c.query("delete from wa_optouts where phone = $1", [e164]));
+  revalidatePath("/", "layout");
+  redirect(`/${locale}/app/account/notifications?saved=1`);
+}
+
+/** Home's one-time question (PLAN D90, Mostafa 17 Nov 2026: "ask once in the app"): community news on WhatsApp, yes or
+ *  no. Yes turns on the news category for WhatsApp, nothing else; either answer records the time so it is not asked
+ *  again. Only when the member could get it there (WhatsApp offered, a phone, WhatsApp on). */
+export async function answerNewsWhatsApp(f: FormData): Promise<void> {
+  const locale = loc(f);
+  const v = await requireMember(locale);
+  const yes = f.get("answer") === "yes";
+  const canWa = channelOffered("whatsapp") && !!v.phone && v.notify_whatsapp !== false;
+  const prefs = resolvePrefs(v.notify_prefs);
+  if (yes && canWa) prefs.news.whatsapp = true;
+  await withService((c) => c.query(
+    "update profiles set news_wa_asked_at = coalesce(news_wa_asked_at, now()), notify_prefs = case when $2 then $3::jsonb else notify_prefs end where id = $1",
+    [v.id, yes && canWa, JSON.stringify(prefs)],
+  ));
+  revalidatePath("/", "layout");
+  redirect(`/${locale}/app?newsWa=${yes && canWa ? "yes" : "no"}`);
+}
+
+/** Account language rows: saves profiles.locale (notifications follow it) and opens the same page in the new locale. */
+export async function setMemberLocale(f: FormData): Promise<void> {
+  const locale = loc(f);
+  const v = await requireMember(locale);
+  const parsed = LocaleSchema.safeParse(formInput(f));
+  if (!parsed.success) redirect(`/${locale}/app/account`);
+  const { to, path } = parsed.data;
+  if (to !== v.locale) await repo.updateProfile(v.id, { locale: to });
+  revalidatePath("/", "layout");
+  redirect(`/${to}${path}`);
+}
+
+/** Q31: request account deletion (the team completes it within 30 days). */
+export async function requestAccountDeletion(f: FormData): Promise<void> {
+  const locale = loc(f);
+  const v = await requireMember(locale);
+  await repo.setDeletionRequest(v.id, true);
+  // One email per request: a second press while a request is open sends nothing (D97), and two presses at once send one
+  // (the once key is the request's own time, read back after the write)
+  if (!v.deletion_requested_at) await onAccountDeletionRequested(v.id);
+  revalidatePath("/", "layout");
+  redirect(`/${locale}/app/account/settings?deletion=requested`);
+}
+
+export async function cancelAccountDeletion(f: FormData): Promise<void> {
+  const locale = loc(f);
+  const v = await requireMember(locale);
+  await repo.setDeletionRequest(v.id, false);
+  revalidatePath("/", "layout");
+  redirect(`/${locale}/app/account/settings?deletion=cancelled`);
+}

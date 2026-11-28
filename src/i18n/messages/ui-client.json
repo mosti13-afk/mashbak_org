@@ -1,0 +1,5 @@
+{
+  "ar": { "close": "إغلاق", "loading": "جارٍ التحميل", "fieldRequired": "هذا الحقل مطلوب.", "fieldEmail": "يُرجى إدخال بريد إلكتروني صحيح." },
+  "en": { "close": "Close", "loading": "Loading", "fieldRequired": "This field is required.", "fieldEmail": "Please enter a valid email address." },
+  "he": { "close": "סגירה", "loading": "בטעינה", "fieldRequired": "שדה חובה.", "fieldEmail": "נא להזין כתובת אימייל תקינה." }
+}

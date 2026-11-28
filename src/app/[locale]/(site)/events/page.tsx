@@ -1,20 +1,29 @@
+import guidance from "@/i18n/messages/guidance.json";
 import { PageHero } from "@/components/site/sections";
 import { EmptyState, SectionTabs } from "@/components/shell/page";
 import { EventRow } from "@/components/v2";
 import { repo } from "@/lib/data";
 import { pageLocale, sp, type SearchParams } from "@/lib/page";
-import { getViewer } from "@/lib/session";
+import { pagesDict } from "@/i18n/pages";
+import { pageMetadata, staticPageMetadata } from "@/lib/seo";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { t } = await pageLocale(params);
-  return { title: t.events.title };
+// Ported from H/06-source-code/src/app/[locale]/(site)/events/page.tsx (P4, V2). Published events only, members-only
+// ones included (decision 14); registration status is not shown on the public site (M3 member pages show it).
+
+export async function generateMetadata({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: SearchParams }) {
+  const { locale } = await pageLocale(params);
+  // The past list is its own page, the record of what Mashbak has held (review 16 Nov 2026, SEO-15)
+  if (sp((await searchParams).when) === "past") {
+    const s = pagesDict[locale].pastEventsSeo;
+    return pageMetadata({ locale, path: "/events?when=past", title: s.title, description: s.description });
+  }
+  return staticPageMetadata(locale, "events", "/events");
 }
 
 export default async function Events({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: SearchParams }) {
   const { locale, t } = await pageLocale(params);
   const when = sp((await searchParams).when) === "past" ? "past" : "upcoming";
-  const viewer = await getViewer();
-  const events = await repo.listEvents({ when, viewerId: viewer?.id });
+  const events = await repo.listEvents({ when });
   const labels = { registered: t.events.registered, online: t.events.online, waitlist: t.events.waitlisted };
   return (
     <>
@@ -25,8 +34,8 @@ export default async function Events({ params, searchParams }: { params: Promise
           { href: `/${locale}/events?when=past`, label: t.events.past, active: when === "past" },
         ]} />
         {events.length ? (
-          <div className="list">{events.map((e) => <EventRow key={e.id} e={e} locale={locale} href={`/${locale}/events/${e.id}`} labels={labels} />)}</div>
-        ) : <EmptyState title={t.events.noEvents} />}
+          <div className="list" data-testid="event-list">{events.map((e) => <EventRow key={e.id} e={e} locale={locale} href={`/${locale}/events/${e.id}`} labels={labels} />)}</div>
+        ) : <EmptyState title={when === "past" ? guidance[locale].empty.noPastEvents : t.events.noEvents} />}
       </section>
     </>
   );

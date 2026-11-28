@@ -40,3 +40,21 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 !.env.example
+
+# mashbak: reference material stays out of git (docs/PLAN.md D10)
+/handoff/
+*.zip
+/Mashbak-V2-Specification.pdf
+
+# build and test output
+/dist/
+/playwright-report/
+/test-results/
+/blob-report/
+
+# Playwright mutex for parallel agents (docs/plans/M2.md decision 17)
+/.e2e-lock/
+
+# local storage driver for uploads (docs/plans/M3.md decision 9)
+/.uploads/
+/.playwright-mcp/

@@ -1,112 +1,199 @@
-import { ArrowRight, Mail, ShieldCheck, UserRound } from "lucide-react";
+import { randomUUID } from "node:crypto";
+import { ArrowRight, Mail, ShieldCheck, Smartphone, UserRound } from "lucide-react";
 import Link from "next/link";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { demoLogin, logout, oauthLogin, resetLogin, sendLoginCode, verifyLoginCode } from "@/app/actions";
+import { demoLogin, logout, resetLogin, sendLoginCode, sendPhoneLoginCode, verifyLoginCode, verifyPhoneLoginCode } from "@/app/actions";
+import { GoogleButton } from "@/components/auth/GoogleButton";
+import { PageBeacon } from "@/components/site/PageBeacon";
 import { SocialIcon } from "@/components/site/Social";
-import { Logo } from "@/components/ui";
+import { COIMPACT_URL, CoImpactLogo, Logo } from "@/components/ui";
 import { SubmitButton } from "@/components/ui/client";
+import { ForgetKeptForms } from "@/components/ui/KeptForm";
+import { pagesDict } from "@/i18n/pages";
 import { siteDict } from "@/i18n/site";
-import { demoActive } from "@/lib/preview";
+import { NONCE_HEADER } from "@/lib/csp";
+import { DEMO_LOGIN, GOOGLE_CLIENT_ID } from "@/lib/env";
 import { pageLocale, sp, type SearchParams } from "@/lib/page";
+import { pageMetadata } from "@/lib/seo";
 import { getViewer } from "@/lib/session";
+import { LOGIN_EMAIL_COOKIE } from "@/server/auth/codes";
+import { linkedinEnabled } from "@/server/auth/linkedin";
+import { LOGIN_PHONE_COOKIE, phoneLoginOffered } from "@/server/auth/phone-login";
+import { safeNext } from "@/server/actions/back";
+
+// Ported from H/06-source-code/src/app/[locale]/login/page.tsx. Email code sign-in (docs/specs/03-auth.md); the demo
+// buttons show above it when DEMO_LOGIN is on (local and staging), where the reference replaced the form with them.
+// M2: the Google and LinkedIn buttons (reference `social` block) above the email form, each only when configured
+// (docs/plans/M2.md decisions 2 and 3).
+// D62 (14 Nov 2026): the code can also come by text message to the member's mobile number (?by=phone), offered only
+// where the code really goes out by SMS (src/server/auth/phone-login.ts).
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await pageLocale(params);
-  return { title: siteDict[locale].login.title };
+  const seo = pagesDict[locale].seo.login;
+  return pageMetadata({ locale, path: "/login", title: seo.title, description: seo.description, noindex: true }); // a sign-in page is not a search result
 }
-
-const GoogleG = () => (
-  <svg viewBox="0 0 48 48" className="h-5 w-5" aria-hidden>
-    <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.3-.4-3.5z" />
-    <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
-    <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.5 2.4-7.2 2.4-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z" />
-    <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.3-.4-3.5z" />
-  </svg>
-);
 
 export default async function Login({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: SearchParams }) {
   const { locale, t } = await pageLocale(params);
   const L = siteDict[locale].login;
   const N = siteDict[locale].nav;
   const q = await searchParams;
+  // R23: a return path (member or admin area of this locale) from the session guards, e.g. a scanned check-in QR
+  const next = safeNext(sp(q.next), locale);
   const viewer = await getViewer();
-  if (viewer && (viewer.status === "active" || viewer.role === "admin")) redirect(`/${locale}/${viewer.role === "admin" ? "admin" : "app"}`);
-  const pendingEmail = (await cookies()).get("mb_login_email")?.value;
-  const step = sp(q.step) === "code" && pendingEmail ? "code" : "email";
+  if (viewer && (viewer.status === "active" || viewer.role === "admin")) redirect(next ?? `/${locale}/${viewer.role === "admin" ? "admin" : "app"}`);
+  const jar = await cookies();
+  const pendingEmail = jar.get(LOGIN_EMAIL_COOKIE)?.value;
+  const phoneOffered = phoneLoginOffered();
+  const by = phoneOffered && sp(q.by) === "phone" ? "phone" : "email";
+  const pendingPhone = by === "phone" ? jar.get(LOGIN_PHONE_COOKIE)?.value : undefined;
+  const step = sp(q.step) === "code" && (by === "phone" ? pendingPhone : pendingEmail) ? "code" : "email";
+  const errors: Record<string, string> = {
+    email: L.badEmail,
+    notfound: L.notFound,
+    rate: L.rate,
+    send: L.sendFailed,
+    code: L.badCode,
+    suspended: L.suspended,
+    oauth: L.oauthFailed,
+    phone: L.badPhone,
+    nophone: L.phoneNotFound,
+  };
   const err = sp(q.error);
-  const errText = err === "notfound" ? L.notFound : err === "code" ? L.badCode : err ? t.login.error : null;
-  const hidden = <input type="hidden" name="locale" value={locale} />;
-
-  const social = (
-    <div className="grid gap-3">
-      <form action={oauthLogin}>{hidden}<input type="hidden" name="provider" value="google" />
-        <SubmitButton className="btn btn-outline btn-lg w-full"><GoogleG />{L.google}</SubmitButton></form>
-      <form action={oauthLogin}>{hidden}<input type="hidden" name="provider" value="linkedin" />
-        <SubmitButton className="btn btn-outline btn-lg w-full"><span className="text-[#0A66C2]"><SocialIcon name="linkedin" className="h-5 w-5" /></span>{L.linkedin}</SubmitButton></form>
-    </div>
+  const errText = err && Object.hasOwn(errors, err) ? errors[err] : null;
+  // "Your application is under review": a signed-in pending profile, or (no session) an email whose application is
+  // still pending, from the sign-in gate on the email, Google and LinkedIn paths (?error=pending).
+  const underReview = (viewer && viewer.status !== "active") || err === "pending";
+  const hidden = <><input type="hidden" name="locale" value={locale} />{next && <input type="hidden" name="next" value={next} />}</>;
+  const nx = next ? `next=${encodeURIComponent(next)}` : "";
+  // Email or mobile: two links, no script. Each keeps the return path.
+  const choice = phoneOffered && (
+    <nav className="seg mb-5 sm:flex sm:w-full sm:[&>a]:flex-1" data-testid="login-by">
+      <Link href={`/${locale}/login${nx ? `?${nx}` : ""}`} aria-current={by === "email" ? "page" : undefined}><Mail className="h-4 w-4" aria-hidden />{L.email}</Link>
+      <Link href={`/${locale}/login?by=phone${nx ? `&${nx}` : ""}`} aria-current={by === "phone" ? "page" : undefined}><Smartphone className="h-4 w-4" aria-hidden />{L.phoneTab}</Link>
+    </nav>
+  );
+  const codeInput = (
+    <label className="block">
+      <span className="label">{L.code}</span>
+      <input name="code" required autoFocus inputMode="numeric" autoComplete="one-time-code" pattern="[0-9٠-٩۰-۹]{6}" maxLength={6} dir="ltr" placeholder={L.codePh}
+        className="input h-14 text-center text-[24px] tracking-[0.5em] placeholder:text-[16px] placeholder:tracking-normal" />
+    </label>
+  );
+  const linkedin = linkedinEnabled();
+  const divider = <div className="my-6 flex items-center gap-3 text-[14px] text-mist"><span className="h-px flex-1 bg-line" />{L.or}<span className="h-px flex-1 bg-line" /></div>;
+  const social = (GOOGLE_CLIENT_ID || linkedin) && (
+    <>
+      <div className="grid gap-3">
+        {GOOGLE_CLIENT_ID && <GoogleButton clientId={GOOGLE_CLIENT_ID} locale={locale} next={next} nonce={(await headers()).get(NONCE_HEADER) ?? undefined} />}
+        {linkedin && (
+          <a href={`/auth/linkedin?locale=${locale}`} data-testid="linkedin-signin" className="btn btn-outline btn-lg w-full">
+            <span className="text-[#0A66C2]"><SocialIcon name="linkedin" className="h-5 w-5" /></span>{L.linkedin}
+          </a>
+        )}
+      </div>
+      {divider}
+    </>
   );
 
   return (
     <main className="flex min-h-dvh flex-col bg-sky">
+      <PageBeacon />
+      <ForgetKeptForms />
       <header className="container-x flex h-16 items-center justify-between">
         <Link href={`/${locale}`} aria-label={N.backHome}><Logo height={40} /></Link>
-        <Link href={`/${locale}`} className="inline-flex h-10 items-center gap-1.5 text-[14px] text-mist hover:text-navy"><ArrowRight className="h-4 w-4 ltr:rotate-180" />{N.back}</Link>
+        <Link href={`/${locale}`} className="inline-flex h-11 items-center gap-1.5 text-[14px] text-mist hover:text-navy"><ArrowRight className="h-4 w-4 ltr:rotate-180" />{N.back}</Link>
       </header>
 
-      <div className="flex flex-1 items-start justify-center px-4 pb-10 pt-4 sm:items-center sm:pt-0">
+      <div className="flex flex-1 flex-col items-center justify-start px-4 pb-10 pt-4 sm:justify-center sm:pt-0">
         <section className="w-full max-w-[440px] rounded-[28px] bg-white p-6 ring-1 ring-line sm:p-8">
           <h1 className="t-h1">{L.heading}</h1>
 
-          {viewer && viewer.status !== "active" && (
-            <div className="mt-5 rounded-[18px] bg-mint-soft p-4">
+          {underReview && (
+            <div role="status" data-testid="login-pending" className="mt-5 rounded-[18px] bg-mint-soft p-4">
               <p className="font-bold text-navy">{L.pendingTitle}</p>
-              <p className="mt-1 text-[15px] text-ink-2">{L.pendingBody}</p>
-              <form action={logout} className="mt-3">{hidden}<SubmitButton className="btn btn-outline btn-sm">{t.common.logout}</SubmitButton></form>
+              <p className="mt-1 text-[16px] text-ink-2">{L.pendingBody}</p>
+              {viewer && <form action={logout} className="mt-3">{hidden}<SubmitButton className="btn btn-outline btn-sm">{t.common.logout}</SubmitButton></form>}
             </div>
+          )}
+
+          {/* A form sent after the session ended (A11Y-12): say why the member is here; they come back to the page after sign-in */}
+          {sp(q.expired) === "1" && !underReview && (
+            <p role="status" data-testid="login-expired" className="mt-5 rounded-[18px] bg-mint-soft p-4 text-[16px] leading-7 text-ink">{L.expired}</p>
           )}
 
           <div className="mt-6">
             {errText && <p role="alert" className="mb-4 rounded-[14px] bg-[#fdecea] px-4 py-3 text-[14px] text-[#b3261e]">{errText}</p>}
 
-            {(await demoActive()) ? (
-              <div className="grid gap-3">
-                <form action={demoLogin}>{hidden}<input type="hidden" name="as" value="member" />
-                  <SubmitButton className="btn btn-primary btn-lg w-full"><UserRound className="h-4 w-4" />{t.login.demoMember}</SubmitButton></form>
-                <form action={demoLogin}>{hidden}<input type="hidden" name="as" value="admin" />
-                  <SubmitButton className="btn btn-outline btn-lg w-full"><ShieldCheck className="h-4 w-4" />{t.login.demoAdmin}</SubmitButton></form>
-              </div>
-            ) : step === "email" ? (
+            {step === "email" ? (
               <>
+                {DEMO_LOGIN && (
+                  <>
+                    <div className="grid gap-3">
+                      <form action={demoLogin}>{hidden}<input type="hidden" name="as" value="member" />
+                        <SubmitButton className="btn btn-primary btn-lg w-full"><UserRound className="h-4 w-4" />{t.login.demoMember}</SubmitButton></form>
+                      <form action={demoLogin}>{hidden}<input type="hidden" name="as" value="admin" />
+                        <SubmitButton className="btn btn-outline btn-lg w-full"><ShieldCheck className="h-4 w-4" />{t.login.demoAdmin}</SubmitButton></form>
+                    </div>
+                    {divider}
+                  </>
+                )}
                 {social}
-                <div className="my-6 flex items-center gap-3 text-[13px] text-mist"><span className="h-px flex-1 bg-line" />{L.or}<span className="h-px flex-1 bg-line" /></div>
-                <form action={sendLoginCode} className="space-y-4">
-                  {hidden}
-                  <label className="block">
-                    <span className="label">{L.email}</span>
-                    <span className="relative block">
-                      <Mail className="pointer-events-none absolute start-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-mist" />
-                      <input name="email" type="email" required autoComplete="email" inputMode="email" dir="ltr" placeholder={L.emailPh} className="input ps-11 rtl:text-right" />
-                    </span>
-                  </label>
-                  <SubmitButton className="btn btn-primary btn-lg w-full">{L.sendCode}</SubmitButton>
-                </form>
+                {choice}
+                {by === "phone" ? (
+                  <form action={sendPhoneLoginCode} className="space-y-4" data-testid="login-phone-form">
+                    {hidden}
+                    <input type="hidden" name="nonce" value={randomUUID()} />
+                    <label className="block">
+                      <span className="label">{L.phone}</span>
+                      <span className="relative block">
+                        <Smartphone className="pointer-events-none absolute start-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-mist" />
+                        <input name="phone" type="tel" required maxLength={32} autoComplete="tel" inputMode="tel" dir="ltr" placeholder="050 123 4567" className="input px-11 rtl:text-right" />
+                      </span>
+                      <span className="mt-1.5 block text-[14px] leading-6 text-ink-2">{L.phoneHint}</span>
+                    </label>
+                    <SubmitButton className="btn btn-primary btn-lg w-full">{L.sendCode}</SubmitButton>
+                  </form>
+                ) : (
+                  <form action={sendLoginCode} className="space-y-4">
+                    {hidden}
+                    <label className="block">
+                      <span className="label">{L.email}</span>
+                      <span className="relative block">
+                        <Mail className="pointer-events-none absolute start-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-mist" />
+                        <input name="email" type="email" required maxLength={254} autoComplete="email" inputMode="email" dir="ltr" placeholder={L.emailPh} className="input px-11 rtl:text-right" />
+                      </span>
+                    </label>
+                    <SubmitButton className="btn btn-primary btn-lg w-full">{L.sendCode}</SubmitButton>
+                  </form>
+                )}
               </>
-            ) : (
+            ) : by === "phone" ? (
               <>
-                <p className="text-[15px] leading-7 text-ink-2">{L.codeSent} <b dir="ltr" className="text-ink">{pendingEmail}</b></p>
-                <form action={verifyLoginCode} className="mt-5 space-y-4">
+                <p className="text-[16px] leading-7 text-ink-2">{L.codeSentPhone} <b dir="ltr" className="inline-block text-ink">{pendingPhone}</b></p>
+                <form action={verifyPhoneLoginCode} className="mt-5 space-y-4">
                   {hidden}
-                  <label className="block">
-                    <span className="label">{L.code}</span>
-                    <input name="code" required autoFocus inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6,10}" maxLength={10} dir="ltr" placeholder={L.codePh}
-                      className="input h-14 text-center text-[24px] tracking-[0.5em] placeholder:text-[15px] placeholder:tracking-normal" />
-                  </label>
+                  {codeInput}
                   <SubmitButton className="btn btn-primary btn-lg w-full">{L.verify}</SubmitButton>
                 </form>
                 <div className="mt-4 flex items-center justify-center gap-5 text-[14px]">
-                  <form action={sendLoginCode}>{hidden}<input type="hidden" name="email" value={pendingEmail} /><button className="h-10 font-bold text-navy">{L.resend}</button></form>
-                  <form action={resetLogin}>{hidden}<button className="h-10 text-ink-2">{L.change}</button></form>
+                  <form action={sendPhoneLoginCode}>{hidden}<input type="hidden" name="phone" value={pendingPhone} /><input type="hidden" name="nonce" value={randomUUID()} /><input type="hidden" name="step" value="code" /><button className="h-11 font-bold text-navy">{L.resend}</button></form>
+                  <form action={resetLogin}>{hidden}<input type="hidden" name="by" value="phone" /><button className="h-11 text-ink-2">{L.changePhone}</button></form>
+                </div>
+              </>
+            ) : (
+              <>
+                <p className="text-[16px] leading-7 text-ink-2">{L.codeSent} <b dir="ltr" className="break-all text-ink">{pendingEmail}</b></p>
+                <form action={verifyLoginCode} className="mt-5 space-y-4">
+                  {hidden}
+                  {codeInput}
+                  <SubmitButton className="btn btn-primary btn-lg w-full">{L.verify}</SubmitButton>
+                </form>
+                <div className="mt-4 flex items-center justify-center gap-5 text-[14px]">
+                  <form action={sendLoginCode}>{hidden}<input type="hidden" name="email" value={pendingEmail} /><input type="hidden" name="step" value="code" /><button className="h-11 font-bold text-navy">{L.resend}</button></form>
+                  <form action={resetLogin}>{hidden}<button className="h-11 text-ink-2">{L.change}</button></form>
                 </div>
               </>
             )}
@@ -114,9 +201,13 @@ export default async function Login({ params, searchParams }: { params: Promise<
 
           <div className="mt-8 border-t border-line pt-5 text-[14px] text-ink-2">
             <p>{L.notMember} <Link href={`/${locale}/application`} className="font-bold text-navy hover:underline">{siteDict[locale].apply}</Link></p>
-            <p className="mt-2">{L.trouble} <Link href={`/${locale}/contact`} className="text-navy hover:underline">{L.support}</Link></p>
+            <p className="mt-2">{L.trouble} <Link href={`/${locale}/contact`} className="text-navy underline underline-offset-2">{L.support}</Link></p>
           </div>
         </section>
+        {/* Who stands behind the sign-in: Mashbak is a Co-Impact community */}
+        <a href={COIMPACT_URL} target="_blank" rel="noreferrer" data-testid="login-coimpact" aria-label={siteDict[locale].footer.endorsement} className="mt-4 inline-flex min-h-11 items-center opacity-80 hover:opacity-100">
+          <CoImpactLogo height={20} />
+        </a>
       </div>
     </main>
   );

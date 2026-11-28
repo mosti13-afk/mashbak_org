@@ -1,49 +1,75 @@
+import clsx from "clsx";
 import { ExternalLink, Mail, Phone } from "lucide-react";
 import Link from "next/link";
-import { reviewApplication } from "@/app/actions";
-import { Empty, PageHeader, StatusBadge, Tabs } from "@/components/ui";
+import { BackLink, EmptyState } from "@/components/shell/page";
+import { Notice, PageHeader, StatusBadge, Tabs } from "@/components/ui";
+import { Dialog } from "@/components/ui/client";
+import { adminDict, fmtA } from "@/i18n/admin";
+import { opsDict } from "@/i18n/admin-ops";
+import { count } from "@/i18n/count";
+import { adminTitle } from "@/lib/admin-meta";
+import { siteDict } from "@/i18n/site";
 import { repo } from "@/lib/data";
 import { labelFor } from "@/lib/dropdowns";
 import { fmtDate, fmtRelative } from "@/lib/format";
-import type { ApplicationStatus } from "@/lib/types";
 import { pageLocale, sp, type SearchParams } from "@/lib/page";
+import { ageOn, jerusalemToday } from "@/lib/schemas/application";
 import { requireAdmin } from "@/lib/session";
+import type { ApplicationStatus } from "@/lib/types";
+import { reviewApplication } from "@/server/actions/apply";
+
+// Ported from H/06-source-code/src/app/[locale]/admin/applications/page.tsx (D2, D1). The inline L block moved to
+// app-dictionary.json admin.applications. Below lg the list and the detail are separate views (?id= shows the detail
+// with a back link); from lg they sit side by side as in the reference.
+
+const STATUSES = ["pending", "approved", "rejected"] as const;
+
+export const generateMetadata = adminTitle((t) => t.admin.nav.applications);
 
 export default async function Applications({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: SearchParams }) {
   const { locale, t } = await pageLocale(params);
   await requireAdmin(locale);
   const q = await searchParams;
-  const status = (sp(q.status) ?? "pending") as ApplicationStatus | "all";
-  const [all, dd] = await Promise.all([repo.listApplications(), repo.listDropdowns().catch(() => [])]);
-  const age = (dob: string | null) => (dob ? Math.floor((Date.now() - Date.parse(dob)) / (365.25 * 864e5)) : null);
-  const yn = (v: boolean | null | undefined) => (v === true ? "✓" : v === false ? "✗" : "-");
-  const L = {
-    ar: { age: "العمر", gender: "الجنس", male: "ذكر", female: "أنثى", degree: "اللقب الأكاديمي", manager: "يشغل منصبًا إداريًا", mentoring: "شارك في برنامج إرشاد", reason: "سبب الرفض (يُرسل للمتقدم)", silent: "لا ترسل إشعارًا للمتقدم", notifyHint: "عند القبول أو الرفض يصل المتقدم بريد إلكتروني ورسالة واتساب تلقائيًا.", flagged: "مُعلَّم" },
-    en: { age: "Age", gender: "Gender", male: "Male", female: "Female", degree: "Academic title", manager: "In a managerial role", mentoring: "Took part in mentoring", reason: "Rejection reason (sent to the applicant)", silent: "Don't notify the applicant", notifyHint: "On approve or reject, the applicant automatically gets an email and a WhatsApp message.", flagged: "Flagged" },
-    he: { age: "גיל", gender: "מגדר", male: "זכר", female: "נקבה", degree: "תואר אקדמי", manager: "בתפקיד ניהולי", mentoring: "השתתף/ה בתוכנית מנטורינג", reason: "סיבת הדחייה (נשלחת למועמד/ת)", silent: "לא לשלוח הודעה למועמד/ת", notifyHint: "באישור או דחייה המועמד/ת מקבל/ת מייל והודעת וואטסאפ אוטומטית.", flagged: "מסומן" },
-  }[locale];
+  const OP = opsDict[locale].applications;
+  const raw = sp(q.status);
+  const status: ApplicationStatus | "all" = raw === "all" || STATUSES.includes(raw as ApplicationStatus) ? (raw as ApplicationStatus | "all") : "pending";
+  const [all, dd] = await Promise.all([repo.listApplications(), repo.listDropdowns({ all: true }).catch(() => [])]);
+  const L = t.admin.applications;
+  const yn = (v: boolean | null | undefined) => (v === true ? siteDict[locale].application.yes : v === false ? siteDict[locale].application.no : "-");
+  const today = jerusalemToday();
   const list = status === "all" ? all : all.filter((a) => a.status === status);
-  const selected = all.find((a) => a.id === sp(q.id)) ?? list[0];
+  const id = sp(q.id);
+  const picked = id ? all.find((a) => a.id === id) : undefined;
+  const selected = picked ?? list[0];
   const b = `/${locale}/admin/applications`;
+  const listHref = status === "pending" ? b : `${b}?status=${status}`;
   const S = t.admin.statuses;
-  const count = (s: ApplicationStatus) => all.filter((a) => a.status === s).length;
+  const countOf = (s: ApplicationStatus) => all.filter((a) => a.status === s).length;
+  const field = (label: string, value: React.ReactNode) => (
+    <div className="min-w-0"><dt className="text-xs text-mist">{label}</dt><dd className="break-words font-bold">{value}</dd></div>
+  );
   return (
     <>
       <PageHeader title={t.admin.nav.applications} />
+      {/* R17: moving an application back to pending while the same person has another pending one */}
+      {sp(q.error) === "dup" && <Notice tone="red">{adminDict[locale].ui.errDupPending}</Notice>}
+      {sp(q.done) === "approved" && <div data-testid="review-done"><Notice>{L.doneApproved}</Notice></div>}
+      {sp(q.done) === "rejected" && <div data-testid="review-done"><Notice>{L.doneRejected}</Notice></div>}
       <Tabs items={[
-        { href: b, label: S.pending, active: status === "pending", count: count("pending") },
-        { href: `${b}?status=approved`, label: S.approved, active: status === "approved", count: count("approved") },
-        { href: `${b}?status=rejected`, label: S.rejected, active: status === "rejected", count: count("rejected") },
+        { href: b, label: S.pending, active: status === "pending", count: countOf("pending") },
+        { href: `${b}?status=approved`, label: S.approved, active: status === "approved", count: countOf("approved") },
+        { href: `${b}?status=rejected`, label: S.rejected, active: status === "rejected", count: countOf("rejected") },
         { href: `${b}?status=all`, label: t.common.all, active: status === "all" },
       ]} />
-      {list.length === 0 && !selected ? <Empty>{t.common.none}</Empty> : (
+      {list.length === 0 && !picked ? <EmptyState title={t.common.none} /> : (
         <div className="grid gap-5 lg:grid-cols-[1fr_1.4fr]">
-          <ul className="card h-fit divide-y divide-line overflow-hidden">
+          <ul className={clsx("card h-fit divide-y divide-line overflow-hidden", picked && "hidden lg:block")} data-testid="applications-list">
             {list.map((a) => (
               <li key={a.id}>
-                <Link href={`${b}?status=${status}&id=${a.id}`} className={`block p-4 transition hover:bg-sky ${selected?.id === a.id ? "bg-mint-soft/60" : ""}`}>
+                <Link href={`${b}?status=${status}&id=${a.id}`} aria-current={selected?.id === a.id ? "true" : undefined}
+                  className={clsx("block p-4 transition hover:bg-sky", selected?.id === a.id && "lg:bg-mint-soft/60")}>
                   <div className="flex items-center justify-between gap-2">
-                    <p className="truncate font-bold">{a.full_name}</p>
+                    <p className="bidi min-w-0 truncate font-bold" dir="auto">{a.full_name}</p>
                     <span className="shrink-0 text-xs text-mist">{fmtRelative(a.created_at, locale)}</span>
                   </div>
                   <p className="truncate text-sm text-ink-2" dir="auto">{a.headline}{a.company ? ` · ${a.company}` : ""}</p>
@@ -52,44 +78,73 @@ export default async function Applications({ params, searchParams }: { params: P
             ))}
           </ul>
           {selected && (
-            <article className="card p-6">
+            <article className={clsx("card min-w-0 p-5 sm:p-6", !picked && "hidden lg:block")} data-testid="application-detail">
+              {picked && <div className="lg:hidden"><BackLink href={listHref} label={t.common.back} /></div>}
               <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <h2 className="h-display text-2xl">{selected.full_name}</h2>
-                  <p className="text-ink-2" dir="auto">{selected.headline}{selected.company ? ` · ${selected.company}` : ""}</p>
+                <div className="min-w-0">
+                  <h2 className="t-h2 bidi break-words" dir="auto">{selected.full_name}</h2>
+                  <p className="break-words text-ink-2" dir="auto">{selected.headline}{selected.company ? ` · ${selected.company}` : ""}</p>
                 </div>
                 <StatusBadge status={selected.status} label={S[selected.status]} />
               </div>
               <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
-                <div className="flex items-center gap-2"><Mail className="h-4 w-4 text-mist" /><a href={`mailto:${selected.email}`} className="font-semibold hover:underline" dir="ltr">{selected.email}</a></div>
-                <div className="flex items-center gap-2"><Phone className="h-4 w-4 text-mist" /><a href={`tel:${selected.phone}`} className="font-semibold" dir="ltr">{selected.phone}</a></div>
-                <div><dt className="text-xs text-mist">{t.common.years}</dt><dd className="font-bold">{selected.years_experience}</dd></div>
-                <div><dt className="text-xs text-mist">{L.age}</dt><dd className="font-bold">{age(selected.date_of_birth) ?? "-"}{selected.date_of_birth ? <span className="ms-2 text-xs font-normal text-mist" dir="ltr">{selected.date_of_birth}</span> : null}</dd></div>
-                <div><dt className="text-xs text-mist">{L.gender}</dt><dd className="font-bold">{selected.gender ? L[selected.gender] : "-"}</dd></div>
-                <div><dt className="text-xs text-mist">{L.degree}</dt><dd className="font-bold">{labelFor(dd, "ACADEMIC_TITLE", selected.academic_title, locale) || "-"}</dd></div>
-                <div><dt className="text-xs text-mist">{t.common.sector}</dt><dd className="font-bold">{labelFor(dd, "WORK_SECTOR", selected.sector, locale) || "-"}</dd></div>
-                <div><dt className="text-xs text-mist">{t.common.city}</dt><dd className="font-bold">{labelFor(dd, "CITY", selected.city, locale) || "-"}</dd></div>
-                <div><dt className="text-xs text-mist">{L.manager}</dt><dd className="font-bold">{yn(selected.is_manager)}</dd></div>
-                <div><dt className="text-xs text-mist">{L.mentoring}</dt><dd className="font-bold">{yn(selected.mentoring_participated)}</dd></div>
-                <div><dt className="text-xs text-mist">{t.apply.source}</dt><dd className="font-bold">{selected.referral_source ?? "-"}</dd></div>
-                {selected.linkedin_url && <div className="sm:col-span-2"><a href={selected.linkedin_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-bold text-navy"><ExternalLink className="h-4 w-4" />LinkedIn</a></div>}
+                <div className="flex min-w-0 items-center gap-2"><dt className="sr-only">{t.common.email}</dt><dd className="flex min-w-0 items-center gap-2"><Mail aria-hidden className="h-4 w-4 shrink-0 text-mist" /><a href={`mailto:${selected.email}`} className="break-all font-semibold hover:underline" dir="ltr">{selected.email}</a></dd></div>
+                <div className="flex min-w-0 items-center gap-2"><dt className="sr-only">{t.common.phone}</dt><dd className="flex items-center gap-2"><Phone aria-hidden className="h-4 w-4 shrink-0 text-mist" /><a href={`tel:${selected.phone}`} className="font-semibold" dir="ltr">{selected.phone}</a></dd></div>
+                {field(t.common.years, <span dir="ltr">{selected.years_experience}</span>)}
+                {/* ADM-22, UI-03: the age in words («36 سنة»), the raw birth date only on hover; it was glued to the age */}
+                {field(L.age, selected.date_of_birth ? <span title={selected.date_of_birth}>{count(locale, "year", ageOn(selected.date_of_birth, today))}</span> : "-")}
+                {field(L.gender, selected.gender ? L[selected.gender] : "-")}
+                {field(L.degree, labelFor(dd, "ACADEMIC_TITLE", selected.academic_title, locale) || "-")}
+                {field(t.common.sector, <span dir="auto">{labelFor(dd, "WORK_SECTOR", selected.sector, locale) || "-"}</span>)}
+                {field(t.common.city, <span dir="auto">{labelFor(dd, "CITY", selected.city, locale) || "-"}</span>)}
+                {field(L.manager, yn(selected.is_manager))}
+                {/* asked only on older applications (the form dropped both questions in Nov 2026) */}
+                {selected.mentoring_participated != null && field(L.mentoring, yn(selected.mentoring_participated))}
+                {selected.referral_source && field(t.apply.source, labelFor(dd, "REFERRAL_SOURCE", selected.referral_source, locale) || "-")}
+                {selected.linkedin_url && <div className="sm:col-span-2"><dt className="sr-only">{t.common.linkedin}</dt><dd><a href={selected.linkedin_url} target="_blank" rel="noreferrer noopener" className="inline-flex h-11 items-center gap-1 font-bold text-navy"><ExternalLink aria-hidden className="h-4 w-4" />LinkedIn</a></dd></div>}
               </dl>
-              <div className="mt-5 rounded-xl bg-sky p-4">
-                <p className="mb-1 text-xs font-bold text-mist">{t.apply.motivation}</p>
-                <p className="whitespace-pre-line leading-relaxed" dir="auto">{selected.motivation}</p>
-              </div>
-              <p className="mt-3 text-xs text-mist">{fmtDate(selected.created_at, locale)}{selected.age_confirmed ? " · 18+ ✓" : ""}</p>
-              <form action={reviewApplication} className="mt-5 space-y-3 border-t border-line pt-5">
+              {selected.motivation && (
+                <div className="mt-5 rounded-xl bg-sky p-4">
+                  <p className="mb-1 text-xs font-bold text-mist">{t.apply.motivation}</p>
+                  <p className="whitespace-pre-line break-words leading-relaxed" dir="auto">{selected.motivation}</p>
+                </div>
+              )}
+              <p className="mt-3 text-xs text-mist">{fmtDate(selected.created_at, locale)}{selected.age_confirmed ? " · 18+" : ""}{selected.flagged ? ` · ${L.flagged}` : ""}</p>
+              <form action={reviewApplication} className="mt-5 space-y-3 border-t border-line pt-5" data-testid="review-form">
+                {/* The form's first submit button, disabled: Enter in a field submits nothing, so accepting and rejecting
+                    happen only through their own dialogs (review of D97) */}
+                <button type="submit" disabled hidden aria-hidden="true" tabIndex={-1} />
                 <input type="hidden" name="locale" value={locale} />
                 <input type="hidden" name="id" value={selected.id} />
-                <input type="hidden" name="redirect" value={`${b}?status=${status}`} />
-                <label className="block"><span className="label">{t.admin.note}</span><textarea name="note" rows={2} defaultValue={selected.review_note ?? ""} className="textarea min-h-0" /></label>
-                <label className="block"><span className="label">{L.reason}</span><textarea name="reject_reason" rows={2} defaultValue={selected.reject_reason ?? ""} className="textarea min-h-0" /></label>
-                <p className="text-xs text-mist">{L.notifyHint}</p>
-                <label className="flex items-center gap-2 text-sm text-ink-2"><input type="checkbox" name="silent" value="1" className="h-4 w-4 accent-navy" />{L.silent}</label>
-                <div className="flex flex-wrap gap-2">
-                  <button name="status" value="approved" className="btn btn-primary">{t.admin.approve}</button>
-                  <button name="status" value="rejected" className="btn btn-outline">{t.admin.reject}</button>
+                <input type="hidden" name="redirect" value={listHref} />
+                <label className="block"><span className="label">{t.admin.note}</span><textarea name="note" rows={2} maxLength={2000} defaultValue={selected.review_note ?? ""} className="textarea min-h-0" dir="auto" /></label>
+                <p className="text-[12px] leading-5 text-ink-2">{L.notifyHint}</p>
+                <label className="flex min-h-11 items-center gap-2 text-[14px] text-ink-2"><input type="checkbox" name="silent" value="1" className="h-5 w-5 accent-navy" />{L.silent}</label>
+                <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+                  {/* Accepting sends the welcome at once and cannot be recalled either, so it asks first too (PLAN D97;
+                      audit 22 Nov 2026, AD2: one click made a member and sent the welcome). Inside this form, like the
+                      rejection dialog, so the note and the "don't notify" choice above go with it. */}
+                  {selected.status === "approved"
+                    ? <button name="status" value="approved" className="btn btn-primary">{t.admin.approve}</button>
+                    : (
+                      <Dialog trigger={t.admin.approve} triggerClass="btn btn-primary" title={fmtA(OP.approveTitle, { name: selected.full_name })}>
+                        <p className="text-[14px] font-bold leading-6 text-ink">{OP.approveBody}</p>
+                        <p className="mb-4 text-[12px] leading-5 text-ink-2">{OP.rejectSilentBody}</p>
+                        <div className="mt-5 flex flex-wrap justify-end gap-2">
+                          <button name="status" value="approved" className="btn btn-primary" data-testid="approve-send">{OP.approveSend}</button>
+                        </div>
+                      </Dialog>
+                    )}
+                  {/* ADM-06: rejecting sends at once and cannot be recalled, so it opens a dialog with the reason. The
+                      dialog sits inside this form, so its reason field and its button submit with the note above. */}
+                  <Dialog trigger={t.admin.reject} triggerClass="btn btn-outline" title={fmtA(OP.rejectTitle, { name: selected.full_name })}>
+                    <p className="text-[14px] font-bold leading-6 text-ink">{OP.rejectBody}</p>
+                    <p className="mb-4 text-[12px] leading-5 text-ink-2">{OP.rejectSilentBody}</p>
+                    <label className="block"><span className="label">{L.reason}</span><textarea name="reject_reason" rows={3} maxLength={1000} defaultValue={selected.reject_reason ?? ""} className="textarea min-h-0" dir="auto" /></label>
+                    <div className="mt-5 flex flex-wrap justify-end gap-2">
+                      <button name="status" value="rejected" className="btn btn-danger" data-testid="reject-send">{OP.rejectSend}</button>
+                    </div>
+                  </Dialog>
                   {selected.status !== "pending" && <button name="status" value="pending" className="btn btn-ghost">{S.pending}</button>}
                 </div>
               </form>

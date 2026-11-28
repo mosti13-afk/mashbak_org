@@ -1,5 +1,6 @@
-/* Mashbakni nav button: production styles
-   Colours and sizes are tokens so the platform theme can override them. */
+/* Mashbakni nav button v2.0 (design package Mashbakni-v2, 10 Nov 2026): production styles, ported unchanged.
+   Additions for this app are at the end of the file (soft avatar, still avatar).
+   Shape = the Mashbak logo outline (open line). Colours and sizes are tokens the platform theme can override. */
 :root {
   --mb-navy: #0A476D;
   --mb-navy-top: #14598A;
@@ -37,76 +38,153 @@
 .mb-nav__center { position: relative; align-self: stretch; }
 .mb-nav__center-label { position: absolute; inset-inline: 0; bottom: 10px; text-align: center; font-size: 12px; line-height: 1.2; color: var(--mb-bar-active); font-weight: 700; }
 
-/* ---------- The button ---------- */
+/* ---------- The button (white disc, navy line, no ring) ---------- */
 .mbk {
+  --mb-ink: var(--mb-navy); --mb-accent: var(--mb-mint); --mb-hole: var(--mb-white);
+  --mb-shadow: 0 8px 20px rgba(10, 71, 109, .24), 0 1px 3px rgba(10, 71, 109, .14);
   position: relative; width: var(--mb-btn-size); height: var(--mb-btn-size);
   border-radius: 50%; border: 0; padding: 0; cursor: pointer;
-  background: linear-gradient(180deg, var(--mb-navy-top), var(--mb-navy-dark));
-  box-shadow: 0 0 0 4px var(--mb-white), 0 10px 22px rgba(10, 71, 109, .35);
+  background: var(--mb-white); color: var(--mb-ink);
+  box-shadow: var(--mb-shadow);
   display: grid; place-items: center;
-  -webkit-tap-highlight-color: transparent;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
   transition: transform .18s cubic-bezier(.3, 1.6, .5, 1), box-shadow .2s;
+}
+/* optional dark version: <button class="mbk mbk--navy"> */
+.mbk--navy {
+  --mb-ink: var(--mb-white); --mb-accent: var(--mb-mint-on-navy); --mb-hole: var(--mb-navy);
+  background: linear-gradient(180deg, var(--mb-navy-top), var(--mb-navy-dark));
 }
 .mb-nav .mbk { position: absolute; top: calc(var(--mb-btn-lift) * -1); inset-inline-start: 50%; margin-inline-start: calc(var(--mb-btn-size) / -2); }
 .mbk:active { transform: scale(.93); }
-.mbk:focus-visible { outline: 3px solid var(--mb-mint); outline-offset: 4px; }
-.mbk[aria-expanded="true"] { box-shadow: 0 0 0 4px var(--mb-mint), 0 10px 22px rgba(10, 71, 109, .35); }
-.mbk__svg { width: 70%; height: 70%; overflow: visible; }
-.mbk__bubble { fill: none; stroke: var(--mb-white); stroke-width: 8; stroke-linejoin: round; }
-.mbk__eye { fill: var(--mb-white); transform-box: fill-box; transform-origin: center; }
-.mbk__accent { stroke: var(--mb-mint-on-navy); fill: none; stroke-width: 6.5; stroke-linecap: round; }
-.mbk__ink-line { stroke: var(--mb-white); fill: none; stroke-width: 6.5; stroke-linecap: round; }
-.mbk__dot { fill: var(--mb-mint-on-navy); }
+.mbk:focus-visible { outline: 3px solid var(--mb-navy); outline-offset: 3px; }
+.mbk[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--mb-navy), var(--mb-shadow); }
 
-/* every state part is hidden unless the current state shows it */
-.mbk [data-part] { opacity: 0; transition: opacity .15s; }
-.mbk[data-state="idle"]      [data-part~="idle"],
-.mbk[data-state="notify"]    [data-part~="idle"],
-.mbk[data-state="listening"] [data-part~="listening"],
-.mbk[data-state="thinking"]  [data-part~="thinking"],
-.mbk[data-state="answered"]  [data-part~="answered"] { opacity: 1; }
+.mbk__svg { width: 78%; height: 78%; overflow: visible; transform-origin: 50% 82%; }
+.mbk__body { fill: none; stroke: currentColor; stroke-width: 5.6; stroke-linecap: round; stroke-linejoin: round; }
+.mbk__ink { fill: currentColor; }
+.mbk__line { fill: none; stroke: currentColor; stroke-width: 3.3; stroke-linecap: round; stroke-linejoin: round; }
+.mbk__accent { fill: var(--mb-accent); }
+.mbk__cheek { opacity: .85; }
+.mbk__hole { fill: var(--mb-hole); }
+.mbk__eye, .mbk__star, .mbk__o, .mbk__dot, .mbk__cheek { transform-box: fill-box; transform-origin: center; }
+.mbk__glint { fill: none; stroke: var(--mb-accent); stroke-width: 5.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 9 91; opacity: 0; }
 
-/* idle: natural blink every ~5s */
-.mbk[data-state="idle"] .mbk__eye, .mbk[data-state="notify"] .mbk__eye { animation: mbk-blink 5.2s infinite; }
-@keyframes mbk-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.12); } }
+/* every face is hidden unless the current state shows it */
+.mbk [data-part] { opacity: 0; transition: opacity .12s; }
+.mbk[data-state="idle"]      [data-part="idle"],
+.mbk[data-state="listening"] [data-part="listening"],
+.mbk[data-state="thinking"]  [data-part="thinking"],
+.mbk[data-state="answered"]  [data-part="answered"],
+.mbk[data-state="tap"]       [data-part="tap"],
+.mbk[data-state="notify"]    [data-part="notify"],
+.mbk[data-state="rest"]      [data-part="rest"],
+.mbk[data-state="oops"]      [data-part="oops"] { opacity: 1; }
 
-/* listening: eyes lift, soft mint pulse ring */
-.mbk[data-state="listening"] { animation: mbk-pulse 1.4s ease-out infinite; }
-@keyframes mbk-pulse {
-  0%   { box-shadow: 0 0 0 4px var(--mb-white), 0 0 0 4px rgba(120, 191, 152, .55), 0 10px 22px rgba(10, 71, 109, .35); }
-  100% { box-shadow: 0 0 0 4px var(--mb-white), 0 0 0 18px rgba(120, 191, 152, 0), 0 10px 22px rgba(10, 71, 109, .35); }
+/* idle: eyes follow the finger or mouse (set by JS), natural blink */
+.mbk[data-state="idle"] [data-part="idle"] .mbk__eyes {
+  transform: translate(calc(var(--mb-look-x, 0) * 1px), calc(var(--mb-look-y, 0) * 1px)); transition: transform .18s ease-out;
+}
+.mbk[data-state="idle"] [data-part="idle"] .mbk__eye { animation: mbk-blink 5.2s infinite; }
+@keyframes mbk-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+
+/* listening: eyes and mouth pulse, soft halo */
+.mbk[data-state="listening"] { animation: mbk-halo 1.4s ease-out infinite; }
+@keyframes mbk-halo {
+  0%   { box-shadow: 0 0 0 0 rgba(10, 71, 109, .28), var(--mb-shadow); }
+  100% { box-shadow: 0 0 0 14px rgba(10, 71, 109, 0), var(--mb-shadow); }
+}
+.mbk[data-state="listening"] .mbk__eye { animation: mbk-eye-pulse 1.2s ease-in-out infinite; }
+@keyframes mbk-eye-pulse { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.1); } }
+.mbk[data-state="listening"] .mbk__o { animation: mbk-o 1.2s ease-in-out infinite; }
+@keyframes mbk-o { 0%, 100% { transform: scale(.8); } 50% { transform: scale(1.2); } }
+
+/* thinking: typing dots wave, eyes drift, a mint glint runs along the logo line */
+.mbk[data-state="thinking"] .mbk__dot { animation: mbk-dots 1.2s ease-in-out infinite; }
+.mbk[data-state="thinking"] .mbk__dot:nth-child(2) { animation-delay: .16s; }
+.mbk[data-state="thinking"] .mbk__dot:nth-child(3) { animation-delay: .32s; }
+@keyframes mbk-dots { 0%, 55%, 100% { transform: translateY(0); opacity: .5; } 28% { transform: translateY(-3.2px); opacity: 1; } }
+.mbk[data-state="thinking"] [data-part="thinking"] .mbk__eyes { animation: mbk-drift 2.4s ease-in-out infinite; }
+@keyframes mbk-drift { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-5.2px); } }
+.mbk[data-state="thinking"] .mbk__glint { opacity: 1; animation: mbk-glint 2.4s linear infinite; }
+@keyframes mbk-glint { 0% { stroke-dashoffset: 100; } 100% { stroke-dashoffset: 0; } }
+
+/* answered: one happy hop */
+.mbk[data-state="answered"] .mbk__svg { animation: mbk-hop .9s cubic-bezier(.3, .6, .4, 1); }
+@keyframes mbk-hop {
+  0% { transform: translateY(0) scale(1, 1); } 15% { transform: translateY(0) scale(1.07, .9); }
+  42% { transform: translateY(-9%) scale(.95, 1.06); } 70% { transform: translateY(0) scale(1.05, .94); }
+  100% { transform: translateY(0) scale(1, 1); }
 }
 
-/* thinking: typing dots wave */
-.mbk[data-state="thinking"] .mbk__dot { animation: mbk-dots 1.1s infinite ease-in-out; transform-box: fill-box; transform-origin: center; }
-.mbk[data-state="thinking"] .mbk__dot:nth-child(2) { animation-delay: .15s; }
-.mbk[data-state="thinking"] .mbk__dot:nth-child(3) { animation-delay: .3s; }
-@keyframes mbk-dots { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-5px); opacity: 1; } }
+/* tap: quick squish with a wink */
+.mbk[data-state="tap"] .mbk__svg { animation: mbk-squish .45s ease-out; }
+@keyframes mbk-squish { 0% { transform: scale(1, 1); } 30% { transform: scale(1.08, .9); } 65% { transform: scale(.97, 1.04); } 100% { transform: scale(1, 1); } }
 
-/* answered: one happy bounce */
-.mbk[data-state="answered"] .mbk__svg { animation: mbk-bounce .6s cubic-bezier(.3, 1.6, .5, 1); }
-@keyframes mbk-bounce { 0% { transform: scale(.85); } 100% { transform: scale(1); } }
-
-/* notify: mint badge */
+/* notify: star eyes twinkle, mint badge */
+.mbk[data-state="notify"] .mbk__star { animation: mbk-twinkle 1.2s ease-in-out infinite; }
+.mbk[data-state="notify"] .mbk__star:nth-child(2) { animation-delay: .6s; }
+@keyframes mbk-twinkle { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(.72) rotate(22deg); } }
 .mbk__badge {
-  position: absolute; top: 2px; inset-inline-end: 2px; width: 14px; height: 14px; border-radius: 50%;
+  position: absolute; top: 1px; right: 1px; width: 14px; height: 14px; border-radius: 50%;
   background: var(--mb-mint); box-shadow: 0 0 0 3px var(--mb-white); transform: scale(0); transition: transform .2s;
 }
-.mbk[data-state="notify"] .mbk__badge { transform: scale(1); animation: mbk-badge 2s infinite; }
-@keyframes mbk-badge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+.mbk[data-state="notify"] .mbk__badge { transform: scale(1); animation: mbk-badge 1.6s infinite; }
+@keyframes mbk-badge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
 
-/* ---------- Alive: Mashbakni is always gently animated (float, glance, wave, blink) ---------- */
-.mbk__body { transform-box: fill-box; transform-origin: 50% 90%; }
-.mbk__blush { fill: var(--mb-mint-on-navy); opacity: .5; }
-.mbk--alive .mbk__svg { animation: mbk-float 3.8s ease-in-out infinite; }
-.mbk--alive[data-state="idle"] .mbk__body, .mbk--alive[data-state="notify"] .mbk__body { animation: mbk-wave 9s ease-in-out infinite; }
-.mbk--alive [data-part="idle"] .mbk__eyes { transform-box: fill-box; animation: mbk-look 7s ease-in-out infinite; }
-@keyframes mbk-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4%); } }
-@keyframes mbk-wave { 0%, 70%, 100% { transform: rotate(0); } 74% { transform: rotate(-8deg); } 78% { transform: rotate(6deg); } 82% { transform: rotate(-4deg); } 86% { transform: rotate(0); } }
-@keyframes mbk-look { 0%, 28%, 100% { transform: translateX(0); } 34%, 48% { transform: translateX(-9%); } 56%, 68% { transform: translateX(9%); } 76% { transform: translateX(0); } }
-/* the light variant: a mint-ringed avatar used inside conversations */
-.mbk--soft { box-shadow: 0 0 0 3px var(--mb-white), 0 6px 14px rgba(10, 71, 109, .25); }
+/* rest: slow breathing */
+.mbk[data-state="rest"] .mbk__svg { animation: mbk-breathe 4s ease-in-out infinite; }
+@keyframes mbk-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.02, 1.04); } }
+
+/* oops: short shake */
+.mbk[data-state="oops"] .mbk__svg { animation: mbk-shake .6s ease-in-out; }
+@keyframes mbk-shake { 0%, 100% { transform: translateX(0); } 18% { transform: translateX(-5%); } 38% { transform: translateX(5%); } 58% { transform: translateX(-3%); } 78% { transform: translateX(3%); } }
+
+/* ---------- App additions ---------- */
+/* lighter shadow for the avatar inside conversations */
+.mbk--soft { --mb-shadow: 0 6px 14px rgba(10, 71, 109, .18), 0 1px 3px rgba(10, 71, 109, .12); }
+/* decorative avatar (not a control): no pointer cursor, no press effect */
+span.mbk { cursor: default; }
+span.mbk:active { transform: none; }
+/* a still avatar never animates */
+/* idle moods (12 Nov 2026): while idle, the face changes for a moment every few seconds (data-mood, set by JS) */
+.mbk[data-state="idle"][data-mood="answered"] [data-part="idle"],
+.mbk[data-state="idle"][data-mood="tap"] [data-part="idle"],
+.mbk[data-state="idle"][data-mood="listening"] [data-part="idle"] { opacity: 0; }
+.mbk[data-state="idle"][data-mood="answered"] [data-part="answered"],
+.mbk[data-state="idle"][data-mood="tap"] [data-part="tap"],
+.mbk[data-state="idle"][data-mood="listening"] [data-part="listening"] { opacity: 1; }
+.mbk[data-state="idle"][data-mood="answered"] .mbk__svg { animation: mbk-hop .9s cubic-bezier(.3, .6, .4, 1); }
+.mbk[data-state="idle"][data-mood="tap"] .mbk__svg { animation: mbk-squish .45s ease-out; }
+.mbk[data-state="idle"][data-mood="listening"] .mbk__eye { animation: mbk-eye-pulse 1.2s ease-in-out infinite; }
+.mbk[data-state="idle"][data-mood="listening"] .mbk__o { animation: mbk-o 1.2s ease-in-out infinite; }
+.mbk[data-state="idle"][data-mood="look"] [data-part="idle"] .mbk__eyes { animation: mbk-look 1.5s ease-in-out; }
+@keyframes mbk-look { 0%, 100% { transform: translateX(0); } 25%, 40% { transform: translateX(-3.2px); } 65%, 80% { transform: translateX(3.2px); } }
+.mbk[data-state="idle"][data-mood="sway"] .mbk__svg { animation: mbk-sway 1.4s ease-in-out; }
+@keyframes mbk-sway { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-7deg); } 70% { transform: rotate(7deg); } }
+
+.mbk--still, .mbk--still * { animation: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
-  .mbk, .mbk *, .mbk::before { animation: none !important; transition: none !important; }
+  .mbk, .mbk * { animation: none !important; transition: none !important; }
+}
+/* The ring around the white disc where it sits on a white surface (the bottom bar): contrast for the button, the
+   mascot itself is unchanged (Mostafa, 13 Nov 2026). Since 14 Nov 2026 the ring turns slowly (Mostafa: the still mint
+   ring did not make the button stand out; he chose this over a navy button, a navy bar, a glow and ripples). It is a
+   5 px band of mint and navy drawn outside the disc and rotated once every 6 seconds; it also covers the navy ring of
+   the open state, so the button looks the same on the Mashbakni page. With "reduce motion" on the device the ring is
+   the still 3 px mint ring of 13 Nov. Since 17 Nov 2026 (review A11Y, Mostafa: "turn once, then rest") the ring makes
+   one turn in 4 seconds when the page opens and then stays still, so nothing moves for more than 5 seconds. */
+.mbk--ring { box-shadow: var(--mb-shadow); }
+.mbk--ring::before {
+  content: ""; position: absolute; inset: -5px; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(var(--mb-mint) 0%, var(--mb-navy) 30%, var(--mb-mint) 55%, #D5EEDF 75%, var(--mb-mint) 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4.5px));
+  animation: mbk-ring-turn 4s ease-in-out 1;
+}
+@keyframes mbk-ring-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .mbk--ring { box-shadow: 0 0 0 3px var(--mb-mint), var(--mb-shadow); }
+  .mbk--ring::before { display: none; animation: none; }
 }

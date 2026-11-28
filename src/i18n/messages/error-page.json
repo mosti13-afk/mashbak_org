@@ -1,0 +1,8 @@
+{
+  "ar": { "title": "تعذّر تحميل الصفحة", "text": "حدث خطأ من جهتنا. يمكن المحاولة مرة أخرى بعد لحظات.", "retry": "إعادة المحاولة", "home": "الصفحة الرئيسية",
+    "notFound": { "title": "لم نجد هذه الصفحة", "text": "ربما تغيّر الرابط أو حُذف المحتوى.", "ask": "سؤال مشبكني" } },
+  "en": { "title": "This page could not load", "text": "Something went wrong on our side. Please try again in a moment.", "retry": "Try again", "home": "Home page",
+    "notFound": { "title": "We could not find this page", "text": "The link may have changed or the content was removed.", "ask": "Ask Mashbakni" } },
+  "he": { "title": "הדף לא נטען", "text": "משהו השתבש אצלנו. אפשר לנסות שוב בעוד רגע.", "retry": "ניסיון נוסף", "home": "דף הבית",
+    "notFound": { "title": "לא מצאנו את העמוד הזה", "text": "ייתכן שהקישור השתנה או שהתוכן הוסר.", "ask": "לשאול את משבקני" } }
+}

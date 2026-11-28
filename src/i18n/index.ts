@@ -1,14 +1,13 @@
-import ar from "./dict/ar";
-import en from "./dict/en";
-import he from "./dict/he";
-import type { Dict } from "./dict/en";
 import type { Locale } from "./config";
+import data from "./messages/app-dictionary.json";
 
-const dicts: Record<Locale, Dict> = { ar, en, he };
+/** Main app dictionary (copy from H/03-content/app-dictionary.json). */
+export type Dict = typeof data.ar;
+
+const dicts: Record<Locale, Dict> = data;
 
 export function getDict(locale: Locale): Dict {
-  return dicts[locale] ?? ar;
+  return dicts[locale] ?? dicts.ar;
 }
 
-export type { Dict };
 export * from "./config";

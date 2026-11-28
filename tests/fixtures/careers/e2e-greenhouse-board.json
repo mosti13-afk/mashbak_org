@@ -1,0 +1,51 @@
+{
+ "jobs": [
+  {
+   "id": 1001,
+   "title": "E2E Frontend Developer",
+   "absolute_url": "https://boards.greenhouse.io/e2e-mashbak/jobs/1001",
+   "location": {
+    "name": "Tel Aviv, Israel"
+   },
+   "updated_at": "2026-11-05T09:00:00Z",
+   "company_name": "E2E Mashbak",
+   "content": "&lt;p&gt;Build the Mashbak member app with React and TypeScript.&lt;/p&gt;"
+  },
+  {
+   "id": 1002,
+   "title": "E2E Data Engineer",
+   "absolute_url": "https://boards.greenhouse.io/e2e-mashbak/jobs/1002",
+   "location": {
+    "name": "Haifa, Israel"
+   },
+   "updated_at": "2026-11-05T09:00:00Z",
+   "company_name": "E2E Mashbak",
+   "content": "&lt;p&gt;Own the data pipelines.&lt;/p&gt;"
+  },
+  {
+   "id": 1003,
+   "title": "E2E Team Lead, Platform",
+   "absolute_url": "https://boards.greenhouse.io/e2e-mashbak/jobs/1003",
+   "location": {
+    "name": "Nazareth"
+   },
+   "updated_at": "2026-11-05T09:00:00Z",
+   "company_name": "E2E Mashbak",
+   "content": "&lt;p&gt;Lead the platform team.&lt;/p&gt;"
+  },
+  {
+   "id": 1004,
+   "title": "E2E London Sales Role",
+   "absolute_url": "https://boards.greenhouse.io/e2e-mashbak/jobs/1004",
+   "location": {
+    "name": "London, United Kingdom"
+   },
+   "updated_at": "2026-11-05T09:00:00Z",
+   "company_name": "E2E Mashbak",
+   "content": "&lt;p&gt;Sell in London.&lt;/p&gt;"
+  }
+ ],
+ "meta": {
+  "total": 4
+ }
+}

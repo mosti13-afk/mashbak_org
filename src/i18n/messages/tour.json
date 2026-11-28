@@ -1,0 +1,128 @@
+{
+  "ar": {
+    "label": "جولة في مشبك",
+    "step": "{n} من {total}",
+    "next": "التالي",
+    "back": "السابق",
+    "skip": "تخطّي الجولة",
+    "start": "بدء الجولة",
+    "finish": "إنهاء",
+    "profile": "إكمال الملف الشخصي",
+    "replay": "جولة في مشبك",
+    "steps": {
+      "welcome": {
+        "t": "جولة سريعة في مشبك",
+        "b": "دقيقة واحدة للتعرّف على أهم الأماكن في مشبك. يمكن تخطّي الجولة الآن وإعادتها لاحقًا من الحساب."
+      },
+      "home": {
+        "b": "الخطوة التالية في مكان واحد، وما يناسبك هذا الأسبوع من أعضاء وفعاليات ووظائف."
+      },
+      "members": {
+        "b": "البحث عن أعضاء حسب الشركة أو المجال، وطلب توصية أو تشبيك 20 دقيقة. وهنا أيضًا أسئلة المجتمع."
+      },
+      "mashbakni": {
+        "b": "مساعد مشبك بالذكاء الاصطناعي: يقترح أعضاء يمكنهم المساعدة، ويساعد في صياغة رسالة أو التحضير لمقابلة."
+      },
+      "events": {
+        "b": "لقاءات مشبك القادمة: التسجيل بنقرة واحدة، وتذكير قبل الموعد."
+      },
+      "jobs": {
+        "b": "وظائف في شركات يعمل فيها أعضاء من مشبك، ومعها الأعضاء الذين يمكنهم التوصية."
+      },
+      "activity": {
+        "b": "الطلبات التي وصلت، والردود والإشعارات. الرقم على الأيقونة يعني أن هناك جديدًا."
+      },
+      "account": {
+        "b": "الملف الشخصي، وقنوات الإشعارات (البريد أو واتساب أو SMS)، والخصوصية. ومن هنا تُعاد هذه الجولة."
+      },
+      "done": {
+        "t": "هذا كل شيء",
+        "b": "أفضل بداية: إكمال الملف الشخصي، ثم البحث عن عضو أو عضوة في شركة تهمّك."
+      }
+    }
+  },
+  "en": {
+    "label": "Tour of Mashbak",
+    "step": "{n} of {total}",
+    "next": "Next",
+    "back": "Back",
+    "skip": "Skip tour",
+    "start": "Start the tour",
+    "finish": "Finish",
+    "profile": "Complete your profile",
+    "replay": "Tour of Mashbak",
+    "steps": {
+      "welcome": {
+        "t": "A quick tour of Mashbak",
+        "b": "One minute to get to know the main places in Mashbak. You can skip it now and replay it later from your account."
+      },
+      "home": {
+        "b": "Your next step in one place, plus the members, events and jobs that fit you this week."
+      },
+      "members": {
+        "b": "Find members by company or field, and ask for a referral or a 20-minute chat. Community questions are here too."
+      },
+      "mashbakni": {
+        "b": "Mashbak's AI assistant: it suggests members who can help, and helps you write a message or prepare for an interview."
+      },
+      "events": {
+        "b": "Upcoming Mashbak events: register in one tap and get a reminder before it starts."
+      },
+      "jobs": {
+        "b": "Jobs at companies where Mashbak members work, together with the members who can refer you."
+      },
+      "activity": {
+        "b": "Requests you received, replies and notifications. A number on the icon means something new."
+      },
+      "account": {
+        "b": "Your profile, notification channels (email, WhatsApp or SMS) and privacy. You can replay this tour from here."
+      },
+      "done": {
+        "t": "That's it",
+        "b": "A good start: complete your profile, then find a member at a company you care about."
+      }
+    }
+  },
+  "he": {
+    "label": "סיור במשבק",
+    "step": "{n} מתוך {total}",
+    "next": "הבא",
+    "back": "הקודם",
+    "skip": "דילוג על הסיור",
+    "start": "התחלת הסיור",
+    "finish": "סיום",
+    "profile": "השלמת הפרופיל",
+    "replay": "סיור במשבק",
+    "steps": {
+      "welcome": {
+        "t": "סיור קצר במשבק",
+        "b": "דקה אחת להכיר את המקומות החשובים במשבק. אפשר לדלג עכשיו ולחזור לסיור אחר כך מהחשבון."
+      },
+      "home": {
+        "b": "הצעד הבא במקום אחד, וחברי קהילה, אירועים ומשרות שמתאימים לך השבוע."
+      },
+      "members": {
+        "b": "חיפוש חברי קהילה לפי חברה או תחום, ובקשת המלצה או שיחה של 20 דקות. גם השאלות לקהילה נמצאות כאן."
+      },
+      "mashbakni": {
+        "b": "עוזר הבינה המלאכותית של משבק: מציע חברי קהילה שיכולים לעזור, ועוזר לנסח הודעה או להתכונן לראיון."
+      },
+      "events": {
+        "b": "האירועים הקרובים של משבק: הרשמה בלחיצה אחת ותזכורת לפני המועד."
+      },
+      "jobs": {
+        "b": "משרות בחברות שבהן עובדים חברי קהילת משבק, יחד עם מי שיכולים להמליץ."
+      },
+      "activity": {
+        "b": "בקשות שהגיעו, תשובות והתראות. מספר על הסמל אומר שיש משהו חדש."
+      },
+      "account": {
+        "b": "הפרופיל, ערוצי ההתראות (אימייל, וואטסאפ או SMS) והפרטיות. מכאן אפשר גם לחזור לסיור."
+      },
+      "done": {
+        "t": "זהו",
+        "b": "התחלה טובה: להשלים את הפרופיל, ואז לחפש חבר או חברת קהילה בחברה שמעניינת אותך."
+      }
+    }
+  }
+}

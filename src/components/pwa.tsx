@@ -3,8 +3,10 @@
 import { Download, Share } from "lucide-react";
 import { useEffect, useState } from "react";
 
-/** Registers the service worker (production only). */
-export function ServiceWorker() {
+// PWA client pieces (docs/plans/M5.md decision 17, spec 7.12, X4), ported from H/06-source-code/src/components/pwa.tsx.
+
+/** Registers /sw.js in production builds only (staging, production and the e2e standalone build). */
+export function ServiceWorker(): null {
   useEffect(() => {
     if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
     navigator.serviceWorker.register("/sw.js").catch(() => {});
@@ -14,68 +16,57 @@ export function ServiceWorker() {
 
 type BIPEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
 
-/** "Install app" button: native prompt on Android/desktop Chrome, instructions on iOS. Hidden once installed. */
-export function InstallButton({ label, iosHint, className = "btn btn-outline btn-sm w-full" }: { label: string; iosHint: string; className?: string }) {
-  const [evt, setEvt] = useState<BIPEvent | null>(null);
-  const [ios, setIos] = useState(false);
-  const [showHint, setShowHint] = useState(false);
-  const [installed, setInstalled] = useState(true);
-
-  useEffect(() => {
-    const standalone = window.matchMedia("(display-mode: standalone)").matches || (navigator as unknown as { standalone?: boolean }).standalone;
-    setInstalled(!!standalone);
-    setIos(/iphone|ipad|ipod/i.test(navigator.userAgent));
-    const onPrompt = (e: Event) => { e.preventDefault(); setEvt(e as BIPEvent); };
-    const onInstalled = () => setInstalled(true);
-    window.addEventListener("beforeinstallprompt", onPrompt);
-    window.addEventListener("appinstalled", onInstalled);
-    return () => { window.removeEventListener("beforeinstallprompt", onPrompt); window.removeEventListener("appinstalled", onInstalled); };
-  }, []);
-
-  if (installed || (!evt && !ios)) return null;
-  return (
-    <div>
-      <button
-        type="button"
-        className={className}
-        onClick={async () => {
-          if (evt) { await evt.prompt(); await evt.userChoice; setEvt(null); }
-          else setShowHint((s) => !s);
-        }}
-      >
-        <Download className="h-4 w-4" />{label}
-      </button>
-      {showHint && (
-        <p className="mt-2 flex items-center gap-1.5 rounded-xl bg-mint-soft p-3 text-xs font-semibold text-green-deep">
-          <Share className="h-4 w-4 shrink-0" />{iosHint}
-        </p>
-      )}
-    </div>
-  );
+function isStandalone(): boolean {
+  return window.matchMedia("(display-mode: standalone)").matches || (navigator as { standalone?: boolean }).standalone === true;
 }
 
-/** Full list row version for the Account screen; renders nothing when the app is installed or can't be installed. */
+/** Account screen row: the native install prompt on Chrome (Android, desktop), the "Add to Home Screen" hint on iPhone
+ *  and iPad, nothing once installed or when the browser cannot install. */
 export function InstallRow({ label, iosHint }: { label: string; iosHint: string }) {
   const [evt, setEvt] = useState<BIPEvent | null>(null);
   const [ios, setIos] = useState(false);
   const [hint, setHint] = useState(false);
   const [installed, setInstalled] = useState(true);
+
   useEffect(() => {
-    const standalone = window.matchMedia("(display-mode: standalone)").matches || (navigator as unknown as { standalone?: boolean }).standalone;
-    setInstalled(!!standalone);
-    setIos(/iphone|ipad|ipod/i.test(navigator.userAgent));
+    // Browser-only facts, read once after hydration (the server renders nothing).
+    /* eslint-disable react-hooks/set-state-in-effect */
+    setInstalled(isStandalone());
+    setIos(/iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
+    /* eslint-enable react-hooks/set-state-in-effect */
     const onPrompt = (e: Event) => { e.preventDefault(); setEvt(e as BIPEvent); };
+    const onInstalled = () => { setInstalled(true); setEvt(null); };
     window.addEventListener("beforeinstallprompt", onPrompt);
-    return () => window.removeEventListener("beforeinstallprompt", onPrompt);
+    window.addEventListener("appinstalled", onInstalled);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", onPrompt);
+      window.removeEventListener("appinstalled", onInstalled);
+    };
   }, []);
+
   if (installed || (!evt && !ios)) return null;
   return (
-    <div>
-      <button type="button" className="row w-full text-start" onClick={async () => { if (evt) { await evt.prompt(); await evt.userChoice; setEvt(null); } else setHint((h) => !h); }}>
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-sky text-navy"><Download className="h-[18px] w-[18px]" /></span>
-        <span className="flex-1 text-[15px] text-ink">{label}</span>
+    <div data-testid="install-row">
+      <button
+        type="button"
+        className="row w-full text-start"
+        aria-expanded={evt ? undefined : hint}
+        onClick={async () => {
+          if (evt) {
+            await evt.prompt();
+            await evt.userChoice.catch(() => null);
+            setEvt(null);
+          } else setHint((h) => !h);
+        }}
+      >
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-sky text-navy" aria-hidden><Download className="h-[18px] w-[18px]" /></span>
+        <span className="min-w-0 flex-1 text-[16px] text-ink">{label}</span>
       </button>
-      {hint && <p className="mx-4 mb-3 flex items-center gap-1.5 rounded-xl bg-mint-soft p-3 text-[13px] text-green-deep"><Share className="h-4 w-4 shrink-0" />{iosHint}</p>}
+      {hint && (
+        <p className="mx-4 mb-3 flex items-center gap-1.5 rounded-xl bg-mint-soft p-3 text-[14px] text-green-deep" role="status">
+          <Share className="h-4 w-4 shrink-0" aria-hidden />{iosHint}
+        </p>
+      )}
     </div>
   );
 }

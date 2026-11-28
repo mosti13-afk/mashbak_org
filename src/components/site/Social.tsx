@@ -17,8 +17,8 @@ export function SocialRow({ c, className = "" }: { c: { linkedInUrl?: string; in
     <div className={`flex items-center gap-2 ${className}`}>
       {items.map((i) => (
         <a key={i.name} href={i.href} target="_blank" rel="noreferrer" aria-label={i.label}
-          className="grid h-8 w-8 place-items-center rounded-full border border-current/20 transition hover:scale-105">
-          <SocialIcon name={i.name} />
+          className="grid h-11 w-11 place-items-center rounded-full border border-current/20 transition hover:scale-105">
+          <SocialIcon name={i.name} className="h-[18px] w-[18px]" />
         </a>
       ))}
     </div>

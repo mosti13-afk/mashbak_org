@@ -1,0 +1,236 @@
+{
+  "ar": {
+    "chat": {
+      "helpStarter": "كيف أساعد أعضاء في مجالي؟",
+      "placeholder": "سؤالك لمشبكني عن مسيرتك…",
+      "send": "إرسال",
+      "stop": "إيقاف",
+      "reset": "محادثة جديدة",
+      "hello": "أهلًا {name}، كيف أقدر أساعدك اليوم؟",
+      "disclaimer": "مشبكني يعتمد على الذكاء الاصطناعي وقد يخطئ. يُرجى التحقق من التفاصيل المهمة.",
+      "suggestions": [
+        "من في مجالي يستحق التعرّف عليه أولًا؟",
+        "أي فعالية قادمة تناسب أهدافي؟",
+        "هل توجد وظائف تناسبني؟ وكيف أكتب طلب توصية؟",
+        "اقتراح نبذة لملفي الشخصي",
+        "كيف أستعد لمقابلة على وظيفة إدارية؟",
+        "كيف يبدو العمل في إدارة المنتج، ومن يعمل فيه من الأعضاء؟",
+        "أفكر في تغيير مجالي. من أين أبدأ، ومن سبقني إلى ذلك؟"
+      ],
+      "connection": "مشكلة في الاتصال. يمكن المحاولة مرة أخرى.",
+      "error": "حدث خطأ مؤقت. يمكن المحاولة مرة أخرى.",
+      "daily": "وصلت إلى حد الرسائل لهذا اليوم. يمكن متابعة المحادثة غدًا.",
+      "paused": "مشبكني متوقف مؤقتًا حتى بداية الشهر القادم. يمكن متابعة استخدام بقية مشبك كالمعتاد.",
+      "refused": "لا يستطيع مشبكني المساعدة في هذا الطلب. يمكن طرح سؤال آخر.",
+      "unavailable": "مشبكني غير متاح الآن. يمكن المحاولة مرة أخرى بعد قليل."
+    },
+    "states": {
+      "idle": "مشبكني",
+      "listening": "مشبكني يستمع",
+      "thinking": "مشبكني يفكّر",
+      "answered": "مشبكني أجاب",
+      "notify": "مشبكني: لديك اقتراح جديد",
+      "rest": "مشبكني",
+      "oops": "مشبكني: حدث خطأ. يمكن المحاولة مرة أخرى."
+    },
+    "pitch": {
+      "fallback": "مرحبًا {first}،\nأنا {name}، {headline}{atCompany}. رأيت وظيفة \"{job}\" في {company} وأظن أن خبرتي ({yearsText}) تناسبها.\nيسعدني أن أحصل على توصيتك، أو على نصيحة عن الفريق. أرفقت سيرتي الذاتية، وشكرًا جزيلًا.",
+      "atCompany": " في {company}",
+      "use": "استخدام هذه المسودة",
+      "again": "مسودة أخرى",
+      "draft": "مسودة مع مشبكني",
+      "drafting": "يكتب…"
+    },
+    "profile": {
+      "fallback": {
+        "at": "في {company}",
+        "professional": "عمل مهني",
+        "years": "بخبرة {yearsText}",
+        "sector": "في مجال {sector}",
+        "goals": "أعمل حاليًا على: {goals}.",
+        "closing": "يسعدني التواصل مع الأعضاء لتبادل الخبرات والمساعدة في التوصيات."
+      }
+    },
+    "writer": {
+      "open": "اقتراح عنوان ونبذة",
+      "intro": "ثلاثة أسئلة قصيرة، وكلها اختيارية. يكتب مشبكني الاقتراح من إجاباتك ومن ملفك.",
+      "q": [
+        {
+          "l": "عملك اليوم، بجملة واحدة",
+          "ph": "مثلًا: أقود فريق بيانات في شركة تأمين"
+        },
+        {
+          "l": "ما الذي يميّزك في مجالك؟",
+          "ph": "مثلًا: محاسبة لشركات الطاقة المتجددة"
+        },
+        {
+          "l": "ما المهم أن يعرفه الأعضاء عنك؟",
+          "ph": "مثلًا: يسعدني الحديث مع من يبدأ طريقه في المجال"
+        }
+      ],
+      "go": "اقتراح",
+      "use": "استخدام الاقتراح",
+      "again": "اقتراح آخر",
+      "hint": "اقتراح فقط، يُرجى مراجعته وتعديله قبل الحفظ.",
+      "headline": "العنوان المهني",
+      "bio": "النبذة",
+      "failed": "تعذّر إعداد اقتراح الآن. يمكن المحاولة مرة أخرى بعد قليل."
+    }
+  },
+  "en": {
+    "chat": {
+      "helpStarter": "How can I help members in my field?",
+      "placeholder": "Ask Mashbakni anything about your career…",
+      "send": "Send",
+      "stop": "Stop",
+      "reset": "New chat",
+      "hello": "Hi {name}, how can I help today?",
+      "disclaimer": "Mashbakni uses AI and can make mistakes. Double-check important details.",
+      "suggestions": [
+        "Who in my field should I meet first?",
+        "Which upcoming event fits my goals?",
+        "Any jobs that fit me? And how do I write a referral request?",
+        "Suggest an About me for my profile",
+        "How do I prepare for a management interview?",
+        "What is working in product management like, and which members do it?",
+        "I am thinking of changing fields. Where do I start, and who has done it?"
+      ],
+      "connection": "Connection problem, please try again.",
+      "error": "A temporary error happened. Please try again.",
+      "daily": "You've reached today's message limit. You can continue tomorrow.",
+      "paused": "Mashbakni is paused until the start of next month. The rest of Mashbak works as usual.",
+      "refused": "Mashbakni can't help with this request. You can ask something else.",
+      "unavailable": "Mashbakni isn't available right now. Please try again shortly."
+    },
+    "states": {
+      "idle": "Mashbakni",
+      "listening": "Mashbakni is listening",
+      "thinking": "Mashbakni is thinking",
+      "answered": "Mashbakni answered",
+      "notify": "Mashbakni: you have a new suggestion",
+      "rest": "Mashbakni",
+      "oops": "Mashbakni: something went wrong, try again"
+    },
+    "pitch": {
+      "fallback": "Hi {first},\nI'm {name}, {headline}{atCompany}. I saw the \"{job}\" role at {company} and I think my {years} years of experience fit it well.\nWould you be open to referring me, or sharing a tip about the team? My CV is attached. Thank you.",
+      "atCompany": " at {company}",
+      "use": "Use this draft",
+      "again": "Try again",
+      "draft": "Draft it with Mashbakni",
+      "drafting": "Writing…"
+    },
+    "profile": {
+      "fallback": {
+        "at": "at {company}",
+        "professional": "Professional",
+        "years": "with {years} years of experience",
+        "sector": "in {sector}",
+        "goals": "Currently focused on: {goals}.",
+        "closing": "Happy to connect with members, share experience and help with referrals."
+      }
+    },
+    "writer": {
+      "open": "Suggest a headline and bio",
+      "intro": "Three short questions, all optional. Mashbakni writes the suggestion from your answers and your profile.",
+      "q": [
+        {
+          "l": "What you do today, in one sentence",
+          "ph": "e.g. I lead a data team at an insurance company"
+        },
+        {
+          "l": "What sets you apart in your field?",
+          "ph": "e.g. accounting for renewable energy companies"
+        },
+        {
+          "l": "What should members know about you?",
+          "ph": "e.g. happy to talk with people starting out in the field"
+        }
+      ],
+      "go": "Suggest",
+      "use": "Use this suggestion",
+      "again": "Try again",
+      "hint": "A suggestion only: review and edit it before saving.",
+      "headline": "Headline",
+      "bio": "Bio",
+      "failed": "We couldn't prepare a suggestion right now. Please try again shortly."
+    }
+  },
+  "he": {
+    "chat": {
+      "helpStarter": "איך אפשר לעזור לחברות ולחברים בתחום שלי?",
+      "placeholder": "שאלו את משבקני כל דבר על הקריירה…",
+      "send": "שליחה",
+      "stop": "עצירה",
+      "reset": "שיחה חדשה",
+      "hello": "שלום {name}, איך אפשר לעזור היום?",
+      "disclaimer": "משבקני מבוסס בינה מלאכותית ועלול לטעות. כדאי לבדוק פרטים חשובים.",
+      "suggestions": [
+        "את מי בתחום שלי כדאי להכיר קודם?",
+        "איזה אירוע קרוב מתאים למטרות שלי?",
+        "יש משרות שמתאימות לי? ואיך כותבים בקשת המלצה?",
+        "הצעה לתיאור בפרופיל שלי",
+        "איך להתכונן לראיון לתפקיד ניהולי?",
+        "איך נראית עבודה בניהול מוצר, ומי מהחברים עוסק בזה?",
+        "יש לי מחשבות על שינוי תחום. מאיפה מתחילים, ומי כבר עשה את זה?"
+      ],
+      "connection": "בעיית חיבור, נסו שוב.",
+      "error": "אירעה שגיאה זמנית. נסו שוב.",
+      "daily": "הגעת למגבלת ההודעות להיום. אפשר להמשיך מחר.",
+      "paused": "משבקני מושהה עד תחילת החודש הבא. כל שאר משבק פועלת כרגיל.",
+      "refused": "משבקני לא יכול לעזור בבקשה הזו. אפשר לשאול משהו אחר.",
+      "unavailable": "משבקני לא זמין כרגע. אפשר לנסות שוב בעוד כמה דקות."
+    },
+    "states": {
+      "idle": "משבקני",
+      "listening": "משבקני מקשיב",
+      "thinking": "משבקני חושב",
+      "answered": "משבקני ענה",
+      "notify": "משבקני: יש לך הצעה חדשה",
+      "rest": "משבקני",
+      "oops": "משבקני: משהו השתבש, נסו שוב"
+    },
+    "pitch": {
+      "fallback": "שלום {first},\nכאן {name}, {headline}{atCompany}. ראיתי את המשרה \"{job}\" ב-{company}, ולדעתי הניסיון שלי ({years} שנים) מתאים לה.\nאפשר לבקש ממך המלצה, או טיפ על הצוות? צירפתי קורות חיים. תודה רבה.",
+      "atCompany": " ב-{company}",
+      "use": "שימוש בטיוטה",
+      "again": "טיוטה נוספת",
+      "draft": "טיוטה עם משבקני",
+      "drafting": "כותב…"
+    },
+    "profile": {
+      "fallback": {
+        "at": "ב-{company}",
+        "professional": "עבודה מקצועית",
+        "years": "עם {years} שנות ניסיון",
+        "sector": "בתחום {sector}",
+        "goals": "המיקוד שלי כרגע: {goals}.",
+        "closing": "אשמח ליצור קשר עם חברים, לשתף ניסיון ולעזור בהמלצות."
+      }
+    },
+    "writer": {
+      "open": "הצעה לכותרת ולתיאור",
+      "intro": "שלוש שאלות קצרות, כולן רשות. משבקני כותב את ההצעה מהתשובות ומהפרופיל שלך.",
+      "q": [
+        {
+          "l": "העבודה שלך היום, במשפט אחד",
+          "ph": "למשל: הובלת צוות דאטה בחברת ביטוח"
+        },
+        {
+          "l": "מה מייחד אותך בתחום?",
+          "ph": "למשל: חשבונאות לחברות אנרגיה מתחדשת"
+        },
+        {
+          "l": "מה חשוב שחברות וחברי משבק ידעו עליך?",
+          "ph": "למשל: אשמח לדבר עם מי שמתחילים בתחום"
+        }
+      ],
+      "go": "הצעה",
+      "use": "שימוש בהצעה",
+      "again": "הצעה נוספת",
+      "hint": "הצעה בלבד: עברו עליה וערכו לפני השמירה.",
+      "headline": "כותרת מקצועית",
+      "bio": "תיאור",
+      "failed": "לא הצלחנו להכין הצעה כרגע. אפשר לנסות שוב בעוד כמה דקות."
+    }
+  }
+}

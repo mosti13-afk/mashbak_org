@@ -1,20 +1,14 @@
-# Deploys main to Cloud Run (service "mashbak", europe-west4) after CI passes.
-# Off until the repository variable GCP_WORKLOAD_IDENTITY_PROVIDER is set, so it never
-# double-deploys while the existing Cloud Build trigger is in use. To switch to this workflow:
-#   1. Create a Workload Identity Federation provider for this repo and a deploy service account
-#      (roles: Cloud Run Source Developer or Cloud Run Admin + Cloud Build Editor, Service Account User,
-#      Artifact Registry Writer, Service Usage Consumer, Logs Viewer). Limit the provider with an
-#      attribute condition on this repository and refs/heads/main.
-#   2. Set repository variables GCP_PROJECT_ID, GCP_WORKLOAD_IDENTITY_PROVIDER, GCP_DEPLOY_SA.
-#   3. Disable the Cloud Build trigger.
-#   4. Settings > Environments > production: allow deployments from main only.
-# No keys are stored in GitHub; authentication is keyless (OIDC).
+# Production deploy of mashbak.org: the same deploy/deploy.sh production that was run by hand (build, migrate, deploy,
+# smoke test), started on every push to main after CI passes, or by hand (Actions, Deploy, Run workflow, branch main).
+# Merging to main is a release: agents merge only within Mustafa's rules (wording, SEO and bug fixes; everything else
+# after his yes).
+# Google sign-in is keyless (Workload Identity Federation): Google trusts only this repository (by id), branch main,
+# this workflow file and the production environment. Off until the variables exist.
+# One-time setup: deploy/setup-github-deploy.sh in Cloud Shell (deploy/README.md, "Deploy from GitHub").
 name: Deploy
 
 on:
-  workflow_run:
-    workflows: [CI]
-    types: [completed]
+  push:
     branches: [main]
   workflow_dispatch:
 
@@ -24,34 +18,52 @@ concurrency:
 
 permissions:
   contents: read
-  id-token: write
 
 jobs:
+  ci:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/ci.yml
+
   deploy:
-    if: >-
-      vars.GCP_WORKLOAD_IDENTITY_PROVIDER != '' &&
-      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
-       (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
+    needs: ci
+    if: github.ref == 'refs/heads/main' && vars.GCP_WIF_PROVIDER != '' && vars.GCP_DEPLOY_SA != ''
     runs-on: ubuntu-latest
     environment: production
-    timeout-minutes: 30
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      PROJECT: mashbak-514315
+      REGION: europe-west1
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          node-version: 22
       - uses: google-github-actions/auth@v2
         with:
-          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
           service_account: ${{ vars.GCP_DEPLOY_SA }}
       - uses: google-github-actions/setup-gcloud@v2
-      - name: Deploy to Cloud Run
-        run: >-
-          gcloud run deploy mashbak --source . --region europe-west4
-          --project "${{ vars.GCP_PROJECT_ID }}" --allow-unauthenticated --quiet
-      - name: Smoke test
+      - name: Newest main only
+        id: head
         run: |
-          url=$(gcloud run services describe mashbak --region europe-west4 --project "${{ vars.GCP_PROJECT_ID }}" --format='value(status.url)')
-          for path in /ar /ar/about /ar/application; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' -L "$url$path")
-            echo "$path $code"; test "$code" = 200
-          done
+          # deploy/preflight.sh deploys only a local main equal to origin/main; a newer push has its own run.
+          git fetch -q origin main
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+            echo "A newer commit is on main; its own run deploys it." >> "$GITHUB_STEP_SUMMARY"
+            echo "skip=1" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          git checkout -q -B main origin/main
+      - name: Keep the live operator settings (WhatsApp, Twilio ids, site address)
+        if: steps.head.outputs.skip != '1'
+        run: |
+          gcloud run services describe mashbak --project "$PROJECT" --region "$REGION" --format=json \
+            | node scripts/live-env.mjs > "$RUNNER_TEMP/live.env"
+          cut -d= -f1 "$RUNNER_TEMP/live.env" | sed 's/^/carried: /'
+          cat "$RUNNER_TEMP/live.env" >> "$GITHUB_ENV"
+          echo "Deploying $(git rev-parse --short HEAD) to production" >> "$GITHUB_STEP_SUMMARY"
+      - name: Build, migrate, deploy, smoke test
+        if: steps.head.outputs.skip != '1'
+        run: bash deploy/deploy.sh production

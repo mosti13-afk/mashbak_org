@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
-/* ---------- Fonts: Ooredoo Arabic (brand) for Arabic, Fredoka for Latin, Varela Round for Hebrew ---------- */
+/* ---------- Fonts: Ooredoo Arabic (brand) for Arabic, Quicksand for Latin (Mostafa, 15 Nov 2026, in place of Fredoka), Varela Round for Hebrew ---------- */
 @font-face { font-family: "Ooredoo"; src: url("/fonts/ooredoo/ooredoo-arabic-Regular.woff2") format("woff2"); font-weight: 100 550; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F; }
 @font-face { font-family: "Ooredoo"; src: url("/fonts/ooredoo/ooredoo-arabic-Heavy.woff2") format("woff2"); font-weight: 551 1000; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F; }
 @font-face { font-family: "notoKufi"; src: url("/fonts/live/noto-kufi-arabic-arabic-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "notoKufi"; src: url("/fonts/live/noto-kufi-arabic-arabic-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "notoKufi"; src: url("/fonts/live/noto-kufi-arabic-arabic-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 @font-face { font-family: "notoKufi"; src: url("/fonts/live/noto-kufi-arabic-arabic-700-normal.woff2") format("woff2"); font-weight: 700 900; font-display: swap; }
-@font-face { font-family: "Fredoka"; src: url("/fonts/live/fredoka-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Fredoka"; src: url("/fonts/live/fredoka-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Fredoka"; src: url("/fonts/live/fredoka-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Fredoka"; src: url("/fonts/live/fredoka-latin-700-normal.woff2") format("woff2"); font-weight: 700 900; font-display: swap; }
+@font-face { font-family: "Quicksand"; src: url("/fonts/live/quicksand-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Quicksand"; src: url("/fonts/live/quicksand-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Quicksand"; src: url("/fonts/live/quicksand-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Quicksand"; src: url("/fonts/live/quicksand-latin-700-normal.woff2") format("woff2"); font-weight: 700 900; font-display: swap; }
 @font-face { font-family: "Varela Round"; src: url("/fonts/live/varela-round-hebrew-400-normal.woff2") format("woff2"); unicode-range: U+0590-05FF, U+FB1D-FB4F; font-display: swap; }
 @font-face { font-family: "Varela Round"; src: url("/fonts/live/varela-round-latin-400-normal.woff2") format("woff2"); font-display: swap; }
 
 /* ---------- Tokens (V2 design system) ---------- */
 @theme {
-  --font-sans: "Ooredoo", "Fredoka", "notoKufi", system-ui, sans-serif;
-  --font-display: "Ooredoo", "Fredoka", "notoKufi", system-ui, sans-serif;
+  --font-sans: "Ooredoo", "Quicksand", "notoKufi", system-ui, sans-serif;
+  --font-display: "Ooredoo", "Quicksand", "notoKufi", system-ui, sans-serif;
 
   /* brand */
   --color-navy: #0a476d;        /* primary actions, links, active states */
@@ -28,16 +28,25 @@
   --color-green: #4f9e76;
   --color-green-deep: #2d7a55;  /* mint text on light (AA) */
   --color-sand: #fbf1d9;        /* "asks" accent surface */
-  --color-sand-ink: #7a5600;
+  --color-sand-ink: #7a5600;     /* every amber text (UI-06) */
+  --color-amber-soft: #fdf6e3;
+  --color-amber-line: #f0dca0;
+
+  /* danger: errors, destructive actions, unread markers (review 16 Nov 2026, UI-06: one red instead of nine) */
+  --color-danger: #b3261e;
+  --color-danger-deep: #8f1e18;
+  --color-danger-soft: #fdeceb;
+  --color-danger-line: #f3c4bf;
 
   /* neutrals, cool and slightly navy-tinted */
   --color-ink: #13222e;
   --color-ink-2: #4a5a66;
-  --color-mist: #74858f;
+  --color-mist: #5f707b;        /* secondary text; 4.7:1 on paper, 5.1:1 on white (WCAG AA, M6 audit) */
   --color-line: #e3e9ee;
   --color-haze: #e9eff3;
   --color-sky: #f4f7f9;         /* app background, quiet surfaces */
   --color-paper: #f4f7f9;
+  --color-white: #ffffff;
 
   /* station colours (programs) */
   --color-sage: #80a69e;
@@ -46,15 +55,25 @@
   --color-teal: #117286;
   --color-steel: #6795a8;
 
+  /* Arabic and Hebrew lines need room: small text at 1.6, not Tailwind's 1.33 and 1.43 (UI-09) */
+  --text-xs--line-height: 1.6;
+  --text-sm--line-height: 1.6;
+
   --radius-card: 20px;
   --shadow-card: 0 1px 2px rgb(6 42 64 / 0.04);
   --shadow-lift: 0 18px 40px -24px rgb(6 42 64 / 0.35);
   --shadow-float: 0 24px 60px -28px rgb(6 42 64 / 0.55);
 
+  /* A small overshoot on the way back: pressed things spring out (14 Nov 2026) */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --animate-drift: drift 9s ease-in-out infinite;
   --animate-rise: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } } /* hero faces (11 Nov 2026) */
+/* Home page sections settle into place while they scroll in (14 Nov 2026). Position only: the text keeps its full
+   colour all the way, so nothing is ever faint or hidden. */
+@keyframes settle { from { transform: translateY(28px); } to { transform: none; } }
 @keyframes drift {
   0%, 100% { transform: translate3d(0, 0, 0); }
   50% { transform: translate3d(0, -8px, 0); }
@@ -63,9 +82,20 @@
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }
+/* Mobile menu: the dimmer fades in and the sheet drops from the top edge */
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes sheet {
+  from { opacity: 0; transform: translateY(-16px); }
+  to { opacity: 1; transform: none; }
+}
 
 html, body { overflow-x: clip; }
 html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; scroll-padding-top: 88px; }
+/* Phones: the sticky join bar (76 px) and the member bottom bar (64 px) never cover the focused element (A11Y-04) */
+@media (max-width: 1023px) { html { scroll-padding-bottom: 96px; } }
 @media (display-mode: standalone) { body { overscroll-behavior-y: none; } }
 body {
   background: #fff;
@@ -76,81 +106,134 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-:lang(he) body, body:lang(he) { font-family: "Varela Round", "Ooredoo", "Fredoka", system-ui, sans-serif; }
-:lang(en) body, body:lang(en) { font-family: "Fredoka", "Ooredoo", system-ui, sans-serif; line-height: 1.6; }
+:lang(he) body, body:lang(he) { font-family: "Varela Round", "Ooredoo", "Quicksand", system-ui, sans-serif; }
+:lang(en) body, body:lang(en) { font-family: "Quicksand", "Ooredoo", system-ui, sans-serif; line-height: 1.6; }
 ::selection { background: var(--color-mint); color: var(--color-navy-ink); }
-:focus-visible { outline: 3px solid var(--color-mint); outline-offset: 2px; border-radius: 6px; }
+/* Navy on light surfaces (8.5 to 9.8:1), mint on the dark ones (4.5 to 6.9:1): WCAG 1.4.11 needs 3:1 (A11Y-01) */
+:focus-visible { outline: 3px solid var(--color-navy); outline-offset: 2px; border-radius: 6px; }
+:where(.bg-navy, .bg-navy-deep, .bg-navy-ink, .mesh, .bubble-me) :focus-visible { outline-color: var(--color-mint); }
+/* A heading or main that a script focuses (a step of a form, the skip link's target) is not a control: no frame */
+[tabindex="-1"]:focus-visible { outline: none; }
+
+/* Base layer, so utilities such as text-balance on a paragraph still win */
+@layer base {
+  h1, h2, h3 { text-wrap: balance; }                 /* no one-word last line in a heading */
+  p, li, dd, blockquote, figcaption { text-wrap: pretty; }
+  a, button, summary, label, input, select, textarea, [role="button"] { touch-action: manipulation; } /* taps act at once, no double-tap zoom wait */
+}
 
 /* ---------- Components ---------- */
 @layer components {
   .container-x { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
 
-  /* Type scale (Ooredoo has Regular + Heavy: headings use Heavy, everything else Regular) */
+  /* Type scale (Ooredoo has Regular + Heavy: headings use Heavy, everything else Regular). Since the member experience
+     review of 13 Nov 2026 the member app uses five sizes: 12 labels, 14 secondary text, 16 body and row titles,
+     20 section headings, 28 the page title (32 from sm). Space: 32 px between blocks, 12 px under a heading and
+     between cards, 16 px inside a card (20 from lg). Corners: 12 px controls, 20 px cards, round for photos and pills. */
   .t-display { @apply text-[34px] font-bold leading-[1.2] tracking-[-0.01em] text-navy-ink sm:text-[48px] lg:text-[60px]; }
-  .t-h1 { @apply text-[26px] font-bold leading-[1.3] text-navy-ink sm:text-[30px]; }
-  .t-h2 { @apply text-[19px] font-bold leading-[1.4] text-navy-ink sm:text-[21px]; }
+  .t-h1 { @apply text-[28px] font-bold leading-[1.3] text-navy-ink sm:text-[32px]; }
+  .t-h2 { @apply text-[20px] font-bold leading-[1.4] text-navy-ink; }
   .t-h3 { @apply text-[16px] font-bold leading-[1.5] text-ink; }
   .t-body { @apply text-[16px] leading-[1.75] text-ink-2; }
-  .t-small { @apply text-[13px] leading-[1.6] text-mist; }
+  .t-small { @apply text-[14px] leading-[1.6] text-ink-2; }
   .h-display { @apply font-bold text-navy-ink; }
 
   /* Buttons: 44px default touch target */
   .btn {
-    @apply inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-[14px] px-5 text-[15px] font-bold leading-none transition-colors
+    @apply inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 text-[16px] font-bold leading-none
       disabled:cursor-not-allowed disabled:opacity-50;
+    /* Press feedback (Mostafa, 14 Nov 2026: "reactive buttons, like a haptic feedback"): the button gives under the
+       finger in 80 ms and springs back in 320 ms with a small overshoot, inside a soft mint halo that fades out.
+       Colours keep their 150 ms. Android also gets a short tick (components/ui/Haptics.tsx). */
+    transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.45s ease-out, transform 0.32s var(--ease-spring);
   }
-  .btn:active { transform: scale(0.98); }
   .btn-primary { @apply bg-navy text-white hover:bg-[#083a59]; }
   .btn-secondary { @apply bg-mint-soft text-navy hover:bg-[#dcefe4]; }
   .btn-mint { @apply bg-mint text-navy-deep hover:bg-[#6ab48b]; }
   .btn-ghost { @apply bg-transparent text-navy hover:bg-navy/5; }
   .btn-outline { @apply border border-line bg-white text-navy hover:border-navy; }
   .btn-light { @apply bg-white text-navy hover:bg-mint-soft; }
-  .btn-danger { @apply bg-[#b3261e] text-white hover:bg-[#8f1e18]; }
-  .btn-sm { @apply h-9 rounded-[12px] px-3.5 text-[14px]; }
+  .btn-danger { @apply bg-danger text-white hover:bg-danger-deep; }
+  .btn-sm { @apply h-9 rounded-xl px-3.5 text-[14px]; }
   .btn-lg { @apply h-[52px] px-7 text-[16px]; }
   .btn-icon { @apply h-11 w-11 px-0; }
+  /* The two filled buttons gain a soft shadow under a mouse (pointer devices only). No lift: a button that moves away
+     from the pointer at its edge would flicker between hovered and not. */
+  @media (hover: hover) {
+    .btn-primary:hover:not(:disabled), .btn-mint:hover:not(:disabled) { box-shadow: 0 6px 16px rgb(10 71 109 / 0.18); }
+  }
+  /* After the hover rule on purpose: a pressed button is pressed, hovered or not */
+  .btn:active:not(:disabled) { transform: scale(0.96); box-shadow: 0 0 0 4px rgb(120 191 152 / 0.35); transition-duration: 0.15s, 0.15s, 0.15s, 0.08s, 0.08s; }
+  /* The same give for things that are pressed but are not buttons (bottom bar tabs, round icon links) */
+  .tap { transition: transform 0.32s var(--ease-spring); }
+  .tap:active { transform: scale(0.92); transition-duration: 0.08s; }
 
   /* Surfaces */
   .card { @apply rounded-[var(--radius-card)] border border-line bg-white; }
   .card-hover { @apply transition-colors hover:border-navy/30; }
+  /* A card that is one link: rises a little on hover and keyboard focus (pointer devices only, Tailwind gates hover).
+     The hover border colour stays a utility on the element: a utility border (border-line) outranks this layer. */
+  .card-link { @apply transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)] focus-visible:-translate-y-0.5 focus-visible:shadow-[var(--shadow-lift)]; }
+  .card-link:active { transform: scale(0.985); }
   .panel { @apply rounded-[28px] bg-white; }
 
   /* Grouped lists, like a native app */
   .list { @apply overflow-hidden rounded-[20px] border border-line bg-white; }
   .list > * + * { @apply border-t border-line; }
   .row { @apply flex min-h-[64px] items-center gap-3 px-4 py-3 transition-colors; }
-  a.row:hover, button.row:hover { @apply bg-sky; }
-  .row-title { @apply truncate text-[15px] font-bold text-ink; }
-  .row-sub { @apply truncate text-[13px] text-mist; }
+  a.row:hover, button.row:hover, a.row:active, button.row:active { @apply bg-sky; } /* :active is the answer on a touch screen, where nothing hovers */
+  .row-title { @apply truncate text-[16px] font-bold text-ink; }
+  .row-sub { @apply truncate text-[14px] text-ink-2; } /* ink-2, not mist: mist on white is 3.8:1, below WCAG AA for small text */
   .list-label { @apply mb-2 mt-7 px-1 text-[14px] font-bold text-ink-2; }
+  /* Mixed-direction text in a row (an English job title or headline in the Arabic interface): dir="auto" lays the
+     words out in their own direction, so a long line is cut at its end and not at its start ("lto Networks"), and
+     match-parent keeps a short line on the row's own side, next to the photo, instead of the far edge. */
+  .row [dir="auto"], .bidi { text-align: -webkit-match-parent; text-align: match-parent; }
 
   /* Segmented control (section switcher) */
-  .seg { @apply flex w-full gap-1 rounded-[14px] bg-haze p-1 sm:inline-flex sm:w-auto; }
-  .seg > a, .seg > button { @apply flex h-9 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] px-4 text-[14px] text-ink-2 transition-colors sm:flex-none; }
+  .seg { @apply flex w-full gap-1 rounded-xl bg-haze p-1 sm:inline-flex sm:w-auto; }
+  /* 44 px on touch screens, 36 px from sm (product review 11 Nov 2026); narrow side padding on phones so four tabs fit (Groups, 13 Nov 2026) */
+  .seg > a, .seg > button { @apply flex h-11 min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2 text-[14px] sm:px-4 text-ink-2 transition-colors sm:h-9 sm:flex-none; }
+  .seg > a:active, .seg > button:active { @apply bg-white/70; }
   .seg > [aria-current="page"], .seg > [aria-selected="true"] { @apply bg-white font-bold text-navy shadow-[0_1px_2px_rgb(6_42_64/0.08)]; }
 
-  /* Forms */
+  /* Forms (16 px text: smaller makes iOS Safari zoom on focus; the reference had 15 px) */
   .input, .select, .textarea {
-    @apply w-full rounded-[14px] border border-line bg-white px-4 text-[15px] text-ink placeholder:text-mist
+    @apply w-full rounded-xl border border-line bg-white px-4 text-[16px] text-ink placeholder:text-mist
       transition focus:border-navy focus:outline-none focus:ring-4 focus:ring-mint/25;
   }
   .input, .select { @apply h-12; }
   .textarea { @apply min-h-28 py-3 leading-relaxed; }
   .label { @apply mb-1.5 block text-[14px] font-bold text-ink; }
-  .hint { @apply mt-1 text-[12px] text-mist; }
-  .search { @apply h-12 w-full rounded-[14px] border-0 bg-haze ps-11 text-[15px] text-ink placeholder:text-mist focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy; }
+  .hint { @apply mt-1 text-[12px] text-ink-2; }
+  .search { @apply h-12 w-full rounded-xl border-0 bg-haze ps-11 text-[16px] text-ink placeholder:text-ink-2 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy; } /* ink-2: mist on haze is 4.43:1 (A11Y-15) */
 
   /* Chips & badges */
-  .chip { @apply inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-white px-3 text-[13px] text-ink-2; }
-  .chip[aria-pressed="true"], .chip-on { @apply border-navy bg-navy text-white; }
+  .chip { @apply relative inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-white px-3.5 text-[14px] text-ink-2; }
+  /* The chosen filter is a light surface with a dark outline: the dark fill is kept for the one main action of a screen */
+  .chip[aria-pressed="true"], .chip[aria-current="page"], .chip-on { @apply border-navy bg-mint-soft font-bold text-navy; }
+  /* 36 px chip, 44 px touch target (CLAUDE.md mobile support). -5 px, not -4: the area starts inside the 1 px border,
+     so -4 gave 42 px (audit 22 Nov 2026, M1). A row that scrolls sideways clips it: such a row keeps py-1. */
+  .chip::after { content: ""; position: absolute; inset: -5px 0; }
+  /* The same for a text link or a small logo link: the drawing stays, a tap lands within 44 px (M1). Not for an
+     element that clips its own overflow (truncate): give that one padding and an equal negative margin instead. Not
+     for a text link that can wrap either: vertical padding on the inline link does it, line by line. */
+  .tap-44 { position: relative; }
+  .tap-44::after { content: ""; position: absolute; inset-inline: 0; top: 50%; height: 44px; transform: translateY(-50%); }
+  /* A chips row that scrolls sideways on a phone fades out over its own 16 px of trailing padding: a chip passing
+     under it shows that the row goes on, and at the end of the row nothing is faded (audit 22 Nov 2026, M3). */
+  @media (max-width: 639px) {
+    .fade-end { scroll-padding-inline-end: 16px; } /* a chip brought into view by the keyboard stops clear of the fade */
+    .fade-end { -webkit-mask-image: linear-gradient(to left, transparent, #000 16px); mask-image: linear-gradient(to left, transparent, #000 16px); }
+    [dir="rtl"] .fade-end { -webkit-mask-image: linear-gradient(to right, transparent, #000 16px); mask-image: linear-gradient(to right, transparent, #000 16px); }
+  }
   .badge { @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[12px]; }
   .badge-mint { @apply bg-mint-soft text-green-deep; }
   .badge-navy { @apply bg-navy/8 text-navy; }
   .badge-amber { @apply bg-sand text-sand-ink; }
-  .badge-red { @apply bg-[#fde7e5] text-[#9b1c13]; }
+  .badge-red { @apply bg-danger-soft text-danger-deep; }
   .badge-gray { @apply bg-haze text-ink-2; }
-  .dot { @apply inline-grid h-5 min-w-5 place-items-center rounded-full bg-[#d93a2b] px-1 text-[11px] font-bold leading-none text-white; }
+  .dot { @apply inline-grid h-5 min-w-5 place-items-center rounded-full bg-danger px-1 text-[12px] font-bold leading-none text-white; }
 
   /* The speech bubble: the brand's signature shape (quotes, requests, Mashbakni) */
   .bubble { @apply relative rounded-[20px] bg-sky px-4 py-3; }
@@ -159,12 +242,12 @@ body {
   .bubble-me { @apply bg-navy text-white; }
   .bubble-me::after { inset-inline-start: auto; inset-inline-end: 22px; }
 
-  .eyebrow { @apply inline-flex items-center gap-1.5 rounded-full bg-mint-soft px-3 py-1 text-[13px] text-green-deep; }
+  .eyebrow { @apply inline-flex items-center gap-1.5 rounded-full bg-mint-soft px-3 py-1 text-[14px] text-green-deep; }
   .leaf { border-radius: 80px 4px 80px 4px; }
   [dir="rtl"] .leaf { border-radius: 4px 80px 4px 80px; }
 
   .table { @apply w-full text-sm; }
-  .table th { @apply border-b border-line px-3 py-2.5 text-start text-xs font-bold text-mist; }
+  .table th { @apply border-b border-line px-3 py-2.5 text-start text-xs font-bold text-ink-2; }
   .table td { @apply border-b border-line/70 px-3 py-3 align-middle; }
   .table tr:last-child td { @apply border-b-0; }
 
@@ -175,6 +258,15 @@ body {
   }
   .no-scrollbar { scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+/* Scroll timelines only (Chrome, Edge, Safari 26): no script, and other browsers show the page as it always was */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* backwards, not both: once a section is in, no transform is left on it (a transform would become the frame of
+       reference for anything fixed inside the section) */
+    [data-landing-section]:not([data-landing-section="hero"]) > * { animation: settle linear backwards; animation-timeline: view(); animation-range: cover 0% cover 22%; }
+  }
 }
 
 /* Flip directional icons in RTL */

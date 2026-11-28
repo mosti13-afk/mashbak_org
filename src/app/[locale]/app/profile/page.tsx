@@ -1,104 +1,89 @@
-import type { ReactNode } from "react";
-import { saveProfile } from "@/app/actions";
+import { Eye, FileText, Handshake, Lock, Search, UserRound, PenLine } from "lucide-react";
 import Link from "next/link";
-import { BackLink, Chevron, PageTitle } from "@/components/shell/page";
+import type { ReactNode } from "react";
+import { ProfileCompletion } from "@/components/app/ProfileCompletion";
+import { BackLink, Chevron } from "@/components/shell/page";
 import { Avatar, Notice } from "@/components/ui";
-import { SubmitButton } from "@/components/ui/client";
-import { ProfileWriter } from "@/components/app/ProfileWriter";
-import { memberDict } from "@/i18n/member";
+import guidance from "@/i18n/messages/guidance.json";
+import edit from "@/i18n/messages/profile-edit.json";
 import { shellDict } from "@/i18n/shell";
-import { repo } from "@/lib/data";
 import { displayName } from "@/lib/format";
+import { memberTitle } from "@/lib/member-titles";
 import { pageLocale, sp, type SearchParams } from "@/lib/page";
+import { profileCompletion } from "@/lib/profile-completion";
+import { COMPLETION_SECTION, PRIVATE_SECTIONS, PUBLIC_SECTIONS, sectionSummary, type ProfileSection } from "@/lib/profile-sections";
 import { requireMember } from "@/lib/session";
 
-function Group({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section>
-      <h2 className="list-label">{title}</h2>
-      <div className="space-y-4 rounded-[20px] bg-white p-4 ring-1 ring-line sm:p-5">{children}</div>
-    </section>
-  );
-}
-function F({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
-  return <label className="block"><span className="label">{label}</span>{children}{hint && <span className="hint block">{hint}</span>}</label>;
-}
-function Toggle({ name, label, on }: { name: string; label: string; on: boolean }) {
-  return (
-    <label className="flex cursor-pointer items-center justify-between gap-4">
-      <span className="text-[15px] text-ink">{label}</span>
-      <input type="checkbox" name={name} defaultChecked={on} className="peer sr-only" />
-      <span className="relative h-7 w-12 shrink-0 rounded-full bg-haze transition-colors after:absolute after:start-1 after:top-1 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition-all peer-checked:bg-navy peer-checked:after:start-6 peer-focus-visible:ring-2 peer-focus-visible:ring-mint" />
-    </label>
-  );
-}
+// The member's own profile as a short list of parts (PLAN D92, Mostafa 17 Nov 2026; before: one long form, A13). Two
+// groups, each said once: what members see, and what stays private (five parts since PLAN D93). A line shows what the part holds now, or "Add",
+// and opens that part alone (/app/profile/edit/<part>). No label on a field says who sees it.
+
+export const generateMetadata = memberTitle((l) => edit[l].mine);
+
+const ICON: Record<ProfileSection, ReactNode> = { basics: <UserRound />, about: <PenLine />, help: <Handshake />, looking: <Search />, contact: <FileText /> };
 
 export default async function Profile({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: SearchParams }) {
   const { locale, t } = await pageLocale(params);
-  const P = t.app.profile;
-  const M = memberDict[locale];
   const S = shellDict[locale];
+  const E = edit[locale];
+  const NX = guidance[locale].next;
+  const JF = guidance[locale].find.jobFields as Record<string, string>;
   const v = await requireMember(locale);
-  const companies = await repo.listCompanies({ viewerId: v.id });
-  const G = {
-    ar: { basics: "الأساسيات", work: "العمل", help: "كيف تساعد الآخرين", about: "عنك", contact: "التواصل", notify: "الإشعارات", email: "إشعارات بالبريد الإلكتروني", wa: "إشعارات عبر واتساب", save: "حفظ التغييرات" },
-    en: { basics: "Basics", work: "Work", help: "How you help others", about: "About you", contact: "Contact", notify: "Notifications", email: "Email notifications", wa: "WhatsApp notifications", save: "Save changes" },
-    he: { basics: "פרטים בסיסיים", work: "עבודה", help: "איך את/ה עוזר/ת לאחרים", about: "עליך", contact: "יצירת קשר", notify: "התראות", email: "התראות במייל", wa: "התראות בוואטסאפ", save: "שמירת שינויים" },
-  }[locale];
+  const q = await searchParams;
+  const b = `/${locale}/app`;
+  const name = displayName(v, locale);
+  const c = profileCompletion(v);
+  // the work preferences in the words the Jobs page uses (PLAN D95)
+  const PREF: Record<string, string> = { ...NX.regions, ...t.app.jobs.modes, ...t.app.jobs.types };
+  const summary = (s: ProfileSection) => sectionSummary(s, v, locale, { name, jobField: (k) => JF[k] ?? k, cv: E.cvOn, jobPref: (k) => PREF[k] ?? "" });
+
+  const part = (s: ProfileSection) => {
+    const text = summary(s);
+    return (
+      <Link key={s} href={`${b}/profile/edit/${s}`} className="row" data-testid={`profile-row-${s}`}>
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-mint-soft text-navy [&>svg]:h-[18px] [&>svg]:w-[18px]" aria-hidden>{ICON[s]}</span>
+        <span className="min-w-0 flex-1">
+          <span className="row-title block">{E.sections[s]}</span>
+          {text
+            ? <span className="row-sub bidi block" dir="auto">{text}</span>
+            : <span className="block text-[14px] font-bold text-navy">{E.add}</span>}
+        </span>
+        <Chevron />
+      </Link>
+    );
+  };
+  const group = (kind: "public" | "private", parts: readonly ProfileSection[]) => {
+    const Icon = kind === "public" ? Eye : Lock;
+    return (
+      <section className="mt-7" aria-labelledby={`profile-${kind}`} data-testid={`profile-group-${kind}`}>
+        <h2 id={`profile-${kind}`} className="flex items-center gap-2 px-1 text-[16px] font-bold text-navy-ink"><Icon className="h-[18px] w-[18px] shrink-0 text-navy" aria-hidden />{E.groups[kind].t}</h2>
+        <p className="mb-2 mt-0.5 px-1 text-[14px] leading-6 text-ink-2">{E.groups[kind].sub}</p>
+        <div className="list">{parts.map(part)}</div>
+      </section>
+    );
+  };
+
   return (
     <div className="mx-auto max-w-2xl">
-      <BackLink href={`/${locale}/app/account`} label={S.account} />
-      <PageTitle title={S.acc.editProfile} sub={P.sub} />
-      {sp((await searchParams).saved) ? <Notice>{t.common.saved}</Notice> : null}
-      <form action={saveProfile} id="edit" className="pb-24 lg:pb-0">
-        <input type="hidden" name="locale" value={locale} />
-        <Group title={G.basics}>
-          <div className="flex items-center gap-4">
-            <Avatar src={v.avatar_url} name={displayName(v, locale)} size={64} />
-            <div className="flex-1"><F label={P.avatar}><input name="avatar_url" defaultValue={v.avatar_url ?? ""} className="input" dir="ltr" placeholder="https://" /></F></div>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <F label={P.nameAr}><input name="full_name_ar" defaultValue={v.full_name_ar} className="input" dir="rtl" /></F>
-            <F label={P.nameEn}><input name="full_name_en" defaultValue={v.full_name_en} className="input" dir="ltr" /></F>
-          </div>
-        </Group>
-        <Group title={G.work}>
-          <F label={t.common.headline}><input name="headline" defaultValue={v.headline ?? ""} className="input" dir="auto" /></F>
-          <F label={M.profile.company} hint={M.profile.companyHint}>
-            <input name="company" list="mb-companies" defaultValue={v.company ?? ""} className="input" dir="auto" autoComplete="off" />
-            <datalist id="mb-companies">{companies.map((c) => <option key={c.id} value={c.name}>{[c.name_ar, c.name_he].filter(Boolean).join(" · ")}</option>)}</datalist>
-          </F>
-          <div className="grid gap-4 sm:grid-cols-3">
-            <F label={t.common.sector}><input name="sector" defaultValue={v.sector ?? ""} className="input" dir="auto" /></F>
-            <F label={t.common.city}><input name="city" defaultValue={v.city ?? ""} className="input" dir="auto" /></F>
-            <F label={t.common.years}><input name="years_experience" type="number" min={0} max={60} defaultValue={v.years_experience ?? ""} className="input" dir="ltr" /></F>
-          </div>
-          <F label={t.common.linkedin}><input name="linkedin_url" type="url" defaultValue={v.linkedin_url ?? ""} className="input" dir="ltr" placeholder="https://linkedin.com/in/" /></F>
-          <F label={M.profile.cv}><input name="cv_url" type="url" defaultValue={v.cv_url ?? ""} className="input" dir="ltr" placeholder="https://drive.google.com/" /></F>
-        </Group>
-        <Group title={G.help}>
-          <F label={M.profile.help} hint={M.profile.helpHint}><input name="help_offers" defaultValue={(v.help_offers ?? []).join(", ")} className="input" dir="auto" /></F>
-          <Toggle name="open_to_referrals" label={M.profile.referrals} on={v.open_to_referrals !== false} />
-          <Toggle name="open_to_chats" label={M.profile.chats} on={v.open_to_chats !== false} />
-          <Toggle name="open_to_mentoring" label={P.mentoring} on={v.open_to_mentoring} />
-        </Group>
-        <Group title={G.about}>
-          <ProfileWriter locale={locale} />
-          <F label={P.bio}><textarea name="bio" rows={4} defaultValue={v.bio ?? ""} className="textarea" dir="auto" /></F>
-          <F label={P.goals} hint={P.goalsHint}><input name="career_goals" defaultValue={v.career_goals.join(", ")} className="input" dir="auto" /></F>
-          <F label={P.interests}><input name="interests" defaultValue={v.interests.join(", ")} className="input" dir="auto" /></F>
-        </Group>
-        <Group title={G.contact}>
-          <F label={t.common.phone} hint={P.phoneHint}><input name="phone" type="tel" defaultValue={v.phone ?? ""} className="input" dir="ltr" /></F>
-          <Toggle name="show_phone_to_connections" label={P.showPhone} on={v.show_phone_to_connections} />
-        </Group>
-        <Link href={`/${locale}/app/account/notifications`} className="row mt-6 rounded-[20px] bg-white ring-1 ring-line">
-          <span className="min-w-0 flex-1"><span className="row-title">{G.notify}</span></span><Chevron />
-        </Link>
-        <div className="fixed inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom))] z-20 border-t border-line bg-white/95 p-3 backdrop-blur lg:static lg:mt-6 lg:border-0 lg:bg-transparent lg:p-0">
-          <SubmitButton className="btn btn-primary btn-lg w-full lg:w-auto">{G.save}</SubmitButton>
+      <BackLink href={`${b}/account`} label={S.account} />
+      <header className="flex items-center gap-4 rounded-[20px] bg-white p-5 ring-1 ring-line">
+        <Avatar src={v.avatar_url} name={name} size={64} gender={v.gender} />
+        <div className="min-w-0 flex-1">
+          <h1 className="truncate text-[20px] font-bold leading-8 text-ink">{name}</h1>
+          <p className="row-sub bidi break-words" dir="auto">{[v.headline, v.company].filter(Boolean).join(" · ")}</p>
+          {/* "How people view my profile" (Mostafa, 15 Nov 2026): the member's page as every member sees it */}
+          <Link href={`${b}/members/${v.id}?preview=1`} className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-[14px] font-bold text-navy hover:underline" data-testid="profile-view"><Eye className="h-4 w-4" aria-hidden />{S.acc.view}</Link>
         </div>
-      </form>
+      </header>
+      {sp(q.saved) ? <div className="mt-4"><Notice>{t.common.saved}</Notice></div> : null}
+      {/* How complete the profile is (PLAN D81); the bar opens the part where the first missing thing is filled in */}
+      {c.percent < 100 && (
+        <div className="mt-4">
+          <ProfileCompletion percent={c.percent} missing={c.missing} copy={NX.completion} sep={locale === "ar" ? "، " : ", "} href={`${b}/profile/edit/${COMPLETION_SECTION[c.missing[0]]}`} />
+        </div>
+      )}
+      {group("public", PUBLIC_SECTIONS)}
+      {group("private", PRIVATE_SECTIONS)}
     </div>
   );
 }

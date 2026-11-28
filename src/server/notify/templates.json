@@ -1,0 +1,556 @@
+{
+  "application_received": {
+    "audience": "public",
+    "subject": {
+      "ar": "استلمنا طلب انضمامك إلى مشبك",
+      "en": "We received your application to Mashbak",
+      "he": "קיבלנו את בקשת ההצטרפות שלך למשבק"
+    },
+    "body": {
+      "ar": "أهلًا {name}،\n\nشكرًا لاهتمامك بالانضمام إلى مجتمع مشبك. وصلنا طلبك، ويراجعه فريق مشبك خلال 5 إلى 7 أيام عمل. إذا كان طلبك مناسبًا، نتصل بك لمقابلة هاتفية قصيرة.\n\nسنرسل لك رسالة فور اتخاذ القرار. في هذه الأثناء يمكنك التعرّف على برامجنا.",
+      "en": "Hi {name},\n\nThank you for applying to join the Mashbak community. Your application reached us and our team will review it within 5 to 7 working days. If your application is a fit, we will call you for a short phone interview.\n\nWe will message you as soon as there is a decision. Meanwhile, feel free to explore our programs.",
+      "he": "שלום {name},\n\nתודה על ההתעניינות בהצטרפות לקהילת משבק. הבקשה שלך התקבלה והצוות שלנו יבחן אותה בתוך 5 עד 7 ימי עבודה. אם הבקשה מתאימה, ניצור איתך קשר לראיון טלפוני קצר.\n\nנעדכן אותך ברגע שתתקבל החלטה. בינתיים אפשר להכיר את התוכניות שלנו."
+    },
+    "cta": {
+      "label": {
+        "ar": "برامج مشبك",
+        "en": "Mashbak programs",
+        "he": "התוכניות של משבק"
+      },
+      "path": "/our_programs"
+    },
+    "wa": [
+      "name"
+    ]
+  },
+  "application_approved": {
+    "audience": "public",
+    "subject": {
+      "ar": "أهلًا بك في مشبك: قُبل طلب انضمامك",
+      "en": "Welcome to Mashbak! Your application was approved",
+      "he": "ברוכים הבאים למשבק! הבקשה שלך אושרה"
+    },
+    "body": {
+      "ar": "مبروك {name}!\n\nيسعدنا أن نبلغك بقبول طلب انضمامك إلى مشبك. أنت الآن بين مهنيين ومهنيات عرب يدعم بعضهم بعضًا.\n\nالخطوات التالية: الدخول إلى مشبك بهذا البريد الإلكتروني، ثم إكمال ملفك الشخصي، ثم التواصل مع الأعضاء والتسجيل للفعاليات.",
+      "en": "Congratulations {name}!\n\nWe are happy to let you know that your application to Mashbak was approved. You are now part of a community of Arab professionals who support each other.\n\nSign in with this email address, complete your profile and start connecting with members and joining events.",
+      "he": "מזל טוב {name}!\n\nשמחים לבשר שבקשת ההצטרפות שלך למשבק אושרה. מעכשיו יש לך מקום בקהילה של אנשי ונשות מקצוע ערבים שתומכים זה בזה.\n\nהצעדים הבאים: כניסה למשבק עם כתובת המייל הזו, השלמת הפרופיל, ואז יצירת קשר עם חברות וחברים והרשמה לאירועים."
+    },
+    "cta": {
+      "label": {
+        "ar": "الدخول إلى مشبك",
+        "en": "Sign in to Mashbak",
+        "he": "כניסה למשבק"
+      },
+      "path": "/login"
+    },
+    "wa": [
+      "name"
+    ]
+  },
+  "application_rejected": {
+    "audience": "public",
+    "subject": {
+      "ar": "بخصوص طلب انضمامك إلى مشبك",
+      "en": "About your Mashbak application",
+      "he": "לגבי בקשת ההצטרפות שלך למשבק"
+    },
+    "body": {
+      "ar": "أهلًا {name}،\n\nشكرًا على اهتمامك بمشبك. بعد مراجعة طلبك قررنا عدم قبوله في هذه المرحلة.\n\n{reason}\n\nنرحّب بتقديم طلب جديد مستقبلًا، ونتمنى لك كل التوفيق في مسيرتك.",
+      "en": "Hi {name},\n\nThank you for your interest in Mashbak. After reviewing your application we decided not to accept it at this stage.\n\n{reason}\n\nYou are welcome to apply again in the future. We wish you all the best in your career.",
+      "he": "שלום {name},\n\nתודה על ההתעניינות במשבק. לאחר בחינת הבקשה החלטנו שלא לקבל אותה בשלב זה.\n\n{reason}\n\nנשמח לבקשה חדשה ממך בעתיד. מאחלים לך הצלחה רבה בדרך המקצועית."
+    },
+    "wa": [
+      "name"
+    ]
+  },
+  "account_deletion_requested": {
+    "audience": "member",
+    "subject": {
+      "ar": "استلمنا طلب حذف حسابك",
+      "en": "We received your request to delete your account",
+      "he": "קיבלנו את הבקשה למחיקת החשבון"
+    },
+    "body": {
+      "ar": "أهلًا {name}،\n\nسنحذف حسابك وبياناتك حتى {date}. إذا تغيّر رأيك، يمكن إلغاء الطلب من إعدادات الحساب قبل هذا التاريخ.\n\nإذا لم يكن هذا الطلب منك، يمكن إلغاؤه من المكان نفسه.",
+      "en": "Hi {name},\n\nWe will delete your account and your data by {date}. If you change your mind, you can cancel the request in your account settings before that date.\n\nIf this request did not come from you, you can cancel it in the same place.",
+      "he": "שלום {name},\n\nנמחק את החשבון ואת הנתונים שלך עד {date}. אם ההחלטה תשתנה, אפשר לבטל את הבקשה בהגדרות החשבון לפני התאריך הזה.\n\nאם הבקשה לא הגיעה ממך, אפשר לבטל אותה באותו מקום."
+    },
+    "cta": {
+      "label": {
+        "ar": "إعدادات الحساب",
+        "en": "Account settings",
+        "he": "הגדרות החשבון"
+      },
+      "path": "/app/account/settings"
+    }
+  },
+  "contact_received": {
+    "audience": "public",
+    "subject": {
+      "ar": "وصلتنا رسالتك",
+      "en": "We got your message",
+      "he": "קיבלנו את ההודעה שלך"
+    },
+    "body": {
+      "ar": "أهلًا {name}،\n\nشكرًا على تواصلك مع مشبك. وصلتنا رسالتك، وسنردّ عليك في أقرب وقت خلال أيام العمل.",
+      "en": "Hi {name},\n\nThanks for contacting Mashbak. Your message reached us and we will get back to you as soon as possible during working days.",
+      "he": "שלום {name},\n\nתודה שפנית למשבק. ההודעה שלך התקבלה ונחזור אליך בהקדם בימי העבודה."
+    }
+  },
+  "contact_reply": {
+    "audience": "public",
+    "subject": {
+      "ar": "ردّ من فريق مشبك",
+      "en": "A reply from the Mashbak team",
+      "he": "תשובה מצוות משבק"
+    },
+    "body": {
+      "ar": "أهلًا {name}،\n\n{message}\n\nفريق مشبك",
+      "en": "Hi {name},\n\n{message}\n\nThe Mashbak team",
+      "he": "שלום {name},\n\n{message}\n\nצוות משבק"
+    }
+  },
+  "connection_request": {
+    "audience": "member",
+    "subject": {
+      "ar": "طلب تشبيك من {from}",
+      "en": "Chat request from {from}",
+      "he": "בקשת שיחה מ{from}"
+    },
+    "body": {
+      "ar": "أهلًا {name}،\n\nوصلك طلب تشبيك 20 دقيقة من {from}:\n\n«{message}»\n\nالموافقة أو الاعتذار من صفحة «النشاط».",
+      "en": "Hi {name},\n\n{from} sent you a request for a 20-minute chat:\n\n“{message}”\n\nYou can accept or decline it from your Activity page.",
+      "he": "שלום {name},\n\nהתקבלה בקשה לשיחה של 20 דקות מ{from}:\n\n«{message}»\n\nאישור או סירוב בעמוד «פעילות»."
+    },
+    "cta": {
+      "label": {
+        "ar": "عرض الطلب",
+        "en": "View request",
+        "he": "לצפייה בבקשה"
+      },
+      "path": "/app/activity"
+    },
+    "wa": [
+      "name",
+      "from"
+    ]
+  },
+  "connection_accepted": {
+    "audience": "member",
+    "subject": {
+      "ar": "موافقة من {from} على طلب التشبيك",
+      "en": "{from} accepted your chat request",
+      "he": "אישור מ{from} לבקשת השיחה"
+    },
+    "body": {
+      "ar": "أهلًا {name}،\n\nخبر جيد: وصلت موافقة {from} على طلب التشبيك. طريقة التواصل الآن في صفحة {from}، ويبقى الاتفاق على موعد.",
+      "en": "Hi {name},\n\nGood news: {from} accepted your chat request. How to reach {from} is now on their profile; all that is left is to agree on a time.",
+      "he": "שלום {name},\n\nחדשות טובות: התקבל אישור מ{from} לבקשת השיחה. דרך יצירת הקשר מופיעה עכשיו בעמוד של {from}, ונשאר לתאם מועד."
+    },
+    "cta": {
+      "label": {
+        "ar": "عرض الملف",
+        "en": "View profile",
+        "he": "לפרופיל"
+      },
+      "path": "/app/members/{fromId}"
+    },
+    "wa": [
+      "name",
+      "from"
+    ]
+  },
+  "request_waiting": {
+    "audience": "member",
+    "subject": {
+      "ar": "ما زال طلب {from} بانتظار ردّك",
+      "en": "{from} is waiting for your answer",
+      "he": "{from} עדיין מחכה לתשובה שלך"
+    },
+    "body": {
+      "ar": "أهلًا {name}،\n\nقبل أيام وصلك طلب من {from} على مشبك، وما زال بانتظار ردّك. الموافقة أو الاعتذار بلطف يأخذان أقل من دقيقة.",
+      "en": "Hi {name},\n\nA few days ago {from} sent you a request on Mashbak, and it is still waiting for your answer. Accepting or declining kindly takes less than a minute.",
+      "he": "שלום {name},\n\nלפני כמה ימים קיבלת בקשה מ{from} במשבק, והיא עדיין מחכה לתשובה שלך. אישור או סירוב מנומס לוקחים פחות מדקה."
+    },
+    "cta": {
+      "label": {
+        "ar": "عرض الطلب",
+        "en": "View request",
+        "he": "לצפייה בבקשה"
+      },
+      "path": "/app/activity"
+    }
+  },
+  "request_no_answer": {
+    "audience": "member",
+    "subject": {
+      "ar": "لم يصل رد بعد من {from}",
+      "en": "No answer yet from {from}",
+      "he": "עדיין אין תשובה מ{from}"
+    },
+    "body": {
+      "ar": "أهلًا {name}،\n\nمرّ أسبوع على طلبك من {from} ولم يصل رد بعد. قد يكون السبب ضيق الوقت. يمكن طلب تشبيك من عضو آخر في مشبك في أي وقت.",
+      "en": "Hi {name},\n\nA week has passed since your request to {from}, and there is no answer yet. They may simply be short of time. You can ask another member of Mashbak for a chat at any time.",
+      "he": "שלום {name},\n\nעבר שבוע מאז הבקשה שלך אל {from}, ועדיין אין תשובה. ייתכן שזה עניין של זמן. אפשר לבקש שיחה מעוד חברה או חבר במשבק בכל עת."
+    },
+    "cta": {
+      "label": {
+        "ar": "تصفّح الأعضاء",
+        "en": "Browse members",
+        "he": "לרשימת החברות והחברים"
+      },
+      "path": "/app/members"
+    }
+  },
+  "monthly_thanks": {
+    "audience": "member",
+    "subject": {
+      "ar": "{name}، شكرًا على مساعدتك في {month}",
+      "en": "{name}, thank you for your help in {month}",
+      "he": "{name}, תודה על העזרה שלך ב{month}"
+    },
+    "body": {
+      "ar": "أهلًا {name}،\n\nفي {month} استفاد من مساعدتك في مشبك {people}:\n\n{lines}\n\nكل تشبيك وتوصية وردّ منك يختصر الطريق على عضو آخر في المجتمع. شكرًا لك.\n\nوإذا توفّر لك وقت هذا الشهر أيضًا، هناك من يبحث الآن عن خبرة مثل خبرتك.",
+      "en": "Hi {name},\n\nIn {month} your help on Mashbak reached {people}:\n\n{lines}\n\nEvery chat, referral and reply from you shortens the road for another member of the community. Thank you.\n\nIf you have time this month too, someone is looking right now for experience like yours.",
+      "he": "שלום {name},\n\nב{month} העזרה שלך במשבק הגיעה אל {people}:\n\n{lines}\n\nכל שיחה, המלצה ותגובה שלך מקצרות את הדרך לעוד חבר או חברה בקהילה. תודה.\n\nאם יהיה לך זמן גם החודש, יש מי שמחפשים עכשיו ניסיון כמו שלך."
+    },
+    "cta": {
+      "label": {
+        "ar": "أسئلة المجتمع",
+        "en": "See the community's questions",
+        "he": "השאלות של הקהילה"
+      },
+      "path": "/app/asks"
+    }
+  },
+  "job_application": {
+    "audience": "member",
+    "subject": {
+      "ar": "طلب توصية من {from}",
+      "en": "{from} asks for your referral",
+      "he": "בקשת המלצה מ{from}"
+    },
+    "body": {
+      "ar": "أهلًا {name}،\n\nوصلك طلب توصية من {from} لوظيفة {job}، بما أنك في الشركة نفسها.\n\n«{message}»\n\nيمكنك القبول، أو الاعتذار بلطف، أو إرسال نصيحة قصيرة. كل رد يساعد.",
+      "en": "Hi {name},\n\n{from} is asking for your referral for {job}, because you work there.\n\n“{message}”\n\nYou can accept, kindly decline, or send a short tip. Every answer helps.",
+      "he": "שלום {name},\n\nהתקבלה בקשת המלצה מ{from} למשרה {job}, כי מקום העבודה שלך הוא החברה הזו.\n\n«{message}»\n\nאפשר לאשר, לסרב בנימוס או לשלוח טיפ קצר. כל תשובה עוזרת."
+    },
+    "cta": {
+      "label": {
+        "ar": "عرض الطلب",
+        "en": "View request",
+        "he": "לצפייה בבקשה"
+      },
+      "path": "/app/activity"
+    },
+    "wa": [
+      "name",
+      "from",
+      "job"
+    ]
+  },
+  "job_application_update": {
+    "audience": "member",
+    "subject": {
+      "ar": "جديد في طلب التوصية",
+      "en": "Update on your referral request",
+      "he": "עדכון על בקשת ההמלצה"
+    },
+    "body": {
+      "ar": "أهلًا {name}،\n\n{status}\n\nالوظيفة: {job}",
+      "en": "Hi {name},\n\n{status}\n\nJob: {job}",
+      "he": "שלום {name},\n\n{status}\n\nמשרה: {job}"
+    },
+    "cta": {
+      "label": {
+        "ar": "عرض الوظيفة",
+        "en": "View job",
+        "he": "למשרה"
+      },
+      "path": "/app/jobs/{jobId}"
+    },
+    "wa": [
+      "name",
+      "job"
+    ]
+  },
+  "ask_reply": {
+    "audience": "member",
+    "subject": {
+      "ar": "ردّ من {from} على سؤالك للمجتمع",
+      "en": "{from} replied to your question",
+      "he": "תגובה מ{from} לשאלה שלך"
+    },
+    "body": {
+      "ar": "أهلًا {name}،\n\nوصلك ردّ من {from} على سؤالك «{title}»:\n\n«{message}»\n\nإذا كان الرد مناسبًا، يمكنك التواصل من صفحة الرد.",
+      "en": "Hi {name},\n\n{from} replied to your question “{title}”:\n\n“{message}”\n\nIf it is a good fit, you can get in touch from the post page.",
+      "he": "שלום {name},\n\nהתקבלה תגובה מ{from} לשאלה שלך «{title}»:\n\n«{message}»\n\nאם זה מתאים, אפשר ליצור קשר מעמוד הפוסט."
+    },
+    "cta": {
+      "label": {
+        "ar": "عرض الرد",
+        "en": "View reply",
+        "he": "לצפייה בתגובה"
+      },
+      "path": "/app/asks/{askId}"
+    },
+    "wa": [
+      "name",
+      "from"
+    ]
+  },
+  "weekly_digest": {
+    "audience": "member",
+    "subject": {
+      "ar": "{name}، جديدك في مشبك",
+      "en": "{name}, new for you on Mashbak",
+      "he": "{name}, מה חדש בשבילך במשבק"
+    },
+    "body": {
+      "ar": "أهلًا {name}،\n\n{digest}",
+      "en": "Hi {name},\n\n{digest}",
+      "he": "שלום {name},\n\n{digest}"
+    },
+    "cta": {
+      "label": {
+        "ar": "المزيد من الفرص في مشبك",
+        "en": "More opportunities on Mashbak",
+        "he": "עוד הזדמנויות במשבק"
+      },
+      "path": "/app"
+    }
+  },
+  "event_registered": {
+    "audience": "member",
+    "subject": {
+      "ar": "مقعدك محجوز: {event}",
+      "en": "You're registered: {event}",
+      "he": "נרשמת: {event}"
+    },
+    "body": {
+      "ar": "أهلًا {name}،\n\nحجزنا مقعدك في {event}.\n\nالموعد: {when}\nالمكان: {where}\n\nتذكرتك ورمز QR للدخول في مشبك.",
+      "en": "Hi {name},\n\nYou are registered for {event}.\n\nWhen: {when}\nWhere: {where}\n\nYour ticket and entry QR code are on Mashbak.",
+      "he": "שלום {name},\n\nנרשמת בהצלחה ל{event}.\n\nמתי: {when}\nאיפה: {where}\n\nהכרטיס וקוד הכניסה (QR) מחכים במשבק."
+    },
+    "cta": {
+      "label": {
+        "ar": "عرض التذكرة",
+        "en": "View ticket",
+        "he": "לכרטיס"
+      },
+      "path": "/app/events/{eventId}"
+    },
+    "wa": [
+      "name",
+      "event",
+      "when"
+    ]
+  },
+  "event_waitlisted": {
+    "audience": "member",
+    "subject": {
+      "ar": "أنت في قائمة الانتظار: {event}",
+      "en": "You're on the waitlist: {event}",
+      "he": "ברשימת ההמתנה: {event}"
+    },
+    "body": {
+      "ar": "أهلًا {name}،\n\nالمقاعد في {event} مكتملة الآن، فأضفناك إلى قائمة الانتظار. نبلغك فور توفّر مقعد.",
+      "en": "Hi {name},\n\n{event} is full right now, so we added you to the waitlist. We will let you know right away if a seat opens.",
+      "he": "שלום {name},\n\nהאירוע {event} מלא כרגע, לכן הוספנו אותך לרשימת ההמתנה. נעדכן מיד אם יתפנה מקום."
+    },
+    "cta": {
+      "label": {
+        "ar": "تفاصيل الفعالية",
+        "en": "Event details",
+        "he": "פרטי האירוע"
+      },
+      "path": "/app/events/{eventId}"
+    },
+    "wa": [
+      "name",
+      "event"
+    ]
+  },
+  "event_promoted": {
+    "audience": "member",
+    "subject": {
+      "ar": "توفّر مقعد لك: {event}",
+      "en": "A seat opened! You're in: {event}",
+      "he": "התפנה מקום! נרשמת: {event}"
+    },
+    "body": {
+      "ar": "أهلًا {name}،\n\nتوفّر مقعد في {event}، وانتقلت من قائمة الانتظار إلى قائمة المسجّلين.\n\nالموعد: {when}",
+      "en": "Hi {name},\n\nA seat opened at {event} and you moved from the waitlist to registered.\n\nWhen: {when}",
+      "he": "שלום {name},\n\nהתפנה מקום ב{event} ועברת מרשימת ההמתנה לרשימת הנרשמים.\n\nמתי: {when}"
+    },
+    "cta": {
+      "label": {
+        "ar": "عرض التذكرة",
+        "en": "View ticket",
+        "he": "לכרטיס"
+      },
+      "path": "/app/events/{eventId}"
+    },
+    "wa": [
+      "name",
+      "event",
+      "when"
+    ]
+  },
+  "event_reminder": {
+    "audience": "member",
+    "subject": {
+      "ar": "تذكير: {event} {soon}",
+      "en": "Reminder: {event} {soon}",
+      "he": "תזכורת: {event} {soon}"
+    },
+    "body": {
+      "ar": "أهلًا {name}،\n\nموعد {event} {soon}.\n\nالموعد: {when}\nالمكان: {where}\n\nنراك هناك!",
+      "en": "Hi {name},\n\nA reminder that {event} starts {soon}.\n\nWhen: {when}\nWhere: {where}\n\nSee you there!",
+      "he": "שלום {name},\n\nתזכורת: {event} מתחיל {soon}.\n\nמתי: {when}\nאיפה: {where}\n\nנתראה שם!"
+    },
+    "cta": {
+      "label": {
+        "ar": "عرض التذكرة",
+        "en": "View ticket",
+        "he": "לכרטיס"
+      },
+      "path": "/app/events/{eventId}"
+    },
+    "wa": [
+      "name",
+      "event",
+      "when"
+    ]
+  },
+  "event_survey": {
+    "audience": "member",
+    "subject": {
+      "ar": "رأيك في {event}",
+      "en": "Your feedback on {event}",
+      "he": "מה דעתך על {event}?"
+    },
+    "body": {
+      "ar": "أهلًا {name}،\n\nشكرًا على مشاركتك في {event}. ثلاثة أسئلة قصيرة تساعدنا في تحسين اللقاء القادم، وتأخذ أقل من دقيقة.",
+      "en": "Hi {name},\n\nThank you for joining {event}. Three short questions help us make the next one better, and take less than a minute.",
+      "he": "שלום {name},\n\nתודה שהשתתפת ב{event}. שלוש שאלות קצרות יעזרו לנו לשפר את המפגש הבא, ולוקחות פחות מדקה."
+    },
+    "cta": {
+      "label": {
+        "ar": "مشاركة رأيي",
+        "en": "Share my feedback",
+        "he": "לשתף את דעתי"
+      },
+      "path": "/app/events/{eventId}#survey"
+    }
+  },
+  "event_cancelled": {
+    "audience": "member",
+    "subject": {
+      "ar": "أُلغيت الفعالية: {event}",
+      "en": "Event cancelled: {event}",
+      "he": "האירוע בוטל: {event}"
+    },
+    "body": {
+      "ar": "أهلًا {name}،\n\nنعتذر، أُلغيت فعالية {event} التي سجّلت فيها ({when}). نبلغك بالفعاليات القادمة.",
+      "en": "Hi {name},\n\nSorry, {event} on {when}, which you registered for, has been cancelled. We will let you know about the next events.",
+      "he": "שלום {name},\n\nמצטערים, האירוע {event} ({when}), שנרשמת אליו, בוטל. נעדכן על האירועים הבאים."
+    },
+    "cta": {
+      "label": {
+        "ar": "الفعاليات القادمة",
+        "en": "Upcoming events",
+        "he": "האירועים הבאים"
+      },
+      "path": "/app/events"
+    }
+  },
+  "event_changed": {
+    "audience": "member",
+    "subject": {
+      "ar": "تغيّرت تفاصيل الفعالية: {event}",
+      "en": "Event updated: {event}",
+      "he": "עדכון באירוע: {event}"
+    },
+    "body": {
+      "ar": "أهلًا {name}،\n\nتغيّرت تفاصيل {event}.\n\nالموعد: {when}\nالمكان: {where}\n\n{seat}",
+      "en": "Hi {name},\n\nThe details of {event} have changed.\n\nWhen: {when}\nWhere: {where}\n\n{seat}",
+      "he": "שלום {name},\n\nיש שינוי בפרטי האירוע {event}.\n\nמתי: {when}\nאיפה: {where}\n\n{seat}"
+    },
+    "cta": {
+      "label": {
+        "ar": "تفاصيل الفعالية",
+        "en": "Event details",
+        "he": "פרטי האירוע"
+      },
+      "path": "/app/events/{eventId}"
+    }
+  },
+  "broadcast": {
+    "audience": "member",
+    "subject": {
+      "ar": "{title}",
+      "en": "{title}",
+      "he": "{title}"
+    },
+    "body": {
+      "ar": "أهلًا {name}،\n\n{message}",
+      "en": "Hi {name},\n\n{message}",
+      "he": "שלום {name},\n\n{message}"
+    },
+    "cta": {
+      "label": {
+        "ar": "المزيد في مشبك",
+        "en": "More on Mashbak",
+        "he": "עוד במשבק"
+      },
+      "path": "/app"
+    },
+    "wa": [
+      "name",
+      "title"
+    ]
+  },
+  "admin_new_application": {
+    "audience": "admin",
+    "subject": {
+      "ar": "طلب انضمام جديد: {applicant}",
+      "en": "New application: {applicant}",
+      "he": "בקשת הצטרפות חדשה: {applicant}"
+    },
+    "body": {
+      "ar": "طلب انضمام جديد بانتظار المراجعة.\n\nالاسم: {applicant}\nالمسمى: {headline}\nالشركة: {company}\nالخبرة: {years}\nالبريد: {email}\nالهاتف: {phone}",
+      "en": "A new application is waiting for review.\n\nName: {applicant}\nTitle: {headline}\nCompany: {company}\nExperience: {years}\nEmail: {email}\nPhone: {phone}",
+      "he": "בקשת הצטרפות חדשה ממתינה לבדיקה.\n\nשם: {applicant}\nתפקיד: {headline}\nחברה: {company}\nניסיון: {years}\nמייל: {email}\nטלפון: {phone}"
+    },
+    "cta": {
+      "label": {
+        "ar": "مراجعة الطلب",
+        "en": "Review application",
+        "he": "לבדיקת הבקשה"
+      },
+      "path": "/admin/applications"
+    }
+  },
+  "admin_new_contact": {
+    "audience": "admin",
+    "subject": {
+      "ar": "رسالة جديدة من {from}",
+      "en": "New message from {from}",
+      "he": "הודעה חדשה מ{from}"
+    },
+    "body": {
+      "ar": "رسالة جديدة من نموذج التواصل.\n\nالاسم: {from}\nالبريد: {email}\nالهاتف: {phone}\nالموضوع: {subject}\n\n{message}",
+      "en": "New message from the contact form.\n\nName: {from}\nEmail: {email}\nPhone: {phone}\nSubject: {subject}\n\n{message}",
+      "he": "הודעה חדשה מטופס יצירת הקשר.\n\nשם: {from}\nמייל: {email}\nטלפון: {phone}\nנושא: {subject}\n\n{message}"
+    },
+    "cta": {
+      "label": {
+        "ar": "فتح الرسائل",
+        "en": "Open messages",
+        "he": "להודעות"
+      },
+      "path": "/admin/messages"
+    }
+  }
+}

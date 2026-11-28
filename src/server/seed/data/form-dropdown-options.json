@@ -1,0 +1,1965 @@
+[
+  {
+    "type": "CITY",
+    "key": "cairo",
+    "is_active": false,
+    "sort_order": 0
+  },
+  {
+    "type": "CITY",
+    "key": "alexandria",
+    "is_active": false,
+    "sort_order": 1
+  },
+  {
+    "type": "CITY",
+    "key": "giza",
+    "is_active": false,
+    "sort_order": 2
+  },
+  {
+    "type": "CITY",
+    "key": "mansoura",
+    "is_active": false,
+    "sort_order": 3
+  },
+  {
+    "type": "ACADEMIC_TITLE",
+    "key": "bachelor",
+    "is_active": false,
+    "sort_order": 4
+  },
+  {
+    "type": "ACADEMIC_TITLE",
+    "key": "master",
+    "is_active": false,
+    "sort_order": 5
+  },
+  {
+    "type": "ACADEMIC_TITLE",
+    "key": "phd",
+    "is_active": false,
+    "sort_order": 6
+  },
+  {
+    "type": "YEARS_OF_EXPERIENCE",
+    "key": "0-2",
+    "is_active": false,
+    "sort_order": 7
+  },
+  {
+    "type": "YEARS_OF_EXPERIENCE",
+    "key": "3-5",
+    "is_active": false,
+    "sort_order": 8
+  },
+  {
+    "type": "YEARS_OF_EXPERIENCE",
+    "key": "6-9",
+    "is_active": false,
+    "sort_order": 9
+  },
+  {
+    "type": "YEARS_OF_EXPERIENCE",
+    "key": "10-plus",
+    "is_active": false,
+    "sort_order": 10
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "technology",
+    "is_active": false,
+    "sort_order": 11
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "healthcare",
+    "is_active": false,
+    "sort_order": 12
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "education",
+    "is_active": false,
+    "sort_order": 13
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "finance",
+    "is_active": false,
+    "sort_order": 14
+  },
+  {
+    "type": "CAREER_GOAL",
+    "key": "career-advancement",
+    "is_active": false,
+    "sort_order": 15
+  },
+  {
+    "type": "CAREER_GOAL",
+    "key": "leadership",
+    "is_active": false,
+    "sort_order": 16
+  },
+  {
+    "type": "CAREER_GOAL",
+    "key": "entrepreneurship",
+    "is_active": false,
+    "sort_order": 17
+  },
+  {
+    "type": "CURRENT_INTERESTS",
+    "key": "ai-ml",
+    "is_active": false,
+    "sort_order": 18
+  },
+  {
+    "type": "CURRENT_INTERESTS",
+    "key": "product-management",
+    "is_active": false,
+    "sort_order": 19
+  },
+  {
+    "type": "CURRENT_INTERESTS",
+    "key": "people-development",
+    "is_active": false,
+    "sort_order": 20
+  },
+  {
+    "type": "TOP_CAREER_CHALLENGE",
+    "key": "career-growth",
+    "is_active": false,
+    "sort_order": 21
+  },
+  {
+    "type": "TOP_CAREER_CHALLENGE",
+    "key": "work-life-balance",
+    "is_active": false,
+    "sort_order": 22
+  },
+  {
+    "type": "TOP_CAREER_CHALLENGE",
+    "key": "confidence",
+    "is_active": false,
+    "sort_order": 23
+  },
+  {
+    "type": "INTERESTED_OPPORTUNITIES_ACTIVITIES",
+    "key": "workshops",
+    "is_active": false,
+    "sort_order": 24
+  },
+  {
+    "type": "INTERESTED_OPPORTUNITIES_ACTIVITIES",
+    "key": "mentoring-circles",
+    "is_active": false,
+    "sort_order": 25
+  },
+  {
+    "type": "INTERESTED_OPPORTUNITIES_ACTIVITIES",
+    "key": "networking-events",
+    "is_active": false,
+    "sort_order": 26
+  },
+  {
+    "type": "INTERESTED_IN_MENTORING",
+    "key": "career-guidance",
+    "is_active": false,
+    "sort_order": 27
+  },
+  {
+    "type": "INTERESTED_IN_MENTORING",
+    "key": "cv-review",
+    "is_active": false,
+    "sort_order": 28
+  },
+  {
+    "type": "INTERESTED_IN_MENTORING",
+    "key": "interview-preparation",
+    "is_active": false,
+    "sort_order": 29
+  },
+  {
+    "type": "ORGANIZATION",
+    "key": "orbit logistics",
+    "is_active": false,
+    "sort_order": 30
+  },
+  {
+    "type": "ORGANIZATION",
+    "key": "seabridge health",
+    "is_active": false,
+    "sort_order": 31
+  },
+  {
+    "type": "ORGANIZATION",
+    "key": "brightpath academy",
+    "is_active": false,
+    "sort_order": 32
+  },
+  {
+    "type": "ORGANIZATION",
+    "key": "nile capital",
+    "is_active": false,
+    "sort_order": 33
+  },
+  {
+    "type": "ORGANIZATION",
+    "key": "apex digital",
+    "is_active": false,
+    "sort_order": 34
+  },
+  {
+    "type": "ORGANIZATION",
+    "key": "harbor finance",
+    "is_active": false,
+    "sort_order": 35
+  },
+  {
+    "type": "ORGANIZATION",
+    "key": "vertex labs",
+    "is_active": false,
+    "sort_order": 36
+  },
+  {
+    "type": "ORGANIZATION",
+    "key": "north star industries",
+    "is_active": false,
+    "sort_order": 37
+  },
+  {
+    "type": "INDUSTRY",
+    "key": "technology",
+    "is_active": false,
+    "sort_order": 38
+  },
+  {
+    "type": "INDUSTRY",
+    "key": "marketing",
+    "is_active": false,
+    "sort_order": 39
+  },
+  {
+    "type": "INDUSTRY",
+    "key": "operations",
+    "is_active": false,
+    "sort_order": 40
+  },
+  {
+    "type": "INDUSTRY",
+    "key": "design",
+    "is_active": false,
+    "sort_order": 41
+  },
+  {
+    "type": "INDUSTRY",
+    "key": "data",
+    "is_active": false,
+    "sort_order": 42
+  },
+  {
+    "type": "ORGANIZATION",
+    "key": "جمعية الدليل",
+    "is_active": true,
+    "sort_order": 43
+  },
+  {
+    "type": "CITY",
+    "key": "الجزائر",
+    "is_active": false,
+    "sort_order": 44
+  },
+  {
+    "type": "ORGANIZATION",
+    "key": "كو-إمباكت",
+    "is_active": true,
+    "sort_order": 45
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "جمعية غير ربحية",
+    "is_active": false,
+    "sort_order": 46
+  },
+  {
+    "type": "CITY",
+    "key": "عكا",
+    "is_active": true,
+    "sort_order": 47
+  },
+  {
+    "type": "CITY",
+    "key": "أبو سنان",
+    "is_active": true,
+    "sort_order": 48
+  },
+  {
+    "type": "CITY",
+    "key": "أبو غوش",
+    "is_active": true,
+    "sort_order": 49
+  },
+  {
+    "type": "CITY",
+    "key": "أم الفحم",
+    "is_active": true,
+    "sort_order": 50
+  },
+  {
+    "type": "CITY",
+    "key": "إكسال",
+    "is_active": true,
+    "sort_order": 51
+  },
+  {
+    "type": "CITY",
+    "key": "البعنة",
+    "is_active": true,
+    "sort_order": 52
+  },
+  {
+    "type": "CITY",
+    "key": "البعينة",
+    "is_active": true,
+    "sort_order": 53
+  },
+  {
+    "type": "CITY",
+    "key": "البقيعة",
+    "is_active": true,
+    "sort_order": 54
+  },
+  {
+    "type": "CITY",
+    "key": "البياضة",
+    "is_active": true,
+    "sort_order": 55
+  },
+  {
+    "type": "CITY",
+    "key": "الجش",
+    "is_active": true,
+    "sort_order": 56
+  },
+  {
+    "type": "CITY",
+    "key": "الدحي",
+    "is_active": true,
+    "sort_order": 57
+  },
+  {
+    "type": "CITY",
+    "key": "الشبلي - أم الغنم",
+    "is_active": true,
+    "sort_order": 58
+  },
+  {
+    "type": "CITY",
+    "key": "الشيخ دنون",
+    "is_active": true,
+    "sort_order": 59
+  },
+  {
+    "type": "CITY",
+    "key": "الرامة",
+    "is_active": true,
+    "sort_order": 60
+  },
+  {
+    "type": "CITY",
+    "key": "الرملة",
+    "is_active": true,
+    "sort_order": 61
+  },
+  {
+    "type": "CITY",
+    "key": "الرينة",
+    "is_active": true,
+    "sort_order": 62
+  },
+  {
+    "type": "CITY",
+    "key": "الطيبة",
+    "is_active": true,
+    "sort_order": 63
+  },
+  {
+    "type": "CITY",
+    "key": "الطيرة",
+    "is_active": true,
+    "sort_order": 64
+  },
+  {
+    "type": "CITY",
+    "key": "العزير",
+    "is_active": true,
+    "sort_order": 65
+  },
+  {
+    "type": "CITY",
+    "key": "الفريديس",
+    "is_active": true,
+    "sort_order": 66
+  },
+  {
+    "type": "CITY",
+    "key": "القدس",
+    "is_active": true,
+    "sort_order": 67
+  },
+  {
+    "type": "CITY",
+    "key": "الكمانة",
+    "is_active": true,
+    "sort_order": 68
+  },
+  {
+    "type": "CITY",
+    "key": "اللد",
+    "is_active": true,
+    "sort_order": 69
+  },
+  {
+    "type": "CITY",
+    "key": "اللقية",
+    "is_active": true,
+    "sort_order": 70
+  },
+  {
+    "type": "CITY",
+    "key": "بستان المرج",
+    "is_active": true,
+    "sort_order": 71
+  },
+  {
+    "type": "CITY",
+    "key": "المزرعة",
+    "is_active": true,
+    "sort_order": 72
+  },
+  {
+    "type": "CITY",
+    "key": "المشهد",
+    "is_active": true,
+    "sort_order": 73
+  },
+  {
+    "type": "CITY",
+    "key": "المغار",
+    "is_active": true,
+    "sort_order": 74
+  },
+  {
+    "type": "CITY",
+    "key": "الناصرة",
+    "is_active": true,
+    "sort_order": 75
+  },
+  {
+    "type": "CITY",
+    "key": "الناعورة",
+    "is_active": true,
+    "sort_order": 76
+  },
+  {
+    "type": "CITY",
+    "key": "بئر السبع",
+    "is_active": true,
+    "sort_order": 77
+  },
+  {
+    "type": "CITY",
+    "key": "بئر المكسور",
+    "is_active": true,
+    "sort_order": 78
+  },
+  {
+    "type": "CITY",
+    "key": "باقة الغربية",
+    "is_active": true,
+    "sort_order": 79
+  },
+  {
+    "type": "CITY",
+    "key": "برطعة الغربية",
+    "is_active": true,
+    "sort_order": 80
+  },
+  {
+    "type": "CITY",
+    "key": "بسمة",
+    "is_active": true,
+    "sort_order": 81
+  },
+  {
+    "type": "CITY",
+    "key": "بسمة طبعون",
+    "is_active": true,
+    "sort_order": 82
+  },
+  {
+    "type": "CITY",
+    "key": "بيت جن",
+    "is_active": true,
+    "sort_order": 83
+  },
+  {
+    "type": "CITY",
+    "key": "بيت نقوبا",
+    "is_active": true,
+    "sort_order": 84
+  },
+  {
+    "type": "CITY",
+    "key": "تل السبع",
+    "is_active": true,
+    "sort_order": 85
+  },
+  {
+    "type": "CITY",
+    "key": "ترشيحا",
+    "is_active": true,
+    "sort_order": 86
+  },
+  {
+    "type": "CITY",
+    "key": "جت",
+    "is_active": true,
+    "sort_order": 87
+  },
+  {
+    "type": "CITY",
+    "key": "جديدة - المكر",
+    "is_active": true,
+    "sort_order": 88
+  },
+  {
+    "type": "CITY",
+    "key": "جسر الزرقاء",
+    "is_active": true,
+    "sort_order": 89
+  },
+  {
+    "type": "CITY",
+    "key": "جلجولية",
+    "is_active": true,
+    "sort_order": 90
+  },
+  {
+    "type": "CITY",
+    "key": "جولس",
+    "is_active": true,
+    "sort_order": 91
+  },
+  {
+    "type": "CITY",
+    "key": "حورة",
+    "is_active": true,
+    "sort_order": 92
+  },
+  {
+    "type": "CITY",
+    "key": "حرفيش",
+    "is_active": true,
+    "sort_order": 93
+  },
+  {
+    "type": "CITY",
+    "key": "حيفا",
+    "is_active": true,
+    "sort_order": 94
+  },
+  {
+    "type": "CITY",
+    "key": "دالية الكرمل",
+    "is_active": true,
+    "sort_order": 95
+  },
+  {
+    "type": "CITY",
+    "key": "دبورية",
+    "is_active": true,
+    "sort_order": 96
+  },
+  {
+    "type": "CITY",
+    "key": "دير الأسد",
+    "is_active": true,
+    "sort_order": 97
+  },
+  {
+    "type": "CITY",
+    "key": "دير حنا",
+    "is_active": true,
+    "sort_order": 98
+  },
+  {
+    "type": "CITY",
+    "key": "رهط",
+    "is_active": true,
+    "sort_order": 99
+  },
+  {
+    "type": "CITY",
+    "key": "رمانة",
+    "is_active": true,
+    "sort_order": 100
+  },
+  {
+    "type": "CITY",
+    "key": "زلفة",
+    "is_active": true,
+    "sort_order": 101
+  },
+  {
+    "type": "CITY",
+    "key": "زيمر",
+    "is_active": true,
+    "sort_order": 102
+  },
+  {
+    "type": "CITY",
+    "key": "الزرازير",
+    "is_active": true,
+    "sort_order": 103
+  },
+  {
+    "type": "CITY",
+    "key": "سالم",
+    "is_active": true,
+    "sort_order": 104
+  },
+  {
+    "type": "CITY",
+    "key": "ساجور",
+    "is_active": true,
+    "sort_order": 105
+  },
+  {
+    "type": "CITY",
+    "key": "سخنين",
+    "is_active": true,
+    "sort_order": 106
+  },
+  {
+    "type": "CITY",
+    "key": "سولم",
+    "is_active": true,
+    "sort_order": 107
+  },
+  {
+    "type": "CITY",
+    "key": "شعب",
+    "is_active": true,
+    "sort_order": 108
+  },
+  {
+    "type": "CITY",
+    "key": "شفا عمرو",
+    "is_active": true,
+    "sort_order": 109
+  },
+  {
+    "type": "CITY",
+    "key": "شقيب السلام",
+    "is_active": true,
+    "sort_order": 110
+  },
+  {
+    "type": "CITY",
+    "key": "صندلة",
+    "is_active": true,
+    "sort_order": 111
+  },
+  {
+    "type": "CITY",
+    "key": "طرعان",
+    "is_active": true,
+    "sort_order": 112
+  },
+  {
+    "type": "CITY",
+    "key": "طلعة عارة",
+    "is_active": true,
+    "sort_order": 113
+  },
+  {
+    "type": "CITY",
+    "key": "طمرة",
+    "is_active": true,
+    "sort_order": 114
+  },
+  {
+    "type": "CITY",
+    "key": "طمرة الزعبية",
+    "is_active": true,
+    "sort_order": 115
+  },
+  {
+    "type": "CITY",
+    "key": "طوبا الزنغرية",
+    "is_active": true,
+    "sort_order": 116
+  },
+  {
+    "type": "CITY",
+    "key": "ضميدة",
+    "is_active": true,
+    "sort_order": 117
+  },
+  {
+    "type": "CITY",
+    "key": "إعبلين",
+    "is_active": true,
+    "sort_order": 118
+  },
+  {
+    "type": "CITY",
+    "key": "عرابة (البطوف)",
+    "is_active": true,
+    "sort_order": 119
+  },
+  {
+    "type": "CITY",
+    "key": "عرب الهيب",
+    "is_active": true,
+    "sort_order": 120
+  },
+  {
+    "type": "CITY",
+    "key": "عرب العرامشة",
+    "is_active": true,
+    "sort_order": 121
+  },
+  {
+    "type": "CITY",
+    "key": "عرعرة",
+    "is_active": true,
+    "sort_order": 122
+  },
+  {
+    "type": "CITY",
+    "key": "عرعرة النقب",
+    "is_active": true,
+    "sort_order": 123
+  },
+  {
+    "type": "CITY",
+    "key": "عسفيا",
+    "is_active": true,
+    "sort_order": 124
+  },
+  {
+    "type": "CITY",
+    "key": "عيلبون",
+    "is_active": true,
+    "sort_order": 125
+  },
+  {
+    "type": "CITY",
+    "key": "عيلوط",
+    "is_active": true,
+    "sort_order": 126
+  },
+  {
+    "type": "CITY",
+    "key": "عين الاسد",
+    "is_active": true,
+    "sort_order": 127
+  },
+  {
+    "type": "CITY",
+    "key": "عين السهلة",
+    "is_active": true,
+    "sort_order": 128
+  },
+  {
+    "type": "CITY",
+    "key": "عين ماهل",
+    "is_active": true,
+    "sort_order": 129
+  },
+  {
+    "type": "CITY",
+    "key": "عرب النعيم",
+    "is_active": true,
+    "sort_order": 130
+  },
+  {
+    "type": "CITY",
+    "key": "عاره",
+    "is_active": true,
+    "sort_order": 131
+  },
+  {
+    "type": "CITY",
+    "key": "عرب النجيدات",
+    "is_active": true,
+    "sort_order": 132
+  },
+  {
+    "type": "CITY",
+    "key": "غجر (قرية)",
+    "is_active": true,
+    "sort_order": 133
+  },
+  {
+    "type": "CITY",
+    "key": "فسوطة",
+    "is_active": true,
+    "sort_order": 134
+  },
+  {
+    "type": "CITY",
+    "key": "قلنسوة",
+    "is_active": true,
+    "sort_order": 135
+  },
+  {
+    "type": "CITY",
+    "key": "كابول",
+    "is_active": true,
+    "sort_order": 136
+  },
+  {
+    "type": "CITY",
+    "key": "كسيفة",
+    "is_active": true,
+    "sort_order": 137
+  },
+  {
+    "type": "CITY",
+    "key": "كسرى-كفرسميع",
+    "is_active": true,
+    "sort_order": 138
+  },
+  {
+    "type": "CITY",
+    "key": "كعبية",
+    "is_active": true,
+    "sort_order": 139
+  },
+  {
+    "type": "CITY",
+    "key": "كفر برا",
+    "is_active": true,
+    "sort_order": 140
+  },
+  {
+    "type": "CITY",
+    "key": "كفر قاسم",
+    "is_active": true,
+    "sort_order": 141
+  },
+  {
+    "type": "CITY",
+    "key": "كفر قرع",
+    "is_active": true,
+    "sort_order": 142
+  },
+  {
+    "type": "CITY",
+    "key": "كفر كنا",
+    "is_active": true,
+    "sort_order": 143
+  },
+  {
+    "type": "CITY",
+    "key": "كفر مندا",
+    "is_active": true,
+    "sort_order": 144
+  },
+  {
+    "type": "CITY",
+    "key": "كفر مصر",
+    "is_active": true,
+    "sort_order": 145
+  },
+  {
+    "type": "CITY",
+    "key": "كفر ياسيف",
+    "is_active": true,
+    "sort_order": 146
+  },
+  {
+    "type": "CITY",
+    "key": "كوكب أبو الهيجاء",
+    "is_active": true,
+    "sort_order": 147
+  },
+  {
+    "type": "CITY",
+    "key": "مجد الكروم",
+    "is_active": true,
+    "sort_order": 148
+  },
+  {
+    "type": "CITY",
+    "key": "مشيرفة",
+    "is_active": true,
+    "sort_order": 149
+  },
+  {
+    "type": "CITY",
+    "key": "مصمص",
+    "is_active": true,
+    "sort_order": 150
+  },
+  {
+    "type": "CITY",
+    "key": "معاوية",
+    "is_active": true,
+    "sort_order": 151
+  },
+  {
+    "type": "CITY",
+    "key": "معليا",
+    "is_active": true,
+    "sort_order": 152
+  },
+  {
+    "type": "CITY",
+    "key": "منشية زبدة",
+    "is_active": true,
+    "sort_order": 153
+  },
+  {
+    "type": "CITY",
+    "key": "مقيبلة",
+    "is_active": true,
+    "sort_order": 154
+  },
+  {
+    "type": "CITY",
+    "key": "ميسر",
+    "is_active": true,
+    "sort_order": 155
+  },
+  {
+    "type": "CITY",
+    "key": "نحف",
+    "is_active": true,
+    "sort_order": 156
+  },
+  {
+    "type": "CITY",
+    "key": "نين",
+    "is_active": true,
+    "sort_order": 157
+  },
+  {
+    "type": "CITY",
+    "key": "وادي الحمام",
+    "is_active": true,
+    "sort_order": 158
+  },
+  {
+    "type": "CITY",
+    "key": "وادي سلامة",
+    "is_active": true,
+    "sort_order": 159
+  },
+  {
+    "type": "CITY",
+    "key": "يافا",
+    "is_active": true,
+    "sort_order": 160
+  },
+  {
+    "type": "CITY",
+    "key": "يافة الناصرة",
+    "is_active": true,
+    "sort_order": 161
+  },
+  {
+    "type": "CITY",
+    "key": "يانوح-جت",
+    "is_active": true,
+    "sort_order": 162
+  },
+  {
+    "type": "CITY",
+    "key": "يركا",
+    "is_active": true,
+    "sort_order": 163
+  },
+  {
+    "type": "CITY",
+    "key": "أخرى",
+    "is_active": true,
+    "sort_order": 164
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "إدارة أعمال",
+    "is_active": true,
+    "sort_order": 165
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "إدارة مشاريع",
+    "is_active": true,
+    "sort_order": 166
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "إدارة عمليات",
+    "is_active": true,
+    "sort_order": 167
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "ريادة أعمال",
+    "is_active": true,
+    "sort_order": 168
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "تطوير أعمال",
+    "is_active": true,
+    "sort_order": 169
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "موارد بشرية",
+    "is_active": true,
+    "sort_order": 170
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "مشتريات وسلاسل إمداد",
+    "is_active": true,
+    "sort_order": 171
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "محاسبة",
+    "is_active": true,
+    "sort_order": 172
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "تدقيق",
+    "is_active": true,
+    "sort_order": 173
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "تحليل مالي",
+    "is_active": true,
+    "sort_order": 174
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "بنوك واستثمار",
+    "is_active": true,
+    "sort_order": 175
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "ضرائب",
+    "is_active": true,
+    "sort_order": 176
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "رواتب",
+    "is_active": true,
+    "sort_order": 177
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "تطوير برمجيات",
+    "is_active": true,
+    "sort_order": 178
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "هندسة برمجيات",
+    "is_active": true,
+    "sort_order": 179
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "تحليل بيانات",
+    "is_active": true,
+    "sort_order": 180
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "ذكاء اصطناعي",
+    "is_active": true,
+    "sort_order": 181
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "أمن سيبراني",
+    "is_active": true,
+    "sort_order": 182
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "شبكات",
+    "is_active": true,
+    "sort_order": 183
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "دعم تقني",
+    "is_active": true,
+    "sort_order": 184
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "إدارة منتجات",
+    "is_active": true,
+    "sort_order": 185
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "تجربة المستخدم وتصميم الواجهات",
+    "is_active": true,
+    "sort_order": 186
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "هندسة مدنية",
+    "is_active": true,
+    "sort_order": 187
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "هندسة معمارية",
+    "is_active": true,
+    "sort_order": 188
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "هندسة ميكانيكية",
+    "is_active": true,
+    "sort_order": 189
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "هندسة كهربائية",
+    "is_active": true,
+    "sort_order": 190
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "هندسة صناعية",
+    "is_active": true,
+    "sort_order": 191
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "هندسة حاسوب",
+    "is_active": true,
+    "sort_order": 192
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "هندسة طبية",
+    "is_active": true,
+    "sort_order": 193
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "تسويق رقمي",
+    "is_active": true,
+    "sort_order": 194
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "إدارة علامات تجارية",
+    "is_active": true,
+    "sort_order": 195
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "صناعة محتوى",
+    "is_active": true,
+    "sort_order": 196
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "كتابة تسويقية",
+    "is_active": true,
+    "sort_order": 197
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "مبيعات",
+    "is_active": true,
+    "sort_order": 198
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "تطوير شراكات",
+    "is_active": true,
+    "sort_order": 199
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "خدمة عملاء",
+    "is_active": true,
+    "sort_order": 200
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "تدريس",
+    "is_active": true,
+    "sort_order": 201
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "تدريب مهني",
+    "is_active": true,
+    "sort_order": 202
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "تصميم مناهج",
+    "is_active": true,
+    "sort_order": 203
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "إرشاد أكاديمي",
+    "is_active": true,
+    "sort_order": 204
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "تعليم خاص",
+    "is_active": true,
+    "sort_order": 205
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "طب",
+    "is_active": true,
+    "sort_order": 206
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "تمريض",
+    "is_active": true,
+    "sort_order": 207
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "صيدلة",
+    "is_active": true,
+    "sort_order": 208
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "علاج طبيعي",
+    "is_active": true,
+    "sort_order": 209
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "علاج وظيفي",
+    "is_active": true,
+    "sort_order": 210
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "مختبرات طبية",
+    "is_active": true,
+    "sort_order": 211
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "تغذية",
+    "is_active": true,
+    "sort_order": 212
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "محاماة",
+    "is_active": true,
+    "sort_order": 213
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "استشارات قانونية",
+    "is_active": true,
+    "sort_order": 214
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "امتثال",
+    "is_active": true,
+    "sort_order": 215
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "سياسات عامة",
+    "is_active": true,
+    "sort_order": 216
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "علاقات حكومية",
+    "is_active": true,
+    "sort_order": 217
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "تصميم جرافيك",
+    "is_active": true,
+    "sort_order": 218
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "تصوير",
+    "is_active": true,
+    "sort_order": 219
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "مونتاج",
+    "is_active": true,
+    "sort_order": 220
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "صحافة",
+    "is_active": true,
+    "sort_order": 221
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "علاقات عامة",
+    "is_active": true,
+    "sort_order": 222
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "إنتاج إعلامي",
+    "is_active": true,
+    "sort_order": 223
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "تصميم داخلي",
+    "is_active": true,
+    "sort_order": 224
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "عمل اجتماعي",
+    "is_active": true,
+    "sort_order": 225
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "إرشاد مهني",
+    "is_active": true,
+    "sort_order": 226
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "تنمية مجتمعية",
+    "is_active": true,
+    "sort_order": 227
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "إدارة برامج",
+    "is_active": true,
+    "sort_order": 228
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "منظمات غير ربحية",
+    "is_active": true,
+    "sort_order": 229
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "فني كهرباء",
+    "is_active": true,
+    "sort_order": 230
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "فني ميكانيك",
+    "is_active": true,
+    "sort_order": 231
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "تشغيل آلات",
+    "is_active": true,
+    "sort_order": 232
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "جودة وإنتاج",
+    "is_active": true,
+    "sort_order": 233
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "صيانة",
+    "is_active": true,
+    "sort_order": 234
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "إدارة فنادق",
+    "is_active": true,
+    "sort_order": 235
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "سياحة وسفر",
+    "is_active": true,
+    "sort_order": 236
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "تنظيم فعاليات",
+    "is_active": true,
+    "sort_order": 237
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "طهي",
+    "is_active": true,
+    "sort_order": 238
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "استقبال وخدمة ضيوف",
+    "is_active": true,
+    "sort_order": 239
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "كتابة",
+    "is_active": true,
+    "sort_order": 240
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "ترجمة",
+    "is_active": true,
+    "sort_order": 241
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "تعليق صوتي",
+    "is_active": true,
+    "sort_order": 242
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "استشارات",
+    "is_active": true,
+    "sort_order": 243
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "تدريب فردي",
+    "is_active": true,
+    "sort_order": 244
+  },
+  {
+    "type": "WORK_SECTOR",
+    "key": "عمل حر",
+    "is_active": true,
+    "sort_order": 245
+  },
+  {
+    "type": "CAREER_GOAL",
+    "key": "الترقية داخل مكان عملي الحالي",
+    "is_active": true,
+    "sort_order": 246
+  },
+  {
+    "type": "CAREER_GOAL",
+    "key": "الانتقال إلى أول منصب إداري",
+    "is_active": true,
+    "sort_order": 247
+  },
+  {
+    "type": "CAREER_GOAL",
+    "key": "التقدّم إلى منصب إداري أعلى أو قيادة عليا",
+    "is_active": true,
+    "sort_order": 248
+  },
+  {
+    "type": "CAREER_GOAL",
+    "key": "الانتقال إلى مجال أو شركة جديدة",
+    "is_active": true,
+    "sort_order": 249
+  },
+  {
+    "type": "CAREER_GOAL",
+    "key": "تأسيس مشروع أو شركة ناشئة",
+    "is_active": true,
+    "sort_order": 250
+  },
+  {
+    "type": "CAREER_GOAL",
+    "key": "تعميق خبرتي المهنية والتخصص",
+    "is_active": true,
+    "sort_order": 251
+  },
+  {
+    "type": "CAREER_GOAL",
+    "key": "دور تأثير عام (مجالس إدارة، مبادرات مجتمعية)",
+    "is_active": true,
+    "sort_order": 252
+  },
+  {
+    "type": "CURRENT_INTERESTS",
+    "key": "القيادة والإدارة",
+    "is_active": true,
+    "sort_order": 253
+  },
+  {
+    "type": "CURRENT_INTERESTS",
+    "key": "الذكاء الاصطناعي والتحوّل الرقمي",
+    "is_active": true,
+    "sort_order": 254
+  },
+  {
+    "type": "CURRENT_INTERESTS",
+    "key": "ريادة الأعمال والابتكار",
+    "is_active": true,
+    "sort_order": 255
+  },
+  {
+    "type": "CURRENT_INTERESTS",
+    "key": "المالية والاستثمار",
+    "is_active": true,
+    "sort_order": 256
+  },
+  {
+    "type": "CURRENT_INTERESTS",
+    "key": "إدارة المنتجات والتكنولوجيا",
+    "is_active": true,
+    "sort_order": 257
+  },
+  {
+    "type": "CURRENT_INTERESTS",
+    "key": "تطوير الأفراد والموارد البشرية",
+    "is_active": true,
+    "sort_order": 258
+  },
+  {
+    "type": "CURRENT_INTERESTS",
+    "key": "التسويق والعلامة الشخصية",
+    "is_active": true,
+    "sort_order": 259
+  },
+  {
+    "type": "CURRENT_INTERESTS",
+    "key": "التفاوض والتأثير",
+    "is_active": true,
+    "sort_order": 260
+  },
+  {
+    "type": "CURRENT_INTERESTS",
+    "key": "الإرشاد والتوجيه",
+    "is_active": true,
+    "sort_order": 261
+  },
+  {
+    "type": "CURRENT_INTERESTS",
+    "key": "التأثير المجتمعي والتطوع",
+    "is_active": true,
+    "sort_order": 262
+  },
+  {
+    "type": "TOP_CAREER_CHALLENGE",
+    "key": "الوصول إلى أدوار إدارية",
+    "is_active": true,
+    "sort_order": 263
+  },
+  {
+    "type": "TOP_CAREER_CHALLENGE",
+    "key": "شبكة علاقات محدودة في القطاع الخاص",
+    "is_active": true,
+    "sort_order": 264
+  },
+  {
+    "type": "TOP_CAREER_CHALLENGE",
+    "key": "الظهور والتموضع داخل المؤسسة",
+    "is_active": true,
+    "sort_order": 265
+  },
+  {
+    "type": "TOP_CAREER_CHALLENGE",
+    "key": "الثقة بالنفس والتأثير في الاجتماعات",
+    "is_active": true,
+    "sort_order": 266
+  },
+  {
+    "type": "TOP_CAREER_CHALLENGE",
+    "key": "اللغة (العبرية / الإنجليزية) في بيئة العمل",
+    "is_active": true,
+    "sort_order": 267
+  },
+  {
+    "type": "TOP_CAREER_CHALLENGE",
+    "key": "الوصول إلى فرص عمل نوعية",
+    "is_active": true,
+    "sort_order": 268
+  },
+  {
+    "type": "TOP_CAREER_CHALLENGE",
+    "key": "غياب الإرشاد والقدوات",
+    "is_active": true,
+    "sort_order": 269
+  },
+  {
+    "type": "TOP_CAREER_CHALLENGE",
+    "key": "التوازن بين العمل والحياة",
+    "is_active": true,
+    "sort_order": 270
+  },
+  {
+    "type": "TOP_CAREER_CHALLENGE",
+    "key": "بُعد أماكن العمل والمواصلات",
+    "is_active": true,
+    "sort_order": 271
+  },
+  {
+    "type": "INTERESTED_OPPORTUNITIES_ACTIVITIES",
+    "key": "ورشات ومحاضرات مهنية",
+    "is_active": true,
+    "sort_order": 272
+  },
+  {
+    "type": "INTERESTED_OPPORTUNITIES_ACTIVITIES",
+    "key": "مجموعات تبادل خبرات (قهوة مشبك)",
+    "is_active": true,
+    "sort_order": 273
+  },
+  {
+    "type": "INTERESTED_OPPORTUNITIES_ACTIVITIES",
+    "key": "لقاءات مع مدراء تنفيذيين",
+    "is_active": true,
+    "sort_order": 274
+  },
+  {
+    "type": "INTERESTED_OPPORTUNITIES_ACTIVITIES",
+    "key": "فعاليات تشبيك",
+    "is_active": true,
+    "sort_order": 275
+  },
+  {
+    "type": "INTERESTED_OPPORTUNITIES_ACTIVITIES",
+    "key": "برامج تطوير مهني",
+    "is_active": true,
+    "sort_order": 276
+  },
+  {
+    "type": "INTERESTED_OPPORTUNITIES_ACTIVITIES",
+    "key": "الإرشاد - كمرشد/ة أو كمسترشد/ة",
+    "is_active": true,
+    "sort_order": 277
+  },
+  {
+    "type": "INTERESTED_OPPORTUNITIES_ACTIVITIES",
+    "key": "نوادٍ مهنية (المحاسبون، الهايتك)",
+    "is_active": true,
+    "sort_order": 278
+  },
+  {
+    "type": "INTERESTED_OPPORTUNITIES_ACTIVITIES",
+    "key": "كتابة مقالات أو التحدث في فعاليات",
+    "is_active": true,
+    "sort_order": 279
+  },
+  {
+    "type": "INTERESTED_OPPORTUNITIES_ACTIVITIES",
+    "key": "فرص عمل وتوصيات",
+    "is_active": true,
+    "sort_order": 280
+  },
+  {
+    "type": "INTERESTED_OPPORTUNITIES_ACTIVITIES",
+    "key": "التطوع في فرق عمل مشبك",
+    "is_active": true,
+    "sort_order": 281
+  },
+  {
+    "type": "ACADEMIC_TITLE",
+    "key": "شهادة مهنية / دبلوم",
+    "is_active": true,
+    "sort_order": 282
+  },
+  {
+    "type": "ACADEMIC_TITLE",
+    "key": "بدون لقب أكاديمي",
+    "is_active": true,
+    "sort_order": 283
+  },
+  {
+    "type": "ACADEMIC_TITLE",
+    "key": "لقب أول (بكالوريوس)",
+    "is_active": true,
+    "sort_order": 284
+  },
+  {
+    "type": "ACADEMIC_TITLE",
+    "key": "لقب ثانٍ (ماجستير)",
+    "is_active": true,
+    "sort_order": 285
+  },
+  {
+    "type": "ACADEMIC_TITLE",
+    "key": "لقب ثالث (دكتوراه)",
+    "is_active": true,
+    "sort_order": 286
+  },
+  {
+    "type": "YEARS_OF_EXPERIENCE",
+    "key": "من 0 إلى 2 سنوات",
+    "is_active": true,
+    "sort_order": 287
+  },
+  {
+    "type": "YEARS_OF_EXPERIENCE",
+    "key": "من 3 إلى 5 سنوات",
+    "is_active": true,
+    "sort_order": 288
+  },
+  {
+    "type": "YEARS_OF_EXPERIENCE",
+    "key": "من 6 إلى 9 سنوات",
+    "is_active": true,
+    "sort_order": 289
+  },
+  {
+    "type": "YEARS_OF_EXPERIENCE",
+    "key": "10 سنوات فأكثر",
+    "is_active": true,
+    "sort_order": 290
+  },
+  {
+    "type": "INTERESTED_IN_MENTORING",
+    "key": "توجيه مهني",
+    "is_active": true,
+    "sort_order": 291
+  },
+  {
+    "type": "INTERESTED_IN_MENTORING",
+    "key": "مراجعة السيرة الذاتية",
+    "is_active": true,
+    "sort_order": 292
+  },
+  {
+    "type": "INTERESTED_IN_MENTORING",
+    "key": "التحضير لمقابلات العمل",
+    "is_active": true,
+    "sort_order": 293
+  },
+  {
+    "type": "INDUSTRY",
+    "key": "الإدارة والأعمال",
+    "is_active": true,
+    "sort_order": 294
+  },
+  {
+    "type": "INDUSTRY",
+    "key": "المال والمحاسبة",
+    "is_active": true,
+    "sort_order": 295
+  },
+  {
+    "type": "INDUSTRY",
+    "key": "التكنولوجيا",
+    "is_active": true,
+    "sort_order": 296
+  },
+  {
+    "type": "INDUSTRY",
+    "key": "الهندسة",
+    "is_active": true,
+    "sort_order": 297
+  },
+  {
+    "type": "INDUSTRY",
+    "key": "التسويق والمبيعات",
+    "is_active": true,
+    "sort_order": 298
+  },
+  {
+    "type": "INDUSTRY",
+    "key": "التعليم والتدريب",
+    "is_active": true,
+    "sort_order": 299
+  },
+  {
+    "type": "INDUSTRY",
+    "key": "الصحة والعلاج",
+    "is_active": true,
+    "sort_order": 300
+  },
+  {
+    "type": "INDUSTRY",
+    "key": "القانون والسياسات",
+    "is_active": true,
+    "sort_order": 301
+  },
+  {
+    "type": "INDUSTRY",
+    "key": "الإعلام والتصميم",
+    "is_active": true,
+    "sort_order": 302
+  },
+  {
+    "type": "INDUSTRY",
+    "key": "المجتمع والخدمات",
+    "is_active": true,
+    "sort_order": 303
+  },
+  {
+    "type": "INDUSTRY",
+    "key": "الصناعة والمهن التطبيقية",
+    "is_active": true,
+    "sort_order": 304
+  },
+  {
+    "type": "INDUSTRY",
+    "key": "الضيافة والسياحة",
+    "is_active": true,
+    "sort_order": 305
+  },
+  {
+    "type": "INDUSTRY",
+    "key": "الوظائف الإبداعية والمستقلة",
+    "is_active": true,
+    "sort_order": 306
+  },
+  {
+    "type": "INDUSTRY",
+    "key": "إدارة أعمال",
+    "is_active": false,
+    "sort_order": 307
+  },
+  {
+    "type": "ORGANIZATION",
+    "key": "zz_test_org",
+    "is_active": true,
+    "sort_order": 308
+  },
+  {
+    "type": "ORGANIZATION",
+    "key": "ستراوس",
+    "is_active": true,
+    "sort_order": 309
+  },
+  {
+    "type": "ACADEMIC_TITLE",
+    "key": "لقب ثان (ماجستير)",
+    "is_active": false,
+    "sort_order": 310
+  },
+  {
+    "type": "ORGANIZATION",
+    "key": "أمدوكس",
+    "is_active": true,
+    "sort_order": 311
+  },
+  {
+    "type": "ORGANIZATION",
+    "key": "مكتب عبد الحي للمحاسبة والضرائب",
+    "is_active": true,
+    "sort_order": 312
+  },
+  {
+    "type": "ORGANIZATION",
+    "key": "مايكروسوفت",
+    "is_active": true,
+    "sort_order": 313
+  },
+  {
+    "type": "ORGANIZATION",
+    "key": "كلاليت",
+    "is_active": true,
+    "sort_order": 314
+  },
+  {
+    "type": "ORGANIZATION",
+    "key": "إلكترا",
+    "is_active": true,
+    "sort_order": 315
+  },
+  {
+    "type": "ORGANIZATION",
+    "key": "أبو ريا ومشاركوه للمحاماة",
+    "is_active": true,
+    "sort_order": 316
+  },
+  {
+    "type": "ORGANIZATION",
+    "key": "وولت",
+    "is_active": true,
+    "sort_order": 317
+  },
+  {
+    "type": "REFERRAL_SOURCE",
+    "key": "member",
+    "is_active": true,
+    "sort_order": 318,
+    "label": {
+      "ar": "عضو أو عضوة في مشبك",
+      "en": "A Mashbak member",
+      "he": "חבר או חברה במשבק"
+    }
+  },
+  {
+    "type": "REFERRAL_SOURCE",
+    "key": "social",
+    "is_active": true,
+    "sort_order": 319,
+    "label": {
+      "ar": "وسائل التواصل الاجتماعي",
+      "en": "Social media",
+      "he": "רשתות חברתיות"
+    }
+  },
+  {
+    "type": "REFERRAL_SOURCE",
+    "key": "event",
+    "is_active": true,
+    "sort_order": 320,
+    "label": {
+      "ar": "فعالية أو لقاء",
+      "en": "An event",
+      "he": "אירוע"
+    }
+  },
+  {
+    "type": "REFERRAL_SOURCE",
+    "key": "co_impact",
+    "is_active": true,
+    "sort_order": 321,
+    "label": {
+      "ar": "كو-إمباكت",
+      "en": "Co-Impact",
+      "he": "קו-אימפקט"
+    }
+  },
+  {
+    "type": "REFERRAL_SOURCE",
+    "key": "other",
+    "is_active": true,
+    "sort_order": 322,
+    "label": {
+      "ar": "غير ذلك",
+      "en": "Other",
+      "he": "אחר"
+    }
+  }
+]

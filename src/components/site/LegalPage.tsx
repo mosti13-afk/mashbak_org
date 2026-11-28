@@ -1,0 +1,35 @@
+import type { ReactNode } from "react";
+import type { Locale } from "@/i18n";
+import { siteDict } from "@/i18n/site";
+import { fmtDate } from "@/lib/format";
+import { PageHero } from "./sections";
+
+export type LegalSection = { h: string; p?: string; li?: string[] };
+
+/** Policy-style page (P9, P10): hero with "last updated", contents list on desktop, numbered sections, a closing box. */
+export function LegalPage({ locale, title, sub, updated, sections, children }: { locale: Locale; title: string; sub: string; updated: string; sections: LegalSection[]; children?: ReactNode }) {
+  const t = siteDict[locale].policy;
+  return (
+    <>
+      <PageHero a={title} sub={sub}>
+        <p className="text-[14px] text-ink-2">{t.updated}: <time dateTime={updated}>{fmtDate(`${updated}T12:00:00Z`, locale)}</time></p>
+      </PageHero>
+      <section className="container-x grid gap-8 pb-16 lg:grid-cols-[260px_1fr]">
+        <nav aria-label={t.toc} className="hidden h-fit rounded-[24px] bg-sky p-5 lg:sticky lg:top-24 lg:block">
+          <p className="mb-3 font-bold text-ink">{t.toc}</p>
+          <ol className="space-y-2 text-[14px]">{sections.map((x, i) => <li key={i}><a href={`#s${i + 1}`} className="flex gap-2 text-ink-2 hover:text-navy"><span className="w-5 shrink-0 text-ink-2">{i + 1}</span>{x.h}</a></li>)}</ol>
+        </nav>
+        <div className="min-w-0 max-w-[68ch] space-y-8">
+          {sections.map((x, i) => (
+            <article key={i} id={`s${i + 1}`} className="scroll-mt-24">
+              <h2 className="t-h2">{i + 1}. {x.h}</h2>
+              {x.p && <p className="mt-3 break-words leading-8 text-ink-2">{x.p}</p>}
+              {x.li && <ul className="mt-3 list-disc space-y-1.5 ps-5 text-ink-2 marker:text-green-deep">{x.li.map((l) => <li key={l} className="break-words">{l}</li>)}</ul>}
+            </article>
+          ))}
+          {children}
+        </div>
+      </section>
+    </>
+  );
+}

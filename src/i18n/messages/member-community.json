@@ -1,0 +1,242 @@
+{
+  "ar": {
+    "events": {
+      "notice": {
+        "registered": "حجزنا مقعدك. تذكرتك أدناه.",
+        "waitlist": "انضممت إلى قائمة الانتظار. نبلغك فور توفر مقعد.",
+        "full": "الفعالية مكتملة ولا توجد قائمة انتظار.",
+        "closed": "التسجيل لهذه الفعالية مغلق.",
+        "cancelled": "أُلغي تسجيلك.",
+        "deadline": "انتهت مهلة إلغاء التسجيل. يمكن الإلغاء حتى {hours} ساعة قبل بدء الفعالية."
+      },
+      "deadlineHint": "يمكن إلغاء التسجيل حتى {hours} ساعة قبل بدء الفعالية.",
+      "waitlistHint": "نبلغك فور توفر مقعد، وننقلك إلى قائمة المسجلين تلقائيًا.",
+      "eventCancelled": "أُلغيت هذه الفعالية، ولم تعد تذكرتك صالحة.",
+      "code": "رمز التذكرة",
+      "qrAlt": "رمز QR لتذكرة الدخول"
+    },
+    "activity": {
+      "markAllRead": "اعتبار الكل مقروءًا",
+      "cooldown": "يمكنك طلب تشبيك جديد ابتداءً من {date}."
+    },
+    "account": {
+      "deletion": {
+        "title": "حذف الحساب",
+        "body": "نحذف حسابك وبياناتك خلال 30 يومًا من الطلب. تبقى منشوراتك دون اسمك.",
+        "request": "طلب حذف الحساب",
+        "confirmTitle": "هل نؤكد طلب حذف حسابك؟",
+        "confirmBody": "سيحذف فريق مشبك حسابك خلال 30 يومًا. يمكنك إلغاء الطلب قبل ذلك من هذه الصفحة.",
+        "keep": "تراجع",
+        "requested": "طلبت حذف حسابك في {date}. سيُحذف الحساب حتى {until}.",
+        "cancel": "إلغاء الطلب"
+      },
+      "notices": {
+        "requested": "استلمنا طلب حذف حسابك.",
+        "cancelled": "ألغينا طلب حذف حسابك."
+      }
+    },
+    "prefs": {
+      "title": "الإشعارات",
+      "sub": "ما الذي يصلك، وعبر أي قناة.",
+      "phone": "رقم الهاتف",
+      "phoneSub": "نستخدمه لرسائل واتساب والرسائل النصية فقط، ولا يظهر للأعضاء إلا بموافقتك.",
+      "verified": "موثّق",
+      "notVerified": "غير موثّق",
+      "channels": "القنوات",
+      "email": "البريد الإلكتروني",
+      "wa": "واتساب",
+      "sms": "رسالة نصية",
+      "waSub": "طلبات التوصية والردود والتذكيرات",
+      "waAlways": "مفعّل دائمًا للرسائل المهمة",
+      "waStopped": "رسائل واتساب متوقفة",
+      "waOn": "إعادة تشغيل واتساب",
+      "waNeeds": "تفعيل واتساب يتطلب رقم هاتف في ملفك",
+      "smsSub": "تذكيرات قصيرة لمن لا يستخدم واتساب",
+      "smsNeeds": "تفعيل الرسائل النصية يتطلب توثيق رقم هاتفك",
+      "what": "ماذا يصلك",
+      "inapp": "كل الإشعارات تظهر دائمًا داخل مشبك أيضًا.",
+      "save": "حفظ التفضيلات",
+      "saved": "تم حفظ تفضيلاتك.",
+      "notSaved": "لم يتم الحفظ. يمكن المحاولة مرة أخرى.",
+      "cats": {
+        "requests": ["طلبات موجّهة إليك", "طلب توصية أو تشبيك من عضو آخر"],
+        "updates": ["تحديثات طلباتك", "الموافقة على طلبك أو الاعتذار عنه، وردود على ما نشرته"],
+        "events": ["الفعاليات", "تأكيد التسجيل، قائمة الانتظار وتذكير قبل الموعد"],
+        "digest": ["الملخص كل أسبوعين والتذكيرات", "وظائف وأعضاء جدد، تذكير بطلب ينتظر ردًّا، ورسالة الشكر الشهرية"],
+        "news": ["أخبار المجتمع", "إعلانات من فريق مشبك"]
+      },
+      "ch": {
+        "email": "البريد",
+        "whatsapp": "واتساب",
+        "sms": "SMS"
+      },
+      "preview": "مثال على رسالة واتساب",
+      "previewMsg": "مشبك: موافقة من مجد على طلب التوصية لوظيفة مديرة منتج. تفاصيل الطلب هنا:"
+    },
+    "mashbakni": {
+      "title": "مشبكني",
+      "sub": "مساعدك الذكي في مشبك: أشخاص، فعاليات، وظائف ونصائح مهنية",
+      "off": "مشبكني غير مفعّل بعد."
+    }
+  },
+  "en": {
+    "events": {
+      "notice": {
+        "registered": "Your seat is reserved. Your ticket is below.",
+        "waitlist": "You're on the waitlist. We'll let you know as soon as a seat opens.",
+        "full": "This event is full and has no waitlist.",
+        "closed": "Registration for this event is closed.",
+        "cancelled": "Your registration was cancelled.",
+        "deadline": "The cancellation deadline has passed. You can cancel up to {hours} hours before the event starts."
+      },
+      "deadlineHint": "You can cancel up to {hours} hours before the event starts.",
+      "waitlistHint": "We'll let you know as soon as a seat opens and register you automatically.",
+      "eventCancelled": "This event was cancelled, so your ticket is no longer valid.",
+      "code": "Ticket code",
+      "qrAlt": "Ticket QR code"
+    },
+    "activity": {
+      "markAllRead": "Mark all as read",
+      "cooldown": "You can send a new chat request from {date}."
+    },
+    "account": {
+      "deletion": {
+        "title": "Delete account",
+        "body": "We delete your account and data within 30 days of your request. Your posts stay without your name.",
+        "request": "Request account deletion",
+        "confirmTitle": "Request deletion of your account?",
+        "confirmBody": "The Mashbak team will delete your account within 30 days. You can cancel the request from this page until then.",
+        "keep": "Keep my account",
+        "requested": "You asked to delete your account on {date}. It will be deleted by {until}.",
+        "cancel": "Cancel the request"
+      },
+      "notices": {
+        "requested": "We received your request to delete your account.",
+        "cancelled": "Your deletion request was cancelled."
+      }
+    },
+    "prefs": {
+      "title": "Notifications",
+      "sub": "Choose what reaches you, and on which channel.",
+      "phone": "Phone number",
+      "phoneSub": "Used only for WhatsApp and text messages. Members see it only if you allow it.",
+      "verified": "Verified",
+      "notVerified": "Not verified",
+      "channels": "Channels",
+      "email": "Email",
+      "wa": "WhatsApp",
+      "sms": "Text message",
+      "waSub": "Referral requests, replies and reminders",
+      "waAlways": "Always on for important messages",
+      "waStopped": "WhatsApp messages are off",
+      "waOn": "Turn WhatsApp back on",
+      "waNeeds": "Add a phone number to your profile to turn on WhatsApp",
+      "smsSub": "Short reminders if you don't use WhatsApp",
+      "smsNeeds": "Verify your phone number to turn on text messages",
+      "what": "What reaches you",
+      "inapp": "Every notification also appears in Mashbak.",
+      "save": "Save preferences",
+      "saved": "Your preferences were saved.",
+      "notSaved": "Nothing was saved. Try again.",
+      "cats": {
+        "requests": ["Requests for you", "A referral or chat request from another member"],
+        "updates": ["Updates on your requests", "Accepted or declined requests, replies to your posts"],
+        "events": ["Events", "Registration confirmations, waitlist and reminders"],
+        "digest": ["Summary every two weeks and reminders", "New jobs and members, a reminder about a request waiting for an answer, and the monthly thank-you note"],
+        "news": ["Community news", "Announcements from the Mashbak team"]
+      },
+      "ch": {
+        "email": "Email",
+        "whatsapp": "WhatsApp",
+        "sms": "SMS"
+      },
+      "preview": "Example WhatsApp message",
+      "previewMsg": "Mashbak: Majd accepted your referral request for the Product Manager role. Follow it here:"
+    },
+    "mashbakni": {
+      "title": "Mashbakni",
+      "sub": "Your Mashbak assistant: people, events, jobs and career advice",
+      "off": "Mashbakni isn't switched on yet."
+    }
+  },
+  "he": {
+    "events": {
+      "notice": {
+        "registered": "המקום שלך שמור. הכרטיס שלך מופיע למטה.",
+        "waitlist": "נוספת לרשימת ההמתנה. נעדכן אותך ברגע שיתפנה מקום.",
+        "full": "האירוע מלא ואין רשימת המתנה.",
+        "closed": "ההרשמה לאירוע הזה סגורה.",
+        "cancelled": "ההרשמה שלך בוטלה.",
+        "deadline": "המועד לביטול ההרשמה עבר. אפשר לבטל עד {hours} שעות לפני תחילת האירוע."
+      },
+      "deadlineHint": "אפשר לבטל עד {hours} שעות לפני תחילת האירוע.",
+      "waitlistHint": "נעדכן אותך ברגע שיתפנה מקום ונרשום אותך אוטומטית.",
+      "eventCancelled": "האירוע הזה בוטל, ולכן הכרטיס כבר לא בתוקף.",
+      "code": "קוד הכרטיס",
+      "qrAlt": "קוד QR של הכרטיס"
+    },
+    "activity": {
+      "markAllRead": "סימון הכל כנקרא",
+      "cooldown": "אפשר לשלוח בקשת שיחה חדשה החל מ-{date}."
+    },
+    "account": {
+      "deletion": {
+        "title": "מחיקת החשבון",
+        "body": "נמחק את החשבון והנתונים שלך תוך 30 יום מהבקשה. הפרסומים שלך יישארו ללא שמך.",
+        "request": "בקשה למחיקת החשבון",
+        "confirmTitle": "לבקש את מחיקת החשבון?",
+        "confirmBody": "צוות משבק ימחק את החשבון תוך 30 יום. עד אז אפשר לבטל את הבקשה מהעמוד הזה.",
+        "keep": "השארת החשבון",
+        "requested": "ביקשת למחוק את החשבון ב-{date}. החשבון יימחק עד {until}.",
+        "cancel": "ביטול הבקשה"
+      },
+      "notices": {
+        "requested": "קיבלנו את הבקשה למחיקת החשבון.",
+        "cancelled": "בקשת המחיקה בוטלה."
+      }
+    },
+    "prefs": {
+      "title": "התראות",
+      "sub": "בחרו מה מגיע אליכם ובאיזה ערוץ.",
+      "phone": "מספר טלפון",
+      "phoneSub": "משמש רק להודעות וואטסאפ ומסרונים. חברים יראו אותו רק באישורכם.",
+      "verified": "מאומת",
+      "notVerified": "לא מאומת",
+      "channels": "ערוצים",
+      "email": "מייל",
+      "wa": "וואטסאפ",
+      "sms": "מסרון",
+      "waSub": "בקשות המלצה, תגובות ותזכורות",
+      "waAlways": "תמיד פעיל להודעות חשובות",
+      "waStopped": "הודעות הוואטסאפ כבויות",
+      "waOn": "הפעלת וואטסאפ מחדש",
+      "waNeeds": "הוסיפו מספר טלפון בפרופיל כדי להפעיל וואטסאפ",
+      "smsSub": "תזכורות קצרות למי שלא משתמש בוואטסאפ",
+      "smsNeeds": "אמתו את מספר הטלפון כדי להפעיל מסרונים",
+      "what": "מה מגיע אליכם",
+      "inapp": "כל ההתראות מופיעות תמיד גם במשבק.",
+      "save": "שמירת העדפות",
+      "saved": "ההעדפות נשמרו.",
+      "notSaved": "לא נשמר. נסו שוב.",
+      "cats": {
+        "requests": ["בקשות אליכם", "בקשת המלצה או שיחה מאדם אחר בקהילה"],
+        "updates": ["עדכונים על הבקשות שלכם", "אישור או דחייה, תגובות למה שפרסמתם"],
+        "events": ["אירועים", "אישור הרשמה, רשימת המתנה ותזכורת לפני המועד"],
+        "digest": ["סיכום דו-שבועי ותזכורות", "משרות והצטרפויות חדשות, תזכורת על בקשה שמחכה לתשובה והודעת התודה החודשית"],
+        "news": ["חדשות הקהילה", "הודעות מצוות משבק"]
+      },
+      "ch": {
+        "email": "מייל",
+        "whatsapp": "וואטסאפ",
+        "sms": "SMS"
+      },
+      "preview": "דוגמה להודעת וואטסאפ",
+      "previewMsg": "משבק: מג'ד אישר את בקשת ההמלצה לתפקיד מנהלת מוצר. אפשר לעקוב כאן:"
+    },
+    "mashbakni": {
+      "title": "משבקני",
+      "sub": "העוזר החכם שלך במשבק: אנשים, אירועים, משרות וייעוץ קריירה",
+      "off": "משבקני עדיין לא מופעל."
+    }
+  }
+}

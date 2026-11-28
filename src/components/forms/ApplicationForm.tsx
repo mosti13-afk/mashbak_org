@@ -1,142 +1,210 @@
 "use client";
 
 import clsx from "clsx";
-import { Bell, Briefcase, ChevronLeft, ChevronRight, Mail, MessageCircle, Smartphone, UserRound } from "lucide-react";
+import { Briefcase, ChevronLeft, ChevronRight, Clock, ExternalLink, UserRound } from "lucide-react";
 import Link from "next/link";
-import { useRef, useState } from "react";
-import { submitApplication } from "@/app/actions";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import type { SiteDict } from "@/i18n/site";
+import { beacon } from "@/lib/beacon";
+import { normalizeLinkedIn } from "@/lib/linkedin";
+import { submitApplication } from "@/server/actions/apply";
 import { SubmitButton } from "../ui/client";
 import { Combobox, PhoneInput, type Opt } from "./Combobox";
 
-type Lists = { city: Opt[]; academic: Opt[]; org: Opt[]; years: Opt[]; sector: Opt[] };
+// Ported from H/06-source-code/src/components/forms/ApplicationForm.tsx (P7, V3, CL-5). Changes: funnel beacons
+// (docs/plans/M2.md decision 5), the 18+ date limit computed in Jerusalem by the page, labelled controls, full-width
+// step buttons below sm.
+// Product decision 10 Nov 2026: two steps. The channels step, "How did you hear about Mashbak?" and the motivation
+// question are gone; the defaults are email plus WhatsApp (no SMS), stated in the consent line. Every field is
+// required unless its label says optional, so the red asterisks are gone too.
+// Product decision 11 Nov 2026 (after the product review): work details are step 1 and personal details step 2, the
+// Mentoring question is gone, LinkedIn is required, and the review time is stated above the submit button.
 
-function Req() { return <span className="text-[#c0392b]"> *</span>; }
+// 15 Nov 2026 (PLAN D75; an applicant left the form to copy her LinkedIn link and found it empty when she came back):
+// what is typed is kept on the device until the application is sent (a day at most), LinkedIn is the last question
+// with a button that opens the applicant's own profile and a line on where the link is, and whatever is pasted there
+// (the address, the app's share sentence, the profile name) is cleaned up (lib/linkedin.ts).
 
-const CH = {
-  ar: { step3: "التواصل", title: "كيف تفضّل أن نتواصل معك؟", sub: "سنبلغك بقرار طلبك عبر القنوات التي تختارها، ويمكنك تغييرها لاحقًا من إعدادات حسابك.",
-    email: "البريد الإلكتروني", emailHint: "قرار الطلب وتفاصيل الدخول. لا يمكن إيقافه.", wa: "واتساب", waHint: "تحديثات الطلب، طلبات التوصية والتذكيرات.", sms: "رسائل نصية", smsHint: "تذكيرات قصيرة فقط، لمن لا يستخدم واتساب.",
-    consent: "أوافق على تلقي رسائل من مشبك عبر القنوات التي اخترتها." },
-  en: { step3: "Contact", title: "How would you like us to reach you?", sub: "We'll share the decision on the channels you choose. You can change them later in your account settings.",
-    email: "Email", emailHint: "Application decision and sign-in details. Always on.", wa: "WhatsApp", waHint: "Application updates, referral requests and reminders.", sms: "Text messages", smsHint: "Short reminders only, if you don't use WhatsApp.",
-    consent: "I agree to receive messages from Mashbak on the channels I selected." },
-  he: { step3: "יצירת קשר", title: "איך נוח לך שניצור קשר?", sub: "נעדכן על ההחלטה בערוצים שתבחרו. אפשר לשנות אותם בהמשך בהגדרות החשבון.",
-    email: "מייל", emailHint: "החלטה על הבקשה ופרטי כניסה. תמיד פעיל.", wa: "וואטסאפ", waHint: "עדכונים על הבקשה, בקשות המלצה ותזכורות.", sms: "מסרונים", smsHint: "תזכורות קצרות בלבד, למי שלא משתמש בוואטסאפ.",
-    consent: "אני מסכים/ה לקבל הודעות ממשבק בערוצים שבחרתי." },
-};
+/** Where the unfinished application is kept: this browser only, for a day. The two consents are never kept. */
+export const DRAFT_KEY = "mb_apply_draft";
+const DRAFT_HOURS = 24;
+const KEPT = ["headline", "company", "years", "sector", "is_manager", "full_name", "email", "phone", "city", "date_of_birth", "academic_title", "gender", "linkedin_url"] as const;
+type Draft = Partial<Record<(typeof KEPT)[number], string>>;
 
-function Channel({ name, icon, title, hint, defaultChecked, locked }: { name: string; icon: React.ReactNode; title: string; hint: string; defaultChecked?: boolean; locked?: boolean }) {
-  return (
-    <label className={clsx("flex items-start gap-3 rounded-[18px] border border-line p-4 transition-colors has-[:checked]:border-navy has-[:checked]:bg-sky", locked ? "cursor-default" : "cursor-pointer")}>
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[12px] bg-mint-soft text-navy">{icon}</span>
-      <span className="min-w-0 flex-1"><span className="block font-bold text-ink">{title}</span><span className="mt-0.5 block text-[13px] leading-6 text-mist">{hint}</span></span>
-      <input type="checkbox" name={name} defaultChecked={defaultChecked} disabled={locked} className="mt-1 h-5 w-5 shrink-0 accent-navy" />
-    </label>
-  );
+function readDraft(): Draft | null {
+  try {
+    const raw = JSON.parse(window.localStorage.getItem(DRAFT_KEY) ?? "null") as { at?: number; v?: Draft } | null;
+    if (!raw?.v || !raw.at || Date.now() - raw.at > DRAFT_HOURS * 3600_000) return null;
+    return Object.values(raw.v).some(Boolean) ? raw.v : null;
+  } catch { return null; }
 }
-function YesNo({ name, yes, no }: { name: string; yes: string; no: string }) {
+function writeDraft(form: HTMLFormElement) {
+  try {
+    const data = new FormData(form);
+    const v: Draft = {};
+    for (const k of KEPT) { const x = data.get(k); if (typeof x === "string" && x) v[k] = x.slice(0, 600); }
+    if (Object.keys(v).length) window.localStorage.setItem(DRAFT_KEY, JSON.stringify({ at: Date.now(), v }));
+  } catch { /* private window or storage off: the form works without the draft */ }
+}
+export function clearDraft() {
+  try { window.localStorage.removeItem(DRAFT_KEY); } catch { /* nothing to clear */ }
+}
+/** The number as the phone field shows it: an Israeli number without the country code, anything else left out. */
+const localPhone = (full?: string) => (full?.startsWith("+972") ? `0${full.slice(4)}` : "");
+
+export type Lists = { city: Opt[]; academic: Opt[]; org: Opt[]; years: Opt[]; sector: Opt[]; heard?: Opt[] };
+type T = SiteDict["application"];
+
+function YesNo({ name, yes, no, labelledBy, value }: { name: string; yes: string; no: string; labelledBy: string; value?: string }) {
   return (
-    <div className="grid grid-cols-2 gap-3">
+    <div role="radiogroup" aria-labelledby={labelledBy} className="grid grid-cols-2 gap-3">
       {[["true", yes], ["false", no]].map(([v, l]) => (
-        <label key={v} className="flex h-12 cursor-pointer items-center gap-3 rounded-[14px] border border-line px-4 text-[15px] has-[:checked]:border-navy has-[:checked]:bg-sky">
-          <input type="radio" name={name} value={v} required className="h-4 w-4 accent-navy" />{l}
+        <label key={v} className="flex h-12 cursor-pointer items-center gap-3 rounded-[14px] border border-line px-4 text-[16px] has-[:checked]:border-navy has-[:checked]:bg-sky">
+          <input type="radio" name={name} value={v} required defaultChecked={value === v} className="h-4 w-4 accent-navy" />{l}
         </label>
       ))}
     </div>
   );
 }
 
-export function ApplicationForm({ t, locale, lists, error }: { t: SiteDict["application"]; locale: string; lists: Lists; error?: string }) {
+export function ApplicationForm({ t, locale, lists, maxDob, error }: { t: T; locale: string; lists: Lists; maxDob: string; error?: ReactNode }) {
   const [step, setStep] = useState(1);
-  const refs = [useRef<HTMLDivElement>(null), useRef<HTMLDivElement>(null)];
-  const c = CH[(locale in CH ? locale : "ar") as keyof typeof CH];
+  // The unfinished application of an earlier visit: read once after the page loads, then the fields are drawn again
+  // with it (`round` is their key). Nothing is read on the server, so the first paint is always the empty form.
+  const [draft, setDraft] = useState<Draft>({});
+  const [round, setRound] = useState(0);
+  const [restored, setRestored] = useState(false);
+  const form = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    const d = readDraft();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the draft lives in the browser, it cannot be part of the first render
+    if (d) { setDraft(d); setRound(1); setRestored(true); }
+    const save = () => { if (form.current) writeDraft(form.current); };
+    window.addEventListener("pagehide", save);
+    document.addEventListener("visibilitychange", save);
+    return () => { window.removeEventListener("pagehide", save); document.removeEventListener("visibilitychange", save); };
+  }, []);
+  const save = () => { if (form.current) writeDraft(form.current); };
+  const startOver = () => { clearDraft(); setDraft({}); setRestored(false); setRound((n) => n + 1); setStep(1); };
+  const started = useRef(false);
+  const step1 = useRef<HTMLDivElement>(null);
+  const head1 = useRef<HTMLHeadingElement>(null);
+  const head2 = useRef<HTMLHeadingElement>(null);
+  const id = useId();
+  const lid = (k: string) => `${id}-${k}`;
+  const c = t.channels;
   const go = (n: number) => {
     if (n > step) {
-      const inputs = [...(refs[step - 1]?.current?.querySelectorAll("input,select,textarea") ?? [])] as HTMLInputElement[];
+      const inputs = [...(step1.current?.querySelectorAll("input,select,textarea") ?? [])] as HTMLInputElement[];
       const bad = inputs.find((i) => !i.checkValidity());
       if (bad) { bad.reportValidity(); return; }
+      beacon("application_step2");
     }
     setStep(n);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    // The new step's heading takes the focus, so a keyboard or screen reader user lands on it (A11Y-08, as onboarding does)
+    requestAnimationFrame(() => (n === 2 ? head2 : head1).current?.focus({ preventScroll: true }));
   };
-  const maxDob = new Date(Date.now() - 18 * 365.25 * 864e5).toISOString().slice(0, 10);
+  const onFocus = () => {
+    if (started.current) return;
+    started.current = true;
+    beacon("application_started");
+  };
   const common = { searchPh: t.search, empty: t.noResults, addLabel: t.addNew };
+  const nav = "mt-8 flex flex-col-reverse gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between";
+  const navBtn = "btn btn-lg w-full sm:w-auto";
   return (
     <div>
-      <ol className="mb-6 grid grid-cols-3 gap-2" aria-label={`${step} / 3`}>
-        {[t.step1, t.step2, c.step3].map((l, i) => (
-          <li key={l} className="min-w-0">
+      <ol className="mb-6 grid grid-cols-2 gap-2" aria-label={`${step} / 2`}>
+        {[t.step2, t.step1].map((l, i) => (
+          <li key={l} className="min-w-0" aria-current={step === i + 1 ? "step" : undefined}>
             <span className={clsx("block h-1.5 rounded-full transition-colors", step >= i + 1 ? "bg-navy" : "bg-haze")} />
-            <span className={clsx("mt-2 block truncate text-[13px]", step === i + 1 ? "font-bold text-navy" : step > i + 1 ? "text-ink-2" : "text-mist")}>{i + 1}. {l}</span>
+            <span className={clsx("mt-2 block truncate text-[14px]", step === i + 1 ? "font-bold text-navy" : step > i + 1 ? "text-ink-2" : "text-mist")}>{i + 1}. {l}</span>
           </li>
         ))}
       </ol>
-      {error && <p role="alert" className="mb-5 rounded-[14px] bg-[#fdeceb] p-3 text-sm font-bold text-[#8f1e18]">{error}</p>}
-      <form action={submitApplication} className="rounded-[24px] bg-white p-5 ring-1 ring-line sm:p-8">
+      {error && <p role="alert" className="mb-5 rounded-[14px] bg-danger-soft p-3 text-sm font-bold text-danger-deep">{error}</p>}
+      {restored && (
+        <p role="status" className="mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-[14px] bg-mint-soft px-4 py-3 text-[14px] leading-6 text-navy" data-testid="draft-restored">
+          <span className="font-bold">{t.draftRestored}</span>
+          <button type="button" onClick={startOver} className="min-h-11 font-bold underline underline-offset-4">{t.draftClear}</button>
+        </p>
+      )}
+      {/* Saved as the applicant goes: after a field changes, after a choice in a list (a click) and when the page is left */}
+      <form key={round} ref={form} action={submitApplication} onFocus={onFocus} onChange={save} onBlur={save} onClick={() => setTimeout(save, 0)} className="rounded-[24px] bg-white p-5 ring-1 ring-line sm:p-8">
         <input type="hidden" name="locale" value={locale} />
         <input type="text" name="website" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden />
-        <div ref={refs[0]} className={clsx(step !== 1 && "hidden")}>
-          <h2 className="mb-6 flex items-center gap-3 t-h2"><span className="grid h-10 w-10 place-items-center rounded-[12px] bg-mint-soft text-navy"><UserRound className="h-5 w-5" /></span>{t.step1}</h2>
+        {/* Step 1: work (product decision 11 Nov 2026: professional details first, personal details second) */}
+        <div ref={step1} className={clsx(step !== 1 && "hidden")}>
+          <h2 ref={head1} tabIndex={-1} className="mb-6 flex items-center gap-3 t-h2 outline-none"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-[12px] bg-mint-soft text-navy"><Briefcase className="h-5 w-5" aria-hidden /></span>{t.step2}</h2>
           <div className="grid gap-5 sm:grid-cols-2">
-            <label className="block"><span className="label">{t.fullName}<Req /></span><input name="full_name" required minLength={2} maxLength={50} placeholder={t.fullNamePh} className="input" autoComplete="name" /></label>
-            <label className="block"><span className="label">{t.email}<Req /></span><input name="email" type="email" required maxLength={80} placeholder={t.emailPh} className="input" dir="ltr" autoComplete="email" /></label>
-            <label className="block"><span className="label">{t.phone}<Req /></span><PhoneInput name="phone" required placeholder={t.phonePh} /></label>
-            <div><span className="label">{t.city}<Req /></span><Combobox name="city" options={lists.city} placeholder={t.cityPh} required allowAdd {...common} /></div>
-            <label className="block"><span className="label">{t.dob}<Req /></span><input name="date_of_birth" type="date" required max={maxDob} min="1940-01-01" className="input" /></label>
-            <div><span className="label">{t.academic}<Req /></span><Combobox name="academic_title" options={lists.academic} placeholder={t.academicPh} required {...common} /></div>
+            <label className="block min-w-0"><span className="label">{t.jobTitle}</span><input name="headline" required minLength={2} maxLength={60} defaultValue={draft.headline} placeholder={t.jobTitlePh} className="input" dir="auto" autoComplete="organization-title" /></label>
+            <div className="min-w-0"><span id={lid("company")} className="label">{t.company}</span><Combobox name="company" labelledBy={lid("company")} options={lists.org} placeholder={t.companyPh} required allowAdd defaultValue={draft.company} {...common} /></div>
+            <div className="min-w-0"><span id={lid("years")} className="label">{t.years}</span><Combobox name="years" labelledBy={lid("years")} options={lists.years} placeholder={t.yearsPh} required defaultValue={draft.years} {...common} /></div>
+            <div className="min-w-0"><span id={lid("sector")} className="label">{t.sector}</span><Combobox name="sector" labelledBy={lid("sector")} options={lists.sector} placeholder={t.sectorPh} required allowAdd defaultValue={draft.sector} {...common} /></div>
+            <div className="sm:col-span-2 sm:max-w-sm"><span id={lid("manager")} className="label">{t.isManager}</span><YesNo name="is_manager" labelledBy={lid("manager")} yes={t.yes} no={t.no} value={draft.is_manager} /></div>
+          </div>
+          <div className={clsx(nav, "sm:justify-end")}>
+            <button type="button" onClick={() => go(2)} className={clsx(navBtn, "btn-primary")}>{t.next}<ChevronLeft className="h-4 w-4 ltr:rotate-180" /></button>
+          </div>
+        </div>
+
+        {/* Step 2: the person, the two consents and what happens next */}
+        <div className={clsx(step !== 2 && "hidden")}>
+          <h2 ref={head2} tabIndex={-1} className="mb-6 flex items-center gap-3 t-h2 outline-none"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-[12px] bg-mint-soft text-navy"><UserRound className="h-5 w-5" aria-hidden /></span>{t.step1}</h2>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <label className="block min-w-0"><span className="label">{t.fullName}</span><input name="full_name" required minLength={2} maxLength={50} defaultValue={draft.full_name} placeholder={t.fullNamePh} className="input" autoComplete="name" dir="auto" /></label>
+            <label className="block min-w-0"><span className="label">{t.email}</span><input name="email" type="email" inputMode="email" required maxLength={80} defaultValue={draft.email} placeholder={t.emailPh} className="input rtl:text-right" dir="ltr" autoComplete="email" /></label>
+            <div className="min-w-0"><label htmlFor={lid("phone")} className="label">{t.phone}</label><PhoneInput id={lid("phone")} name="phone" required placeholder={t.phonePh} codeLabel={t.countryCode} defaultValue={localPhone(draft.phone)} /></div>
+            <div className="min-w-0"><span id={lid("city")} className="label">{t.city}</span><Combobox name="city" labelledBy={lid("city")} options={lists.city} placeholder={t.cityPh} required allowAdd defaultValue={draft.city} {...common} /></div>
+            <label className="block min-w-0"><span className="label">{t.dob}</span><input name="date_of_birth" type="date" required max={maxDob} min="1940-01-01" defaultValue={draft.date_of_birth} className="input" /></label>
+            <div className="min-w-0"><span id={lid("academic")} className="label">{t.academic}</span><Combobox name="academic_title" labelledBy={lid("academic")} options={lists.academic} placeholder={t.academicPh} required defaultValue={draft.academic_title} {...common} /></div>
             <div className="sm:col-span-2">
-              <span className="label">{t.gender}<Req /></span>
-              <div className="grid grid-cols-2 gap-3 sm:max-w-sm">
+              <span id={lid("gender")} className="label">{t.gender}</span>
+              <div role="radiogroup" aria-labelledby={lid("gender")} className="grid grid-cols-2 gap-3 sm:max-w-sm">
                 {[["male", t.male], ["female", t.female]].map(([v, l]) => (
-                  <label key={v} className="flex h-12 cursor-pointer items-center gap-3 rounded-[14px] border border-line px-4 has-[:checked]:border-navy has-[:checked]:bg-sky"><input type="radio" name="gender" value={v} required className="h-4 w-4 accent-navy" />{l}</label>
+                  <label key={v} className="flex h-12 cursor-pointer items-center gap-3 rounded-[14px] border border-line px-4 has-[:checked]:border-navy has-[:checked]:bg-sky"><input type="radio" name="gender" value={v} required defaultChecked={draft.gender === v} className="h-4 w-4 accent-navy" />{l}</label>
                 ))}
               </div>
             </div>
+            {/* LinkedIn is required (11 Nov 2026): it is what the team checks an application against. It is the last
+                question (15 Nov 2026), with a way to get the link: the button opens the applicant's own profile in a
+                new tab, and what is typed so far is already saved. */}
+            <div className="min-w-0 sm:col-span-2" data-testid="linkedin-field">
+              <label htmlFor={lid("linkedin")} className="label">{t.linkedin}</label>
+              <input id={lid("linkedin")} name="linkedin_url" type="text" inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} required maxLength={600}
+                defaultValue={draft.linkedin_url} placeholder="linkedin.com/in/..." className="input rtl:text-right" dir="ltr" aria-describedby={lid("linkedin-hint")}
+                onInput={(e) => e.currentTarget.setCustomValidity("")}
+                onBlur={(e) => {
+                  // The pasted text becomes the clean address at once, so the applicant sees what will be sent
+                  const el = e.currentTarget;
+                  if (!el.value.trim()) return;
+                  const clean = normalizeLinkedIn(el.value);
+                  if (clean) el.value = clean;
+                  el.setCustomValidity(clean ? "" : t.linkedinBad);
+                }} />
+              <span id={lid("linkedin-hint")} className="mt-1.5 block text-[14px] leading-6 text-ink-2">{t.linkedinHint} {t.linkedinHow}</span>
+              <a href="https://www.linkedin.com/in/me/" target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm mt-2 min-h-11" data-testid="linkedin-open">
+                <ExternalLink className="h-4 w-4" aria-hidden />{t.linkedinOpen}
+              </a>
+            </div>
           </div>
-          <div className="mt-8 flex justify-end border-t border-line pt-6">
-            <button type="button" onClick={() => go(2)} className="btn btn-primary btn-lg">{t.next}<ChevronLeft className="h-4 w-4 ltr:rotate-180" /></button>
-          </div>
-        </div>
-
-        <div ref={refs[1]} className={clsx(step !== 2 && "hidden")}>
-          <h2 className="mb-6 flex items-center gap-3 t-h2"><span className="grid h-10 w-10 place-items-center rounded-[12px] bg-mint-soft text-navy"><Briefcase className="h-5 w-5" /></span>{t.step2}</h2>
-          <div className="grid gap-5 sm:grid-cols-2">
-            <label className="block"><span className="label">{t.jobTitle}<Req /></span><input name="headline" required={step === 2} maxLength={60} placeholder={t.jobTitlePh} className="input" dir="auto" /></label>
-            <div><span className="label">{t.company}<Req /></span><Combobox name="company" options={lists.org} placeholder={t.companyPh} required={step === 2} allowAdd {...common} /></div>
-            <div><span className="label">{t.years}<Req /></span><Combobox name="years" options={lists.years} placeholder={t.yearsPh} required={step === 2} {...common} /></div>
-            <div><span className="label">{t.sector}<Req /></span><Combobox name="sector" options={lists.sector} placeholder={t.sectorPh} required={step === 2} allowAdd {...common} /></div>
-            <div><span className="label">{t.isManager}<Req /></span><YesNo name="is_manager" yes={t.yes} no={t.no} /></div>
-            <div><span className="label">{t.mentoring}<Req /></span><YesNo name="mentoring_participated" yes={t.yes} no={t.no} /></div>
-            <label className="block sm:col-span-2"><span className="label">{t.linkedin} <span className="font-normal text-mist">({t.optional})</span></span><input name="linkedin_url" type="url" placeholder="https://www.linkedin.com/in/..." className="input" dir="ltr" /></label>
-          </div>
-          <div className="mt-8 flex items-center justify-between gap-3 border-t border-line pt-6">
-            <button type="button" onClick={() => go(1)} className="btn btn-outline btn-lg"><ChevronRight className="h-4 w-4 ltr:rotate-180" />{t.prev}</button>
-            <button type="button" onClick={() => go(3)} className="btn btn-primary btn-lg">{t.next}<ChevronLeft className="h-4 w-4 ltr:rotate-180" /></button>
-          </div>
-        </div>
-
-        <div className={clsx(step !== 3 && "hidden")}>
-          <h2 className="flex items-center gap-3 t-h2"><span className="grid h-10 w-10 place-items-center rounded-[12px] bg-mint-soft text-navy"><Bell className="h-5 w-5" /></span>{c.title}</h2>
-          <p className="mt-2 text-[15px] leading-7 text-ink-2">{c.sub}</p>
-          <div className="mt-5 grid gap-3">
-            <Channel name="email_locked" icon={<Mail className="h-5 w-5" />} title={c.email} hint={c.emailHint} defaultChecked locked />
-            <Channel name="whatsapp_opt_in" icon={<MessageCircle className="h-5 w-5" />} title={c.wa} hint={c.waHint} defaultChecked />
-            <Channel name="sms_opt_in" icon={<Smartphone className="h-5 w-5" />} title={c.sms} hint={c.smsHint} />
-          </div>
-          <div className="mt-6 grid gap-5">
-            <label className="block "><span className="label">{t.motivation} <span className="font-normal text-mist">({t.optional})</span></span><textarea name="motivation" rows={3} maxLength={1000} placeholder={t.motivationPh} className="textarea" /></label>
-            <label className="flex items-center gap-2.5 text-[15px] ">
-              <input type="checkbox" name="privacy" required={step === 3} className="h-4 w-4 accent-navy" />
-              {t.privacy} <Link href={`/${locale}/policy`} target="_blank" className="font-semibold text-navy underline">{t.privacyLink}</Link><Req />
+          {/* Default channels: email and WhatsApp (the member changes them later in the notification settings) */}
+          <input type="hidden" name="whatsapp_opt_in" value="on" />
+          <div className="mt-6 grid gap-4 border-t border-line pt-6">
+            <label className="flex items-start gap-2.5 text-[16px]">
+              <input type="checkbox" name="privacy" required className="mt-1 h-5 w-5 shrink-0 accent-navy" />
+              <span>{t.privacy} <Link href={`/${locale}/policy`} target="_blank" className="font-bold text-navy underline">{t.privacyLink}</Link></span>
             </label>
-            <label className="flex items-start gap-2.5 text-[15px]">
-              <input type="checkbox" name="channels_consent" required={step === 3} className="mt-1 h-4 w-4 accent-navy" />
-              <span>{c.consent}<Req /></span>
+            <label className="flex items-start gap-2.5 text-[16px]">
+              <input type="checkbox" name="channels_consent" required className="mt-1 h-5 w-5 shrink-0 accent-navy" />
+              <span>{c.consent}</span>
             </label>
           </div>
-          <div className="mt-8 flex items-center justify-between gap-3 border-t border-line pt-6">
-            <button type="button" onClick={() => go(2)} className="btn btn-outline btn-lg"><ChevronRight className="h-4 w-4 ltr:rotate-180" />{t.prev}</button>
-            <SubmitButton className="btn btn-primary btn-lg">{t.submit}</SubmitButton>
+          <p className="mt-5 flex items-center gap-2 rounded-[14px] bg-mint-soft px-4 py-3 text-[14px] font-bold leading-6 text-green-deep" data-testid="review-note"><Clock className="h-4 w-4 shrink-0" aria-hidden />{t.reviewNote}</p>
+          <div className={clsx(nav, "!mt-5")}>
+            <button type="button" onClick={() => go(1)} className={clsx(navBtn, "btn-outline")}><ChevronRight className="h-4 w-4 ltr:rotate-180" />{t.prev}</button>
+            <SubmitButton className={clsx(navBtn, "btn-primary")}>{t.submit}</SubmitButton>
           </div>
         </div>
       </form>

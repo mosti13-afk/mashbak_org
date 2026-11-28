@@ -1,0 +1,40 @@
+# Mashbak (مشبك, משבק)
+
+> Mashbak is Co-Impact's community of Arab professionals in Israel: more than 500 members at mid to senior levels, from every field. Mashbak is part of Co-Impact (the Israeli non-profit at co-impact.org.il), not a separate organization, and has brought members together since 2017. Members meet at events, join programs, ask members inside companies for referrals and advice, and help one another move into management and leadership.
+
+مشبك، مجتمع كو-إمباكت للمهنيين والمهنيات العرب من مختلف المجالات، أكثر من 500 عضو وعضوة.
+
+משבק, קהילה של קו-אימפקט לאנשי ונשות מקצוע ערבים מכל התחומים, יותר מ-500 חברות וחברים.
+
+- Name: Mashbak (Arabic مشبك, Hebrew משבק); website https://mashbak.org
+- Part of: Co-Impact (كو-إمباكت, קו-אימפקט), https://co-impact.org.il. Not the international fund Co-Impact at co-impact.org.
+- Who: Arab professionals in Israel at mid to senior levels, from every field, inside and outside high-tech
+- How to join: free, by application at https://mashbak.org/en/application; the team replies within 5 to 7 working days
+- Languages: Arabic (default), English, Hebrew
+- Contact: info@mashbak.org
+- Membership area: for approved members only; it is not public. Members also have Mashbakni (مشبكني), an AI assistant inside the membership area.
+
+## Main pages
+- [About Mashbak](https://mashbak.org/en/about)
+- [Programs](https://mashbak.org/en/our_programs)
+- [Upcoming events](https://mashbak.org/en/events)
+- [Past events](https://mashbak.org/en/events?when=past)
+- [Questions and answers](https://mashbak.org/en/faq)
+- [Apply to join](https://mashbak.org/en/application)
+- [Contact](https://mashbak.org/en/contact)
+
+## Programs
+- [Career Boost](https://mashbak.org/en/our_programs/career-boost): training for new managers
+- [CEO Session](https://mashbak.org/en/our_programs/ceo-session): members meet the CEOs of leading companies
+- [Qahwa Mashbak](https://mashbak.org/en/our_programs/qahwa-mashbak): small peer-learning groups
+- [Mashbak Connects](https://mashbak.org/en/our_programs/mashbak-connects): interactive networking
+- [Workshop](https://mashbak.org/en/our_programs/workshop): workshops and talks on management and careers
+- [Challenge Circle](https://mashbak.org/en/our_programs/challenge-circle): peer problem-solving of real work challenges
+- [Annual Conference](https://mashbak.org/en/our_programs/annual-conference): Mashbak's yearly gathering
+- [AccountNet, Accounting Hub](https://mashbak.org/en/our_programs/accountnet-accounting-hub): the accountants' forum
+- [LeadTech, High-Tech Club](https://mashbak.org/en/our_programs/leadtech-high-tech-club): a space for Arab professionals in high-tech
+- [Mentoring Program](https://mashbak.org/en/our_programs/mentoring-program): guidance from business leaders
+
+## Other languages
+- Arabic: https://mashbak.org/ar
+- Hebrew: https://mashbak.org/he
