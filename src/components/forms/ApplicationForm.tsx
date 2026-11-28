@@ -196,7 +196,7 @@ export function ApplicationForm({ t, locale, lists, maxDob, error }: { t: T; loc
           <div className="mt-6 grid gap-4 border-t border-line pt-6">
             <label className="flex items-start gap-2.5 text-[16px]">
               <input type="checkbox" name="privacy" required className="mt-1 h-5 w-5 shrink-0 accent-navy" />
-              <span>{t.privacy} <Link href={`/${locale}/policy`} target="_blank" className="font-bold text-navy underline">{t.privacyLink}</Link></span>
+              <span>{t.privacy} <Link href={`/${locale}/policy`} target="_blank" className="font-bold text-navy underline">{t.privacyLink}</Link>{t.and}<Link href={`/${locale}/terms`} target="_blank" className="font-bold text-navy underline">{t.termsLink}</Link></span>
             </label>
             <label className="flex items-start gap-2.5 text-[16px]">
               <input type="checkbox" name="channels_consent" required className="mt-1 h-5 w-5 shrink-0 accent-navy" />

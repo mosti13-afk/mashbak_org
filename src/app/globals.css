@@ -272,7 +272,7 @@ body {
        reference for anything fixed inside the section) */
     [data-landing-section]:not([data-landing-section="hero"]) > * { animation: settle linear backwards; animation-timeline: view(); animation-range: cover 0% cover 22%; }
     /* Each station's stop grows into place as its row comes into view */
-    .stations > li > span { animation: stop-pop linear backwards; animation-timeline: view(); animation-range: entry 20% cover 28%; }
+    .stations > li > img { animation: stop-pop linear backwards; animation-timeline: view(); animation-range: entry 20% cover 28%; }
   }
 }
 

@@ -23,11 +23,12 @@
       "faq": { "title": "أسئلة شائعة عن الانضمام والعضوية", "description": "إجابات عن الأسئلة الشائعة حول مشبك: الانضمام، العضوية، البرامج والفعاليات." },
       "contact": { "title": "التواصل مع فريق مشبك", "description": "للتواصل مع فريق مشبك بالبريد الإلكتروني أو الهاتف أو النموذج، بخصوص العضوية والبرامج والفعاليات والشراكات." },
       "policy": { "title": "سياسة الخصوصية", "description": "كيف يجمع مشبك المعلومات ويستخدمها ويحميها، ومدة الاحتفاظ بها، وحقوقك في الاطلاع عليها وحذفها." },
+      "terms": { "title": "شروط الاستخدام", "description": "شروط استخدام موقع مشبك ومنصة الأعضاء: من يمكنه الانضمام، قواعد الاستخدام، ما ينشره الأعضاء ومن يراه، والحذف والمسؤولية." },
       "accessibility": { "title": "بيان إمكانية الوصول", "description": "كيف نعمل على أن يكون موقع مشبك متاحًا للجميع، وطرق التواصل مع مسؤول إمكانية الوصول." },
       "application": { "title": "طلب الانضمام إلى مشبك", "description": "طلب الانضمام إلى مشبك، مجتمع كو-إمباكت للمهنيين والمهنيات العرب. تعبئة الطلب تستغرق بضع دقائق." },
       "login": { "title": "تسجيل الدخول", "description": "دخول الأعضاء إلى منصة مشبك." }
     },
-    "footer": { "accessibility": "بيان إمكانية الوصول" },
+    "footer": { "accessibility": "بيان إمكانية الوصول", "terms": "شروط الاستخدام" },
     "a11y": { "skip": "الانتقال إلى المحتوى الرئيسي" },
     "contact": { "rateLimited": "وصلتنا رسائل كثيرة منك خلال وقت قصير. يمكن المحاولة مرة أخرى بعد ساعة." },
     "policy": {
@@ -60,6 +61,91 @@
       "coordinatorTitle": "مسؤول إمكانية الوصول",
       "coordinatorName": "مصطفى بكري",
       "generalContact": "التواصل العام"
+    },
+    "terms": {
+      "title": "شروط الاستخدام",
+      "sub": "قواعد واضحة تحفظ مشبك مجتمعًا مهنيًا يثق أعضاؤه ببعضهم",
+      "lastUpdated": "2026-11-28",
+      "sections": [
+        {
+          "h": "من يدير مشبك",
+          "p": "مشبك مجتمع مهني تابع لكو-إمباكت (الشراكة لتعزيز العمل في المجتمع العربي). كو-إمباكت تدير موقع mashbak.org ومنصة الأعضاء. استخدام الموقع أو المنصة يعني الموافقة على هذه الشروط وعلى سياسة الخصوصية."
+        },
+        {
+          "h": "من يمكنه الانضمام",
+          "li": [
+            "العضوية لمن بلغ 18 عامًا أو أكثر، وتمرّ عبر طلب انضمام يراجعه فريق مشبك.",
+            "يحق للفريق قبول الطلب أو الاعتذار عنه، وقد نتواصل هاتفيًا قبل القرار.",
+            "حساب واحد لكل شخص، بتفاصيل صحيحة ومحدّثة.",
+            "المحافظة على سرّية رموز الدخول مسؤولية صاحب الحساب."
+          ]
+        },
+        {
+          "h": "قواعد الاستخدام",
+          "p": "مشبك قائم على الثقة بين الأعضاء. عند استخدامه يُطلب:",
+          "li": [
+            "الاحترام في كل تواصل، ودون مضايقة أو تمييز أو إساءة لأي شخص.",
+            "عدم إرسال إعلانات أو رسائل جماعية غير مطلوبة أو رسائل مزعجة.",
+            "عدم نقل تفاصيل الأعضاء الآخرين (الهاتف، السيرة الذاتية، الرسائل) إلى خارج مشبك أو استخدامها دون موافقتهم.",
+            "عدم طلب مقابل مادي من الأعضاء مقابل توصية أو تعريف أو تشبيك.",
+            "عدم انتحال شخصية أحد أو تقديم معلومات غير صحيحة.",
+            "عدم جمع بيانات المنصة بأدوات آلية أو محاولة تجاوز إجراءات الحماية.",
+            "عدم نشر محتوى مخالف للقانون أو معلومات سرية لجهة عمل أو لشخص آخر."
+          ]
+        },
+        {
+          "h": "ما تنشره ومن يراه",
+          "li": [
+            "المسؤولية عن الملف الشخصي والوظائف والأسئلة والرسائل تقع على من ينشرها.",
+            "الأجزاء المعلّمة في الملف الشخصي على أنها ظاهرة يراها الأعضاء، والأجزاء الخاصة لا يراها إلا صاحب الحساب وفريق مشبك.",
+            "يبقى المحتوى ملكًا لصاحبه، ونستخدمه فقط لعرضه داخل المنصة وتشغيلها.",
+            "يحق لفريق مشبك إزالة محتوى يخالف هذه الشروط."
+          ]
+        },
+        {
+          "h": "التوصيات والوظائف",
+          "li": [
+            "مشبك يسهّل الوصول إلى أعضاء في الشركات، ولا يضمن وظيفة أو توصية أو ردًا.",
+            "التوصية قرار شخصي للعضو الذي يُطلب منه، ويمكنه الموافقة أو الاعتذار.",
+            "تصل الوظائف من مواقع الشركات ومن الأعضاء، وقد لا تكون كل تفاصيلها دقيقة أو محدّثة. التفاصيل النهائية لدى الشركة نفسها."
+          ]
+        },
+        {
+          "h": "مشبكني",
+          "p": "مشبكني مساعد يعمل بالذكاء الاصطناعي. إجاباته اقتراحات قد تخطئ أحيانًا، ولا تُعدّ استشارة مهنية أو قانونية أو مالية. يُرجى عدم مشاركة معلومات حساسة عن أشخاص آخرين في المحادثة."
+        },
+        {
+          "h": "الرسائل",
+          "p": "نرسل رسائل عبر البريد الإلكتروني وواتساب حسب إعداداتك وكما تشرح سياسة الخصوصية. يمكن إيقاف الرسائل الاختيارية في أي وقت."
+        },
+        {
+          "h": "تعليق الحساب وحذفه",
+          "li": [
+            "يمكنك حذف حسابك في أي وقت من صفحة الحساب.",
+            "يحق لفريق مشبك تعليق حساب أو إزالته إذا خالف هذه الشروط أو أضرّ بالأعضاء، مع إبلاغ صاحبه متى أمكن ذلك."
+          ]
+        },
+        {
+          "h": "الأسماء والشعارات",
+          "p": "اسم مشبك وكو-إمباكت وشعاراتهما وشخصية مشبكني وتصميم الموقع ملك لكو-إمباكت، ولا تُستخدم دون إذن."
+        },
+        {
+          "h": "حدود المسؤولية",
+          "p": "نقدّم الموقع والمنصة كما هما ونعمل على أن يكونا متاحين ودقيقين. بالقدر الذي يسمح به القانون، لا تتحمّل كو-إمباكت مسؤولية ما ينشره الأعضاء أو يفعلونه، ولا نتائج التواصل بينهم."
+        },
+        {
+          "h": "تغيير الشروط",
+          "p": "قد نحدّث هذه الشروط. يظهر تاريخ آخر تحديث أعلى الصفحة، ونبلغ الأعضاء بالبريد الإلكتروني عند أي تغيير جوهري."
+        },
+        {
+          "h": "القانون والاختصاص",
+          "p": "تسري على هذه الشروط قوانين دولة إسرائيل، والمحاكم المختصة في إسرائيل هي صاحبة الاختصاص."
+        },
+        {
+          "h": "التواصل",
+          "p": "لأي سؤال عن هذه الشروط: info@mashbak.org"
+        }
+      ]
     }
   },
   "en": {
@@ -86,11 +172,12 @@
       "faq": { "title": "FAQ: joining and membership", "description": "Answers to common questions about Mashbak: joining, membership, programs and events." },
       "contact": { "title": "Contact the Mashbak team", "description": "Contact the Mashbak team by email, phone or the form, about membership, programs, events and partnerships." },
       "policy": { "title": "Privacy policy", "description": "How Mashbak collects, uses and protects information, how long it is kept, and your rights." },
+      "terms": { "title": "Terms of use", "description": "Terms of use for the Mashbak site and member platform: who can join, the rules, what members post and who sees it, deletion and liability." },
       "accessibility": { "title": "Accessibility statement", "description": "How we work to make the Mashbak site accessible to everyone, and how to reach our accessibility coordinator." },
       "application": { "title": "Apply to join Mashbak", "description": "Apply to join Mashbak, the community of Arab professionals by Co-Impact. The form takes a few minutes." },
       "login": { "title": "Sign in", "description": "Member sign-in to the Mashbak platform." }
     },
-    "footer": { "accessibility": "Accessibility statement" },
+    "footer": { "accessibility": "Accessibility statement", "terms": "Terms of use" },
     "a11y": { "skip": "Skip to main content" },
     "contact": { "rateLimited": "We received several messages from you in a short time. Please try again in an hour." },
     "policy": {
@@ -123,6 +210,91 @@
       "coordinatorTitle": "Accessibility coordinator",
       "coordinatorName": "Mustafa Bakri",
       "generalContact": "General contact"
+    },
+    "terms": {
+      "title": "Terms of use",
+      "sub": "Clear rules that keep Mashbak a professional community whose members trust each other",
+      "lastUpdated": "2026-11-28",
+      "sections": [
+        {
+          "h": "Who runs Mashbak",
+          "p": "Mashbak is a professional community of Co-Impact (The Partnership for a Breakthrough in Arab Employment). Co-Impact runs mashbak.org and the member platform. Using the site or the platform means you agree to these terms and to the privacy policy."
+        },
+        {
+          "h": "Who can join",
+          "li": [
+            "Membership is for people aged 18 or older and goes through an application that the Mashbak team reviews.",
+            "The team may accept or decline an application, and may call before deciding.",
+            "One account per person, with true and current details.",
+            "Keeping sign-in codes private is the account holder's responsibility."
+          ]
+        },
+        {
+          "h": "How to use Mashbak",
+          "p": "Mashbak runs on trust between members. When you use it, please:",
+          "li": [
+            "Be respectful in every exchange, with no harassment, discrimination or abuse of anyone.",
+            "Do not send advertising, unsolicited bulk messages or spam.",
+            "Do not take other members' details (phone, CV, messages) outside Mashbak or use them without their consent.",
+            "Do not ask members for payment for a referral, an introduction or a chat.",
+            "Do not impersonate anyone or give false information.",
+            "Do not collect platform data with automated tools or try to get around its protections.",
+            "Do not post unlawful content or confidential information of an employer or another person."
+          ]
+        },
+        {
+          "h": "What you post and who sees it",
+          "li": [
+            "Whoever posts a profile, job, question or message is responsible for it.",
+            "Profile parts marked as visible are seen by members; private parts are seen only by the account holder and the Mashbak team.",
+            "Your content stays yours; we use it only to show it inside the platform and to run it.",
+            "The Mashbak team may remove content that breaks these terms."
+          ]
+        },
+        {
+          "h": "Referrals and jobs",
+          "li": [
+            "Mashbak makes it easier to reach members at companies. It does not promise a job, a referral or a reply.",
+            "A referral is the personal decision of the member who is asked, who may agree or decline.",
+            "Jobs come from company sites and from members, and some details may be inaccurate or out of date. The company itself has the final details."
+          ]
+        },
+        {
+          "h": "Mashbakni",
+          "p": "Mashbakni is an AI assistant. Its answers are suggestions that can sometimes be wrong, and they are not professional, legal or financial advice. Please do not share sensitive information about other people in the conversation."
+        },
+        {
+          "h": "Messages",
+          "p": "We send messages by email and WhatsApp according to your settings and as the privacy policy explains. Optional messages can be stopped at any time."
+        },
+        {
+          "h": "Suspension and deletion",
+          "li": [
+            "You can delete your account at any time from the account page.",
+            "The Mashbak team may suspend or remove an account that breaks these terms or harms members, and tells its holder when possible."
+          ]
+        },
+        {
+          "h": "Names and logos",
+          "p": "The Mashbak and Co-Impact names and logos, the Mashbakni character and the site's design belong to Co-Impact and may not be used without permission."
+        },
+        {
+          "h": "Limits of liability",
+          "p": "We provide the site and the platform as they are and work to keep them available and accurate. To the extent the law allows, Co-Impact is not responsible for what members post or do, or for the results of contact between them."
+        },
+        {
+          "h": "Changes to these terms",
+          "p": "We may update these terms. The date of the last update is at the top of the page, and we tell members by email about any significant change."
+        },
+        {
+          "h": "Law and jurisdiction",
+          "p": "These terms are governed by the laws of the State of Israel, and the competent courts in Israel have jurisdiction."
+        },
+        {
+          "h": "Contact",
+          "p": "For any question about these terms: info@mashbak.org"
+        }
+      ]
     }
   },
   "he": {
@@ -149,11 +321,12 @@
       "faq": { "title": "שאלות נפוצות: הצטרפות וחברות", "description": "תשובות לשאלות נפוצות על משבק: הצטרפות, חברות בקהילה, תוכניות, אירועים והקשר לקו-אימפקט." },
       "contact": { "title": "יצירת קשר עם צוות משבק", "description": "יצירת קשר עם צוות משבק באימייל, בטלפון או בטופס, בנושאי חברות, תוכניות, אירועים ושותפויות." },
       "policy": { "title": "מדיניות פרטיות", "description": "איך משבק אוספת מידע, משתמשת בו ומגינה עליו, כמה זמן הוא נשמר ומהן הזכויות שלכם." },
+      "terms": { "title": "תנאי שימוש", "description": "תנאי השימוש באתר משבק ובפלטפורמת החברים: מי יכול להצטרף, כללי השימוש, מה מפרסמים ומי רואה, מחיקה ואחריות." },
       "accessibility": { "title": "הצהרת נגישות", "description": "איך אנחנו פועלים כדי שאתר משבק יהיה נגיש לכולם, ואיך לפנות לרכז הנגישות." },
       "application": { "title": "בקשת הצטרפות למשבק", "description": "בקשת הצטרפות למשבק, קהילת אנשי ונשות המקצוע הערבים מבית קו-אימפקט. מילוי הטופס לוקח כמה דקות." },
       "login": { "title": "כניסה", "description": "כניסת חברות וחברים לפלטפורמת משבק." }
     },
-    "footer": { "accessibility": "הצהרת נגישות" },
+    "footer": { "accessibility": "הצהרת נגישות", "terms": "תנאי שימוש" },
     "a11y": { "skip": "דילוג לתוכן הראשי" },
     "contact": { "rateLimited": "קיבלנו מכם הודעות רבות בזמן קצר. נסו שוב בעוד שעה." },
     "policy": {
@@ -186,6 +359,91 @@
       "coordinatorTitle": "רכז הנגישות",
       "coordinatorName": "מוסטפא בכרי",
       "generalContact": "פניות כלליות"
+    },
+    "terms": {
+      "title": "תנאי שימוש",
+      "sub": "כללים ברורים ששומרים על משבק כקהילה מקצועית שהחברים בה סומכים זה על זה",
+      "lastUpdated": "2026-11-28",
+      "sections": [
+        {
+          "h": "מי מפעיל את משבק",
+          "p": "משבק היא קהילה מקצועית של קו-אימפקט (השותפות לפריצת דרך בתעסוקת החברה הערבית). קו-אימפקט מפעילה את mashbak.org ואת פלטפורמת החברים. השימוש באתר או בפלטפורמה הוא הסכמה לתנאים האלה ולמדיניות הפרטיות."
+        },
+        {
+          "h": "מי יכול להצטרף",
+          "li": [
+            "החברות מגיל 18 ומעלה, דרך בקשת הצטרפות שצוות משבק בודק.",
+            "הצוות רשאי לאשר בקשה או לדחות אותה, וייתכן שיחה טלפונית לפני ההחלטה.",
+            "חשבון אחד לכל אדם, עם פרטים נכונים ומעודכנים.",
+            "שמירה על סודיות קודי הכניסה היא באחריות בעלי החשבון."
+          ]
+        },
+        {
+          "h": "כללי השימוש",
+          "p": "משבק בנויה על אמון בין החברים. בשימוש בה מבקשים:",
+          "li": [
+            "לשמור על כבוד בכל פנייה, בלי הטרדה, אפליה או פגיעה באף אחד.",
+            "לא לשלוח פרסומות, הודעות המוניות שלא התבקשו או ספאם.",
+            "לא להוציא פרטים של חברים אחרים (טלפון, קורות חיים, הודעות) אל מחוץ למשבק ולא להשתמש בהם בלי הסכמתם.",
+            "לא לבקש מחברי הקהילה תשלום תמורת המלצה, היכרות או שיחה.",
+            "לא להתחזות לאחרים ולא למסור מידע שגוי.",
+            "לא לאסוף נתונים מהפלטפורמה בכלים אוטומטיים ולא לנסות לעקוף את ההגנות שלה.",
+            "לא לפרסם תוכן לא חוקי או מידע סודי של מעסיק או של אדם אחר."
+          ]
+        },
+        {
+          "h": "מה מפרסמים ומי רואה",
+          "li": [
+            "האחריות לפרופיל, למשרות, לשאלות ולהודעות היא של מי שמפרסם אותם.",
+            "חלקי הפרופיל שמסומנים כגלויים מוצגים לחברי הקהילה; החלקים הפרטיים גלויים רק לבעלי החשבון ולצוות משבק.",
+            "התוכן נשאר שלכם; אנחנו משתמשים בו רק כדי להציג אותו בפלטפורמה ולהפעיל אותה.",
+            "צוות משבק רשאי להסיר תוכן שמפר את התנאים האלה."
+          ]
+        },
+        {
+          "h": "המלצות ומשרות",
+          "li": [
+            "משבק מקלה על הגעה לחברי קהילה בחברות, ואינה מבטיחה משרה, המלצה או תשובה.",
+            "המלצה היא החלטה אישית של מי שמתבקשים לתת אותה, ואפשר להסכים או לסרב.",
+            "המשרות מגיעות מאתרי החברות ומחברי הקהילה, וחלק מהפרטים עשויים להיות לא מדויקים או לא מעודכנים. הפרטים הסופיים נמצאים אצל החברה עצמה."
+          ]
+        },
+        {
+          "h": "משבקני",
+          "p": "משבקני הוא עוזר מבוסס בינה מלאכותית. התשובות שלו הן הצעות שלפעמים עלולות לטעות, ואינן ייעוץ מקצועי, משפטי או פיננסי. נא לא לשתף בשיחה מידע רגיש על אנשים אחרים."
+        },
+        {
+          "h": "הודעות",
+          "p": "אנחנו שולחים הודעות במייל ובוואטסאפ לפי ההגדרות שלכם וכפי שמוסבר במדיניות הפרטיות. אפשר להפסיק את ההודעות האופציונליות בכל עת."
+        },
+        {
+          "h": "השעיה ומחיקה",
+          "li": [
+            "אפשר למחוק את החשבון בכל עת מעמוד החשבון.",
+            "צוות משבק רשאי להשעות או להסיר חשבון שמפר את התנאים או פוגע בחברי הקהילה, ומודיע לבעלי החשבון כשאפשר."
+          ]
+        },
+        {
+          "h": "שמות וסמלים",
+          "p": "השמות והסמלים של משבק ושל קו-אימפקט, הדמות משבקני ועיצוב האתר שייכים לקו-אימפקט, ואין להשתמש בהם בלי רשות."
+        },
+        {
+          "h": "הגבלת אחריות",
+          "p": "האתר והפלטפורמה ניתנים כפי שהם, ואנחנו פועלים כדי שיהיו זמינים ומדויקים. במידה שהחוק מאפשר, קו-אימפקט אינה אחראית למה שחברי הקהילה מפרסמים או עושים, או לתוצאות הקשר ביניהם."
+        },
+        {
+          "h": "שינויים בתנאים",
+          "p": "ייתכן שנעדכן את התנאים. תאריך העדכון האחרון מופיע בראש העמוד, ועל כל שינוי מהותי נודיע לחברי הקהילה במייל."
+        },
+        {
+          "h": "דין וסמכות שיפוט",
+          "p": "על התנאים האלה חלים דיני מדינת ישראל, ולבתי המשפט המוסמכים בישראל סמכות השיפוט."
+        },
+        {
+          "h": "יצירת קשר",
+          "p": "לכל שאלה על התנאים: info@mashbak.org"
+        }
+      ]
     }
   }
 }

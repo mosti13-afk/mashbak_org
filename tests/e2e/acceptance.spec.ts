@@ -31,7 +31,7 @@ async function ids() {
 
 type Ids = Awaited<ReturnType<typeof ids>>;
 
-const PUBLIC = (i: Ids) => ["", "/about", "/our_programs", `/our_programs/${i.program}`, "/events", `/events/${i.event}`, "/faq", "/contact", "/policy", "/accessibility", "/application", "/login"];
+const PUBLIC = (i: Ids) => ["", "/about", "/our_programs", `/our_programs/${i.program}`, "/events", `/events/${i.event}`, "/faq", "/contact", "/policy", "/terms", "/accessibility", "/application", "/login"];
 const MEMBER = (i: Ids) => [
   "/app", "/app/profile", "/app/account", "/app/account/notifications", "/app/activity", "/app/asks", `/app/asks/${i.ask}`, "/app/asks/new",
   "/app/companies", `/app/companies/${i.company}`, "/app/connections", "/app/events", `/app/events/${i.event}`, "/app/jobs", `/app/jobs/${i.job}`,

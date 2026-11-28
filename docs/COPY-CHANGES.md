@@ -3089,3 +3089,15 @@ Mustafa, 18 Nov 2026: networking between two members is «تشبيك», not a me
 
 No new string for the birth-date message: the join form now shows the existing `application.ageError` on the date field itself. The Admin applications search reuses `admin.members.searchPh` and `common.search`.
 
+
+### D101: Terms of use and the station icons (28 Nov 2026)
+
+Mustafa, 28 Nov 2026: "Terms of use, draft, do what's recommended, and make it live." The earlier draft (D90) was not in this repository, so the text was written again from the security review's list (SEC-08). It is not legal advice; Co-Impact's counsel may still revise it.
+
+| File | Key | Change | ar | en | he |
+|---|---|---|---|---|---|
+| site-pages | terms.title, sub, sections (13) | new page `/terms` | شروط الاستخدام / قواعد واضحة تحفظ مشبك مجتمعًا مهنيًا يثق أعضاؤه ببعضهم | Terms of use / Clear rules that keep Mashbak a professional community whose members trust each other | תנאי שימוש / כללים ברורים ששומרים על משבק כקהילה מקצועית שהחברים בה סומכים זה על זה |
+| site-pages | seo.terms, footer.terms | new (footer link next to the privacy policy) | شروط الاستخدام | Terms of use | תנאי שימוש |
+| public-site | application.and, application.termsLink | new (join form consent now names both documents) | أوافق على سياسة الخصوصية وشروط الاستخدام | I agree to the privacy policy and terms of use | אישור מדיניות הפרטיות ותנאי השימוש |
+
+No new string for the station icons: the About page's five stops now show the brand kit's pillar icons (`public/media/stations/*.webp`, from 03_Pillar_Icons on their colour circle) in place of plain colour dots.

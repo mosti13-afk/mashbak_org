@@ -36,7 +36,9 @@ export function BubbleBand({ children, className }: { children: ReactNode; class
   );
 }
 
-const STATION_COLOURS = ["bg-sage", "bg-olive", "bg-forest", "bg-teal", "bg-steel"] as const;
+/** The five station icons from the brand kit (03_Pillar_Icons, on their colour circle), in the order of the items:
+ *  positioning, peer learning, training, networking, leadership (28 Nov 2026, Mustafa sent the kit). */
+const STATION_ICONS = ["positioning", "peer-learning", "training", "networking", "leadership"] as const;
 
 /** The five stations as stops on one line: down the page on a phone, across it from md. */
 export function Stations({ title, sub, items }: { title: string; sub: string; items: { t: string; d: string }[] }) {
@@ -49,10 +51,12 @@ export function Stations({ title, sub, items }: { title: string; sub: string; it
         </div>
         <ol className="stations relative mt-9 grid gap-7 md:mt-12 md:grid-cols-5 md:gap-5" data-testid="stations">
           {/* the line the stops sit on */}
-          <li aria-hidden className="absolute bottom-2 start-[11px] top-2 w-0.5 rounded-full bg-navy/15 md:inset-x-0 md:bottom-auto md:top-[11px] md:h-0.5 md:w-auto" />
+          <li aria-hidden className="absolute bottom-4 start-[23px] top-4 w-0.5 rounded-full bg-navy/15 md:inset-x-0 md:bottom-auto md:top-[23px] md:h-0.5 md:w-auto" />
           {items.map((s, i) => (
-            <li key={s.t} className="relative ps-11 md:ps-0 md:pt-11">
-              <span aria-hidden className={clsx("absolute start-0 top-1 h-6 w-6 rounded-full ring-4 ring-white md:top-0", STATION_COLOURS[i % STATION_COLOURS.length])} />
+            <li key={s.t} className="relative ps-16 md:ps-0 md:pt-16">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/media/stations/${STATION_ICONS[i % STATION_ICONS.length]}.webp`} alt="" width={48} height={48} loading="lazy" data-testid="station-icon"
+                className="absolute start-0 top-0 h-12 w-12 rounded-full ring-4 ring-white" />
               <h3 className="text-[20px] font-bold leading-7 text-navy-ink">{s.t}</h3>
               <p className="mt-1 text-[16px] leading-7 text-ink-2" dir="auto">{s.d}</p>
             </li>

@@ -12,7 +12,7 @@ export async function Footer({ locale }: { locale: Locale }) {
   const s = siteDict[locale];
   const c = contact(await repo.getSettings());
   const b = `/${locale}`;
-  const links = [[`${b}/our_programs`, s.nav.programs], [`${b}/events`, s.nav.events], [`${b}/about`, s.footer.aboutLink], [`${b}/faq`, s.faq.badge], [`${b}/contact`, s.nav.contact], [`${b}/policy`, s.footer.policy], [`${b}/accessibility`, pagesDict[locale].footer.accessibility]];
+  const links = [[`${b}/our_programs`, s.nav.programs], [`${b}/events`, s.nav.events], [`${b}/about`, s.footer.aboutLink], [`${b}/faq`, s.faq.badge], [`${b}/contact`, s.nav.contact], [`${b}/policy`, s.footer.policy], [`${b}/terms`, pagesDict[locale].footer.terms], [`${b}/accessibility`, pagesDict[locale].footer.accessibility]];
   return (
     <footer className="bg-navy-deep text-white">
       <div className="container-x grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr] md:py-16">

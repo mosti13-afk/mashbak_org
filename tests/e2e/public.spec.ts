@@ -7,7 +7,7 @@ import { clearRateLimits, sql } from "./db";
 // Workstream A1 (docs/plans/M2.md task A1.6): public site P1 to P6, P9 to P11; V1, V2, CL-2, CL-4, CL-17, Q23, Q24, Q29, Q30.
 
 const WIDTHS = [360, 390, 768, 1024, 1440];
-const ROUTES = ["", "/about", "/our_programs", "/our_programs/career-boost", "/events", "/faq", "/contact", "/policy", "/accessibility"];
+const ROUTES = ["", "/about", "/our_programs", "/our_programs/career-boost", "/events", "/faq", "/contact", "/policy", "/terms", "/accessibility"];
 
 async function eventId(membersOnly: boolean): Promise<string> {
   const rows = await sql<{ id: string }>(

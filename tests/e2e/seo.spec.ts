@@ -4,7 +4,7 @@ import { sql } from "./db";
 // X5, docs/plans/M2.md decision 7 and task A1.6.
 
 const BASE = "http://localhost:3100";
-const PAGES = ["", "/about", "/our_programs", "/our_programs/career-boost", "/events", "/faq", "/contact", "/policy", "/accessibility"];
+const PAGES = ["", "/about", "/our_programs", "/our_programs/career-boost", "/events", "/faq", "/contact", "/policy", "/terms", "/accessibility"];
 
 test.describe("SEO", () => {
   test.skip(({ isMobile }) => isMobile, "server output; the desktop project is enough");

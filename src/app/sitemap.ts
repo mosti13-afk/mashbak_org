@@ -11,7 +11,7 @@ import type { EventWithStats } from "@/lib/types";
 // past events that have the team's recap stay listed, as the record of what Mashbak has done (SEO-15).
 export const dynamic = "force-dynamic";
 
-const STATIC = ["/", "/about", "/our_programs", "/events", "/faq", "/contact", "/application", "/policy", "/accessibility"];
+const STATIC = ["/", "/about", "/our_programs", "/events", "/faq", "/contact", "/application", "/policy", "/terms", "/accessibility"];
 
 function entries(path: string, lastModified?: string | Date, priority?: number): MetadataRoute.Sitemap {
   const languages = { ...Object.fromEntries(locales.map((l) => [l, localeUrl(l, path)])), "x-default": localeUrl("ar", path) } as Record<Locale | "x-default", string>;
