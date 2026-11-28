@@ -25,3 +25,17 @@ describe("default content installed on a fresh database", () => {
     expect(keys.filter((k) => /^zz_|test/i.test(k))).toEqual([]);
   });
 });
+
+describe("English and Hebrew follow the same networking wording as Arabic", () => {
+  it("never frames a networking request as a timed chat", () => {
+    const hits = (["en", "he"] as const).flatMap((l) =>
+      allStrings(memberDict[l]).filter((s) => /20-min|20 דקות|short chats|שיחות קצרות/i.test(s)),
+    );
+    expect(hits).toEqual([]);
+  });
+
+  it("names the request a networking request in every language", () => {
+    expect(memberDict.en.members.requestChat).toMatch(/networking/i);
+    expect(memberDict.he.members.requestChat).toMatch(/נטוורקינג/);
+  });
+});

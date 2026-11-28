@@ -93,7 +93,7 @@ const en = {
     eventsEyebrow: "Upcoming",
     eventsTitle: "Meet the network",
     ctaTitle: "Your next step is someone's introduction away.",
-    ctaBody: "Membership is free and by application. We look for 4+ years of experience and a willingness to help others.",
+    ctaBody: "Membership is by application. We look for 4+ years of experience and a willingness to help others.",
     appPreviewTitle: "Everything in one place",
     appPreview: [
       "Search members by role, company and sector",
@@ -166,7 +166,7 @@ const en = {
   },
   apply: {
     title: "Apply to Mashbak",
-    sub: "Membership is free and by application. Every application is reviewed by a person.",
+    sub: "Membership is by application. Every application is reviewed by a person.",
     sectionAbout: "About you",
     sectionCareer: "Your career",
     sectionWhy: "Why Mashbak",
