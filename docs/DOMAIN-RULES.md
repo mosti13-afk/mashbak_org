@@ -31,7 +31,7 @@ Product rules for Mashbak V2 (details: Mostafa's spec sections 5 to 7, `docs/ref
 
   | Thing | ar | en | he |
   |---|---|---|---|
-  | The talk between two members | تشبيك، طلب تشبيك (since 17 Nov 2026, D91; never دردشة) | chat, chat request (20-minute chat) | שיחה, בקשת שיחה (שיחה של 20 דקות) |
+  | The talk between two members | تشبيك، طلب تشبيك (since 17 Nov 2026, D91; never دردشة; never «لقاء تشبيك», Mustafa 18 Nov 2026) | chat, chat request (20-minute chat) | שיחה, בקשת שיחה (שיחה של 20 דקות) |
   | Referral | توصية، طلب توصية | referral, referral request; "Agreed to refer" (accepted, not yet done) | המלצה, בקשת המלצה; הסכמה להמליץ |
   | Community question (since 17 Nov 2026, D91) | سؤال للمجتمع، أسئلة للمجتمع | question, community questions, Ask the community | שאלה לקהילה, שאלות לקהילה |
   | Requests waiting for my answer | بانتظارك | Needs you | מחכה לך |
