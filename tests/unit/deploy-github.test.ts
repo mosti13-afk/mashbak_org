@@ -33,7 +33,7 @@ describe("deploy workflow", () => {
   });
 
   it("CI runs typecheck, lint, unit, build and integration and is callable from deploy", () => {
-    for (const step of ["npm run typecheck", "npm run lint", "npm test", "npm run build", "npm run test:int", "workflow_call"]) {
+    for (const step of ["npm run typecheck", "npm run lint", "npm test", "npm run build", "--project integration", "workflow_call"]) {
       expect(ci).toContain(step);
     }
   });

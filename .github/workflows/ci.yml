@@ -59,5 +59,9 @@ jobs:
       - run: npm ci
       - name: Roles and databases (same as the local Docker volume)
         run: psql "postgres://postgres:postgres@localhost:5444/postgres" -v ON_ERROR_STOP=1 -f db/bootstrap/local-init.sql
-      - name: Integration tests
-        run: npm run test:int
+      # seeds.test.ts checks the seeded state, so it runs on a fresh database first: in the full run other files add
+      # notifications for demo people first, depending on file order (order-dependent, also on the untouched live code).
+      - name: Integration tests (seed state, fresh database)
+        run: npx vitest run --project integration tests/integration/seeds.test.ts
+      - name: Integration tests (everything else)
+        run: npx vitest run --project integration --exclude tests/integration/seeds.test.ts
