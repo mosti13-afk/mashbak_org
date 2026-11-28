@@ -1,9 +1,12 @@
-import { CircleUserRound, Inbox } from "lucide-react";
+import { Circle, CircleCheck, Inbox } from "lucide-react";
+import { cookies } from "next/headers";
 import Link from "next/link";
+import { snoozeProfileChecklist } from "@/app/actions";
 import { Chevron, EmptyState, SectionHeader } from "@/components/shell/page";
 import { Avatar } from "@/components/ui";
 import { EventRow, JobRow, PersonRow } from "@/components/v2";
 import { fit } from "@/lib/match";
+import { CHECKLIST_COOKIE, isChecklistSnoozed, profileChecklist } from "@/lib/profile-checklist";
 import { fmt, memberDict } from "@/i18n/member";
 import { shellDict } from "@/i18n/shell";
 import { repo } from "@/lib/data";
@@ -47,7 +50,8 @@ export default async function Home({ params }: LocaleParams) {
   const stats = await repo.memberStats(people.map((p) => p.id));
   const next = events[0];
   const first = displayName(v, locale).split(" ")[0];
-  const missing = [!v.company_id, !v.help_offers?.length, !v.cv_url].filter(Boolean).length;
+  const checklist = profileChecklist(v);
+  const showChecklist = !checklist.complete && !isChecklistSnoozed((await cookies()).get(CHECKLIST_COOKIE)?.value);
 
   return (
     <div>
@@ -56,15 +60,42 @@ export default async function Home({ params }: LocaleParams) {
         <p className="mt-1 text-[15px] text-ink-2">{M.home.sub}</p>
       </header>
 
-      {missing > 0 && (
-        <Link href={`${b}/profile#edit`} className="mb-6 flex items-center gap-3 rounded-[18px] bg-navy p-4 text-white">
-          <CircleUserRound className="h-9 w-9 shrink-0 text-mint" strokeWidth={1.6} />
-          <span className="min-w-0 flex-1">
-            <span className="block font-bold">{M.home.setup}</span>
-            <span className="block text-[13px] text-white/75">{[!v.company_id && M.home.stepCompany, !v.help_offers?.length && M.home.stepHelp, !v.cv_url && M.home.stepCv].filter(Boolean).join(" · ")}</span>
-          </span>
-          <span className="rounded-full bg-white/15 px-2.5 py-1 text-[13px] font-bold">{3 - missing}/3</span>
-        </Link>
+      {showChecklist && (
+        <section aria-labelledby="checklist-title" className="mb-6 rounded-[20px] bg-white p-4 ring-1 ring-line sm:p-5">
+          <div className="flex items-start gap-3">
+            <span className="min-w-0 flex-1">
+              <h2 id="checklist-title" className="text-[17px] font-bold leading-6 text-ink">{M.home.checklist.title}</h2>
+              <p className="mt-1 text-[14px] leading-6 text-ink-2">{M.home.checklist.sub}</p>
+            </span>
+            <span className="shrink-0 rounded-full bg-mint-soft px-2.5 py-1 text-[13px] font-bold text-navy">{fmt(M.home.checklist.progress, { n: checklist.doneCount, total: checklist.total })}</span>
+          </div>
+          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-haze" aria-hidden>
+            <div className="h-full rounded-full bg-navy" style={{ width: `${(checklist.doneCount / checklist.total) * 100}%` }} />
+          </div>
+          <ul className="mt-3 divide-y divide-line">
+            {checklist.steps.map((s) => (
+              <li key={s.key}>
+                {s.done ? (
+                  <span className="flex items-center gap-3 py-3 text-[15px] text-mist">
+                    <CircleCheck className="h-5 w-5 shrink-0 text-green-deep" strokeWidth={2} />
+                    <span className="min-w-0 flex-1 line-through">{M.home.checklist[s.key]}</span>
+                    <span className="sr-only">{M.home.checklist.done}</span>
+                  </span>
+                ) : (
+                  <Link href={`${b}/profile#${s.anchor}`} className="flex items-center gap-3 py-3 text-[15px] font-medium text-ink hover:text-navy">
+                    <Circle className="h-5 w-5 shrink-0 text-mist" strokeWidth={2} />
+                    <span className="min-w-0 flex-1">{M.home.checklist[s.key]}</span>
+                    <Chevron />
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+          <form action={snoozeProfileChecklist} className="mt-1 flex justify-end">
+            <input type="hidden" name="locale" value={locale} />
+            <button type="submit" className="rounded-full px-3 py-1.5 text-[13px] font-medium text-ink-2 hover:bg-haze">{M.home.checklist.later}</button>
+          </form>
+        </section>
       )}
 
       <div className="grid gap-x-8 lg:grid-cols-[1.35fr_1fr] [&>*]:min-w-0">

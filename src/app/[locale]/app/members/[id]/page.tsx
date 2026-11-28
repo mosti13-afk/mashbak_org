@@ -1,4 +1,4 @@
-import { Building2, Coffee, ExternalLink, MapPin, MessageCircle } from "lucide-react";
+import { Building2, CircleUserRound, Coffee, ExternalLink, MapPin, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { requestConnection } from "@/app/actions";
@@ -11,6 +11,7 @@ import { shellDict } from "@/i18n/shell";
 import { repo } from "@/lib/data";
 import { displayName, waLink } from "@/lib/format";
 import { pageLocale } from "@/lib/page";
+import { CHECKLIST_ANCHORS, showRequestHint } from "@/lib/profile-checklist";
 import { requireMember } from "@/lib/session";
 
 export default async function MemberPage({ params }: { params: Promise<{ locale: string; id: string }> }) {
@@ -26,8 +27,9 @@ export default async function MemberPage({ params }: { params: Promise<{ locale:
   const [stats, company] = await Promise.all([repo.memberStats([m.id]), m.company_id ? repo.getCompany(m.company_id) : Promise.resolve(null)]);
   const st = stats[m.id];
   const c = m.connection;
-  let phone: string | null = null;
-  if (c?.status === "accepted") phone = (await repo.listConnections(v.id)).find((x) => x.id === c.id)?.phone ?? null;
+  const myConnections = await repo.listConnections(v.id);
+  const phone = c?.status === "accepted" ? myConnections.find((x) => x.id === c.id)?.phone ?? null : null;
+  const profileHint = !c && showRequestHint(v, myConnections.filter((x) => x.direction === "outgoing").length);
   const helped = helpedCount(st);
   const b = `/${locale}/app`;
 
@@ -37,6 +39,12 @@ export default async function MemberPage({ params }: { params: Promise<{ locale:
         <input type="hidden" name="locale" value={locale} /><input type="hidden" name="to" value={m.id} />
         <p className="text-[14px] leading-6 text-ink-2">{t.app.members.connectHint}</p>
         <textarea name="message" required minLength={5} maxLength={600} rows={5} className="textarea" placeholder={M.members.chatPh} dir="auto" />
+        {profileHint && (
+          <Link href={`${b}/profile#${CHECKLIST_ANCHORS.photo}`} className="flex items-start gap-2 rounded-[14px] bg-mint-soft px-3 py-2.5 text-[13px] leading-5 text-navy hover:underline">
+            <CircleUserRound className="mt-0.5 h-4 w-4 shrink-0" />
+            <span className="min-w-0 flex-1">{M.members.profileHint}</span>
+          </Link>
+        )}
         <SubmitButton className="btn btn-primary w-full">{M.members.sendChat}</SubmitButton>
       </form>
     </Dialog>

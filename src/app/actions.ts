@@ -4,7 +4,8 @@ import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { isLocale, type Locale, type L10n } from "@/i18n/config";
+import { isLocale, locales, type Locale, type L10n } from "@/i18n/config";
+import { CHECKLIST_COOKIE, CHECKLIST_SNOOZE_DAYS, checklistHiddenUntil } from "@/lib/profile-checklist";
 import { repo } from "@/lib/data";
 import { DEMO_ADMIN_ID, DEMO_MEMBER_ID } from "@/lib/data/demo-seed";
 import { demoActive, PREVIEW_COOKIE } from "@/lib/preview";
@@ -401,6 +402,20 @@ export async function saveProfile(f: FormData) {
   });
   revalidatePath("/", "layout");
   redirect(`/${locale}/app/profile?saved=1`);
+}
+
+// ---------- member: profile checklist ----------
+const snoozeSchema = z.object({ locale: z.enum(locales) });
+/** «لاحقًا» on the home checklist: hide the card for 7 days on this device. */
+export async function snoozeProfileChecklist(f: FormData) {
+  const parsed = snoozeSchema.safeParse({ locale: str(f, "locale") });
+  const locale = parsed.success ? parsed.data.locale : "ar";
+  await requireMember(locale);
+  (await cookies()).set(CHECKLIST_COOKIE, checklistHiddenUntil(), {
+    path: "/", httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", maxAge: 60 * 60 * 24 * CHECKLIST_SNOOZE_DAYS,
+  });
+  revalidatePath(`/${locale}/app`);
+  redirect(`/${locale}/app`);
 }
 
 // ---------- member: notification channels ----------

@@ -5,8 +5,10 @@ const ar = {
   nav: { home: "الرئيسية", jobs: "الوظائف", companies: "الشركات", requests: "الطلبات", asks: "بدّي / بقدر", members: "الأعضاء", events: "الفعاليات", mashbakni: "مشبكني", profile: "ملفي", network: "شبكتي", notifications: "الإشعارات" },
   home: {
     hello: "أهلًا {name}", sub: "ما خطوتك المهنية التالية؟ هنا الأشخاص الذين يمكنهم مساعدتك والفرص التي تناسبك.",
-    setup: "ساعد الأعضاء في إيجادك", setupSub: "3 خطوات تُمكّن الأعضاء من طلب مساعدتك وتقديم مساعدتهم لك.",
-    stepCompany: "اربط ملفك بشركتك", stepHelp: "اكتب بماذا يمكنك المساعدة", stepCv: "أضف رابط سيرتك الذاتية", complete: "أكمل ملفك",
+    checklist: {
+      title: "أكمل ملفك ليقبلوا طلبات التشبيك", sub: "ملف كامل يعرّف الأعضاء بك قبل أن يردّوا على طلبك.", progress: "{n} من {total}",
+      photo: "أضف صورتك", role: "اكتب مسمّاك الوظيفي وشركتك", help: "اكتب بماذا يمكنك المساعدة", later: "لاحقًا", done: "تمّ",
+    },
     waiting: "بانتظار ردّك", waitingSub: "أعضاء طلبوا مساعدتك. كل رد يُحدث فرقًا، حتى الاعتذار بلطف.", jobsFollow: "وظائف في شركات تتابعها", jobsLatest: "وظائف جديدة",
     noFollow: "تابع شركات لتصلك وظائفها هنا.", meet: "أشخاص يستحق أن تتعرف عليهم", meetSub: "تتغيّر الاقتراحات كل يوم.", asks: "هل يحتاج أحد مساعدتك؟", events: "فعاليات قريبة",
     pulse: "نبض مشبك", members: "عضو", companies: "شركة", referrals: "توصية", hires: "تعيين", jobsOpen: "وظيفة مفتوحة", seeAll: "عرض الكل",
@@ -59,6 +61,7 @@ const ar = {
     title: "الأعضاء", sub: "مهنيون عرب قريبون ومستعدون للمساعدة.", search: "ابحث بالاسم، المسمى، الشركة أو المهارة", chats: "متاحون للتشبيك", mentors: "مرشدون",
     canHelp: "يمكنني المساعدة في", helped: "ساعد {n} أعضاء", requestChat: "أرسل طلب تشبيك", chatPh: "ماذا تودّ أن تسأل؟ مثلًا: كيف انتقلت إلى دور إداري؟", empty: "لا نتائج.",
     sendChat: "إرسال", chatSent: "أرسلنا طلب التشبيك.", connected: "متصلون", pendingChat: "الطلب بانتظار الرد",
+    profileHint: "ملفك ناقص: أضف صورتك ومسمّاك ليعرفوا من يطلب التشبيك",
   },
   badges: { referrer: "موصٍ", connector: "صانع روابط", helper: "سند", hire: "صنع تعيينًا", mentor: "مرشد" },
   profile: {
@@ -75,8 +78,10 @@ const en: MemberDict = {
   nav: { home: "Home", jobs: "Jobs", companies: "Companies", requests: "Requests", asks: "Asks & offers", members: "Members", events: "Events", mashbakni: "Mashbakni", profile: "Profile", network: "My network", notifications: "Notifications" },
   home: {
     hello: "Hi {name}", sub: "What's your next career step? Here are the people who can help and the opportunities that fit you.",
-    setup: "Help people find you", setupSub: "3 steps so members can ask you for help and offer theirs.",
-    stepCompany: "Link your profile to your company", stepHelp: "Say what you can help with", stepCv: "Add a link to your CV", complete: "Complete profile",
+    checklist: {
+      title: "Complete your profile so members accept your networking requests", sub: "A complete profile tells members who you are before they reply.", progress: "{n} of {total}",
+      photo: "Add your photo", role: "Add your job title and company", help: "Add what you can help with", later: "Later", done: "Done",
+    },
     waiting: "Waiting for your reply", waitingSub: "Members asked for your help. Every reply matters, even a kind no.", jobsFollow: "Jobs at companies you follow", jobsLatest: "New jobs",
     noFollow: "Follow companies to see their jobs here.", meet: "People worth meeting", meetSub: "Suggestions change every day.", asks: "Can you help someone?", events: "Upcoming events",
     pulse: "Mashbak pulse", members: "members", companies: "companies", referrals: "referrals", hires: "hires", jobsOpen: "open jobs", seeAll: "See all",
@@ -129,6 +134,7 @@ const en: MemberDict = {
     title: "Members", sub: "Arab professionals who are close and happy to help.", search: "Search by name, title, company or skill", chats: "Open to networking", mentors: "Mentors",
     canHelp: "Can help with", helped: "Helped {n} members", requestChat: "Send a networking request", chatPh: "What would you like to ask? e.g. How did you move into management?", empty: "No results.",
     sendChat: "Send", chatSent: "Networking request sent.", connected: "Connected", pendingChat: "Request pending",
+    profileHint: "Your profile is incomplete: add your photo and job title so members know who is sending the networking request",
   },
   badges: { referrer: "Referrer", connector: "Connector", helper: "Helper", hire: "Made a hire", mentor: "Mentor" },
   profile: {
@@ -143,8 +149,10 @@ const he: MemberDict = {
   nav: { home: "בית", jobs: "משרות", companies: "חברות", requests: "בקשות", asks: "בקשות והצעות", members: "חברים", events: "אירועים", mashbakni: "משבקני", profile: "פרופיל", network: "הרשת שלי", notifications: "התראות" },
   home: {
     hello: "שלום {name}", sub: "מה הצעד הבא בקריירה שלך? הנה האנשים שיכולים לעזור וההזדמנויות שמתאימות לך.",
-    setup: "עזרו לאנשים למצוא אתכם", setupSub: "3 צעדים כדי שחברים יוכלו לבקש ממך עזרה ולהציע את שלהם.",
-    stepCompany: "קשרו את הפרופיל לחברה שלכם", stepHelp: "כתבו במה אתם יכולים לעזור", stepCv: "הוסיפו קישור לקורות חיים", complete: "השלמת פרופיל",
+    checklist: {
+      title: "השלימו את הפרופיל כדי שיאשרו את בקשות הנטוורקינג שלכם", sub: "פרופיל מלא מציג אתכם לחברים לפני שהם עונים.", progress: "{n} מתוך {total}",
+      photo: "הוסיפו תמונה", role: "הוסיפו תפקיד וחברה", help: "כתבו במה תוכלו לעזור", later: "אחר כך", done: "הושלם",
+    },
     waiting: "מחכים לתשובה שלך", waitingSub: "חברים ביקשו את עזרתך. כל תשובה חשובה, גם סירוב בנימוס.", jobsFollow: "משרות בחברות שאת/ה עוקב/ת", jobsLatest: "משרות חדשות",
     noFollow: "עקבו אחרי חברות כדי לראות כאן את המשרות שלהן.", meet: "אנשים ששווה להכיר", meetSub: "ההצעות מתחלפות כל יום.", asks: "אפשר לעזור למישהו?", events: "אירועים קרובים",
     pulse: "הדופק של משבק", members: "חברים", companies: "חברות", referrals: "המלצות", hires: "גיוסים", jobsOpen: "משרות פתוחות", seeAll: "הכל",
@@ -197,6 +205,7 @@ const he: MemberDict = {
     title: "חברים", sub: "אנשי ונשות מקצוע ערבים, קרובים ושמחים לעזור.", search: "חיפוש לפי שם, תפקיד, חברה או מיומנות", chats: "פתוחים לנטוורקינג", mentors: "מנטורים",
     canHelp: "יכול/ה לעזור ב", helped: "עזר/ה ל-{n} חברים", requestChat: "שליחת בקשת נטוורקינג", chatPh: "מה תרצו לשאול? למשל: איך עברת לתפקיד ניהולי?", empty: "אין תוצאות.",
     sendChat: "שליחה", chatSent: "בקשת הנטוורקינג נשלחה.", connected: "מחוברים", pendingChat: "הבקשה ממתינה",
+    profileHint: "הפרופיל שלכם חסר: הוסיפו תמונה ותפקיד כדי שידעו מי שולח את בקשת הנטוורקינג",
   },
   badges: { referrer: "ממליץ/ה", connector: "מחבר/ת", helper: "עוזר/ת", hire: "הביא/ה לגיוס", mentor: "מנטור/ית" },
   profile: {

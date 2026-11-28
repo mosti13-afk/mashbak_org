@@ -55,7 +55,7 @@ export default async function Profile({ params, searchParams }: { params: Promis
         <Group title={G.basics}>
           <div className="flex items-center gap-4">
             <Avatar src={v.avatar_url} name={displayName(v, locale)} size={64} />
-            <div className="flex-1"><F label={P.avatar}><input name="avatar_url" defaultValue={v.avatar_url ?? ""} className="input" dir="ltr" placeholder="https://" /></F></div>
+            <div className="flex-1"><F label={P.avatar}><input id="f-avatar" name="avatar_url" defaultValue={v.avatar_url ?? ""} className="input" dir="ltr" placeholder="https://" /></F></div>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <F label={P.nameAr}><input name="full_name_ar" defaultValue={v.full_name_ar} className="input" dir="rtl" /></F>
@@ -63,7 +63,7 @@ export default async function Profile({ params, searchParams }: { params: Promis
           </div>
         </Group>
         <Group title={G.work}>
-          <F label={t.common.headline}><input name="headline" defaultValue={v.headline ?? ""} className="input" dir="auto" /></F>
+          <F label={t.common.headline}><input id="f-headline" name="headline" defaultValue={v.headline ?? ""} className="input" dir="auto" /></F>
           <F label={M.profile.company} hint={M.profile.companyHint}>
             <input name="company" list="mb-companies" defaultValue={v.company ?? ""} className="input" dir="auto" autoComplete="off" />
             <datalist id="mb-companies">{companies.map((c) => <option key={c.id} value={c.name}>{[c.name_ar, c.name_he].filter(Boolean).join(" · ")}</option>)}</datalist>
@@ -77,7 +77,7 @@ export default async function Profile({ params, searchParams }: { params: Promis
           <F label={M.profile.cv}><input name="cv_url" type="url" defaultValue={v.cv_url ?? ""} className="input" dir="ltr" placeholder="https://drive.google.com/" /></F>
         </Group>
         <Group title={G.help}>
-          <F label={M.profile.help} hint={M.profile.helpHint}><input name="help_offers" defaultValue={(v.help_offers ?? []).join(", ")} className="input" dir="auto" /></F>
+          <F label={M.profile.help} hint={M.profile.helpHint}><input id="f-help" name="help_offers" defaultValue={(v.help_offers ?? []).join(", ")} className="input" dir="auto" /></F>
           <Toggle name="open_to_referrals" label={M.profile.referrals} on={v.open_to_referrals !== false} />
           <Toggle name="open_to_chats" label={M.profile.chats} on={v.open_to_chats !== false} />
           <Toggle name="open_to_mentoring" label={P.mentoring} on={v.open_to_mentoring} />
