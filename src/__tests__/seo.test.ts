@@ -37,7 +37,7 @@ describe("robots.txt", () => {
 
   it("keeps crawlers out of member, admin and auth areas", () => {
     const dis = ([] as string[]).concat(rule.disallow ?? []);
-    for (const p of ["/api/", "/auth/", "/*/app$", "/*/app/", "/*/admin", "/*/login", "/*/preview"]) expect(dis).toContain(p);
+    for (const p of ["/api/", "/auth/", "/*/app$", "/*/app/", "/*/admin/", "/*/login$", "/*/preview/"]) expect(dis).toContain(p);
   });
 
   it("does not block the public application page (robots rules match by prefix)", () => {
@@ -48,6 +48,9 @@ describe("robots.txt", () => {
     expect(blocked("/ar/app")).toBe(true);
     expect(blocked("/ar/app/jobs")).toBe(true);
     expect(blocked("/en/admin/members")).toBe(true);
+    expect(blocked("/en/admin")).toBe(true);
+    expect(blocked("/ar/our_programs/admin-track")).toBe(false);
+    expect(blocked("/ar/events/preview-night")).toBe(false);
   });
 });
 
