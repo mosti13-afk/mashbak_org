@@ -3055,3 +3055,13 @@ The program titles are the reviewer's appendix A texts; Mostafa's reviewers may 
 |---|---|---|---|---|---|
 | admin | notifications.campaign.catalogFrom | new: under the template dropdown | القوالب الجاهزة للإرسال من هنا: {count}، من حساب واتساب {waba}، آخر قراءة {time}. | Templates you can send here: {count}, from WhatsApp account {waba}, read at {time}. | תבניות שאפשר לשלוח מכאן: {count}, מחשבון WhatsApp {waba}, נקראו ב-{time}. |
 | admin | notifications.campaign.catalogStale | new: when reading the list from Meta failed and the page shows the last list it had | تعذّر تحديث القائمة من Meta الآن، فالمعروض هو القائمة من {time}. يمكن محاولة التحديث مرة أخرى بعد قليل. | The list could not be refreshed from Meta just now, so this is the list from {time}. Try refreshing again in a moment. | לא ניתן היה לרענן את הרשימה מ-Meta כרגע, ולכן מוצגת הרשימה מ-{time}. אפשר לנסות לרענן שוב בעוד רגע. |
+
+### «تشبيك», not «لقاء تشبيك», for the talk between two members (28 Nov 2026)
+
+Mustafa, 18 Nov 2026: networking between two members is «تشبيك», not a meeting. Arabic only; English and Hebrew unchanged. Not changed: the onboarding answer «لقاء تشبيك عن مجالي» (a saved answer value, needs a data migration), event titles (an event is a meeting) and the privacy policy (waits for Mustafa's review).
+
+| File | Key | Change | ar | en | he |
+|---|---|---|---|---|---|
+| guidance | profile.given.chats | was «لقاءات تشبيك» | تشبيك مع أعضاء | (unchanged) | (unchanged) |
+| notify-vars | monthly.chats | was «لقاءات تشبيك مع أعضاء: {n}» | تشبيك مع أعضاء: {n} | (unchanged) | (unchanged) |
+| member-extra | profile.offerTextNoGoal | «في لقاء تشبيك قصير» became «في تشبيك قصير» | مرحبًا {first}، رأيت ملفك في مشبك. يسعدني أن أشاركك تجربتي في تشبيك قصير. | (unchanged) | (unchanged) |
