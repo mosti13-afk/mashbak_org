@@ -43,7 +43,8 @@ describe("English and Hebrew follow the same networking wording as Arabic", () =
 describe("networking wording outside the member dictionary", () => {
   it("home page pillars call it networking in every language", async () => {
     const dicts = await Promise.all(["ar", "en", "he"].map((l) => import(`@/i18n/dict/${l}`)));
-    const titles = dicts.flatMap((d) => (d.default.landing?.pillars ?? d.default.home?.pillars ?? []).map((p: { title: string }) => p.title));
+    const titles = dicts.flatMap((d) => (d.default.home?.pillars ?? []).map((p: { title: string }) => p.title));
+    expect(titles.length).toBeGreaterThanOrEqual(3);
     expect(titles.join(" | ")).not.toMatch(/محادثات|conversations|שיחות/i);
   });
 
