@@ -60,9 +60,15 @@ Mostafa asked for the inside findings (A to N), the emails and WhatsApp messages
 - **Home:** shorter hero text, plain titles, one set of edges, alternating grounds.
 - **Coming soon (asked later the same day):** a card for the annual conference, January 2027, on the Events pages and the home page. Not an event, so nobody can register. Setting `COMING_EVENT`, on by default.
 
+## Third round, the evening (D102)
+
+Prompt: `polish-review-prompt.md`. Measured first, then looked: a script walked 10 public and 32 member screens at 390 and 1440 px and reported sideways scroll, clipped text, overlapping text boxes and broken images. Findings and what was done are in the D102 row of `docs/PLAN.md`. Two things the measuring got wrong and the eye caught: an "overlap" inside the Mashbakni chat was text scrolled out of view inside its own panel, and missing company logos were only the local machine having no bucket.
+
 ## Lessons for the next review
 
 - **Ask what a limit counts.** "10 an hour per IP" read as generous until the unit was a hall, not a person.
 - **A cap that fails silently needs a second look before every launch.** The mail cap of 200 logged an error and told the applicant a confirmation was on its way.
 - **Check a recommendation against how the product uses the data.** Dropping two columns from the member view looked like tidy privacy work; the suggestions depend on one of them.
+- **Test clicks on the built site, not the dev server.** In the review workspace the dev server never hydrated (its live-reload socket was refused), so the welcome questions looked broken there and were fine on the build.
+- **A decoration that imitates the logo has to be as good as the logo.** The outline drawn around the hero photo was removed the same day it was added.
 - **A full-page screenshot does not show scroll-driven motion.** Elements that animate on a view timeline look unfinished in one; take them in view.

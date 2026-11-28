@@ -83,13 +83,16 @@
   to { opacity: 1; transform: none; }
 }
 /* The logo outline around the hero photo draws itself once, from the tip of its tail (28 Nov 2026) */
-@keyframes clip-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes stop-pop { from { transform: scale(0.2); } to { transform: none; } }
 /* Mobile menu: the dimmer fades in and the sheet drops from the top edge */
 @keyframes fade {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+/* D102: a question of the welcome steps arriving. Short and once. (A fade on every page of the member app was tried
+   the same evening and removed: for its 200 ms the text is paler, and the contrast check caught it.) */
+@keyframes step-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.step-in { animation: step-in 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
 @keyframes sheet {
   from { opacity: 0; transform: translateY(-16px); }
   to { opacity: 1; transform: none; }
@@ -259,8 +262,6 @@ body {
       radial-gradient(60% 50% at 85% 10%, rgb(120 191 152 / 0.22), transparent 70%),
       linear-gradient(180deg, #062a40 0%, #0a476d 100%);
   }
-  /* pathLength is 1 on the path, so one dash is the whole line whatever size it is drawn at */
-  .clip-frame path { stroke-dasharray: 1; animation: clip-draw 1.9s cubic-bezier(0.45, 0.05, 0.2, 1) 0.2s both; }
   .no-scrollbar { scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
 }

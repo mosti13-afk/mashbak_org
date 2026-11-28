@@ -13,7 +13,7 @@ import { getDict } from "@/i18n";
 import type { EventWithStats } from "@/lib/types";
 import { COIMPACT_URL, CoImpactLogo } from "@/components/ui";
 import { ComingEvent, EventRow } from "@/components/v2";
-import { BubbleBand, ClipFrame } from "./brand";
+import { BubbleBand } from "./brand";
 import { HeroDemo } from "./HeroDemo";
 import { RotatingFaces, VideoCard } from "./interactive";
 
@@ -34,12 +34,12 @@ export function Hero({ locale, L, faces, facts }: { locale: Locale; L: LandingDi
   return (
     <section data-landing-section="hero" className="relative overflow-x-clip bg-gradient-to-b from-sky to-white">
       {/* 28 Nov 2026: the blurred colour clouds left (they could be any site's). The ground is the quiet grey fading to
-          white, and the brand is the logo's own outline drawn around the photo (ClipFrame). */}
+          white. */}
       {/* Phones (review 11 Nov 2026): headline, text, apply, then the photo inside the first screen; the faces and numbers
           follow it, and sign-in stays in the menu. From lg the photo sits beside the text as before. */}
       <div className="container-x relative grid items-center gap-x-16 gap-y-8 pb-14 pt-8 sm:pt-12 lg:grid-cols-[1fr_minmax(0,560px)] lg:pb-24 lg:pt-16">
         <div className="text-start lg:col-start-1 lg:row-start-1 lg:self-end">
-          <h1 className="text-balance text-[40px] font-bold leading-[1.18] text-navy-ink sm:text-[56px] xl:text-[56px]">{head} <span className="box-decoration-clone bg-[linear-gradient(transparent_64%,rgb(120_191_152/0.45)_64%,rgb(120_191_152/0.45)_92%,transparent_92%)] px-1 text-navy">{tail}</span></h1>
+          <h1 className="text-balance text-[40px] font-bold leading-[1.18] text-navy-ink sm:text-[56px] xl:text-[56px]">{head} <span className="text-green-deep">{tail}</span></h1>
           <p className="mt-5 max-w-xl text-[16px] leading-8 text-ink-2 sm:mt-6 sm:text-[20px] sm:leading-9">{H.sub}</p>
           <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center">
             <Link href={`/${locale}/application`} className="btn btn-primary btn-lg">{H.apply}</Link>
@@ -47,10 +47,11 @@ export function Hero({ locale, L, faces, facts }: { locale: Locale; L: LandingDi
           </div>
         </div>
         {/* The community leads (product decision 11 Nov 2026): a real gathering photo; the app demo moved to Platform */}
-        <figure className="relative mx-[3%] mb-[7%] mt-[2%] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mx-[4%]">
-          <ClipFrame className="text-navy" />
+        <figure className="relative lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          {/* 28 Nov 2026, evening (Mostafa: the bubble and paperclip outline "is not very done well"): the photo stands on
+              its own, large, with one soft shadow. No drawn imitation of the logo; the logo is in the header. */}
           {/* On a phone the photo is about 360 px wide; "62vw" keeps a dense screen on the 800 px file (80 KB, not 124) */}
-          <Picture src="/media/home/community.jpg" sizes="(min-width: 1024px) 520px, (max-width: 640px) 62vw, 100vw" alt={home[locale].heroAlt} width={1040} height={693} fetchPriority="high" className="relative aspect-[4/3] w-full rounded-[32px] object-cover shadow-[0_24px_60px_rgb(6_42_64/0.18)] ring-4 ring-white" />
+          <Picture src="/media/home/community.jpg" sizes="(min-width: 1024px) 560px, (max-width: 640px) 62vw, 100vw" alt={home[locale].heroAlt} width={1040} height={693} fetchPriority="high" className="relative aspect-[4/3] w-full rounded-[28px] object-cover shadow-[0_24px_60px_rgb(6_42_64/0.16)]" />
         </figure>
         {/* Faces (three, rotating) beside the two headline numbers; the founding year lives on the About page */}
         <div className="flex flex-wrap items-center gap-x-5 gap-y-4 lg:col-start-1 lg:row-start-2 lg:self-start">
@@ -188,7 +189,7 @@ export function HowToJoin({ L, locale }: { L: LandingDict; locale: Locale }) {
 export function FinalCta({ L, locale }: { L: LandingDict; locale: Locale }) {
   return (
     <section data-landing-section="cta" className="container-x py-16 md:py-24">
-      {/* 28 Nov 2026: the same filled speech bubble as the inner pages, in place of the mint block */}
+      {/* The same navy band as the inner pages */}
       <BubbleBand>
         <h2 className="mx-auto max-w-2xl text-balance text-[28px] font-bold leading-[1.3] md:text-[40px]">{L.cta.title}</h2>
         <p className="mx-auto mt-3 max-w-xl text-[16px] leading-7 text-white/75 md:text-[20px]">{L.cta.sub}</p>

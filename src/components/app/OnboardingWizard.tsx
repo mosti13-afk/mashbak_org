@@ -109,7 +109,7 @@ export function OnboardingWizard({ locale, C, saved, name }: { locale: string; C
           </div>
           {step === 0 && (
             <div className="mt-5 flex items-center gap-3">
-              <MashbakniButton size={44} state="listening" label={C.title} className="shrink-0" />
+              <MashbakniButton size={44} state={ready[0] ? "answered" : "listening"} label={C.title} className="shrink-0" />
               <div className="min-w-0">
                 <p className="text-[16px] font-bold leading-6 text-navy-ink" data-testid="onboarding-hello">{name ? C.hello.replace("{name}", name) : C.title}</p>
                 <p className="text-[14px] leading-6 text-ink-2">{C.sub}</p>
@@ -129,18 +129,25 @@ export function OnboardingWizard({ locale, C, saved, name }: { locale: string; C
           <input type="hidden" name="wizard" value="1" />
           <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-5 pt-5 sm:px-7">
             {failed && step === 0 && <p role="alert" className="mb-4 rounded-xl bg-danger-soft px-4 py-3 text-[14px] text-danger-deep" data-testid="onboarding-failed">{failed}</p>}
-            <h2 id="onb-title" ref={heading} tabIndex={-1} className="text-[22px] font-bold leading-8 text-navy-ink outline-none">{titles[step]}</h2>
-            <p className="mt-1 text-[14px] leading-6 text-ink-2">{step === 1 ? C.fit : C.pick}</p>
+            {/* D102: each question arrives (a short rise), and from the second one Mashbakni stays beside it and reacts
+                once an answer is in */}
+            <div key={step} className="step-in flex items-start gap-3">
+              {step > 0 && <MashbakniButton size={40} state={ready[step] ? "answered" : "listening"} label={C.title} className="mt-0.5 shrink-0" />}
+              <div className="min-w-0">
+                <h2 id="onb-title" ref={heading} tabIndex={-1} className="text-[22px] font-bold leading-8 text-navy-ink outline-none">{titles[step]}</h2>
+                <p className="mt-1 text-[14px] leading-6 text-ink-2">{step === 1 ? C.fit : C.pick}</p>
+              </div>
+            </div>
             <div className="mt-4">
-              <fieldset hidden={step !== 0}><legend className="sr-only">{C.goals.t}</legend>
+              <fieldset hidden={step !== 0} className="step-in"><legend className="sr-only">{C.goals.t}</legend>
                 <ChoiceRows name="goals" options={rows(C.goals.options)} checked={goals} onChange={flip(setGoals)}
                   after={<OtherRow label={C.otherChip} field={C.goals.other} name="goal" max={80} placeholder={C.goals.otherPh} value={goal} onValue={setGoal} />} />
               </fieldset>
-              <fieldset hidden={step !== 1}><legend className="sr-only">{C.challenges.t}</legend>
+              <fieldset hidden={step !== 1} className="step-in"><legend className="sr-only">{C.challenges.t}</legend>
                 <ChoiceRows name="challenges" options={challengeOptions} checked={challenges} onChange={flip(setChallenges)}
                   after={<OtherRow label={C.otherChip} field={C.challenges.other} name="challenge_other" max={120} placeholder={C.challenges.otherPh} value={challenge} onValue={setChallenge} />} />
               </fieldset>
-              <fieldset hidden={step !== 2}><legend className="sr-only">{C.help.t}</legend>
+              <fieldset hidden={step !== 2} className="step-in"><legend className="sr-only">{C.help.t}</legend>
                 <ChoiceRows name="help" options={rows(C.help.options)} checked={help} onChange={flip(setHelp)} />
               </fieldset>
             </div>

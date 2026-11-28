@@ -120,6 +120,8 @@ export function BottomBar({ base, S }: { base: string; S: ShellDict }) {
   if (EDITING.test(path)) return null;
   return (
     <nav aria-label={S.home} className="fixed inset-x-0 bottom-0 z-30 grid h-[calc(64px+env(safe-area-inset-bottom))] grid-cols-5 items-center rounded-t-[22px] bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_24px_rgba(10,40,70,0.08)] lg:hidden">
+      {/* D102: the page fades out just above the bar, so a line of text never runs under the raised Mashbakni button */}
+      <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-full h-12 bg-gradient-to-t from-sky to-sky/0" />
       {tab("home", House)}
       {tab("members", Users)}
       <div className="relative self-stretch" data-testid="mashbakni-entry" data-tour="mashbakni">

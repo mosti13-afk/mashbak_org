@@ -3136,3 +3136,14 @@ No new string for the station icons: the About page's five stops now show the br
 | admin-ops | settings.labels.COMING_EVENT | new (the setting's name in Admin) | بطاقة «قريبًا» للمؤتمر السنوي في صفحات الفعاليات (true للإظهار، false للإخفاء) | The "coming soon" card for the annual conference on the Events pages (true shows it, false hides it) | כרטיס «בקרוב» לכנס השנתי בעמודי האירועים (true מציג, false מסתיר) |
 
 Not text: the WhatsApp messages are templates approved by Meta and live in the WhatsApp account, not in this repository. Their wording cannot change without a new approval, so none was touched here.
+
+### D102: who the two clubs are for (28 Nov 2026, evening)
+
+Program text lives in the `programs` table. The seed file changes for new databases; migration 0042 gives existing rows the new text, only while they still hold the seeded text (a program edited in Admin keeps the admin's text).
+
+| File | Key | Change | ar | en | he |
+|---|---|---|---|---|---|
+| seed/data/programs + migration 0042 | accountnet-accounting-hub: summary, body (paragraphs 1, 2 and the joining sentence), target_audience, benefits[2] | changed (Mostafa: only accountants, five or more years of experience; finance roles outside accounting are no longer named) | ملتقى المحاسبين، بالشراكة مع نتAccount‏: مساحة مهنية ضمن مشبك لمحاسبين ومحاسبات ومدققي حسابات بخبرة خمس سنوات فأكثر. / لمن الملتقى؟ لمحاسبين ومحاسبات ومدققي حسابات بخبرة خمس سنوات فأكثر في المهنة، في مكاتب التدقيق أو في الأقسام المالية للشركات. الملتقى لأهل المحاسبة فقط. | The Accountants' Forum, in partnership with AccountNet: a professional space within Mashbak for accountants and auditors with five or more years of experience. | see programs.json |
+| seed/data/programs + migration 0042 | leadtech-high-tech-club: title (en, he), summary, body (paragraphs 1, 2 and the joining sentence), target_audience | changed (Mostafa: people who work in high-tech, technical and non-technical roles, four or more years; the name is spelled LeadTek as on the club's own account) | مساحة مهنية ضمن مشبك، بالشراكة مع Hasoub Labs، لمن يعملون في الهايتك، في الأدوار التقنية وغير التقنية، بخبرة أربع سنوات فأكثر. / لمن النادي؟ لمن يعملون في الهايتك بخبرة أربع سنوات فأكثر في مجالهم. يشمل ذلك الأدوار التقنية، مثل البرمجة والبيانات والأمن السيبراني وإدارة المنتج والتصميم، والأدوار غير التقنية في شركات الهايتك، مثل المبيعات والتسويق والموارد البشرية والمالية والعمليات. ويناسب خصوصًا من يتجه إلى دور قيادي: قيادة فريق، إدارة مجموعة، أو دور مهني رفيع. | LeadTek, High-Tech Club / A professional space within Mashbak, in partnership with Hasoub Labs, for people who work in high-tech, in technical and non-technical roles, with four or more years of experience. | LeadTek, מועדון ההייטק / see programs.json |
+
+No other new string in D102 (the hero, the closing band, the fade above the tab bar and the motion are not text).
