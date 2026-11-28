@@ -20,8 +20,9 @@ import { hit } from "./rate-limit";
 
 /** Holds the number between the two sign-in steps (httpOnly, 30 minutes), like LOGIN_EMAIL_COOKIE. */
 export const LOGIN_PHONE_COOKIE = "mb_login_phone";
-/** Shared with the email codes ("code:ip:<ip>", same window): ten code requests an hour per address, either kind. */
-const LIMIT_PER_IP = { hits: 10, windowSec: 60 * 60 };
+/** Shared with the email codes ("code:ip:<ip>", same window): 300 code requests an hour per address, either kind
+ *  (28 Nov 2026: a hall of members on one Wi-Fi is one address; see codes.ts). */
+const LIMIT_PER_IP = { hits: 300, windowSec: 60 * 60 };
 const DEV = APP_ENV === "local" || APP_ENV === "test";
 
 /** Whether the login page offers the mobile option at all. */

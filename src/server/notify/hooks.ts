@@ -4,6 +4,7 @@ import { count } from "@/i18n/count";
 import type { ApplicationInput, ContactInput } from "@/lib/data/repo";
 import { displayName, fmtDate } from "@/lib/format";
 import type { Application, ApplicationStatus, ContactMessage } from "@/lib/types";
+import { hit } from "@/server/auth/rate-limit";
 import { withService } from "@/server/db";
 import { greetingName, memberRecipient, notify, notifyAdmins, type Recipient, type Vars } from "./index";
 import type { DigestData } from "./digest";
@@ -19,14 +20,22 @@ function applicant(a: { email: string; phone: string; full_name: string; locale?
   return { email: a.email, phone: a.phone, name: greetingName(a.full_name), locale: localeOf(a.locale), whatsappOk: a.whatsapp_opt_in !== false, smsOk: false };
 }
 
-/** application_received to the applicant; admin_new_application to admins. */
+/** How often the admins hear of new applications (28 Nov 2026: one email per application was hundreds on a launch day). */
+const ADMIN_APPLICATION_ALERT = { hits: 1, windowSec: 60 * 60 };
+
+/** admin_new_application to admins, at most once an hour, with the number waiting and the latest applicant. */
+async function alertAdminsOfApplication(a: ApplicationInput): Promise<void> {
+  // A counter error must not silence the alert
+  if (!(await hit("admin:new-application", ADMIN_APPLICATION_ALERT.hits, ADMIN_APPLICATION_ALERT.windowSec).catch(() => true))) return;
+  const pending = (await withService((c) => c.query<{ n: number }>("select count(*)::int as n from applications where status = 'pending'")).catch(() => null))?.rows[0]?.n ?? 1;
+  await notifyAdmins("admin_new_application", {
+    pending, applicant: a.full_name, headline: a.headline, company: a.company || "-", years: a.years_experience, email: a.email, phone: a.phone,
+  });
+}
+
+/** application_received to the applicant; admin_new_application to admins (at most once an hour). */
 export async function onApplicationSubmitted(a: ApplicationInput): Promise<void> {
-  await Promise.allSettled([
-    notify("application_received", applicant(a)),
-    notifyAdmins("admin_new_application", {
-      applicant: a.full_name, headline: a.headline, company: a.company || "-", years: a.years_experience, email: a.email, phone: a.phone,
-    }),
-  ]);
+  await Promise.allSettled([notify("application_received", applicant(a)), alertAdminsOfApplication(a)]);
 }
 
 /** application_approved or application_rejected ({reason}). */

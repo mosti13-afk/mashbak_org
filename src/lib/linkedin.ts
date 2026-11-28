@@ -21,7 +21,8 @@ export function normalizeLinkedIn(raw: string | null | undefined): string | null
   // (not the tail of another host or path: "notlinkedin.com/…", "evil.example/linkedin.com/…")
   const found = text.match(/(?<![\p{L}\p{N}./@_-])(?:https?:\/\/)?(?:[a-z0-9-]+\.)*(?:linkedin\.com|lnkd\.in)\/[^\s"'<>،؛]+/iu);
   if (found) {
-    const url = (/^https?:\/\//i.test(found[0]) ? found[0] : `https://${found[0]}`).replace(/[.,;:!?)\]]+$/, "");
+    // Without the tracking tail a shared link carries ("?utm_source=share&utm_medium=member_ios") or a #fragment
+    const url = (/^https?:\/\//i.test(found[0]) ? found[0] : `https://${found[0]}`).replace(/[?#].*$/, "").replace(/[.,;:!?)\]]+$/, "");
     return isLinkedInUrl(url) && url.length <= 300 ? url : null;
   }
   if (/\s/.test(text) || /^https?:/i.test(text) || text.includes(".")) return null; // a sentence or another site

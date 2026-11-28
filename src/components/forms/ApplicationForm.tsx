@@ -157,7 +157,9 @@ export function ApplicationForm({ t, locale, lists, maxDob, error }: { t: T; loc
             <label className="block min-w-0"><span className="label">{t.email}</span><input name="email" type="email" inputMode="email" required maxLength={80} defaultValue={draft.email} placeholder={t.emailPh} className="input rtl:text-right" dir="ltr" autoComplete="email" /></label>
             <div className="min-w-0"><label htmlFor={lid("phone")} className="label">{t.phone}</label><PhoneInput id={lid("phone")} name="phone" required placeholder={t.phonePh} codeLabel={t.countryCode} defaultValue={localPhone(draft.phone)} /></div>
             <div className="min-w-0"><span id={lid("city")} className="label">{t.city}</span><Combobox name="city" labelledBy={lid("city")} options={lists.city} placeholder={t.cityPh} required allowAdd defaultValue={draft.city} {...common} /></div>
-            <label className="block min-w-0"><span className="label">{t.dob}</span><input name="date_of_birth" type="date" required max={maxDob} min="1940-01-01" defaultValue={draft.date_of_birth} className="input" /></label>
+            <label className="block min-w-0"><span className="label">{t.dob}</span><input name="date_of_birth" type="date" required max={maxDob} min="1940-01-01" defaultValue={draft.date_of_birth} className="input"
+              // A date after the 18th birthday limit is answered in the page's language, not the browser's (28 Nov 2026)
+              onChange={(e) => e.currentTarget.setCustomValidity(e.currentTarget.value && e.currentTarget.value > maxDob ? t.ageError : "")} /></label>
             <div className="min-w-0"><span id={lid("academic")} className="label">{t.academic}</span><Combobox name="academic_title" labelledBy={lid("academic")} options={lists.academic} placeholder={t.academicPh} required defaultValue={draft.academic_title} {...common} /></div>
             <div className="sm:col-span-2">
               <span id={lid("gender")} className="label">{t.gender}</span>

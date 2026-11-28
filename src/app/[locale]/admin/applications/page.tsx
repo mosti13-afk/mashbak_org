@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { ExternalLink, Mail, Phone } from "lucide-react";
+import { ExternalLink, Mail, Phone, Search } from "lucide-react";
 import Link from "next/link";
 import { BackLink, EmptyState } from "@/components/shell/page";
 import { Notice, PageHeader, StatusBadge, Tabs } from "@/components/ui";
@@ -37,12 +37,25 @@ export default async function Applications({ params, searchParams }: { params: P
   const L = t.admin.applications;
   const yn = (v: boolean | null | undefined) => (v === true ? siteDict[locale].application.yes : v === false ? siteDict[locale].application.no : "-");
   const today = jerusalemToday();
-  const list = status === "all" ? all : all.filter((a) => a.status === status);
+  // Search (28 Nov 2026: hundreds of applications on a launch day, and one long list was the only way to find a person):
+  // name, email, company, title, or the digits of the phone, within the open tab. Kept through a decision and the tabs.
+  const query = (sp(q.q) ?? "").trim().slice(0, 80);
+  const needle = query.toLowerCase();
+  const digits = query.replace(/\D/g, "");
+  const matches = (a: (typeof all)[number]) => !needle
+    || [a.full_name, a.email, a.company, a.headline].some((v) => (v ?? "").toLowerCase().includes(needle))
+    || (digits.length >= 4 && (a.phone ?? "").replace(/\D/g, "").includes(digits.replace(/^0/, "")));
+  const inTab = status === "all" ? all : all.filter((a) => a.status === status);
+  const list = inTab.filter(matches);
   const id = sp(q.id);
   const picked = id ? all.find((a) => a.id === id) : undefined;
   const selected = picked ?? list[0];
   const b = `/${locale}/admin/applications`;
-  const listHref = status === "pending" ? b : `${b}?status=${status}`;
+  const qs = (o: Record<string, string | undefined>) => {
+    const p = new URLSearchParams(Object.entries(o).filter((e): e is [string, string] => !!e[1])).toString();
+    return p ? `${b}?${p}` : b;
+  };
+  const listHref = qs({ status: status === "pending" ? undefined : status, q: query || undefined });
   const S = t.admin.statuses;
   const countOf = (s: ApplicationStatus) => all.filter((a) => a.status === s).length;
   const field = (label: string, value: React.ReactNode) => (
@@ -56,17 +69,28 @@ export default async function Applications({ params, searchParams }: { params: P
       {sp(q.done) === "approved" && <div data-testid="review-done"><Notice>{L.doneApproved}</Notice></div>}
       {sp(q.done) === "rejected" && <div data-testid="review-done"><Notice>{L.doneRejected}</Notice></div>}
       <Tabs items={[
-        { href: b, label: S.pending, active: status === "pending", count: countOf("pending") },
-        { href: `${b}?status=approved`, label: S.approved, active: status === "approved", count: countOf("approved") },
-        { href: `${b}?status=rejected`, label: S.rejected, active: status === "rejected", count: countOf("rejected") },
-        { href: `${b}?status=all`, label: t.common.all, active: status === "all" },
+        { href: qs({ q: query || undefined }), label: S.pending, active: status === "pending", count: countOf("pending") },
+        { href: qs({ status: "approved", q: query || undefined }), label: S.approved, active: status === "approved", count: countOf("approved") },
+        { href: qs({ status: "rejected", q: query || undefined }), label: S.rejected, active: status === "rejected", count: countOf("rejected") },
+        { href: qs({ status: "all", q: query || undefined }), label: t.common.all, active: status === "all" },
       ]} />
+      {(inTab.length > 5 || query) && (
+        <form className={clsx("card mb-5 grid gap-2 p-2 sm:grid-cols-[1fr_auto]", picked && "hidden lg:grid")} role="search" data-testid="applications-search">
+          {status !== "pending" && <input type="hidden" name="status" value={status} />}
+          <label className="relative min-w-0">
+            <span className="sr-only">{t.common.search}</span>
+            <Search className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-2" aria-hidden />
+            <input name="q" type="search" defaultValue={query} placeholder={adminDict[locale].members.searchPh} className="input border-0 ps-10 focus:ring-0" />
+          </label>
+          <button className="btn btn-outline">{t.common.search}</button>
+        </form>
+      )}
       {list.length === 0 && !picked ? <EmptyState title={t.common.none} /> : (
         <div className="grid gap-5 lg:grid-cols-[1fr_1.4fr]">
           <ul className={clsx("card h-fit divide-y divide-line overflow-hidden", picked && "hidden lg:block")} data-testid="applications-list">
             {list.map((a) => (
               <li key={a.id}>
-                <Link href={`${b}?status=${status}&id=${a.id}`} aria-current={selected?.id === a.id ? "true" : undefined}
+                <Link href={qs({ status, q: query || undefined, id: a.id })} aria-current={selected?.id === a.id ? "true" : undefined}
                   className={clsx("block p-4 transition hover:bg-sky", selected?.id === a.id && "lg:bg-mint-soft/60")}>
                   <div className="flex items-center justify-between gap-2">
                     <p className="bidi min-w-0 truncate font-bold" dir="auto">{a.full_name}</p>

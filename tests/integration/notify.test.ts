@@ -142,6 +142,8 @@ describe("channel rules", () => {
   it("an opted-in phone gets a simulated WhatsApp row with the short text; an opt-out gets none; no SMS without a verified phone", async () => {
     const a = fresh();
     const b = fresh();
+    // Admin alerts are hourly (28 Nov 2026): start this hour clean so the first application below is the one alerted
+    await service("delete from rate_limits where key = 'admin:new-application'");
     await onApplicationSubmitted({ full_name: "سامي", email: a, phone: "+972500000201", headline: "H", years_experience: 3, motivation: "M", age_confirmed: true, locale: "ar", whatsapp_opt_in: true });
     await onApplicationSubmitted({ full_name: "Reem", email: b, phone: "+972500000202", headline: "H", years_experience: 3, motivation: "M", age_confirmed: true, locale: "en", whatsapp_opt_in: false });
     const wa = (await service<LogRow & Record<string, unknown>>("select * from message_log where recipient in ('+972500000201', '+972500000202')")).rows;
@@ -152,6 +154,8 @@ describe("channel rules", () => {
     // admins get admin_new_application (ADMIN_EMAILS defaults to info@mashbak.org in tests, simulated)
     const admin = (await service<{ body: string }>("select body from message_log where template = 'admin_new_application' and body like $1", [`%${a}%`])).rows;
     expect(admin).toHaveLength(1);
+    // the second application in the same hour is in the Admin list, not in a second email
+    expect((await service("select 1 from message_log where template = 'admin_new_application' and body like $1", [`%${b}%`])).rowCount).toBe(0);
   });
 
   it("SMS needs smsOk (a verified phone) and an SMS-enabled category", async () => {

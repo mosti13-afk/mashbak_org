@@ -11,6 +11,7 @@ import { contact, workingHours } from "@/lib/settings";
 import type { Faq as FaqT, MemberReview, Program, SiteSettings } from "@/lib/types";
 import { submitContact } from "@/server/actions/contact";
 import { SubmitButton } from "../ui/client";
+import { BubbleBand } from "./brand";
 import { Faq, Quote, ReviewsRail } from "./interactive";
 import { SafeSvg } from "./SafeSvg";
 import { SocialRow } from "./Social";
@@ -84,7 +85,7 @@ export function ProgramsStrip({ programs, locale, limit = 3 }: { programs: Progr
           {programs.slice(0, limit).map((p) => (
             <li key={p.id} className="min-w-0">
               <Link href={`/${locale}/our_programs/${p.slug}`} className="card-link flex h-full gap-4 rounded-[20px] bg-white p-4 ring-1 ring-line hover:ring-navy/30 sm:p-5 md:flex-col md:gap-3">
-                <span className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-[16px] bg-sky p-2">
+                <span className="grid h-[72px] w-[72px] shrink-0 place-items-center overflow-hidden rounded-[18px] bg-sky p-1.5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   {p.icon_url ? <img src={p.icon_url} alt="" loading="lazy" className="max-h-full max-w-full object-contain" /> : <Sparkles className="h-6 w-6 text-mint" />}
                 </span>
@@ -123,7 +124,7 @@ export function ReviewsSection({ reviews, locale, limit = reviews.length }: { re
               <figcaption className="mt-5 flex items-center gap-3 px-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {r.photo_url ? <img src={r.photo_url} alt="" width={44} height={44} className="h-11 w-11 rounded-full object-cover" loading="lazy" /> : <span className="h-11 w-11 rounded-full bg-haze" />}
-                <span className="min-w-0"><span className="block font-bold text-ink">{tr(r.name, locale)}</span><span className="block truncate text-[14px] text-ink-2" dir="auto">{[tr(r.role_title, locale), r.organization].filter(Boolean).join(" · ")}</span></span>
+                <span className="min-w-0"><span className="block font-bold text-ink">{tr(r.name, locale)}</span><span className="bidi line-clamp-2 block text-[14px] leading-5 text-ink-2" dir="auto">{[tr(r.role_title, locale), r.organization].filter(Boolean).join(" · ")}</span></span>
               </figcaption>
             </figure>
           ))}
@@ -203,11 +204,12 @@ export function CtaBand({ locale }: { locale: Locale }) {
   const t = siteDict[locale].cta;
   return (
     <section className="container-x py-14">
-      <div className="mesh relative overflow-hidden rounded-[28px] px-6 py-12 text-center text-white sm:px-12 sm:py-14">
+      {/* 28 Nov 2026: one filled speech bubble (the logo's silhouette) in place of the rounded block with a mint glow */}
+      <BubbleBand>
         <h2 className="mx-auto max-w-2xl text-balance text-[28px] font-bold md:text-[40px]">{[t.a, t.b, t.c].filter(Boolean).join(" ")}</h2>
         <p className="mx-auto mt-3 max-w-xl text-[16px] leading-7 text-white/75 md:text-[20px] md:leading-8">{t.body}</p>
         <Link href={`/${locale}/application`} className="btn btn-light btn-lg mt-7">{t.button}</Link>
-      </div>
+      </BubbleBand>
     </section>
   );
 }

@@ -24,12 +24,17 @@ const loc = (f: FormData): Locale => {
 };
 
 // Abuse controls (decision 8)
-const LIMIT_IP = { hits: 5, windowSec: 60 * 60 };
+// 28 Nov 2026: 200 an hour per address (was 5). People who decide to join at one event share the venue's address; the
+// per-email limit, the honeypot and the day cap on mail below still hold.
+const LIMIT_IP = { hits: 200, windowSec: 60 * 60 };
 const LIMIT_EMAIL = { hits: 3, windowSec: 24 * 60 * 60 };
 /** Security review 11 Nov: per-IP limits do not hold back a client with many addresses, so the mail an application
  *  sends (to the typed address and to each admin) has an overall day cap; past it the application is still stored and
  *  admins see it in the admin area. Same idea as the contact auto-reply cap (review R12). */
-const MAIL_DAILY = { hits: 200, windowSec: 24 * 60 * 60 };
+// 28 Nov 2026: 2,000 (was 200). The 500 existing members all apply through this form, most of them on launch day, and
+// the 201st would have had no confirmation while the page says one was sent. Admin alerts no longer count for much here:
+// they go out at most once an hour (notify/hooks.ts).
+const MAIL_DAILY = { hits: 2000, windowSec: 24 * 60 * 60 };
 /** Free-text lists whose new values become suggestions for admins (bug report #7); at most these 3 per submission. */
 const SUGGEST = [["CITY", "city"], ["ORGANIZATION", "company"], ["WORK_SECTOR", "sector"]] as const;
 

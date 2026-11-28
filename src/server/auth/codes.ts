@@ -17,7 +17,11 @@ export const MAX_CODE_ATTEMPTS = 5;
 const LIMIT_PER_EMAIL = { hits: 3, windowSec: 15 * 60 };
 // Security review 11 Nov: without a day cap, rotating addresses got 288 codes (1,440 guesses) a day for one email
 const LIMIT_PER_EMAIL_DAY = { hits: 10, windowSec: 24 * 60 * 60 };
-const LIMIT_PER_IP = { hits: 10, windowSec: 60 * 60 };
+// Pre-launch review 28 Nov 2026: one network address is not one person. A conference hall on the venue Wi-Fi, an
+// office, or a mobile carrier's shared address put hundreds of members behind one address, and ten codes an hour locked
+// the eleventh member out. The per-email limits above (3 per 15 minutes, 10 a day) and the 5 attempts per code are what
+// protect a member; this one only slows a single address that walks through many emails.
+const LIMIT_PER_IP = { hits: 300, windowSec: 60 * 60 };
 
 export function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();

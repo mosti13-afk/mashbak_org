@@ -83,7 +83,7 @@ describe("content (anonymous, no cookies)", () => {
 
   it("listFaqs and listReviews follow sort order", async () => {
     const faqs = await repo.listFaqs();
-    expect(faqs.map((f) => f.sort_order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(faqs.map((f) => f.sort_order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
     expect(faqs[2].answer.en).toMatch(/two steps/);
     const reviews = await repo.listReviews();
     expect(reviews).toHaveLength(6);

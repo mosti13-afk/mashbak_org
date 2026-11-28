@@ -89,7 +89,8 @@ export function OnboardingWizard({ locale, C, saved, name }: { locale: string; C
   const go = (to: number) => { setNudge(false); setStep(Math.max(0, Math.min(TOTAL - 1, to))); };
   const next = () => (ready[step] ? go(step + 1) : setNudge(true));
   const titles = [C.goals.t, C.challenges.t, C.help.t];
-  const seen = [true, false, true];
+  // Goals are private since D93 (22 Nov 2026): only what the member can help with shows on the profile
+  const seen = [false, false, true];
   const last = step === TOTAL - 1;
   const rows = (options: string[]) => options.map((label, i) => ({ value: i, label }));
   const Who = seen[step] ? Eye : Lock;

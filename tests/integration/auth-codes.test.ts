@@ -8,6 +8,14 @@ import { makeMember, service } from "./helpers";
 const email = (tag: string) => `${tag}-${randomUUID().slice(0, 8)}@mashbak.test`;
 // A fresh client address per test, so the per-IP limit (10 per hour) only shows up where a test exercises it
 const ip = () => `test-${randomUUID()}`;
+/** Sets an address's code counter for this hour (the limit is 300 since 28 Nov 2026: a hall on one Wi-Fi is one address). */
+const HOUR_MS = 60 * 60 * 1000;
+async function used(from: string, count: number) {
+  await service(
+    "insert into rate_limits (key, window_start, count) values ($1, $2, $3) on conflict (key, window_start) do update set count = excluded.count",
+    [`code:ip:${from}`, new Date(Math.floor(Date.now() / HOUR_MS) * HOUR_MS), count],
+  );
+}
 const CODE = "135790";
 
 async function approvedApplicant(e: string) {
@@ -103,9 +111,12 @@ describe("requestLoginCode (CL-6)", () => {
     }
   });
 
-  it("allows 10 requests per IP in an hour; the eleventh is rate limited", async () => {
+  it("allows 300 requests per IP in an hour; the next is rate limited", async () => {
     const from = ip();
-    for (let i = 0; i < 10; i++) expect(await requestLoginCode(email("ip"), from, "en")).toBe("notfound");
+    // the eleventh person on a shared address is served (the old limit was 10)
+    for (let i = 0; i < 11; i++) expect(await requestLoginCode(email("ip"), from, "en")).toBe("notfound");
+    await used(from, 299);
+    expect(await requestLoginCode(email("ip"), from, "en")).toBe("notfound");
     expect(await requestLoginCode(email("ip"), from, "en")).toBe("rate");
   });
 
@@ -113,7 +124,7 @@ describe("requestLoginCode (CL-6)", () => {
   // two rate_limits rows per made-up email, without bound.
   it("an address over its hourly limit adds no rate-limit rows for the emails it tries", async () => {
     const from = ip();
-    for (let i = 0; i < 10; i++) expect(await requestLoginCode(email("spray"), from, "en")).toBe("notfound");
+    await used(from, 300);
     const sprayed = Array.from({ length: 5 }, () => email("spray"));
     for (const e of sprayed) expect(await requestLoginCode(e, from, "en")).toBe("rate");
     const keys = sprayed.flatMap((e) => [`code:email:${e}`, `code:email-day:${e}`]);

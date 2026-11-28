@@ -4,7 +4,7 @@
       "title": "مجتمع مهني يفتح لك الأبواب",
       "sub": "مشبك هو مجتمع كو-إمباكت للمهنيين والمهنيات العرب من مختلف المجالات. يلتقي الأعضاء في فعاليات وبرامج، ويساعد بعضهم بعضًا في الوصول إلى الوظائف عبر توصيات من داخل الشركات، ويتقدمون معًا نحو الإدارة والقيادة.",
       "apply": "تقديم طلب انضمام",
-      "login": "تسجيل الدخول",
+      "login": "دخول الأعضاء",
       "stats": {
         "members": "عضو وعضوة",
         "companies": "شركة يعمل فيها أعضاؤنا",
@@ -136,7 +136,7 @@
       "title": "The professional community that opens doors",
       "sub": "Mashbak is a community of Arab professionals from every field, by Co-Impact. Members meet at events and programs, help each other reach jobs through referrals from inside companies, and grow together toward management and leadership.",
       "apply": "Apply to join",
-      "login": "Sign in",
+      "login": "Member sign-in",
       "stats": {
         "members": "members",
         "companies": "companies where members work",
@@ -268,7 +268,7 @@
       "title": "הקהילה המקצועית שפותחת דלתות",
       "sub": "משבק היא קהילה של אנשי ונשות מקצוע ערבים מכל התחומים, מבית קו-אימפקט. בקהילה נפגשים באירועים ובתוכניות, עוזרים זה לזה להגיע למשרות דרך המלצות מתוך החברות, ומתקדמים יחד לתפקידי ניהול והובלה.",
       "apply": "הגשת בקשת הצטרפות",
-      "login": "כניסה",
+      "login": "כניסת חברים",
       "stats": {
         "members": "חברות וחברים",
         "companies": "חברות שבהן עובדים חברינו",

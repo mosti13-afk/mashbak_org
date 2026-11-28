@@ -7,7 +7,7 @@ import { TEMPLATE_CATEGORY, TEMPLATE_KEYS, TEMPLATE_VARS, TEMPLATES } from "@/se
 // every placeholder is listed in TEMPLATE_VARS, and nothing like {x} is left over.
 const SAMPLE: Vars = {
   name: "Lina", reason: "R", from: "Omar", message: "M", job: "PM", jobId: "j1", event: "Meetup", eventId: "e1", when: "Thu 18:00",
-  where: "Haifa", soon: "tomorrow", title: "T", askId: "a1", fromId: "u1", applicant: "A", headline: "H", company: "C", years: 5,
+  where: "Haifa", soon: "tomorrow", title: "T", askId: "a1", fromId: "u1", applicant: "A", pending: 3, headline: "H", company: "C", years: 5,
   email: "a@mashbak.test", phone: "+972500000000", subject: "S", status: "St", digest: "D", month: "October", people: "2 members", lines: "L",
   seat: "Your seat is still held.", date: "22 December 2026",
 };

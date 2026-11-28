@@ -56,7 +56,7 @@ test("LinkedIn is the last question: a button opens the applicant's profile, and
   const linkedin = page.locator('input[name="linkedin_url"]');
   await linkedin.fill("Check out my profile on LinkedIn: https://www.linkedin.com/in/rana-d75?utm_source=share.");
   await linkedin.blur();
-  await expect(linkedin).toHaveValue("https://www.linkedin.com/in/rana-d75?utm_source=share");
+  await expect(linkedin).toHaveValue("https://www.linkedin.com/in/rana-d75"); // without the tracking tail (28 Nov 2026)
   await linkedin.fill("rana-d75");
   await linkedin.blur();
   await expect(linkedin).toHaveValue("https://www.linkedin.com/in/rana-d75");

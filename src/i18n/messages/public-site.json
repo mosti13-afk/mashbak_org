@@ -18,11 +18,37 @@
       "badge": "عن مشبك",
       "titleA": "مشبك: تحويل العلاقات",
       "titleB": "إلى نتائج مهنية",
-      "body": "مشبك ليس مساحة للتعارف فحسب، بل مجتمع مهني يقوم على الجودة والانتماء والفرص. نبني بيئة تجمع التشبيك الهادف والتعلّم وتبادل الخبرات والتطوّر المهني، ضمن شبكة مختارة من المهنيين والمهنيات.",
-      "cardTop": "أكثر من مجتمع",
+      "body": "أعضاء مشبك يعملون اليوم في أكثر من {companies} شركة. يلتقون في قهوة مشبك وجلسات CEO والمؤتمر السنوي، ومن يحتاج توصية أو نصيحة يجد بينهم من يردّ.",
+      "cardTop": "ماذا يحدث في مشبك؟",
       "cardBottom": "مساحة للنمو والفرص",
       "video": "فيديو تعريفي عن مشبك",
-      "members": "عضو وعضوة"
+      "members": "عضو وعضوة",
+      "stations": {
+        "title": "محطات مشبك الخمس",
+        "sub": "كل برنامج في مشبك ينتمي إلى واحدة من خمس محطات.",
+        "items": [
+          {
+            "t": "التموضع",
+            "d": "«أنا من مشبك»، مقالات، بودكاست، محاضرات"
+          },
+          {
+            "t": "تبادل الخبرات",
+            "d": "قهوة مشبك، ملتقى المحاسبين، نادي الهايتك"
+          },
+          {
+            "t": "التدريبات",
+            "d": "Career Boost، ورشات"
+          },
+          {
+            "t": "التشبيك",
+            "d": "مشبك Connects، المؤتمر السنوي، مشبكني"
+          },
+          {
+            "t": "القيادة",
+            "d": "جلسة CEO، عَ قدّ التحدّي، الطاقم القيادي"
+          }
+        ]
+      }
     },
     "join": {
       "titleA": "طريقة الانضمام إلى",
@@ -70,7 +96,7 @@
       "titleA": "قصص نجاح",
       "titleB": "بدأت",
       "titleC": "من هنا",
-      "body": "تجارب أعضاء بنوا علاقات مهنية حقيقية، وطوّروا مهاراتهم، ووجدوا فرصًا جديدة عبر مشبك.",
+      "body": "أعضاء يحكون بكلماتهم ماذا تغيّر عندهم منذ دخلوا مشبك.",
       "more": "المزيد",
       "less": "عرض أقل",
       "prev": "السابق",
@@ -116,10 +142,10 @@
     },
     "cta": {
       "q": "هل حان وقت الانضمام؟",
-      "a": "خطوتك",
-      "b": "المهنية التالية",
-      "c": "تبدأ هنا",
-      "body": "مجتمع من المهنيين والمهنيات العرب يبنون علاقات حقيقية تحقق نتائج ملموسة.",
+      "a": "مجتمع يدفعك إلى الأمام",
+      "b": "",
+      "c": "",
+      "body": "شبكة من المهنيين والمهنيات العرب، يدعم بعضهم بعضًا في الترقية والقيادة وتغيير المسار المهني.",
       "button": "تقديم طلب انضمام"
     },
     "footer": {
@@ -183,7 +209,7 @@
       "noResults": "لا توجد نتائج",
       "addNew": "إضافة",
       "successTitle": "وصلنا طلبك",
-      "successBody": "شكرًا لك. أرسلنا تأكيدًا إلى بريدك الإلكتروني. يراجع فريق مشبك كل طلب، ونبلغك بالنتيجة خلال 5 إلى 7 أيام عمل عبر البريد.",
+      "successBody": "شكرًا لك. أرسلنا تأكيدًا إلى بريدك الإلكتروني. يراجع فريق مشبك كل طلب، ونبلغك بالنتيجة خلال 5 إلى 7 أيام عمل عبر البريد الإلكتروني وواتساب.",
       "reviewNote": "نراجع كل طلب ونرد خلال 5 إلى 7 أيام عمل.",
       "ageError": "يجب أن يكون عمرك 18 عامًا أو أكثر.",
       "error": "يرجى تعبئة كل الحقول المطلوبة.",
@@ -288,11 +314,37 @@
       "badge": "About Mashbak",
       "titleA": "Mashbak: turn your relationships",
       "titleB": "into professional outcomes",
-      "body": "Mashbak is more than a place to meet people. It is a professional community built on quality, belonging and opportunity, where purposeful networking, learning, knowledge sharing and career growth come together within a curated network of professionals.",
-      "cardTop": "More than a community",
+      "body": "Mashbak members work at more than {companies} companies today. They meet at Qahwa Mashbak, CEO sessions and the annual conference, and whoever needs a referral or advice finds someone among them who answers.",
+      "cardTop": "What happens in Mashbak",
       "cardBottom": "A space for growth and opportunity",
       "video": "Mashbak introduction video",
-      "members": "members"
+      "members": "members",
+      "stations": {
+        "title": "Mashbak's five stations",
+        "sub": "Every Mashbak program belongs to one of five stations.",
+        "items": [
+          {
+            "t": "Positioning",
+            "d": "“I'm from Mashbak”, articles, podcast, talks"
+          },
+          {
+            "t": "Peer learning",
+            "d": "Qahwa Mashbak, the Accounting Hub, the High-Tech Club"
+          },
+          {
+            "t": "Training",
+            "d": "Career Boost, workshops"
+          },
+          {
+            "t": "Networking",
+            "d": "Mashbak Connects, the Annual Conference, Mashbakni"
+          },
+          {
+            "t": "Leadership",
+            "d": "CEO Session, Challenge Circle, the leadership team"
+          }
+        ]
+      }
     },
     "join": {
       "titleA": "How to join",
@@ -340,7 +392,7 @@
       "titleA": "Success stories",
       "titleB": "that started",
       "titleC": "here",
-      "body": "Hear from members who built meaningful professional relationships, grew their skills and found new opportunities through Mashbak.",
+      "body": "Members tell in their own words what changed for them since they joined Mashbak.",
       "more": "Read more",
       "less": "Show less",
       "prev": "Previous",
@@ -386,10 +438,10 @@
     },
     "cta": {
       "q": "Ready to join?",
-      "a": "Your next",
-      "b": "career step",
-      "c": "starts here",
-      "body": "Join a community of Arab professionals building real relationships with tangible results.",
+      "a": "A community that moves you forward",
+      "b": "",
+      "c": "",
+      "body": "A network of Arab professionals committed to helping each other get promoted, lead and change direction.",
       "button": "Apply to join"
     },
     "footer": {
@@ -453,7 +505,7 @@
       "noResults": "No results",
       "addNew": "Add",
       "successTitle": "Application received",
-      "successBody": "Thank you. We've emailed you a confirmation. The Mashbak team reviews every application and will email you the result within 5 to 7 working days.",
+      "successBody": "Thank you. We've emailed you a confirmation. The Mashbak team reviews every application and will let you know the result by email and WhatsApp within 5 to 7 working days.",
       "reviewNote": "We review every application and reply within 5 to 7 working days.",
       "ageError": "You must be 18 or older.",
       "error": "Please fill in all required fields.",
@@ -558,11 +610,37 @@
       "badge": "אודות משבק",
       "titleA": "משבק: הפכו קשרים",
       "titleB": "לתוצאות מקצועיות",
-      "body": "משבק היא יותר ממקום להכיר אנשים. זו קהילה מקצועית הבנויה על איכות, שייכות והזדמנויות, שבה נטוורקינג ממוקד, למידה, שיתוף ידע וצמיחה מקצועית נפגשים ברשת נבחרת של אנשי מקצוע.",
-      "cardTop": "יותר מקהילה",
+      "body": "חברות וחברי משבק עובדים היום ביותר מ-{companies} חברות. הם נפגשים בקפה משבק, במפגשי CEO ובכנס השנתי, ומי שצריך המלצה או עצה מוצא ביניהם מי שיענה.",
+      "cardTop": "מה קורה במשבק?",
       "cardBottom": "מרחב לצמיחה והזדמנויות",
       "video": "סרטון היכרות עם משבק",
-      "members": "חברים וחברות"
+      "members": "חברים וחברות",
+      "stations": {
+        "title": "חמש התחנות של משבק",
+        "sub": "כל תוכנית במשבק שייכת לאחת מחמש תחנות.",
+        "items": [
+          {
+            "t": "מיצוב",
+            "d": "״אני ממשבק״, מאמרים, פודקאסט, הרצאות"
+          },
+          {
+            "t": "למידת עמיתים",
+            "d": "קפה משבק, פורום החשבונאים, מועדון ההייטק"
+          },
+          {
+            "t": "הכשרות",
+            "d": "Career Boost, סדנאות"
+          },
+          {
+            "t": "נטוורקינג",
+            "d": "משבק Connects, הכנס השנתי, משבקני"
+          },
+          {
+            "t": "מנהיגות",
+            "d": "מפגש CEO, מעגל האתגר, צוות ההובלה"
+          }
+        ]
+      }
     },
     "join": {
       "titleA": "איך מצטרפים ל",
@@ -610,7 +688,7 @@
       "titleA": "סיפורי הצלחה",
       "titleB": "שהתחילו",
       "titleC": "כאן",
-      "body": "הכירו חברים שבנו קשרים מקצועיים משמעותיים, פיתחו מיומנויות ומצאו הזדמנויות חדשות דרך משבק.",
+      "body": "חברות וחברי קהילה מספרים במילים שלהם מה השתנה אצלם מאז שהצטרפו למשבק.",
       "more": "קראו עוד",
       "less": "פחות",
       "prev": "הקודם",
@@ -656,10 +734,10 @@
     },
     "cta": {
       "q": "מוכנים להצטרף?",
-      "a": "הצעד המקצועי",
-      "b": "הבא שלך",
-      "c": "מתחיל כאן",
-      "body": "הצטרפו לקהילה של אנשי ונשות מקצוע ערבים שבונים קשרים אמיתיים עם תוצאות ממשיות.",
+      "a": "קהילה שמקדמת אתכם",
+      "b": "",
+      "c": "",
+      "body": "רשת של אנשי ונשות מקצוע ערבים שמחויבים לעזור זה לזה להתקדם, להוביל ולשנות כיוון.",
       "button": "הגשת בקשת הצטרפות"
     },
     "footer": {
@@ -723,7 +801,7 @@
       "noResults": "אין תוצאות",
       "addNew": "הוספה",
       "successTitle": "הבקשה התקבלה",
-      "successBody": "תודה. שלחנו אישור למייל. צוות משבק בודק כל בקשה ויעדכן אתכם במייל בתוך 5 עד 7 ימי עבודה.",
+      "successBody": "תודה. שלחנו אישור למייל. צוות משבק בודק כל בקשה ויעדכן אתכם במייל ובוואטסאפ בתוך 5 עד 7 ימי עבודה.",
       "reviewNote": "אנחנו בודקים כל בקשה ועונים בתוך 5 עד 7 ימי עבודה.",
       "ageError": "יש להיות בני 18 ומעלה.",
       "error": "יש למלא את כל שדות החובה.",

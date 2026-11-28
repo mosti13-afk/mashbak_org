@@ -412,7 +412,7 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
 const isSoon = (iso: string) => { const d = Date.parse(iso) - Date.now(); return d > -3 * 3_600_000 && d < 48 * 3_600_000; };
 
 function IconDisc({ children, tone = "sky" }: { children: React.ReactNode; tone?: "sky" | "sand" | "mint" }) {
-  return <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full ${tone === "sand" ? "bg-sand text-sand-ink" : tone === "mint" ? "bg-mint-soft text-green-deep" : "bg-sky text-navy"}`}>{children}</span>;
+  return <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full ${tone === "sand" ? "bg-steel/20 text-navy" : tone === "mint" ? "bg-mint-soft text-green-deep" : "bg-sky text-navy"}`}>{children}</span>;
 }
 
 function DateTile({ iso, locale }: { iso: string; locale: Locale }) {
@@ -432,7 +432,7 @@ function WeekRow({ href, testid, label, icon, title, meta, reason, tone }: {
     <Link href={href} className="row items-start py-4" data-testid={testid}>
       {icon}
       <span className="min-w-0 flex-1">
-        <span className={`block text-[12px] font-bold leading-5 ${tone === "sand" ? "text-sand-ink" : "text-ink-2"}`} dir="auto">{label}</span>
+        <span className={`block text-[12px] font-bold leading-5 ${tone === "sand" ? "text-navy" : "text-ink-2"}`} dir="auto">{label}</span>
         <span className="line-clamp-2 block text-[16px] font-bold leading-6 text-ink" dir="auto">{title}</span>
         {meta && <span className="line-clamp-2 block text-[14px] leading-6 text-ink-2" dir="auto">{meta}</span>}
         {reason && <span className="mt-0.5 flex items-start gap-1 text-[14px] leading-6 text-green-deep" data-testid="why"><Sparkles className="mt-1 h-3.5 w-3.5 shrink-0" aria-hidden /><span className="line-clamp-2 min-w-0" dir="auto">{reason}</span></span>}

@@ -11,8 +11,8 @@
     "replay": "جولة في مشبك",
     "steps": {
       "welcome": {
-        "t": "جولة سريعة في مشبك",
-        "b": "دقيقة واحدة للتعرّف على أهم الأماكن في مشبك. يمكن تخطّي الجولة الآن وإعادتها لاحقًا من الحساب."
+        "t": "أنا مشبكني",
+        "b": "دقيقة واحدة وأعرّفك على أهم الأماكن في مشبك. يمكن تخطّي الجولة الآن وإعادتها لاحقًا من الحساب."
       },
       "home": {
         "b": "الخطوة التالية في مكان واحد، وما يناسبك هذا الأسبوع من أعضاء وفعاليات ووظائف."
@@ -21,13 +21,13 @@
         "b": "البحث عن أعضاء حسب الشركة أو المجال، وطلب توصية أو تشبيك 20 دقيقة. وهنا أيضًا أسئلة المجتمع."
       },
       "mashbakni": {
-        "b": "مساعد مشبك بالذكاء الاصطناعي: يقترح أعضاء يمكنهم المساعدة، ويساعد في صياغة رسالة أو التحضير لمقابلة."
+        "b": "هذا مكاني. أنا مساعد مشبك بالذكاء الاصطناعي: يمكنك سؤالي عمّن يستطيع المساعدة، وعن الوظائف والبرامج التي تناسبك، أو نكتب معًا رسالة."
       },
       "events": {
         "b": "لقاءات مشبك القادمة: التسجيل بنقرة واحدة، وتذكير قبل الموعد."
       },
       "jobs": {
-        "b": "وظائف في شركات يعمل فيها أعضاء من مشبك، ومعها الأعضاء الذين يمكنهم التوصية."
+        "b": "وظائف في شركات مختلفة. حيث يعمل أعضاء من مشبك، يمكن طلب توصية منهم."
       },
       "activity": {
         "b": "الطلبات التي وصلت، والردود والإشعارات. الرقم على الأيقونة يعني أن هناك جديدًا."
@@ -53,8 +53,8 @@
     "replay": "Tour of Mashbak",
     "steps": {
       "welcome": {
-        "t": "A quick tour of Mashbak",
-        "b": "One minute to get to know the main places in Mashbak. You can skip it now and replay it later from your account."
+        "t": "I'm Mashbakni",
+        "b": "One minute and I'll show you the main places in Mashbak. You can skip the tour now and replay it later from your account."
       },
       "home": {
         "b": "Your next step in one place, plus the members, events and jobs that fit you this week."
@@ -63,13 +63,13 @@
         "b": "Find members by company or field, and ask for a referral or a 20-minute chat. Community questions are here too."
       },
       "mashbakni": {
-        "b": "Mashbak's AI assistant: it suggests members who can help, and helps you write a message or prepare for an interview."
+        "b": "This is my spot. I'm Mashbak's AI assistant: ask me who can help, which jobs and programs fit you, or we can write a message together."
       },
       "events": {
         "b": "Upcoming Mashbak events: register in one tap and get a reminder before it starts."
       },
       "jobs": {
-        "b": "Jobs at companies where Mashbak members work, together with the members who can refer you."
+        "b": "Jobs at a range of companies. Where Mashbak members work, you can ask them for a referral."
       },
       "activity": {
         "b": "Requests you received, replies and notifications. A number on the icon means something new."
@@ -95,8 +95,8 @@
     "replay": "סיור במשבק",
     "steps": {
       "welcome": {
-        "t": "סיור קצר במשבק",
-        "b": "דקה אחת להכיר את המקומות החשובים במשבק. אפשר לדלג עכשיו ולחזור לסיור אחר כך מהחשבון."
+        "t": "אני משבקני",
+        "b": "דקה אחת ואראה לך את המקומות החשובים במשבק. אפשר לדלג עכשיו ולחזור לסיור אחר כך מהחשבון."
       },
       "home": {
         "b": "הצעד הבא במקום אחד, וחברי קהילה, אירועים ומשרות שמתאימים לך השבוע."
@@ -105,13 +105,13 @@
         "b": "חיפוש חברי קהילה לפי חברה או תחום, ובקשת המלצה או שיחה של 20 דקות. גם השאלות לקהילה נמצאות כאן."
       },
       "mashbakni": {
-        "b": "עוזר הבינה המלאכותית של משבק: מציע חברי קהילה שיכולים לעזור, ועוזר לנסח הודעה או להתכונן לראיון."
+        "b": "זה המקום שלי. אני עוזר הבינה המלאכותית של משבק: אפשר לשאול אותי מי יכול לעזור, אילו משרות ותוכניות מתאימות לך, או שננסח יחד הודעה."
       },
       "events": {
         "b": "האירועים הקרובים של משבק: הרשמה בלחיצה אחת ותזכורת לפני המועד."
       },
       "jobs": {
-        "b": "משרות בחברות שבהן עובדים חברי קהילת משבק, יחד עם מי שיכולים להמליץ."
+        "b": "משרות בחברות שונות. במקום שבו עובדים חברי קהילת משבק, אפשר לבקש מהם המלצה."
       },
       "activity": {
         "b": "בקשות שהגיעו, תשובות והתראות. מספר על הסמל אומר שיש משהו חדש."

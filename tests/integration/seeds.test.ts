@@ -19,7 +19,7 @@ afterAll(closePools);
 describe("content seed", () => {
   it("installs programs, FAQs, testimonials, companies, dropdown lists and every settings key", async () => {
     expect(await count("programs")).toBe(10);
-    expect(await count("faqs")).toBe(8);
+    expect(await count("faqs")).toBe(13);
     expect(await count("member_reviews")).toBe(6);
     // counted by the seed's own slugs: other test files add companies of their own while this one runs
     expect((await service("select 1 from companies where slug = any($1)", [companiesSeed.defaultCompanies.map((c) => c.slug)])).rowCount).toBe(387); // 387 with 122 large employers (15 Nov 2026, D80); 265 after 127 unplaced companies left (15 Nov 2026, D73); 392 with Alpha Omega (15 Nov 2026, D67); 391 with the list of 14 Nov 2026 (D65: 310 more, 66 Co-Impact partners); 81 with the 46 companies outside high-tech (13 Nov 2026); 35 before; 36 until 12 Nov 2026: Elbit is not listed (lib/blocked-companies.ts)

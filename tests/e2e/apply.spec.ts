@@ -101,6 +101,8 @@ test("step 1 Next is blocked while required fields are empty; a text that is not
   await page.getByRole("button", { name: A.submit }).click();
   await expect(page).toHaveURL(/\/en\/application$/);
   expect(await page.locator('input[name="date_of_birth"]').evaluate((i: HTMLInputElement) => i.validity.rangeOverflow)).toBe(true);
+  // 28 Nov 2026: the words are the page's own, not the browser's ("Value must be 11/28/2008 or earlier.")
+  expect(await page.locator('input[name="date_of_birth"]').evaluate((i: HTMLInputElement) => i.validationMessage)).toBe(A.ageError);
 });
 
 test("the server refuses an under-18 date with the age error (CL-5)", async ({ page }) => {
@@ -111,6 +113,8 @@ test("the server refuses an under-18 date with the age error (CL-5)", async ({ p
   await fillWork(page);
   await page.getByRole("button", { name: A.next }).click();
   await fillPerson(page, email, { dob: "2012-03-03" });
+  // ... and the form's own age message (28 Nov 2026), which does not depend on the max attribute
+  await page.locator('input[name="date_of_birth"]').evaluate((i: HTMLInputElement) => i.setCustomValidity(""));
   await fillConsents(page);
   await page.getByRole("button", { name: A.submit }).click();
   await expect(page).toHaveURL(/\/en\/application\?error=age$/);

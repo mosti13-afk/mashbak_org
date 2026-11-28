@@ -123,12 +123,18 @@ describe("the code", () => {
     expect((await profileOf(m)).verified).toBe(false);
   });
 
-  it("ten code requests an hour from one address, then no more", async () => {
+  it("300 code requests an hour from one address, then no more", async () => {
     const p = number();
     await makeMember({ phone: p.e164 });
     const from = ip();
     for (let i = 0; i < 10; i++) expect(await requestPhoneLoginCode("hello-not-counted", from, randomUUID())).toBe("phone");
-    for (let i = 0; i < 10; i++) expect(await requestPhoneLoginCode(number().e164, from, randomUUID())).toBe("notfound");
+    // more than ten people on one address are served (28 Nov 2026: a hall on one Wi-Fi is one address)
+    for (let i = 0; i < 12; i++) expect(await requestPhoneLoginCode(number().e164, from, randomUUID())).toBe("notfound");
+    const HOUR_MS = 60 * 60 * 1000;
+    await service(
+      "insert into rate_limits (key, window_start, count) values ($1, $2, 300) on conflict (key, window_start) do update set count = excluded.count",
+      [`code:ip:${from}`, new Date(Math.floor(Date.now() / HOUR_MS) * HOUR_MS)],
+    );
     expect(await requestPhoneLoginCode(p.e164, from, randomUUID())).toBe("rate");
   });
 });

@@ -27,13 +27,13 @@
     "audience": "public",
     "subject": {
       "ar": "أهلًا بك في مشبك: قُبل طلب انضمامك",
-      "en": "Welcome to Mashbak! Your application was approved",
-      "he": "ברוכים הבאים למשבק! הבקשה שלך אושרה"
+      "en": "Welcome to Mashbak: your application was approved",
+      "he": "ברוכים הבאים למשבק: הבקשה שלך אושרה"
     },
     "body": {
-      "ar": "مبروك {name}!\n\nيسعدنا أن نبلغك بقبول طلب انضمامك إلى مشبك. أنت الآن بين مهنيين ومهنيات عرب يدعم بعضهم بعضًا.\n\nالخطوات التالية: الدخول إلى مشبك بهذا البريد الإلكتروني، ثم إكمال ملفك الشخصي، ثم التواصل مع الأعضاء والتسجيل للفعاليات.",
-      "en": "Congratulations {name}!\n\nWe are happy to let you know that your application to Mashbak was approved. You are now part of a community of Arab professionals who support each other.\n\nSign in with this email address, complete your profile and start connecting with members and joining events.",
-      "he": "מזל טוב {name}!\n\nשמחים לבשר שבקשת ההצטרפות שלך למשבק אושרה. מעכשיו יש לך מקום בקהילה של אנשי ונשות מקצוע ערבים שתומכים זה בזה.\n\nהצעדים הבאים: כניסה למשבק עם כתובת המייל הזו, השלמת הפרופיל, ואז יצירת קשר עם חברות וחברים והרשמה לאירועים."
+      "ar": "أهلًا {name}،\n\nقُبل طلبك وصرت من أعضاء مشبك. أنت الآن بين مهنيين ومهنيات عرب يدعم بعضهم بعضًا.\n\nالخطوات التالية: الدخول إلى مشبك بهذا البريد الإلكتروني، ثم إكمال ملفك الشخصي، ثم التواصل مع الأعضاء والتسجيل للفعاليات.",
+      "en": "Hi {name},\n\nYour application was approved and you are now a Mashbak member, among Arab professionals who support each other.\n\nNext steps: sign in with this email address, complete your profile, then connect with members and register for events.",
+      "he": "שלום {name},\n\nהבקשה שלך אושרה, ומעכשיו יש לך מקום בקהילת משבק, בין אנשי ונשות מקצוע ערבים שתומכים זה בזה.\n\nהצעדים הבאים: כניסה למשבק עם כתובת המייל הזו, השלמת הפרופיל, ואז יצירת קשר עם חברות וחברים והרשמה לאירועים."
     },
     "cta": {
       "label": {
@@ -514,14 +514,14 @@
   "admin_new_application": {
     "audience": "admin",
     "subject": {
-      "ar": "طلب انضمام جديد: {applicant}",
-      "en": "New application: {applicant}",
-      "he": "בקשת הצטרפות חדשה: {applicant}"
+      "ar": "طلبات انضمام بانتظار المراجعة: {pending}",
+      "en": "Applications waiting for review: {pending}",
+      "he": "בקשות הצטרפות ממתינות לבדיקה: {pending}"
     },
     "body": {
-      "ar": "طلب انضمام جديد بانتظار المراجعة.\n\nالاسم: {applicant}\nالمسمى: {headline}\nالشركة: {company}\nالخبرة: {years}\nالبريد: {email}\nالهاتف: {phone}",
-      "en": "A new application is waiting for review.\n\nName: {applicant}\nTitle: {headline}\nCompany: {company}\nExperience: {years}\nEmail: {email}\nPhone: {phone}",
-      "he": "בקשת הצטרפות חדשה ממתינה לבדיקה.\n\nשם: {applicant}\nתפקיד: {headline}\nחברה: {company}\nניסיון: {years}\nמייל: {email}\nטלפון: {phone}"
+      "ar": "عدد طلبات الانضمام بانتظار المراجعة: {pending}\n\nآخر طلب وصل:\nالاسم: {applicant}\nالمسمى: {headline}\nالشركة: {company}\nالخبرة: {years}\nالبريد: {email}\nالهاتف: {phone}\n\nيصل هذا التنبيه مرة واحدة في الساعة على الأكثر.",
+      "en": "Applications waiting for review: {pending}\n\nThe latest one:\nName: {applicant}\nTitle: {headline}\nCompany: {company}\nExperience: {years}\nEmail: {email}\nPhone: {phone}\n\nThis alert comes at most once an hour.",
+      "he": "בקשות הצטרפות שממתינות לבדיקה: {pending}\n\nהאחרונה שהגיעה:\nשם: {applicant}\nתפקיד: {headline}\nחברה: {company}\nניסיון: {years}\nמייל: {email}\nטלפון: {phone}\n\nההתראה הזו נשלחת לכל היותר פעם בשעה."
     },
     "cta": {
       "label": {

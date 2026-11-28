@@ -96,7 +96,8 @@ describe("the monthly cap (Q21)", () => {
     return import("@/server/ai/budget");
   }
 
-  it("with the cap at $0.10 the third reservation is cap", async () => {
+  // Product decision 28 Nov 2026: the cap is a budget line. Past it Mashbakni keeps answering and the team is warned.
+  it("with the cap at $0.10 a reservation past it still goes through, with one ERROR a day", async () => {
     const b = await capped("0.10");
     const when = new Date("2032-01-15T10:00:00Z");
     const m = await makeMember();
@@ -104,30 +105,33 @@ describe("the monthly cap (Q21)", () => {
     expect((await b.reserveAiCall(m, "pitch", randomUUID(), when)).ok).toBe(true); // 0.08
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
-    expect(await b.reserveAiCall(m, "chat", randomUUID(), when)).toEqual({ ok: false, reason: "cap" }); // 0.14 > 0.10
-    expect((await b.reserveAiCall(m, "pitch", randomUUID(), when)).ok).toBe(true); // 0.10 still fits exactly
-    expect(await b.reserveAiCall(m, "pitch", randomUUID(), when)).toEqual({ ok: false, reason: "cap" });
-    // One ERROR a day while paused, so the production error alert fires (review 16 Nov 2026, AI-17), and at most one
-    // WARNING a day at 80% of the cap.
+    const third = await b.reserveAiCall(m, "chat", randomUUID(), when); // 0.14 > 0.10
+    expect(third).toMatchObject({ ok: true });
+    expect(Object.keys(third).sort()).toEqual(["callId", "ok"]); // no budget figures leave the module
+    expect((await b.reserveAiCall(m, "pitch", randomUUID(), when)).ok).toBe(true);
+    expect((await b.reserveAiCall(m, "pitch", randomUUID(), when)).ok).toBe(true);
+    // One ERROR a day while over budget, so the production error alert fires (review 16 Nov 2026, AI-17), and at most
+    // one WARNING a day at 80% of the cap.
     expect(error.mock.calls.filter((c) => String(c[0]).includes("ai.cap reached"))).toHaveLength(1);
     expect(warn.mock.calls.filter((c) => String(c[0]).includes("ai.cap 80%")).length).toBeLessThanOrEqual(1);
     warn.mockRestore();
     error.mockRestore();
   });
 
-  it("10 concurrent reservations near the cap never overshoot by more than one reservation", async () => {
+  it("10 concurrent reservations past the cap are all stored, none twice", async () => {
     const b = await capped("0.10");
     const when = new Date("2032-02-15T10:00:00Z");
     const members = await Promise.all(Array.from({ length: 10 }, () => makeMember()));
-    const first = randomUUID();
-    await b.reserveAiCall(members[0], "pitch", first, when); // $0.02 spent
+    await b.reserveAiCall(members[0], "pitch", randomUUID(), when); // $0.02 spent
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
     const results = await Promise.all(members.map((m) => b.reserveAiCall(m, "chat", randomUUID(), when)));
-    expect(results.filter((r) => r.ok)).toHaveLength(1); // 0.02 + 0.06 fits, a second 0.06 does not
+    error.mockRestore();
+    expect(results.filter((r) => r.ok)).toHaveLength(10);
     const total = Number((await service<{ s: string }>("select sum(reserved_usd)::text as s from ai_calls where month = '2032-02-01'")).rows[0].s);
-    expect(total).toBeLessThanOrEqual(0.1 + 1e-9);
+    expect(total).toBeCloseTo(0.02 + 10 * 0.06, 6);
   });
 
-  it("a stale reservation counts at its reserved amount; settled cost replaces it", async () => {
+  it("a stale reservation counts at its reserved amount; the admin status shows the month over budget", async () => {
     const b = await capped("0.10");
     const m = await makeMember();
     const stale = randomUUID();
@@ -136,10 +140,10 @@ describe("the monthly cap (Q21)", () => {
        values ($1, $2, 'chat', '2032-03-10', '2032-03-01', 0.06, '2032-03-10T09:40:00Z')`, [stale, m],
     );
     const when = new Date("2032-03-10T10:00:00Z");
-    expect(await b.reserveAiCall(m, "chat", randomUUID(), when)).toEqual({ ok: false, reason: "cap" });
-    // Once it settles at its real (small) cost, room opens up.
-    await b.finishAiCall(stale, { status: "done", latencyMs: 1, usage: { input_tokens: 1000, output_tokens: 100 } });
-    expect((await b.reserveAiCall(m, "chat", randomUUID(), when)).ok).toBe(true);
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    expect((await b.reserveAiCall(m, "chat", randomUUID(), when)).ok).toBe(true); // 0.12 > 0.10, still answered
+    expect(error.mock.calls.filter((c) => String(c[0]).includes("ai.cap reached"))).toHaveLength(1);
+    error.mockRestore();
   });
 
   it("is off when no provider is configured and AI_FAKE is not set", async () => {

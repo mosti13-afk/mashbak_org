@@ -3,13 +3,13 @@ import { AI_DAILY_LIMIT, AI_MONTHLY_CAP_USD, AI_PRICES } from "@/lib/env";
 import { withService } from "@/server/db";
 import { aiMode, type AiMode } from "./client";
 
-// Mashbakni limits and the monthly cap, enforced in the app (docs/plans/M5.md decision 11, Q21). Every AI call reserves
-// first under an advisory lock per month, then settles. ai_calls is service-only for writes (rls-m5); admins read it.
+// Mashbakni limits and the monthly budget (a warning since 28 Nov 2026, not a stop), kept in the app
+// (docs/plans/M5.md decision 11, Q21). Every AI call reserves first under an advisory lock per month, then settles. ai_calls is service-only for writes (rls-m5); admins read it.
 // No conversation content is stored (Q22 B): ids, counts, cost, latency and an error code only.
 
 export type AiKind = "chat" | "pitch" | "profile";
 export interface AiUsage { input_tokens: number; output_tokens: number; cache_read_input_tokens?: number | null; cache_creation_input_tokens?: number | null }
-export type ReserveResult = { ok: true; callId: string } | { ok: false; reason: "off" | "duplicate" | "daily" | "cap" };
+export type ReserveResult = { ok: true; callId: string } | { ok: false; reason: "off" | "duplicate" | "daily" };
 
 /** USD held per call until it settles (decision 11). */
 export const RESERVE_USD: Record<AiKind, number> = { chat: 0.06, pitch: 0.02, profile: 0.02 };
@@ -22,10 +22,10 @@ const CLOCK = `with t as (select (coalesce($1::timestamptz, now()) at time zone 
 /** Month spend: settled cost plus open reservations at their reserved amount (stale ones included, decision 11). */
 const SPENT = `coalesce(sum(case when status = 'reserved' then reserved_usd else coalesce(cost_usd, 0) end), 0)::float8`;
 
-let pausedWarned = "";
+let overWarned = "";
 let nearWarned = "";
 
-/** One WARNING a day once a month's spend reaches 80% of the cap (AI-17), before Mashbakni pauses. */
+/** One WARNING a day once a month's spend reaches 80% of the cap (AI-17). */
 function warnNearCap(month: string, spent: number): void {
   const today = new Date().toISOString().slice(0, 10);
   if (nearWarned === today) return;
@@ -50,27 +50,29 @@ export async function reserveAiCall(memberId: string, kind: AiKind, requestId: s
     )).rows[0].n;
     if (used >= AI_DAILY_LIMIT[kind]) return { ok: false as const, reason: "daily" as const };
     const spent = (await c.query<{ usd: number }>(`select ${SPENT} as usd from ai_calls where month = $1`, [month])).rows[0].usd;
-    if (spent + reserve > AI_MONTHLY_CAP_USD + 1e-9) return { ok: false as const, reason: "cap" as const, month };
-    if (spent + reserve >= AI_MONTHLY_CAP_USD * 0.8) warnNearCap(month, spent);
+    // Product decision 28 Nov 2026 (Mostafa): the monthly cap is a budget line, not a switch. Past it Mashbakni keeps
+    // answering and the team is warned (one ERROR a day, which the production alert emails); the per-member day limit
+    // above still holds. The only hard ceiling left is a spend limit on the Claude key, if one is set in the Claude Console.
+    const over = spent + reserve > AI_MONTHLY_CAP_USD + 1e-9;
+    if (!over && spent + reserve >= AI_MONTHLY_CAP_USD * 0.8) warnNearCap(month, spent);
     const ins = await c.query(
       `insert into ai_calls (id, member_id, kind, day, month, reserved_usd, created_at)
        values ($1, $2, $3, $4, $5, $6, coalesce($7::timestamptz, now())) on conflict (id) do nothing`,
       [requestId, memberId, kind, day, month, reserve, now ?? null],
     );
     if (!ins.rowCount) return { ok: false as const, reason: "duplicate" as const };
-    return { ok: true as const, callId: requestId };
+    return { ok: true as const, callId: requestId, over, month, spent };
   });
-  if (!r.ok && r.reason === "cap" && "month" in r) {
-    // One ERROR a day while paused (review 16 Nov 2026, AI-17: the production alert fires on error logs, so Mohammad and
-    // the team mailbox hear of it); the GCP budget alert is the backstop.
+  if (r.ok && r.over) {
+    // One ERROR a day while the month is over budget (review 16 Nov 2026, AI-17: the production alert fires on error
+    // logs, so Mohammad and the team mailbox hear of it).
     const today = new Date().toISOString().slice(0, 10);
-    if (pausedWarned !== today) {
-      pausedWarned = today;
-      console.error(JSON.stringify({ severity: "ERROR", message: "ai.cap reached", month: r.month, capUsd: AI_MONTHLY_CAP_USD }));
+    if (overWarned !== today) {
+      overWarned = today;
+      console.error(JSON.stringify({ severity: "ERROR", message: "ai.cap reached, still answering", month: r.month, spentUsd: Math.round(r.spent * 100) / 100, capUsd: AI_MONTHLY_CAP_USD }));
     }
-    return { ok: false, reason: "cap" };
   }
-  return r.ok ? r : { ok: false, reason: r.reason };
+  return r.ok ? { ok: true, callId: r.callId } : { ok: false, reason: r.reason };
 }
 
 /** Error codes only (lesson j): lowercase letters, digits and ":_.-", at most 64 characters. */

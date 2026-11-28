@@ -12,7 +12,7 @@ describe("normalizeLinkedIn", () => {
 
   it("finds the address inside the sentence the LinkedIn app shares", () => {
     expect(normalizeLinkedIn("Check out my profile on LinkedIn: https://www.linkedin.com/in/rana-khoury?utm_source=share&utm_medium=member_android."))
-      .toBe("https://www.linkedin.com/in/rana-khoury?utm_source=share&utm_medium=member_android");
+      .toBe("https://www.linkedin.com/in/rana-khoury"); // without the tracking tail (28 Nov 2026)
     expect(normalizeLinkedIn("هذا ملفي linkedin.com/in/rana-khoury، شكرًا")).toBe("https://linkedin.com/in/rana-khoury");
   });
 

@@ -118,5 +118,80 @@
     },
     "sort_order": 8,
     "is_active": true
+  },
+  {
+    "id": "019e2d03-0ac2-7604-8822-9db275096b01",
+    "question": {
+      "ar": "من يرى رقم هاتفي؟",
+      "he": "מי רואה את מספר הטלפון שלי?",
+      "en": "Who sees my phone number?"
+    },
+    "answer": {
+      "ar": "رقم هاتفك لا يظهر في ملفك. يظهر فقط بعد قبول طلب تشبيك بينك وبين عضو آخر، ليتواصل الطرفان عبر واتساب. فريق مشبك يرى الرقم لإدارة العضوية.",
+      "he": "מספר הטלפון לא מופיע בפרופיל. הוא מוצג רק אחרי שבקשת נטוורקינג בינך לבין חבר או חברת קהילה אושרה, כדי ששני הצדדים יוכלו לדבר בוואטסאפ. צוות משבק רואה את המספר לצורך ניהול החברות.",
+      "en": "Your phone number is not shown on your profile. It appears only after a networking request between you and another member is accepted, so the two of you can talk on WhatsApp. The Mashbak team sees it to manage membership."
+    },
+    "sort_order": 9,
+    "is_active": true
+  },
+  {
+    "id": "019e2d03-0ac2-7604-8822-9db275096b02",
+    "question": {
+      "ar": "كيف أطلب توصية لوظيفة؟",
+      "he": "איך מבקשים המלצה למשרה?",
+      "en": "How do I ask for a referral?"
+    },
+    "answer": {
+      "ar": "من صفحة الوظيفة. إذا كان في الشركة أعضاء من مشبك، يمكن إرسال طلب توصية إلى أحدهم مع رسالة قصيرة، ويمكن قبول الطلب أو الاعتذار عنه. ليست كل وظيفة فيها عضو من داخل الشركة.",
+      "he": "מעמוד המשרה. כשבחברה עובדים חברי קהילת משבק, אפשר לשלוח לאחד מהם בקשת המלצה עם הודעה קצרה, ואפשר לאשר אותה או לסרב בנימוס. לא בכל משרה יש חבר או חברת קהילה מתוך החברה.",
+      "en": "From the job's page. When Mashbak members work at the company, you can send one of them a referral request with a short message, and they can accept or decline. Not every job has a member inside the company."
+    },
+    "sort_order": 10,
+    "is_active": true
+  },
+  {
+    "id": "019e2d03-0ac2-7604-8822-9db275096b03",
+    "question": {
+      "ar": "ما هو مشبكني وماذا يعرف عني؟",
+      "he": "מה זה משבקני ומה הוא יודע עליי?",
+      "en": "What is Mashbakni and what does it know about me?"
+    },
+    "answer": {
+      "ar": "مشبكني هو مساعد مشبك بالذكاء الاصطناعي. يقترح أعضاء يمكنهم المساعدة ووظائف وبرامج تناسبك، ويساعد في كتابة رسالة. يعتمد على ملفك وعلى إجاباتك عن أسئلة البداية، ولا نحفظ محادثاتك معه.",
+      "he": "משבקני הוא עוזר הבינה המלאכותית של משבק. הוא מציע חברי קהילה שיכולים לעזור, משרות ותוכניות שמתאימות לך, ועוזר לנסח הודעה. הוא נשען על הפרופיל ועל התשובות לשאלות הפתיחה, ואנחנו לא שומרים את השיחות איתו.",
+      "en": "Mashbakni is Mashbak's AI assistant. It suggests members who can help and jobs and programs that fit you, and helps you write a message. It works from your profile and your answers to the opening questions, and we do not keep your conversations with it."
+    },
+    "sort_order": 11,
+    "is_active": true
+  },
+  {
+    "id": "019e2d03-0ac2-7604-8822-9db275096b04",
+    "question": {
+      "ar": "كيف أحذف حسابي؟",
+      "he": "איך מוחקים את החשבון?",
+      "en": "How do I delete my account?"
+    },
+    "answer": {
+      "ar": "من «حسابي»، ثم «إعدادات إضافية»، ثم طلب حذف الحساب. تصلك رسالة تأكيد فيها تاريخ الحذف، ويمكن إلغاء الطلب قبل هذا التاريخ.",
+      "he": "מ\"החשבון\", אחר כך \"הגדרות נוספות\", ואז בקשה למחיקת החשבון. נשלח אישור עם תאריך המחיקה, ואפשר לבטל את הבקשה לפני התאריך הזה.",
+      "en": "From \"Account\", then \"More settings\", then the request to delete the account. You get a confirmation with the deletion date, and you can cancel the request before that date."
+    },
+    "sort_order": 12,
+    "is_active": true
+  },
+  {
+    "id": "019e2d03-0ac2-7604-8822-9db275096b05",
+    "question": {
+      "ar": "أنا في مشبك من قبل، لماذا أسجّل من جديد؟",
+      "he": "אני כבר במשבק. למה להירשם מחדש?",
+      "en": "I am already in Mashbak. Why do I register again?"
+    },
+    "answer": {
+      "ar": "مع انطلاق المنصة نحدّث بيانات جميع الأعضاء، وموافقة كل عضو وعضوة على حفظ بياناتهم لازمة. لذلك يمرّ الجميع بطلب الانضمام مرة واحدة.",
+      "he": "עם השקת הפלטפורמה אנחנו מעדכנים את הפרטים של כל חברי הקהילה, ונדרשת הסכמה של כל חבר וחברה לשמירת הפרטים שלהם. לכן כולם עוברים פעם אחת דרך בקשת ההצטרפות.",
+      "en": "With the launch of the platform we are updating every member's details, and each member has to agree to their details being kept. So everyone goes through the application once."
+    },
+    "sort_order": 13,
+    "is_active": true
   }
 ]

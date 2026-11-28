@@ -162,7 +162,7 @@ export async function googleNonce(): Promise<string> {
 export async function googleSignIn(f: FormData) {
   const locale = loc(f);
   if (!GOOGLE_CLIENT_ID) redirect(`/${locale}/login?error=oauth`);
-  if (!(await hit(`google:ip:${await clientIp()}`, 20, 60 * 60))) redirect(`/${locale}/login?error=rate`);
+  if (!(await hit(`google:ip:${await clientIp()}`, 300, 60 * 60))) redirect(`/${locale}/login?error=rate`);
   const jar = await cookies();
   const nonce = jar.get(GOOGLE_NONCE_COOKIE)?.value ?? "";
   jar.delete(GOOGLE_NONCE_COOKIE);

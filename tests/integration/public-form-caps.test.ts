@@ -78,8 +78,8 @@ describe("application mail cap", () => {
     expect(onApplicationSubmitted).toHaveBeenCalledTimes(1);
   });
 
-  it("stores an application past the day cap of 200 but sends no mail for it", async () => {
-    await fill("apply:mail:all", 200);
+  it("stores an application past the day cap of 2,000 but sends no mail for it", async () => {
+    await fill("apply:mail:all", 2000);
     const e = email("cap-over");
     expect(await redirected(submitApplication(applicationForm(e)))).toBe("/en/application?ok=1");
     expect((await service("select 1 from applications where lower(email) = $1", [e])).rows).toHaveLength(1);
