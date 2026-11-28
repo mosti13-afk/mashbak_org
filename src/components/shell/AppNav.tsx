@@ -104,6 +104,9 @@ export function TopBar({ base, S, badge, me }: { base: string; S: ShellDict; bad
  *  screen). The way back is the link at the top of the page. */
 const EDITING = /\/app\/(profile\/edit\/|account\/notifications)/;
 
+/** An event's page has its own action bar resting on the tab bar: no fade over it (code review, D102). */
+const OWN_BAR = /\/app\/events\/[^/]+$/;
+
 export function BottomBar({ base, S }: { base: string; S: ShellDict }) {
   const path = usePathname();
   const s = SECTIONS(base);
@@ -121,7 +124,7 @@ export function BottomBar({ base, S }: { base: string; S: ShellDict }) {
   return (
     <nav aria-label={S.home} className="fixed inset-x-0 bottom-0 z-30 grid h-[calc(64px+env(safe-area-inset-bottom))] grid-cols-5 items-center rounded-t-[22px] bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_24px_rgba(10,40,70,0.08)] lg:hidden">
       {/* D102: the page fades out just above the bar, so a line of text never runs under the raised Mashbakni button */}
-      <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-full h-12 bg-gradient-to-t from-sky to-sky/0" />
+      {!OWN_BAR.test(path) && <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-full h-12 bg-gradient-to-t from-sky to-sky/0" />}
       {tab("home", House)}
       {tab("members", Users)}
       <div className="relative self-stretch" data-testid="mashbakni-entry" data-tour="mashbakni">
