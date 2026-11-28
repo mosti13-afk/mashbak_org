@@ -1849,12 +1849,6 @@
   },
   {
     "type": "ORGANIZATION",
-    "key": "zz_test_org",
-    "is_active": true,
-    "sort_order": 308
-  },
-  {
-    "type": "ORGANIZATION",
     "key": "ستراوس",
     "is_active": true,
     "sort_order": 309
