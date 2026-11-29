@@ -421,7 +421,8 @@ const LANES = {
  * (docs/plans/M4.md decision 12, lease outbox-bulk) or WhatsApp (M5 decision 7, lease outbox-bulk-whatsapp). Budget:
  * perMinute minus the provider's real sends of the last 60 s (any row, so inline transactional sends keep headroom);
  * simulated and skipped rows do not count. Stops at the first throttle. No send starts with less than MIN_SEND_MS left
- * (lesson c). Email rows whose recipient is no longer eligible are skipped here (review D3); WhatsApp rows are
+ * (lesson c); a WhatsApp send that has started still gets FINAL_SEND_TIMEOUT_MS (outbox.ts), so a run may end a few
+ * seconds past its budget, inside the lane's lease. Email rows whose recipient is no longer eligible are skipped here (review D3); WhatsApp rows are
  * re-checked in deliverClaimed (decision 6) and must belong to a member, except phone-list campaign rows (batch
  * campaign:<id>, src/server/notify/campaign.ts). Bulk WhatsApp waits between 22:00 and 08:00
  * Asia/Jerusalem (held: true). SMS is never used for bulk.

@@ -7,7 +7,7 @@ import { repo } from "@/lib/data";
 import { getViewer } from "@/lib/session";
 import type { Profile } from "@/lib/types";
 import { closePools } from "@/server/db";
-import { retryDue } from "@/server/notify/outbox";
+import { FINAL_SEND_TIMEOUT_MS, flushOutbox, retryDue } from "@/server/notify/outbox";
 import { __setDriversForTest } from "@/server/notify/providers/select";
 import type { SendOutcome, SmsMessage, WhatsAppMessage } from "@/server/notify/providers/types";
 import { cleanupSince, dbNow, makeMember, service } from "./helpers";
@@ -200,6 +200,23 @@ describe("eligibility re-checked at send time (decision 6, lesson d)", () => {
     await retryDue(25);
     expect(wa).not.toHaveBeenCalled();
     expect((await stateOf(r.id)).status).toBe("skipped");
+  });
+});
+
+describe("a send that starts with little of the caller's budget left (29 Nov 2026)", () => {
+  it("WhatsApp and SMS keep their full answer time: a slow answer is sent, not lost as an unknown outcome", async () => {
+    // A provider that answers in 2.6 s, as Meta did on launch day when 2.4 s was left of the 3 s inline budget
+    const slow = async (m: { timeoutMs: number }): Promise<SendOutcome> =>
+      m.timeoutMs < 2600 ? { status: "unknown", error: "meta network TimeoutError: no answer" } : { status: "sent" };
+    wa.mockImplementationOnce(slow);
+    sms.mockImplementationOnce(slow);
+    const a = await pendingRow("whatsapp");
+    const b = await pendingRow("sms");
+    await flushOutbox([a.id], 2400);
+    await flushOutbox([b.id], 2400);
+    for (const id of [a.id, b.id]) expect(await stateOf(id)).toMatchObject({ status: "sent", attempts: 1, error: null });
+    expect(wa.mock.calls[0][0].timeoutMs).toBeGreaterThanOrEqual(FINAL_SEND_TIMEOUT_MS);
+    expect(sms.mock.calls[0][0].timeoutMs).toBeGreaterThanOrEqual(FINAL_SEND_TIMEOUT_MS);
   });
 });
 

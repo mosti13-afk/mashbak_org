@@ -38,6 +38,14 @@ const nextConfig: NextConfig = {
       { source: "/:path*", has: [{ type: "host", value: "www\\.mashbak\\.org" }], destination: "https://mashbak.org/:path*", permanent: true },
     ];
   },
+  // iOS asks for the home screen icon at the site root when it has no page to read the icon link from (a shared link,
+  // a bookmark): the one icon answers there too (404s on 29 Nov 2026).
+  async rewrites() {
+    return [
+      { source: "/apple-touch-icon.png", destination: "/icons/apple-touch-icon.png" },
+      { source: "/apple-touch-icon-precomposed.png", destination: "/icons/apple-touch-icon.png" },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
