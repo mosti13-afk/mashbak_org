@@ -79,8 +79,10 @@ export default async function Profile({ params, searchParams }: { params: Promis
           <h1 className="truncate text-[20px] font-bold leading-8 text-ink">{name}</h1>
           <p className="row-sub bidi break-words" dir="auto">{[v.headline, v.company].filter(Boolean).join(" · ")}</p>
           {/* "How people view my profile" (Mostafa, 15 Nov 2026): the member's page as every member sees it */}
-          <Link href={`${b}/members/${v.id}?preview=1`} className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-[14px] font-bold text-navy hover:underline" data-testid="profile-view"><Eye className="h-4 w-4" aria-hidden />{S.acc.view}</Link>
-          <Link href={`${b}/profile/edit/basics#photo`} className="ms-4 mt-1 inline-flex min-h-11 items-center gap-1.5 text-[14px] font-bold text-navy hover:underline" data-testid="profile-photo-edit"><Camera className="h-4 w-4" aria-hidden />{photoLabel}</Link>
+          <div className="mt-1 flex flex-wrap gap-x-4">
+            <Link href={`${b}/members/${v.id}?preview=1`} className="inline-flex min-h-11 items-center gap-1.5 text-[14px] font-bold text-navy hover:underline" data-testid="profile-view"><Eye className="h-4 w-4" aria-hidden />{S.acc.view}</Link>
+            <Link href={`${b}/profile/edit/basics#photo`} className="inline-flex min-h-11 items-center gap-1.5 text-[14px] font-bold text-navy hover:underline" data-testid="profile-photo-edit"><Camera className="h-4 w-4" aria-hidden />{photoLabel}</Link>
+          </div>
         </div>
       </header>
       {sp(q.saved) ? <div className="mt-4"><Notice>{t.common.saved}</Notice></div> : null}

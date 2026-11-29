@@ -47,9 +47,10 @@ test("a member opens their own profile as other members see it, without the requ
 test("the jobs page asks \"open to job offers?\" with yes, only for something exceptional, and no, until it is answered (D69, D104)", async ({ browser }, info) => {
   const yes = e2eEmail("d69", info, `jy${stamp(info)}`);
   const no = e2eEmail("d69", info, `jn${stamp(info)}`);
-  const [yesId, noId] = [await createMember(yes), await createMember(no)];
-  await sql("update profiles set job_search = null where id = any($1::uuid[])", [[yesId, noId]]);
-  for (const [email, id, pick, stored] of [[yes, yesId, 0, "yes"], [no, noId, 2, "no"]] as const) {
+  const maybe = e2eEmail("d69", info, `jm${stamp(info)}`);
+  const [yesId, noId, maybeId] = [await createMember(yes), await createMember(no), await createMember(maybe)];
+  await sql("update profiles set job_search = null where id = any($1::uuid[])", [[yesId, noId, maybeId]]);
+  for (const [email, id, pick, stored] of [[yes, yesId, 0, "yes"], [maybe, maybeId, 1, "maybe"], [no, noId, 2, "no"]] as const) {
     const page = await signInAs(browser, email);
     await page.goto("/ar/app/jobs");
     const card = page.getByTestId("jobs-question");

@@ -46,13 +46,16 @@ describe("help requests only", () => {
   });
 });
 
-describe("open to job offers: yes or no", () => {
-  it("saves yes and no, goes back to the page the question was on, and ignores any other answer", async () => {
+describe("open to job offers: yes, yes for an exceptional opportunity, or no (D69, D104)", () => {
+  it("saves the three answers, goes back to the page the question was on, and ignores any other answer", async () => {
     const a = await makeMember();
     await service("update profiles set job_search = null where id = $1", [a]);
     signIn(a);
-    expect(await redirected(setJobSearch(form({ job_search: "maybe" })))).toBe("/ar/app");
+    expect(await redirected(setJobSearch(form({ job_search: "sometimes" })))).toBe("/ar/app");
     expect(await jobSearch(a)).toBeNull();
+    // the middle answer is back (D104): it is saved again
+    expect(await redirected(setJobSearch(form({ job_search: "maybe" })))).toBe("/ar/app");
+    expect(await jobSearch(a)).toBe("maybe");
     expect(await redirected(setJobSearch(form({ job_search: "no", back: "jobs" })))).toBe("/ar/app/jobs");
     expect(await jobSearch(a)).toBe("no");
     expect(await redirected(setJobSearch(form({ job_search: "yes" })))).toBe("/ar/app");

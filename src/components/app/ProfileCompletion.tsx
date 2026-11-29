@@ -26,7 +26,7 @@ function Bar({ percent, label, thin }: { percent: number; label: string; thin?: 
 function Items({ missing, copy, itemHref, max }: { missing: CompletionItem[]; copy: CompletionCopy; itemHref: (k: CompletionItem) => string; max?: number }) {
   const shown = max ? missing.slice(0, max) : missing;
   return (
-    <ul className="mt-2 flex flex-wrap gap-2" data-testid="completion-items">
+    <ul className="mt-2 flex flex-wrap gap-x-2 gap-y-2.5" data-testid="completion-items">
       {shown.map((k, i) => (
         <li key={k} className="completion-chip" style={{ animationDelay: `${0.35 + i * 0.06}s` }}>
           <Link href={itemHref(k)} className="chip font-bold text-navy hover:border-navy" data-testid={`completion-item-${k}`}>
