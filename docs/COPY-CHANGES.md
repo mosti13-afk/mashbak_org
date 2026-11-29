@@ -3152,7 +3152,7 @@ No other new string in D102 (the hero, the closing band, the fade above the tab 
 
 | File | Key | Change | ar | en | he |
 |---|---|---|---|---|---|
-| guidance | next.jobSearch.options[1] | new (the middle answer is back, between yes and no; D69 had removed it) | فقط لفرصة مميزة | Only for something exceptional | רק להזדמנות יוצאת דופן |
+| guidance | next.jobSearch.options[1] | new (the middle answer is back, between yes and no; D69 had removed it) | نعم، لفرصة استثنائية | Yes, for an exceptional opportunity | כן, להזדמנות יוצאת דופן |
 | guidance | next.completion.pick | new (above the missing items, each a link) | اختاروا ما تضيفونه أولًا: | Pick what to add first: | בחרו מה להוסיף קודם: |
 | guidance | next.completion.more | new (home page, after the first three items) | كل ما ينقص ملفك | Everything your profile is missing | כל מה שחסר בפרופיל |
 | member-opportunities | profile.photoAdd | new (profile page, when there is no photo yet; «تغيير الصورة» when there is one) | إضافة صورة | Add photo | הוספת תמונה |
