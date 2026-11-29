@@ -73,6 +73,10 @@ export const UNKNOWN_BACKOFF_MIN = 60;
 export const THROTTLE_DEFAULT_SEC = 60;
 /** The inline flush does not start a send with less time left than this (it would only time out as "unknown"). */
 export const MIN_SEND_MS = 1500;
+/** A WhatsApp or SMS send gets at least this long to answer, whatever is left of the caller's budget: a timeout there
+ *  is final (see record), and Meta takes up to 2.4 s on an ordinary day. 29 Nov 2026: 2 of 19 confirmations in a week
+ *  were cut off by what the email had left of the 3 s inline budget. */
+export const FINAL_SEND_TIMEOUT_MS = 8000;
 
 const log = (severity: "INFO" | "WARNING" | "ERROR", message: string, extra: Record<string, unknown> = {}) =>
   console.log(JSON.stringify({ severity, message, ...extra }));
@@ -156,7 +160,9 @@ const SIMULATED: Outcome = { status: "simulated" };
  * least UNKNOWN_BACKOFF_MIN and retries (M4); WhatsApp and SMS are final, because a duplicate is worse than a missing
  * message when the email and in-app copies exist.
  */
-async function record(row: PendingRow, o: Outcome, provider: string): Promise<DeliverResult> {
+async function record(row: PendingRow, o: Outcome, provider: string, startedAt?: number): Promise<DeliverResult> {
+  /** How long the provider took to answer, for the log line (the answer time of each channel can be watched). */
+  const ms = startedAt === undefined ? undefined : Date.now() - startedAt;
   let result: DeliverResult;
   let sql: string;
   let params: unknown[];
@@ -207,12 +213,12 @@ async function record(row: PendingRow, o: Outcome, provider: string): Promise<De
     }
   }
   const what = `${row.channel} ${row.template} to ${maskRecipient(row.recipient)}`; // lesson j: masked recipients only
-  if (result === "sent") log("INFO", `sent ${what}`, { id: row.id });
+  if (result === "sent") log("INFO", `sent ${what}`, { id: row.id, ms });
   else if (result === "simulated") log("INFO", `simulated ${what}`, { id: row.id });
   else if (o.status !== "simulated" && o.status !== "sent") {
     const verb = result === "failed" ? "failed" : result === "throttled" ? "throttled" : "will retry";
     log(result === "failed" ? "ERROR" : "WARNING", `${verb} ${what}`, {
-      id: row.id, error: o.error, attempts: row.attempts, unknown: o.status === "unknown" || undefined,
+      id: row.id, error: o.error, attempts: row.attempts, unknown: o.status === "unknown" || undefined, ms,
     });
   }
   return result;
@@ -290,7 +296,8 @@ export async function deliverClaimed(row: PendingRow, timeoutMs?: number): Promi
   try {
     if (row.channel === "email") {
       if (emailMode(row.recipient) === "simulated") return await record(row, SIMULATED, "simulated");
-      return await record(row, fromGraph(await sendEmailRow(row, timeoutMs)), "graph");
+      const t0 = Date.now();
+      return await record(row, fromGraph(await sendEmailRow(row, timeoutMs)), "graph", t0);
     }
     if (row.channel !== "whatsapp" && row.channel !== "sms") throw new Error(`unknown channel ${String(row.channel)}`); // lesson k
     const reason = await ineligible(row);
@@ -298,17 +305,20 @@ export async function deliverClaimed(row: PendingRow, timeoutMs?: number): Promi
       await skipClaimed(row, reason);
       return "skipped";
     }
-    const budget = timeoutMs ?? 10_000;
+    // Never less than FINAL_SEND_TIMEOUT_MS, even when the caller's budget is nearly spent: a timeout here is final.
+    const budget = Math.max(timeoutMs ?? 10_000, FINAL_SEND_TIMEOUT_MS);
     if (row.channel === "whatsapp") {
       if (whatsappMode(row.recipient) === "simulated") return await record(row, SIMULATED, "simulated");
       const p = waPayload(row.payload);
       const d = whatsappDriver();
       if (!p) return await record(row, { status: "failed", error: "whatsapp payload missing or invalid" }, d.name);
-      return await record(row, await d.send({ to: row.recipient, name: p.name, lang: p.lang, params: p.params, image: p.image, buttons: p.buttons, timeoutMs: budget }), d.name);
+      const t0 = Date.now();
+      return await record(row, await d.send({ to: row.recipient, name: p.name, lang: p.lang, params: p.params, image: p.image, buttons: p.buttons, timeoutMs: budget }), d.name, t0);
     }
     if (smsMode(row.recipient) === "simulated") return await record(row, SIMULATED, "simulated");
     const d = smsDriver();
-    return await record(row, await d.send({ to: row.recipient, body: row.body ?? "", timeoutMs: budget }), d.name);
+    const t0 = Date.now();
+    return await record(row, await d.send({ to: row.recipient, body: row.body ?? "", timeoutMs: budget }), d.name, t0);
   } catch (e) {
     log("ERROR", "outbox delivery error", { id: row.id, channel: row.channel, error: errMsg(e) });
     return "retry";
@@ -336,7 +346,8 @@ export async function deliverById(id: string, timeoutMs?: number): Promise<Deliv
 }
 
 /** Sends these pending rows (any channel, in order) one by one until the budget is spent; the rest waits for the cron.
- *  No send starts with less than MIN_SEND_MS left (lesson c); a throttle stops the flush. */
+ *  No send starts with less than MIN_SEND_MS left (lesson c); a throttle stops the flush. A WhatsApp or SMS send that
+ *  has started may run past the budget, up to FINAL_SEND_TIMEOUT_MS. */
 export async function flushOutbox(ids: string[], budgetMs = 3000): Promise<void> {
   const end = Date.now() + budgetMs;
   for (const id of ids) {

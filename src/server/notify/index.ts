@@ -135,7 +135,8 @@ export async function writeNotification(c: Db, p: PreparedNotification): Promise
 export type NotifyResult = "queued" | "skipped" | "duplicate" | "error";
 
 /**
- * Never throws. Writes in-app and message_log rows, then flushes this call's pending rows within ~3 s (decision 2).
+ * Never throws. Writes in-app and message_log rows, then flushes this call's pending rows within ~3 s (decision 2; a
+ * WhatsApp or SMS send that has started waits for its answer up to FINAL_SEND_TIMEOUT_MS, see outbox.ts).
  * defer: enqueue only, no inline flush (bulk sends such as reminders; the cron flushes, docs/plans/M3.md decision 7).
  * once: skip everything when this key was used before (notify_once, same transaction).
  * Optional templates stop going out past the weekly cap (CAPPED_TEMPLATES, CAPPED_PER_WEEK in seven days; the weekly
