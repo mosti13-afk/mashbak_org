@@ -172,7 +172,7 @@
         "hint": "لا يراه الأعضاء الآخرون. يحدد ما يظهر أولًا في صفحتك الرئيسية.",
         "options": [
           "نعم",
-          "نعم، لفرصة استثنائية",
+          "نعم، إذا كانت الفرصة استثنائية",
           "لا"
         ],
         "label": "عروض العمل"
@@ -564,7 +564,7 @@
         "hint": "Other members do not see this. It decides what your home page shows first.",
         "options": [
           "Yes",
-          "Yes, for an exceptional opportunity",
+          "Yes, if the opportunity is exceptional",
           "No"
         ],
         "label": "Job offers"
@@ -956,7 +956,7 @@
         "hint": "חברות וחברים אחרים לא רואים את זה. זה קובע מה יופיע ראשון בעמוד הבית שלך.",
         "options": [
           "כן",
-          "כן, להזדמנות יוצאת דופן",
+          "כן, אם ההזדמנות יוצאת דופן",
           "לא"
         ],
         "label": "הצעות עבודה"

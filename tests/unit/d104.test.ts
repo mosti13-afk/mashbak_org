@@ -15,11 +15,11 @@ describe("open to job offers: three answers", () => {
   it("has yes, only for something exceptional, and no, in that order, in every language", () => {
     expect(JOB_SEARCH).toEqual(["yes", "maybe", "no"]);
     for (const l of ["ar", "en", "he"] as const) expect(guidance[l].next.jobSearch.options).toHaveLength(3);
-    expect(guidance.ar.next.jobSearch.options[1]).toBe("نعم، لفرصة استثنائية");
+    expect(guidance.ar.next.jobSearch.options[1]).toBe("نعم، إذا كانت الفرصة استثنائية");
   });
   it("labels each saved answer, and nothing when unanswered", () => {
     const o = guidance.en.next.jobSearch.options;
-    expect(jobSearchLabel(o, "maybe")).toBe("Yes, for an exceptional opportunity");
+    expect(jobSearchLabel(o, "maybe")).toBe("Yes, if the opportunity is exceptional");
     expect(jobSearchLabel(o, "no")).toBe("No");
     expect(jobSearchLabel(o, null)).toBe("");
   });
