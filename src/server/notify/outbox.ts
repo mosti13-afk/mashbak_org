@@ -6,6 +6,7 @@ import { wants, type NotifyPrefs } from "@/lib/notify/prefs";
 import type { Channel } from "@/lib/types";
 import { emailMode, graphSend, graphSendMime, type GraphResult } from "./email";
 import { maskRecipient } from "./mask";
+import { waLinkOk } from "./whatsapp-templates";
 import { buildMime } from "./mime";
 import { smsDriver, smsMode, whatsappDriver, whatsappMode } from "./providers/select";
 import { EVENT_WA_TEMPLATE, isButtonPayload } from "./event-wa-rules";
@@ -32,7 +33,7 @@ import { unsubCategoryOf, unsubscribeApiUrl } from "./unsubscribe";
 
 /** image: header image URL of a phone-list campaign (src/server/notify/campaign.ts); member templates have none. */
 /** buttons: the payload of each quick-reply button, in order (event messages, PLAN D84). */
-export type WaPayload = { name: string; lang: string; params: string[]; image?: string; buttons?: string[] };
+export type WaPayload = { name: string; lang: string; params: string[]; image?: string; buttons?: string[]; link?: string };
 
 export interface OutboxRow {
   channel: "email" | "whatsapp" | "sms";
@@ -284,7 +285,8 @@ function waPayload(p: unknown): WaPayload | null {
   if (x.params.length > 20 || !x.params.every((v) => typeof v === "string")) return null;
   if (x.image !== undefined && !isCampaignImageUrl(x.image)) return null;
   if (x.buttons !== undefined && (!Array.isArray(x.buttons) || x.buttons.length > 3 || !x.buttons.every(isButtonPayload))) return null;
-  return { name: x.name, lang: x.lang, params: x.params, ...(x.image ? { image: x.image } : {}), ...(x.buttons?.length ? { buttons: x.buttons } : {}) };
+  if (x.link !== undefined && (typeof x.link !== "string" || !waLinkOk(x.link))) return null;
+  return { name: x.name, lang: x.lang, params: x.params, ...(x.image ? { image: x.image } : {}), ...(x.buttons?.length ? { buttons: x.buttons } : {}), ...(x.link ? { link: x.link } : {}) };
 }
 
 /**
@@ -313,7 +315,7 @@ export async function deliverClaimed(row: PendingRow, timeoutMs?: number): Promi
       const d = whatsappDriver();
       if (!p) return await record(row, { status: "failed", error: "whatsapp payload missing or invalid" }, d.name);
       const t0 = Date.now();
-      return await record(row, await d.send({ to: row.recipient, name: p.name, lang: p.lang, params: p.params, image: p.image, buttons: p.buttons, timeoutMs: budget }), d.name, t0);
+      return await record(row, await d.send({ to: row.recipient, name: p.name, lang: p.lang, params: p.params, image: p.image, buttons: p.buttons, link: p.link, timeoutMs: budget }), d.name, t0);
     }
     if (smsMode(row.recipient) === "simulated") return await record(row, SIMULATED, "simulated");
     const d = smsDriver();

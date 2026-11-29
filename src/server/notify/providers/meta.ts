@@ -28,11 +28,13 @@ export function classifyMetaError(status: number, body: unknown, retryAfter: str
 }
 
 /** Template components: an image header when the message carries one, then the body parameters. Pure. */
-export function components(m: Pick<WhatsAppMessage, "params" | "image" | "buttons">): object[] {
+export function components(m: Pick<WhatsAppMessage, "params" | "image" | "buttons" | "link">): object[] {
   const out: object[] = [];
   if (m.image) out.push({ type: "header", parameters: [{ type: "image", image: { link: m.image } }] });
   if (m.params.length) out.push({ type: "body", parameters: m.params.map((text) => ({ type: "text", text })) });
   (m.buttons ?? []).forEach((payload, i) => out.push({ type: "button", sub_type: "quick_reply", index: String(i), parameters: [{ type: "payload", payload }] }));
+  // A "_link" template's one URL button comes after any quick replies (D105)
+  if (m.link) out.push({ type: "button", sub_type: "url", index: String((m.buttons ?? []).length), parameters: [{ type: "text", text: m.link }] });
   return out;
 }
 

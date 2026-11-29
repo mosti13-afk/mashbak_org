@@ -80,7 +80,7 @@ export function prepareNotification(
   const emailOn = ov ? ov.email_enabled : true;
   const phone = to.phone ? toE164(to.phone) : null;
   const waOn = ov ? ov.whatsapp_enabled : !!t.wa;
-  const wa = waOn && phone && to.whatsappOk !== false && wants(to.prefs, cat, "whatsapp") ? waTemplateFor(key, locale, all, ov) : null;
+  const wa = waOn && phone && to.whatsappOk !== false && wants(to.prefs, cat, "whatsapp") ? waTemplateFor(key, locale, all, ov, r.cta?.path) : null;
   // One channel per message (site review, 13 Nov 2026): a member who gets this message on WhatsApp for real does not
   // get the same message by email as well. Account messages (codes, application answers) always go by email, and a
   // simulated WhatsApp row (no Meta access yet, or a number off the allow list) never replaces the email.
@@ -309,7 +309,7 @@ export async function sendTestMessage(
     } else if (channel === "whatsapp") {
       const real = whatsappMode(phone!) === "real";
       // The test always uses the broadcast template, whatever the admin toggles say, so the Meta side can be checked.
-      const payload = waTemplateFor("broadcast", lang, vars, ov);
+      const payload = waTemplateFor("broadcast", lang, vars, ov, r.cta?.path);
       if (!payload) return "failed";
       row = { channel, provider: real ? "meta" : "simulated", template: "broadcast", recipient: phone!, status: real ? "pending" : "simulated",
         body: r.short, locale: lang, payload };
