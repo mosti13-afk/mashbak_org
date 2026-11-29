@@ -24,20 +24,21 @@ const isLang = (l: string): l is Locale => l === "ar" || l === "en" || l === "he
 /** A template whose name ends in "_link" has one URL button, https://mashbak.org/{{1}} (D105, Mostafa 29 Nov 2026: "add
  *  a link to that straight away"). The message fills {{1}} with the page it is about, locale included. */
 export const LINK_SUFFIX = "_link";
-const LINK_RE = /^[a-z]{2}\/[A-Za-z0-9/_\-?=&.]{0,200}$/;
+const LINK_RE = /^[a-z]{2}\/[A-Za-z0-9/_\-?=&.%~]{0,200}$/;
 
 /** The keys and languages whose "mashbak_<key>_link" template Meta has approved: those messages switch to it by
  *  themselves. A key's language is added here only after the approval (an unapproved name fails at Meta). */
 export const LINK_READY: Partial<Record<TemplateKey, readonly Locale[]>> = {};
 
 /** A stored URL button suffix, checked before sending. Pure. */
-export const waLinkOk = (s: string) => LINK_RE.test(s);
+export const waLinkOk = (s: string) => LINK_RE.test(s) && !s.includes("..") && !s.includes("//");
 
 /** The URL button's suffix for a page path ("/app/members/x" in Arabic is "ar/app/members/x"), or null. Pure. */
 export function waLink(locale: Locale, path: string | null | undefined): string | null {
   if (!path || !path.startsWith("/") || path.startsWith("//")) return null;
-  const s = `${locale}${path}`;
-  return LINK_RE.test(s) ? s : null;
+  // a #fragment (the survey) cannot travel in a button; the page itself opens
+  const s = `${locale}${path.split("#")[0]}`;
+  return waLinkOk(s) ? s : null;
 }
 
 /** Meta name, language and cleaned parameters for a template, or null when it must not go on WhatsApp. `ctaPath`: the
@@ -54,8 +55,12 @@ export function waTemplateFor(
   const name = explicit || (LINK_READY[key]?.includes(locale) ? `${waName(key)}${LINK_SUFFIX}` : waName(key));
   const lng = LANG_RE.test(lang) ? lang : locale;
   // a "_link" template cannot be sent without its button: no page, no WhatsApp (the email or the app still carry it)
-  const link = name.endsWith(LINK_SUFFIX) ? waLink(isLang(lng) ? lng : locale, ctaPath) : null;
-  if (name.endsWith(LINK_SUFFIX) && !link) return null;
+  const base = lng.slice(0, 2);
+  const link = name.endsWith(LINK_SUFFIX) ? waLink(isLang(base) ? base : locale, ctaPath) : null;
+  if (name.endsWith(LINK_SUFFIX) && !link) {
+    console.log(JSON.stringify({ severity: "WARNING", message: `whatsapp ${name}: no usable page for the link button, sent by the other channels` }));
+    return null;
+  }
   return { name, lang: lng, params: (t.wa ?? []).map((k) => waParam(vars[k])), ...(link ? { link } : {}) };
 }
 

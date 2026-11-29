@@ -49,3 +49,16 @@ describe("switching a message to its _link template", () => {
     expect(Object.keys(LINK_READY)).toEqual([]);
   });
 });
+
+describe("link edge cases (D105 review)", () => {
+  it("drops a #fragment, keeps percent-encoded queries, refuses .. and //", () => {
+    expect(waLink("ar", "/app/events/1#survey")).toBe("ar/app/events/1");
+    expect(waLink("ar", "/app/events?q=%D8%A7")).toBe("ar/app/events?q=%D8%A7");
+    expect(waLink("ar", "/app/../admin")).toBeNull();
+    expect(waLink("ar", "/app//x")).toBeNull();
+  });
+  it("an override language like en_US opens the English page", () => {
+    const o = { key: "broadcast", subject: null, body: null, whatsapp_template: { name: "mashbak_broadcast_link", lang: "en_US" }, email_enabled: true, whatsapp_enabled: true } as unknown as TemplateOverride;
+    expect(waTemplateFor("broadcast", "ar", { name: "a", title: "b" }, o, "/app")?.link).toBe("en/app");
+  });
+});
