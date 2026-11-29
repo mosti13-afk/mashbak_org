@@ -14,6 +14,7 @@ import { isJobField } from "@/lib/job-fields";
 import { decodePrefs, isJobMode, isJobRegion, isJobType, prefsChange, prefsOf } from "@/lib/job-prefs";
 import { chosen, ownWords } from "@/lib/profile-choices";
 import { completeOnboarding } from "@/server/onboarding";
+import { JOB_SEARCH } from "@/lib/job-search";
 
 // Profile editor (workstream A1, task A1.3), ported from the reference saveProfile (H/06-source-code/src/app/actions.ts).
 // avatar_url and cv_file are set by the upload routes (decision 1); a phone change clears phone_verified_at in the
@@ -157,7 +158,7 @@ export async function undoPrefs(code: string, localeIn: string): Promise<{ ok: b
 export async function setJobSearch(f: FormData): Promise<void> {
   const locale = loc(f);
   const v = await requireMember(locale);
-  const answer = z.enum(["yes", "no"]).safeParse(f.get("job_search"));
+  const answer = z.enum(JOB_SEARCH).safeParse(f.get("job_search"));
   if (answer.success) await repo.updateProfile(v.id, { job_search: answer.data });
   revalidatePath(`/${locale}/app`, "layout");
   redirect(f.get("back") === "jobs" ? `/${locale}/app/jobs` : `/${locale}/app`);

@@ -279,7 +279,7 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
       </div>
 
       {completion.percent < 100 && (
-        <ProfileCompletion slim percent={completion.percent} missing={completion.missing} copy={N.completion} href={`${b}/profile/edit/${COMPLETION_SECTION[completion.missing[0]] ?? "basics"}`} sep={sep} />
+        <ProfileCompletion slim percent={completion.percent} missing={completion.missing} copy={N.completion} itemHref={(k) => `${b}/profile/edit/${COMPLETION_SECTION[k] ?? "basics"}`} href={`${b}/profile`} sep={sep} />
       )}
 
       {welcomed && <div role="status" className="mb-4"><Notice>{W.saved}</Notice></div>}

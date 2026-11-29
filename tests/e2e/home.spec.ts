@@ -41,15 +41,16 @@ test.describe("member Home (M1)", () => {
     const page = await signInAs(browser, email);
     const bar = page.getByTestId("profile-completion");
     await expect(bar).toBeVisible();
-    await expect(bar.getByTestId("completion-missing")).toHaveText(C.missing.replace("{x}", `${C.items.cv}، ${C.items.companyLink}`));
+    // each missing item is its own link, so the member picks what to fill in (D104)
+    await expect(bar.getByTestId("completion-items").getByRole("link")).toHaveText([`+${C.items.cv}`, `+${C.items.companyLink}`]);
     await expect(bar.getByTestId("completion-percent")).toHaveText("83%"); // 10 of 12 (the areas of expertise count since PLAN D93)
     // a member between jobs has no company to link: the step is not asked (member experience review, 13 Nov 2026)
     await sql("update profiles set company = null where id = $1", [id]);
     await page.reload();
-    await expect(bar.getByTestId("completion-missing")).toHaveText(C.missing.replace("{x}", C.items.cv));
+    await expect(bar.getByTestId("completion-items").getByRole("link")).toHaveText([`+${C.items.cv}`]);
     await expect(bar.getByTestId("completion-percent")).toHaveText("91%"); // 10 of 11
-    await bar.click();
-    // The bar opens the part where the first missing thing is filled in (PLAN D92); the list shows the bar too
+    await bar.getByTestId("completion-item-cv").click();
+    // An item opens the part where it is filled in (PLAN D92, D104); the list shows the bar too
     await expect(page).toHaveURL(/\/ar\/app\/profile\/edit\/contact$/); // the CV sits with the phone since PLAN D93
     await page.goto("/ar/app/profile");
     await expect(page.getByTestId("profile-completion").getByTestId("completion-percent")).toHaveText("91%");

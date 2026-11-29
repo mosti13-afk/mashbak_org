@@ -20,7 +20,7 @@ export function AvatarUpload(p: { current: string | null; name: string; gender?:
   const id = useId();
   const busy = state === "uploading";
   return (
-    <div className="flex min-w-0 items-center gap-4" data-testid="avatar-upload">
+    <div id="photo" className="flex min-w-0 scroll-mt-24 items-center gap-4" data-testid="avatar-upload">
       <Avatar src={has ? url ?? p.current : null} name={p.name} size={72} gender={p.gender} />
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">

@@ -3147,3 +3147,12 @@ Program text lives in the `programs` table. The seed file changes for new databa
 | seed/data/programs + migration 0042 | leadtech-high-tech-club: title (en, he), summary, body (paragraphs 1, 2 and the joining sentence), target_audience | changed (Mostafa: technical roles in high-tech only, four or more years; the name is spelled LeadTek, with a K) | مساحة مهنية ضمن مشبك، بالشراكة مع Hasoub Labs، لمن يعملون في الأدوار التقنية في الهايتك بخبرة أربع سنوات فأكثر. / لمن النادي؟ لمن يعملون في الأدوار التقنية في الهايتك بخبرة أربع سنوات فأكثر في مجالهم: البرمجة، البيانات، الأمن السيبراني، إدارة المنتج والتصميم. النادي للأدوار التقنية فقط، ويناسب خصوصًا من يتجه إلى دور قيادي: قيادة فريق، إدارة مجموعة، أو دور تقني رفيع. | LeadTek, High-Tech Club / A professional space within Mashbak, in partnership with Hasoub Labs, for people in technical roles in high-tech with four or more years of experience. | LeadTek, מועדון ההייטק / see programs.json |
 
 No other new string in D102 (the hero, the closing band, the fade above the tab bar and the motion are not text).
+
+### D104: profile photo link, completion items, the middle answer on job offers (29 Nov 2026)
+
+| File | Key | Change | ar | en | he |
+|---|---|---|---|---|---|
+| guidance | next.jobSearch.options[1] | new (the middle answer is back, between yes and no; D69 had removed it) | فقط لفرصة مميزة | Only for something exceptional | רק להזדמנות יוצאת דופן |
+| guidance | next.completion.pick | new (above the missing items, each a link) | اختاروا ما تضيفونه أولًا: | Pick what to add first: | בחרו מה להוסיף קודם: |
+| guidance | next.completion.more | new (home page, after the first three items) | كل ما ينقص ملفك | Everything your profile is missing | כל מה שחסר בפרופיל |
+| member-opportunities | profile.photoAdd | new (profile page, when there is no photo yet; «تغيير الصورة» when there is one) | إضافة صورة | Add photo | הוספת תמונה |

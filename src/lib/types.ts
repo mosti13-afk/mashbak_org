@@ -34,7 +34,7 @@ export interface Profile {
   /** UX review 13 Nov 2026, item 38: hiring, speaking, board. Not asked and not shown since PLAN D93 (the column stays). */
   open_to?: string[];
   /** item 26: open to job offers; private */
-  job_search?: "yes" | "no" | null;
+  job_search?: "yes" | "maybe" | "no" | null;
   /** What the member is looking for (PLAN D91, private): job-field keys (lib/job-fields.ts) and role names in their own
    *  words. When set, job suggestions come from them first, not from the CV. */
   job_fields?: string[];

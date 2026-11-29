@@ -172,6 +172,7 @@
         "hint": "لا يراه الأعضاء الآخرون. يحدد ما يظهر أولًا في صفحتك الرئيسية.",
         "options": [
           "نعم",
+          "فقط لفرصة مميزة",
           "لا"
         ],
         "label": "عروض العمل"
@@ -277,6 +278,8 @@
         "why": "كلما اكتمل ملفك، كانت الوظائف والأشخاص المقترحون أقرب إليك.",
         "missing": "الناقص: {x}",
         "done": "ملفك مكتمل",
+        "pick": "اختاروا ما تضيفونه أولًا:",
+        "more": "كل ما ينقص ملفك",
         "items": {
           "role": "دورك الحالي",
           "field": "مجالك",
@@ -561,6 +564,7 @@
         "hint": "Other members do not see this. It decides what your home page shows first.",
         "options": [
           "Yes",
+          "Only for something exceptional",
           "No"
         ],
         "label": "Job offers"
@@ -666,6 +670,8 @@
         "why": "The fuller your profile, the closer the jobs and people we suggest.",
         "missing": "Still missing: {x}",
         "done": "Your profile is complete",
+        "pick": "Pick what to add first:",
+        "more": "Everything your profile is missing",
         "items": {
           "role": "Your current role",
           "field": "Your field",
@@ -950,6 +956,7 @@
         "hint": "חברות וחברים אחרים לא רואים את זה. זה קובע מה יופיע ראשון בעמוד הבית שלך.",
         "options": [
           "כן",
+          "רק להזדמנות יוצאת דופן",
           "לא"
         ],
         "label": "הצעות עבודה"
@@ -1055,6 +1062,8 @@
         "why": "ככל שהפרופיל מלא יותר, המשרות והאנשים שנציע יתאימו לך יותר.",
         "missing": "חסר: {x}",
         "done": "הפרופיל שלך מלא",
+        "pick": "בחרו מה להוסיף קודם:",
+        "more": "כל מה שחסר בפרופיל",
         "items": {
           "role": "התפקיד הנוכחי",
           "field": "התחום שלך",

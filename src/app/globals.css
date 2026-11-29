@@ -93,6 +93,13 @@
    the same evening and removed: for its 200 ms the text is paler, and the contrast check caught it.) */
 @keyframes step-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .step-in { animation: step-in 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+/* D104: the profile completion bar fills from empty, then each missing item settles in. Transform only (no fade), so
+   the text never shows paler; the reduced-motion rule below stops both. */
+@keyframes completion-fill { from { transform: scaleX(0); } to { transform: none; } }
+.completion-fill { transform-origin: var(--fill-from, right); animation: completion-fill 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s backwards; }
+:where([dir="ltr"]) .completion-fill { --fill-from: left; }
+@keyframes completion-chip { from { transform: translateY(8px) scale(0.92); } to { transform: none; } }
+.completion-chip { animation: completion-chip 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
 @keyframes sheet {
   from { opacity: 0; transform: translateY(-16px); }
   to { opacity: 1; transform: none; }

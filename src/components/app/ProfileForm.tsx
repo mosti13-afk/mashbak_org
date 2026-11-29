@@ -20,6 +20,7 @@ import { profileOptions, splitSaved, type ChoiceQuestion } from "@/lib/profile-c
 import { localAnswer, type ProfileSection } from "@/lib/profile-sections";
 import { BIO_MAX } from "@/lib/schemas/profile";
 import type { Company, Profile } from "@/lib/types";
+import { JOB_SEARCH, jobSearchLabel } from "@/lib/job-search";
 import { saveProfile } from "@/server/actions/profile";
 import { ProfileWriter } from "./ProfileWriter";
 
@@ -222,14 +223,14 @@ export function ProfileSectionForm({ section, v, locale, t, M, O, companies, sec
             <Answers q="challenges" name="challenges" labels={OB.challenges.options} saved={v.current_interests} E={E} sep={sep} legend={E.challenges} quiet />
           </Fold>
           <Fold id="jobs" title={E.jobs} add={E.add} open={refused} now={[
-            v.job_search ? `${NX.jobSearch.label}: ${NX.jobSearch.options[v.job_search === "yes" ? 0 : 1]}` : "",
+            v.job_search ? `${NX.jobSearch.label}: ${jobSearchLabel(NX.jobSearch.options, v.job_search)}` : "",
             ...(v.job_fields ?? []).map((k) => (JF as Record<string, string>)[k] ?? k), ...(v.job_roles ?? []),
             ...JP.job_regions.map((k) => RG[k]), ...JP.job_modes.map((k) => t.app.jobs.modes[k]), ...JP.job_types.map((k) => t.app.jobs.types[k]),
             JP.job_manage ? `${E.jobManage}: ${E.jobManageOptions[JP.job_manage === "yes" ? 0 : 1]}` : "",
           ].filter(Boolean).join(sep)}>
             <fieldset data-testid="job-search">
               <legend className="label">{NX.jobSearch.q}</legend>
-              <ChoiceRows name="job_search" type="radio" className="grid grid-cols-2 gap-2" options={(["yes", "no"] as const).map((k, i) => ({ value: k, label: NX.jobSearch.options[i] }))} checked={new Set(v.job_search ? [v.job_search] : [])} />
+              <ChoiceRows name="job_search" type="radio" className="grid gap-2 sm:grid-cols-3" options={JOB_SEARCH.map((k, i) => ({ value: k, label: NX.jobSearch.options[i] }))} checked={new Set(v.job_search ? [v.job_search] : [])} />
             </fieldset>
             <fieldset className="min-w-0" data-testid="choices-job-fields">
               <legend className="label">{E.jobFields}</legend>

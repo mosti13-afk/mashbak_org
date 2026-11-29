@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { JOB_SEARCH } from "@/lib/job-search";
 import { toE164 } from "@/lib/phone";
 import { checkbox, httpsUrl, list, optional, url } from "./shared";
 
@@ -28,7 +29,7 @@ export const ProfileFields = z
     open_to_mentoring: checkbox,
     ai_opt_out: checkbox,
     // the private job-offers answer (UX review 13 Nov 2026, item 26)
-    job_search: z.enum(["yes", "no"]).optional().catch(undefined),
+    job_search: z.enum(JOB_SEARCH).optional().catch(undefined),
     mentor_request: checkbox,
   });
 const named = (p: { full_name_ar: string; full_name_en: string }, ctx: z.RefinementCtx) => {

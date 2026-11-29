@@ -132,7 +132,7 @@ const prefLine = (p: JobPrefs | JobPrefsPatch) => [
 ].filter(Boolean).join("; ");
 
 /** "Open to job offers" as the prompt says it (AI-02). */
-const jobOffers = (v: Pick<Profile, "job_search">) => (v.job_search === "no" ? "no" : v.job_search === "yes" ? "yes" : "not said");
+const jobOffers = (v: Pick<Profile, "job_search">) => (v.job_search === "no" ? "no" : v.job_search === "yes" ? "yes" : v.job_search === "maybe" ? "only for something exceptional" : "not said");
 
 /** `saved`: the work preferences just saved from the member's last message (chat.ts), so the answer can build on them. */
 export async function buildAssistantContext(viewer: Profile, locale: Locale, question: string | string[], saved?: JobPrefsPatch | null): Promise<AssistantContext> {

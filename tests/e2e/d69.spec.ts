@@ -44,27 +44,27 @@ test("a member opens their own profile as other members see it, without the requ
   await page.context().close();
 });
 
-test("the jobs page asks \"open to job offers?\" with yes and no only, until it is answered", async ({ browser }, info) => {
+test("the jobs page asks \"open to job offers?\" with yes, only for something exceptional, and no, until it is answered (D69, D104)", async ({ browser }, info) => {
   const yes = e2eEmail("d69", info, `jy${stamp(info)}`);
   const no = e2eEmail("d69", info, `jn${stamp(info)}`);
   const [yesId, noId] = [await createMember(yes), await createMember(no)];
   await sql("update profiles set job_search = null where id = any($1::uuid[])", [[yesId, noId]]);
-  for (const [email, id, pick, stored] of [[yes, yesId, 0, "yes"], [no, noId, 1, "no"]] as const) {
+  for (const [email, id, pick, stored] of [[yes, yesId, 0, "yes"], [no, noId, 2, "no"]] as const) {
     const page = await signInAs(browser, email);
     await page.goto("/ar/app/jobs");
     const card = page.getByTestId("jobs-question");
     await expect(card).toContainText(N.jobSearch.q);
-    await expect(card.getByRole("button")).toHaveText([N.jobSearch.options[0], N.jobSearch.options[1]]);
+    await expect(card.getByRole("button")).toHaveText([N.jobSearch.options[0], N.jobSearch.options[1], N.jobSearch.options[2]]);
     await expectNoOverflow(page, [360, 390, 1440]);
     await card.getByRole("button", { name: N.jobSearch.options[pick], exact: true }).click();
     await expect(page).toHaveURL(/\/ar\/app\/jobs$/);
     await expect(page.getByTestId("jobs-question")).toHaveCount(0);
     expect(await sql("select job_search from profiles where id = $1", [id])).toEqual([{ job_search: stored }]);
-    // The profile keeps the answer changeable, with the same two choices
+    // The profile keeps the answer changeable, with the same three choices
     await page.goto("/ar/app/profile/edit/looking");
     await page.getByTestId("fold-jobs").locator("summary").click(); // each question opens in place (PLAN D93)
     const choice = page.getByTestId("job-search").locator('input[name="job_search"]');
-    await expect(choice).toHaveCount(2); // yes, no
+    await expect(choice).toHaveCount(3); // yes, only for something exceptional, no
     await expect(page.getByTestId("job-search").locator(`input[value="${stored}"]`)).toBeChecked();
     await page.context().close();
   }
