@@ -2,6 +2,7 @@ import { EMAIL_BULK_PER_MINUTE, WHATSAPP_BULK_PER_MINUTE } from "@/lib/env";
 import { cronAuthorized } from "@/server/cron";
 import { retryDue } from "@/server/notify";
 import { cleanupM5, resumeBulk, sendBulk } from "@/server/notify/bulk";
+import { templateCatalog } from "@/server/notify/meta-templates";
 import { syncCalendars } from "@/server/calendar/sync";
 
 // Outbox (docs/plans/M2.md decision 11, docs/plans/M4.md decision 12, docs/plans/M5.md decisions 2, 7 to 9): Cloud
@@ -27,6 +28,9 @@ export async function GET(req: Request): Promise<Response> {
         console.error(JSON.stringify({ severity: "ERROR", message: "cron calendar failed", error: e instanceof Error ? e.message : String(e) }));
         return { synced: 0, failed: 0, deleted: 0 };
       }),
+      // Meta's status of the WhatsApp templates, kept for five minutes: a template in review is not sent (30 Nov 2026).
+      // Never throws.
+      templateCatalog(),
     ]);
     const cleanup = await cleanupM5();
     const result = { ...retry, resumed, bulk, bulkWhatsapp, calendar, cleanup };

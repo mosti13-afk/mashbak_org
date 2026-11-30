@@ -13,6 +13,7 @@ import { maskRecipient } from "./mask";
 import { deliverById, enqueue, flushOutbox, retryDue as retryOutbox, type OutboxRow } from "./outbox";
 import { smsConfigured, smsMode, verifyProvider, whatsappConfigured, whatsappMode } from "./providers/select";
 import { smsAllowed } from "./rules";
+import { waTemplateSendable } from "./meta-templates";
 import { waTemplateFor } from "./whatsapp-templates";
 import { templateOverrides } from "./overrides";
 import type { DigestData } from "./digest";
@@ -80,7 +81,10 @@ export function prepareNotification(
   const emailOn = ov ? ov.email_enabled : true;
   const phone = to.phone ? toE164(to.phone) : null;
   const waOn = ov ? ov.whatsapp_enabled : !!t.wa;
-  const wa = waOn && phone && to.whatsappOk !== false && wants(to.prefs, cat, "whatsapp") ? waTemplateFor(key, locale, all, ov) : null;
+  const waWanted = waOn && phone && to.whatsappOk !== false && wants(to.prefs, cat, "whatsapp") ? waTemplateFor(key, locale, all, ov) : null;
+  // A template Meta is reviewing again, rejected or paused is refused on every send (132001, 30 Nov 2026): no WhatsApp
+  // row then, so the message goes by the member's other channels until Meta approves it (meta-templates.ts).
+  const wa = waWanted && phone && (whatsappMode(phone) !== "real" || waTemplateSendable(waWanted.name, waWanted.lang)) ? waWanted : null;
   // One channel per message (site review, 13 Nov 2026): a member who gets this message on WhatsApp for real does not
   // get the same message by email as well. Account messages (codes, application answers) always go by email, and a
   // simulated WhatsApp row (no Meta access yet, or a number off the allow list) never replaces the email.

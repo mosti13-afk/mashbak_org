@@ -111,6 +111,20 @@ export function readCatalog(data: unknown[], source: "meta" | "demo"): TemplateC
   return out;
 }
 
+/** Meta's status of every template the account lists, by "name|language" (APPROVED, PENDING, REJECTED, PAUSED...).
+ *  Entries without a valid name and language are left out. Pure. */
+export function readStatuses(data: unknown[]): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const t of data) {
+    if (!t || typeof t !== "object") continue;
+    const o = t as Obj;
+    const name = str(o.name, 512);
+    const lang = str(o.language, 8);
+    if (NAME_RE.test(name) && LANG_RE.test(lang)) out.set(`${name}|${lang}`, str(o.status, 40));
+  }
+  return out;
+}
+
 export const templateValue = (t: Pick<MetaTemplate, "name" | "lang">) => `${t.name}|${t.lang}`;
 export const findTemplate = (c: TemplateCatalog, name: string, lang: string) => c.templates.find((t) => t.name === name && t.lang === lang) ?? null;
 
