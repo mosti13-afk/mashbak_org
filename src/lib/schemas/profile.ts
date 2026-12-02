@@ -32,6 +32,7 @@ export const ProfileFields = z
     // the private job-offers answer (UX review 13 Nov 2026, item 26)
     job_search: z.enum(JOB_SEARCH).optional().catch(undefined),
     mentor_request: checkbox,
+    mentee_request: checkbox,
   });
 const named = (p: { full_name_ar: string; full_name_en: string }, ctx: z.RefinementCtx) => {
   if (p.full_name_ar.length < 2 && p.full_name_en.length < 2) ctx.addIssue({ code: "custom", path: ["full_name_ar"], message: "name" });
@@ -48,7 +49,7 @@ export const SECTION_SCHEMAS = {
   // "From my experience" is no longer asked (Mostafa, 22 Nov): saving this part leaves an older answer as it is
   about: ProfileFields.pick({ bio: true }),
   help: ProfileFields.pick({ open_to_mentoring: true, mentor_request: true }),
-  looking: ProfileFields.pick({ job_search: true }),
+  looking: ProfileFields.pick({ job_search: true, mentee_request: true }),
   contact: ProfileFields.pick({ phone: true, ai_opt_out: true }),
 } as const;
 /** A headline the profile writer applied on the About part (M5 decision 16): saved with it, only when present */

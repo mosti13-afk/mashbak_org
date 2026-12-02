@@ -3173,3 +3173,12 @@ No other new string in D102 (the hero, the closing band, the fade above the tab 
 | profile-edit | sector2Hint | new | عند العمل في مجالين، يظهر ملفك في كليهما. | If you work across two fields, your profile appears in both. | למי שעובדים בשני תחומים: הפרופיל מופיע בשניהם. |
 | guidance | rec.why.pTarget | new (why a person is suggested: their title is in the job field or role the member chose) | من المجال أو الدور الذي اخترته للبحث عن عمل | Works in a field or role you chose | מהתחום או מהתפקיד שבחרת |
 | admin | overview.insights.* | new (admin overview, "Community insights": title, sub and the card titles and rows) | ملامح المجتمع / أرقام مجمّعة مما كتبه الأعضاء النشطون في ملفاتهم، دون أسماء. / see admin.json | Community insights / Totals from what active members wrote on their profiles. No names. / see admin.json | תמונת הקהילה / see admin.json |
+
+### D108: "I'm looking for a mentor" on the profile (2 Dec 2026)
+
+| File | Key | Change | ar | en | he |
+|---|---|---|---|---|---|
+| guidance | next.mentee.request | new (profile, the private part "What I'm looking for", a switch) | أبحث عن مرشد أو مرشدة | I'm looking for a mentor | מעניין אותי למצוא מנטורית או מנטור |
+| guidance | next.mentee.hint | new | لا يراه الأعضاء. يظهر لفريق مشبك فقط، لمعرفة من يبحث عن إرشاد. | Members don't see this. Only the Mashbak team does, to know who is looking for mentoring. | חברי הקהילה לא רואים את זה. רק צוות משבק, כדי לדעת מי מחפשים מנטורינג. |
+| guidance | next.mentee.adminTitle, adminSub, none | new (Admin, Members, under the mentor requests) | يبحثون عن إرشاد / أعضاء فعّلوا «أبحث عن مرشد أو مرشدة» في ملفهم، أو اختاروا ذلك هدفًا عند الانضمام. لا يراه الأعضاء الآخرون. / لا أحد حاليًا. | Looking for a mentor / see guidance.json / Nobody right now. | מחפשים מנטורינג / see guidance.json / אין כרגע. |
+| admin | overview.insights.mentorsSeek | new (a row of the mentoring card in Community insights) | يبحثون عن مرشد أو مرشدة | Looking for a mentor | מחפשים מנטורינג |

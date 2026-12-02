@@ -75,7 +75,8 @@
         "ai": "مشبكني هذا الشهر",
         "aiMembers": "أعضاء استخدموه",
         "aiCalls": "عدد الطلبات",
-        "none": "لا بيانات بعد."
+        "none": "لا بيانات بعد.",
+        "mentorsSeek": "يبحثون عن مرشد أو مرشدة"
       }
     },
     "members": {
@@ -740,7 +741,8 @@
         "ai": "Mashbakni this month",
         "aiMembers": "Members who used it",
         "aiCalls": "Requests",
-        "none": "No data yet."
+        "none": "No data yet.",
+        "mentorsSeek": "Looking for a mentor"
       }
     },
     "members": {
@@ -1405,7 +1407,8 @@
         "ai": "משבקני החודש",
         "aiMembers": "השתמשו בו",
         "aiCalls": "מספר הפניות",
-        "none": "אין נתונים עדיין."
+        "none": "אין נתונים עדיין.",
+        "mentorsSeek": "מחפשים מנטורינג"
       }
     },
     "members": {

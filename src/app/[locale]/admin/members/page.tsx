@@ -1,4 +1,5 @@
 import guidance from "@/i18n/messages/guidance.json";
+import { seeksMentor } from "@/lib/insights";
 import { fieldLabel } from "@/lib/member-labels";
 import { Download, Search } from "lucide-react";
 import Link from "next/link";
@@ -49,6 +50,10 @@ export default async function AdminMembers({ params, searchParams }: { params: P
     (!status || m.status === status) && (!role || m.role === role) && (!deletion || !!m.deletion_requested_at));
   const S = t.admin.statuses;
   const MN = guidance[locale].next.mentor;
+  const ME = guidance[locale].next.mentee;
+  // newest request first; members who only chose the goal come after
+  const seekers = all.filter((m) => m.status === "active" && seeksMentor(m))
+    .sort((a, z) => (z.mentee_requested_at ?? "").localeCompare(a.mentee_requested_at ?? ""));
   const requests = all.filter((m) => m.status === "active" && m.mentor_requested_at && !m.open_to_mentoring && m.id !== me.id)
     .sort((a, z) => (a.mentor_requested_at ?? "").localeCompare(z.mentor_requested_at ?? ""));
   const b = `/${locale}/admin/members`;
@@ -88,6 +93,24 @@ export default async function AdminMembers({ params, searchParams }: { params: P
             ))}
           </ul>
         ) : <p className="mt-2 text-sm text-ink-2">{MN.none}</p>}
+      </section>
+      {/* Looking for a mentor (PLAN D108, Mostafa 2 Dec 2026): who asked, so the team knows; nothing to approve */}
+      <section id="mentee-requests" className="card mb-5 scroll-mt-20 p-4" data-testid="mentee-requests">
+        <h2 className="font-bold text-navy-ink">{ME.adminTitle} {seekers.length > 0 && <span className="text-ink-2" dir="ltr">({seekers.length})</span>}</h2>
+        <p className="mt-0.5 text-[14px] leading-6 text-ink-2">{ME.adminSub}</p>
+        {seekers.length ? (
+          <ul className="mt-3 divide-y divide-line">
+            {seekers.map((m) => (
+              <li key={m.id} className="flex flex-wrap items-center gap-3 py-2.5">
+                <Avatar src={m.avatar_url} name={displayName(m, locale)} size={36} gender={m.gender} />
+                <span className="min-w-0 flex-1">
+                  <Link href={`/${locale}/app/members/${m.id}`} className="-my-2.5 block truncate py-2.5 font-bold hover:underline" dir="auto">{displayName(m, locale)}</Link>
+                  <span className="block truncate text-xs text-ink-2" dir="auto">{[m.headline, m.company, fieldLabel(dropdowns, m, locale), m.years_experience != null ? `${m.years_experience}y` : null].filter(Boolean).join(" · ")}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : <p className="mt-2 text-sm text-ink-2">{ME.none}</p>}
       </section>
       <form className="card mb-5 grid gap-2 p-2 sm:grid-cols-[1fr_auto_auto_auto]" role="search">
         <label className="relative min-w-0">

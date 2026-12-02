@@ -13,7 +13,7 @@ import type { Profile } from "./types";
  */
 type Row = Pick<Profile, "status" | "sector" | "city" | "career_goals" | "help_offers" | "open_to_mentoring" | "headline" | "bio" | "avatar_url" |
   "linkedin_url" | "company" | "company_id" | "years_experience" | "interests"> & {
-  sector_2?: string | null; current_interests?: string[] | null; job_search?: string | null; mentor_requested_at?: string | null;
+  sector_2?: string | null; current_interests?: string[] | null; job_search?: string | null; mentor_requested_at?: string | null; mentee_requested_at?: string | null;
   expertise?: string[] | null; cv_file?: string | null; cv_url?: string | null;
 };
 
@@ -26,7 +26,7 @@ export interface CommunityInsights {
   help: Count<number>[];
   jobSearch: Record<JobSearch | "unanswered", number>;
   regions: Count<Region | "other">[];
-  mentors: { approved: number; requested: number };
+  mentors: { approved: number; requested: number; seeking: number };  // seeking: asked for a mentor (D108) or chose it as a goal
   profile: { average: number; complete: number };  // average completion percent; members at 80% or more
 }
 
@@ -38,6 +38,11 @@ const tally = <K>(keys: K[]): Count<K>[] => {
 // one member counts once per option, however the answer was written
 const answers = (rows: Row[], q: OnboardingQuestion, pick: (r: Row) => string[] | null | undefined) =>
   tally(rows.flatMap((r) => [...new Set((pick(r) ?? []).map((a) => optionIndex(q, a)))]));
+
+/** Looking for a mentor: the profile switch (PLAN D108) or the goal "Finding a mentor" from the welcome questions. */
+export const seeksMentor = (r: { mentee_requested_at?: string | null; career_goals?: string[] | null }) =>
+  !!r.mentee_requested_at || (r.career_goals ?? []).some((g) => optionIndex("goals", g) === MENTOR_GOAL);
+const MENTOR_GOAL = 4;
 
 export function communityInsights(all: Row[]): CommunityInsights {
   const rows = all.filter((r) => r.status === "active");
@@ -53,7 +58,7 @@ export function communityInsights(all: Row[]): CommunityInsights {
       no: rows.filter((r) => r.job_search === "no").length, unanswered: rows.filter((r) => !isJobSearch(r.job_search)).length,
     },
     regions: tally(rows.map((r) => regionOf(r.city) ?? ("other" as const))),
-    mentors: { approved: rows.filter((r) => r.open_to_mentoring).length, requested: rows.filter((r) => !r.open_to_mentoring && !!r.mentor_requested_at).length },
+    mentors: { approved: rows.filter((r) => r.open_to_mentoring).length, requested: rows.filter((r) => !r.open_to_mentoring && !!r.mentor_requested_at).length, seeking: rows.filter(seeksMentor).length },
     profile: { average: pct.length ? Math.round(pct.reduce((a, b) => a + b, 0) / pct.length) : 0, complete: pct.filter((p) => p >= 80).length },
   };
 }

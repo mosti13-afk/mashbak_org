@@ -16,7 +16,7 @@ import type { EventWithStats, JobWithPoster, Profile } from "./types";
 
 export type Why = { key: string; x?: string };
 
-type Viewer = Pick<Profile, "career_goals" | "headline" | "years_experience" | "sector" | "city" | "interests" | "current_interests" | "company_id"> & { sector_2?: string | null; job_search?: string | null; bio?: string | null; company_sector?: string | null; cv_text?: string | null; job_fields?: string[] | null; job_roles?: string[] | null;
+type Viewer = Pick<Profile, "career_goals" | "headline" | "years_experience" | "sector" | "city" | "interests" | "current_interests" | "company_id"> & { sector_2?: string | null; job_search?: string | null; mentee_requested_at?: string | null; bio?: string | null; company_sector?: string | null; cv_text?: string | null; job_fields?: string[] | null; job_roles?: string[] | null;
   job_regions?: string[] | null; job_modes?: string[] | null; job_types?: string[] | null; job_manage?: string | null };
 
 /** What the member said they are looking for (PLAN D91): job-field keys and role names in their own words. */
@@ -256,7 +256,7 @@ export function personFit(m: RecMember, v: Viewer, followed: string[]): { score:
   if (offer) { score += 3; why.push({ key: "pHelp", x: offer, w: 3 }); }
   if (m.company_id && followed.includes(m.company_id) && m.company) { score += 2.5; why.push({ key: "pFollow", x: m.company, w: 2.5 }); }
   if (wantsManagement(v) && MGMT.test(m.headline ?? "")) { score += 2; why.push({ key: "pLead", w: 2 }); }
-  if (m.open_to_mentoring && (v.career_goals ?? []).some((g) => MENTOR.test(g))) { score += 2; why.push({ key: "pMentor", w: 2.2 }); }
+  if (m.open_to_mentoring && (!!v.mentee_requested_at || (v.career_goals ?? []).some((g) => MENTOR.test(g)))) { score += 2; why.push({ key: "pMentor", w: 2.2 }); }
   // An area of expertise the person listed (PLAN D93, public) that meets what the member wants or follows
   const wants = new Set([...need, ...(v.interests ?? []).flatMap(needWords)]);
   const expert = (m.expertise ?? []).find((x) => needWords(x).some((w) => wants.has(w)));

@@ -233,7 +233,7 @@ function Insights({ i, A, locale, fieldName, ai }: { i: CommunityInsights; A: (t
     { id: "insight-jobs", title: O.jobs, rows: [{ k: js[0], v: i.jobSearch.yes }, { k: js[1], v: i.jobSearch.maybe }, { k: js[2], v: i.jobSearch.no }, { k: O.unanswered, v: i.jobSearch.unanswered }] },
     { id: "insight-regions", title: O.regions, rows: top(i.regions, (k) => (k === "other" ? O.otherPlace : G.next.regions[k])) },
     { id: "insight-profile", title: O.profile, rows: [{ k: O.profileAvg, v: `${i.profile.average}%` }, { k: O.profileDone, v: i.profile.complete }] },
-    { id: "insight-mentors", title: O.mentors, rows: [{ k: O.mentorsOn, v: i.mentors.approved }, { k: O.mentorsAsk, v: i.mentors.requested }] },
+    { id: "insight-mentors", title: O.mentors, rows: [{ k: O.mentorsOn, v: i.mentors.approved }, { k: O.mentorsAsk, v: i.mentors.requested }, { k: O.mentorsSeek, v: i.mentors.seeking }] },
     ...(ai ? [{ id: "insight-ai", title: O.ai, rows: [{ k: O.aiMembers, v: ai.members }, { k: O.aiCalls, v: ai.calls }] }] : []),
   ];
   return (

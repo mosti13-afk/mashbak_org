@@ -110,7 +110,7 @@ describe("community insights", () => {
   it("splits job offers, regions and mentoring", () => {
     expect(i.jobSearch).toEqual({ yes: 1, maybe: 1, no: 0, unanswered: 1 });
     expect(i.regions).toEqual(expect.arrayContaining([{ key: "north", n: 1 }, { key: "south", n: 1 }, { key: "other", n: 1 }]));
-    expect(i.mentors).toEqual({ approved: 1, requested: 1 });
+    expect(i.mentors).toEqual({ approved: 1, requested: 1, seeking: 0 });
   });
 
   it("has its labels in the three languages", () => {

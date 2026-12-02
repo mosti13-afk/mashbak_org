@@ -50,6 +50,8 @@ export interface Profile {
   open_to_mentoring: boolean;
   /** Mostafa 13 Nov 2026: a member asks to be a mentor; an admin approves (open_to_mentoring) */
   mentor_requested_at?: string | null;
+  /** When the member said "I'm looking for a mentor" (PLAN D108); private, admins see who asked */
+  mentee_requested_at?: string | null;
   show_phone_to_connections: boolean;
   locale: Locale;
   created_at: string;

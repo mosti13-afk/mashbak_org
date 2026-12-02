@@ -299,6 +299,13 @@
       "requestHint": {
         "text": "ملفك أول ما يُرى قبل الردّ على طلبك. ينقص ملفك: {x}.",
         "cta": "إكمال الملف"
+      },
+      "mentee": {
+        "request": "أبحث عن مرشد أو مرشدة",
+        "hint": "لا يراه الأعضاء. يظهر لفريق مشبك فقط، لمعرفة من يبحث عن إرشاد.",
+        "adminTitle": "يبحثون عن إرشاد",
+        "adminSub": "أعضاء فعّلوا «أبحث عن مرشد أو مرشدة» في ملفهم، أو اختاروا ذلك هدفًا عند الانضمام. لا يراه الأعضاء الآخرون.",
+        "none": "لا أحد حاليًا."
       }
     },
     "hub": {
@@ -696,6 +703,13 @@
       "requestHint": {
         "text": "Before replying, the member looks at your profile. Your profile is missing: {x}.",
         "cta": "Complete your profile"
+      },
+      "mentee": {
+        "request": "I'm looking for a mentor",
+        "hint": "Members don't see this. Only the Mashbak team does, to know who is looking for mentoring.",
+        "adminTitle": "Looking for a mentor",
+        "adminSub": "Members who switched on \"I'm looking for a mentor\" in their profile, or chose it as a goal when they joined. Other members don't see this.",
+        "none": "Nobody right now."
       }
     },
     "hub": {
@@ -1093,6 +1107,13 @@
       "requestHint": {
         "text": "לפני שעונים לבקשה, מסתכלים על הפרופיל שלך. חסר בפרופיל: {x}.",
         "cta": "השלמת הפרופיל"
+      },
+      "mentee": {
+        "request": "מעניין אותי למצוא מנטורית או מנטור",
+        "hint": "חברי הקהילה לא רואים את זה. רק צוות משבק, כדי לדעת מי מחפשים מנטורינג.",
+        "adminTitle": "מחפשים מנטורינג",
+        "adminSub": "חברות וחברים שהפעילו «מעניין אותי למצוא מנטורית או מנטור» בפרופיל, או בחרו בזה כמטרה בהצטרפות. שאר החברים לא רואים את זה.",
+        "none": "אין כרגע."
       }
     },
     "hub": {

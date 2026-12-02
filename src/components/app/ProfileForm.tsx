@@ -220,6 +220,8 @@ export function ProfileSectionForm({ section, v, locale, t, M, O, companies, sec
           question on one line that opens in place */}
       {section === "looking" && (
         <div className="space-y-3">
+          {/* "I'm looking for a mentor" (PLAN D108, Mostafa 2 Dec 2026): private; the team sees who asked */}
+          <Card><div data-testid="mentee-request"><Toggle name="mentee_request" label={NX.mentee.request} hint={NX.mentee.hint} on={!!v.mentee_requested_at} /></div></Card>
           <Fold id="goals" title={E.goals} now={said("goals", v.career_goals)} add={E.add} open={refused}>
             <Answers q="goals" name="goals" labels={OB.goals.options} saved={v.career_goals} E={E} sep={sep} legend={E.goals} quiet />
           </Fold>

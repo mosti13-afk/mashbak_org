@@ -88,6 +88,8 @@ export async function saveProfile(f: FormData): Promise<void> {
       job_types: [...new Set(f.getAll("job_types").map(String).filter(isJobType))],
       job_manage: f.get("job_manage") === "yes" ? "yes" : f.get("job_manage") === "no" ? "no" : null,
       ...(r.success && r.data.job_search ? { job_search: r.data.job_search } : {}),
+      // "I'm looking for a mentor" (PLAN D108): the day it was switched on is kept; off clears it
+      ...(r.success ? { mentee_requested_at: r.data.mentee_request ? (v.mentee_requested_at ?? new Date().toISOString()) : null } : {}),
     };
     challenges = chosen("challenges", locale, pick("challenges"), f.get("challenges_other"), 7, v.current_interests);
   } else {
