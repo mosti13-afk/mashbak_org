@@ -48,6 +48,29 @@ test.describe("sign-in with a code sent to the mobile number", () => {
     expect(prof).toEqual({ phone: p.e164, verified: true });
   });
 
+  test("an approved applicant's first sign-in is by the number from the join form, and opens the welcome questions (D114)", async ({ page }, info) => {
+    const p = number();
+    const email = e2eEmail("d114", info, `n${Date.now()}`);
+    await sql(
+      `insert into applications (full_name, email, phone, headline, company, years_experience, motivation, age_confirmed, status, reviewed_at)
+       values ('عضوة جديدة', $1, $2, 'Product Manager', 'Acme', 6, '', true, 'approved', now())`,
+      [email, p.typed],
+    );
+    expect(await sql("select 1 from profiles where lower(email) = lower($1)", [email])).toHaveLength(0);
+    await askCode(page, "ar", p.typed);
+    await expect(page).toHaveURL(/\/ar\/login\?by=phone&step=code$/);
+    await expect(page.getByText(L.codeSentPhone)).toContainText(p.e164);
+    const [{ id }] = await sql<{ id: string }>("select id from profiles where lower(email) = lower($1)", [email]);
+    await page.locator('input[name="code"]').fill(await simCode(id));
+    await page.locator('input[name="code"]').press("Enter");
+    await page.waitForURL(/\/ar\/app(?:[/?#]|$)/);
+    // The member area of a new member: the welcome questions, with the name from the application
+    await expect(page.getByRole("dialog")).toContainText("ما هدفك المهني الحالي؟");
+    await page.screenshot({ path: `test-results/d114-first-signin-${info.project.name}.png` });
+    const [prof] = await sql<{ status: string; verified: boolean; headline: string }>("select status::text as status, phone_verified_at is not null as verified, headline from profiles where id = $1", [id]);
+    expect(prof).toEqual({ status: "active", verified: true, headline: "Product Manager" });
+  });
+
   test("an admin who signs in by mobile lands in Admin and can move to the member app", async ({ page }, info) => {
     const p = number();
     const id = await createMember(e2eEmail("d62", info, `a${Date.now()}`), { phone: p.e164, role: "admin" });

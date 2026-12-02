@@ -162,6 +162,99 @@ describe("Twilio Verify", () => {
   });
 });
 
+describe("an approved applicant's first sign-in (PLAN D114)", () => {
+  // Before D114 an approved applicant had no profile until the first sign-in by email, so the number they gave on the
+  // join form was "not found", while the welcome message said "your email or phone number".
+  const applicant = async (phone: string, status: "approved" | "pending" | "rejected" = "approved", email = `d114-${randomUUID().slice(0, 8)}@mashbak.test`) => {
+    await service(
+      `insert into applications (full_name, email, phone, headline, company, years_experience, motivation, age_confirmed, status, reviewed_at)
+       values ('Applicant By Phone', $1, $2, 'Product Manager', 'Acme', 6, '', true, $3::application_status, case when $3 = 'pending' then null else now() end)`,
+      [email, phone, status],
+    );
+    return email;
+  };
+  const account = async (email: string) =>
+    (await service<{ id: string; status: string; headline: string | null; phone: string | null; verified: boolean; email_verified: boolean }>(
+      `select p.id, p.status::text as status, p.headline, p.phone, p.phone_verified_at is not null as verified, u.email_verified_at is not null as email_verified
+         from users u join profiles p on p.id = u.id where lower(u.email::text) = lower($1)`,
+      [email],
+    )).rows[0];
+
+  it("the number from the join form gets a code, and the right code signs the new member in", async () => {
+    const p = number();
+    const email = await applicant(p.typed);
+    expect(await account(email)).toBeUndefined();
+    expect(await requestPhoneLoginCode(p.typed, ip(), randomUUID())).toEqual({ sent: p.e164 });
+    // The account is the one the first sign-in by email would have opened: active, filled from the application
+    const opened = await account(email);
+    expect(opened).toMatchObject({ status: "active", headline: "Product Manager", verified: false, email_verified: false });
+    expect(await memberByPhone(p.e164)).toEqual({ id: opened.id, status: "active" });
+    // A wrong code opens nothing; the right one signs in and verifies the number
+    expect(await verifyPhoneLoginCode(p.e164, "000000")).toBe("invalid");
+    expect(await verifyPhoneLoginCode(p.e164, await codeOf(opened.id))).toEqual({ userId: opened.id });
+    expect((await account(email)).verified).toBe(true);
+    expect((await service("select 1 from audit_log where actor = $1 and action = 'account.open_by_phone'", [opened.id])).rowCount).toBe(1);
+    // Asking again is the ordinary member path: no second account
+    expect(await requestPhoneLoginCode(p.e164, ip(), randomUUID())).toEqual({ sent: p.e164 });
+    expect((await service("select 1 from users where lower(email::text) = lower($1)", [email])).rowCount).toBe(1);
+  });
+
+  it("an application still under review, or a rejected one, opens no account and gets no code", async () => {
+    for (const status of ["pending", "rejected"] as const) {
+      const p = number();
+      const email = await applicant(p.e164, status);
+      expect(await requestPhoneLoginCode(p.e164, ip(), randomUUID()), status).toBe("notfound");
+      expect(await account(email), status).toBeUndefined();
+      expect((await service("select 1 from users where lower(email::text) = lower($1)", [email])).rowCount, status).toBe(0);
+    }
+    expect(start).not.toHaveBeenCalled();
+  });
+
+  it("a number two approved applicants gave belongs to nobody, and no account is opened", async () => {
+    const p = number();
+    const a = await applicant(p.e164);
+    const b = await applicant(p.typed);
+    expect(await requestPhoneLoginCode(p.e164, ip(), randomUUID())).toBe("notfound");
+    expect(await account(a)).toBeUndefined();
+    expect(await account(b)).toBeUndefined();
+  });
+
+  it("a member's number wins over an applicant who gave the same one; a number two members share stays not found", async () => {
+    const p = number();
+    const member = await makeMember({ phone: p.e164 });
+    const email = await applicant(p.e164);
+    expect(await requestPhoneLoginCode(p.e164, ip(), randomUUID())).toEqual({ sent: p.e164 });
+    expect(await openRows(member)).toBe(1);
+    expect(await account(email)).toBeUndefined();
+
+    const q = number();
+    await makeMember({ phone: q.e164 });
+    await makeMember({ phone: q.typed });
+    const other = await applicant(q.e164);
+    expect(await requestPhoneLoginCode(q.e164, ip(), randomUUID())).toBe("notfound");
+    expect(await account(other)).toBeUndefined();
+  });
+
+  it("an applicant who already has an account is found by the number on their profile, not by the one on the old form", async () => {
+    // Signed in by email before and then changed the number: the number from the join form no longer signs in
+    const old = number();
+    const now = number();
+    const email = `d114-${randomUUID().slice(0, 8)}@mashbak.test`;
+    await makeMember({ email, phone: now.e164 });
+    await applicant(old.e164, "approved", email);
+    expect(await requestPhoneLoginCode(old.e164, ip(), randomUUID())).toBe("notfound");
+    expect(await requestPhoneLoginCode(now.e164, ip(), randomUUID())).toEqual({ sent: now.e164 });
+  });
+
+  it("a suspended profile with the applicant's email keeps the number out", async () => {
+    const p = number();
+    const email = `d114-${randomUUID().slice(0, 8)}@mashbak.test`;
+    await makeMember({ email, status: "suspended" });
+    await applicant(p.e164, "approved", email);
+    expect(await requestPhoneLoginCode(p.e164, ip(), randomUUID())).toBe("notfound");
+  });
+});
+
 describe("outside local and test runs", () => {
   // The module reads APP_ENV when it loads: a fresh copy for a staging run, with its own database pools.
   const staging = async () => {
@@ -186,6 +279,24 @@ describe("outside local and test runs", () => {
       await db.closePools();
     }
     expect(await openRows(m)).toBe(0);
+  });
+
+  it("an approved applicant's number opens no account where the code would not really go out (D114)", async () => {
+    const p = number();
+    const email = `d114-${randomUUID().slice(0, 8)}@mashbak.test`;
+    await service(
+      `insert into applications (full_name, email, phone, headline, years_experience, motivation, age_confirmed, status, reviewed_at)
+       values ('Applicant On Staging', $1, $2, 'Engineer', 5, '', true, 'approved', now())`,
+      [email, p.e164],
+    );
+    Object.assign(process.env, TWILIO); // offered, but this number is not on the allow-list: simulated
+    const { login, db } = await staging();
+    try {
+      expect(await login.requestPhoneLoginCode(p.e164, ip(), randomUUID())).toBe("notfound");
+    } finally {
+      await db.closePools();
+    }
+    expect((await service("select 1 from users where lower(email::text) = lower($1)", [email])).rowCount).toBe(0);
   });
 
   it("with Twilio, a number the SMS would not really go to (simulated on staging) gets no code, and its simulated code opens nothing", async () => {

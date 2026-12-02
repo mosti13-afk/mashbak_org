@@ -28,13 +28,15 @@ describe("D109: a goal for members who are not moving jobs, and the wording fixe
     expect(givesMostly({ career_goals: [G[5]], headline: "Engineer" })).toBe(true);
     expect(givesMostly({ career_goals: [G[5], G[6]], headline: "Engineer" })).toBe(false);
   });
-  it("the Arabic says «أصبحت»; the welcome still names the email, the only way in for a first sign-in", () => {
+  it("the Arabic says «أصبحت», and the welcome names the email or the phone number", () => {
     expect(onboarding.ar.saved).toContain("أصبحت");
     expect(JSON.stringify(onboarding.ar) + JSON.stringify(templates)).not.toMatch(/صرت|صارت/);
     const body = templates.application_approved.body;
     expect(body.ar).toContain("أصبحت من أعضاء مشبك");
-    // A phone number signs in only once the profile exists (server/auth/phone-login.ts), so the welcome must not offer it
-    for (const l of LOCALES) expect(body[l]).not.toMatch(/رقم الهاتف|phone number|מספר הטלפון/);
+    // True since PLAN D114: an approved applicant's first sign-in works with the number from the join form too
+    expect(body.ar).toContain("رقم الهاتف");
+    expect(body.en).toContain("phone number");
+    expect(body.he).toContain("מספר הטלפון");
   });
 });
 
