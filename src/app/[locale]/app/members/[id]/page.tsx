@@ -120,9 +120,12 @@ export default async function MemberPage({ params, searchParams }: { params: Pro
   // D106: what my own profile lacks before I ask (photo, current role, what I can help with). Named, linked, never blocking.
   const NX = guidance[locale].next;
   const lacks = self ? [] : requestReadiness(v);
+  // Arabic lists repeat و (D68); English labels are lower-cased inside the sentence.
+  const lacksLabels = lacks.map((k) => (locale === "en" ? NX.completion.items[k].replace(/^\w/, (ch) => ch.toLowerCase()) : NX.completion.items[k]));
+  const lacksList = locale === "ar" ? lacksLabels.join(" و") : lacksLabels.join(", ");
   const lacksNote = lacks.length > 0 && (
     <div data-testid="chat-profile-hint" className="rounded-[16px] bg-mint-soft px-4 pt-3 text-start text-[14px] leading-6 text-ink-2">
-      <p>{fmt(NX.requestHint.text, { x: lacks.map((k) => NX.completion.items[k]).join(locale === "ar" ? "، " : ", ") })}</p>
+      <p>{fmt(NX.requestHint.text, { x: lacksList })}</p>
       <Link href={`${b}/profile/edit/${COMPLETION_SECTION[lacks[0]]}`} className="flex min-h-11 items-center font-bold text-navy underline-offset-2 hover:underline">{NX.requestHint.cta}</Link>
     </div>
   );

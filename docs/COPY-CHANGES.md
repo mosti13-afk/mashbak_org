@@ -3161,5 +3161,5 @@ No other new string in D102 (the hero, the closing band, the fade above the tab 
 
 | File | Key | Change | ar | en | he |
 |---|---|---|---|---|---|
-| guidance | next.requestHint.text | new (in the request dialog, only while the asker's photo, current role or help offers are missing; {x} lists them with next.completion.items) | قبل أن يردّ العضو على طلبك، يطّلع على ملفك. ينقص ملفك: {x}. | Before replying, the member looks at your profile. Your profile is missing: {x}. | לפני שעונים לבקשה, מסתכלים על הפרופיל שלך. חסר בפרופיל: {x}. |
+| guidance | next.requestHint.text | new (in the request dialog, only while the asker's photo, current role or help offers are missing; {x} lists them with next.completion.items) | ملفك أول ما يُرى قبل الردّ على طلبك. ينقص ملفك: {x}. | Before replying, the member looks at your profile. Your profile is missing: {x}. | לפני שעונים לבקשה, מסתכלים על הפרופיל שלך. חסר בפרופיל: {x}. |
 | guidance | next.requestHint.cta | new (opens the profile part that holds the first missing item) | إكمال الملف | Complete your profile | השלמת הפרופיל |

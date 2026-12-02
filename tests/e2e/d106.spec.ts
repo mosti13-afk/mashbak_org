@@ -26,7 +26,7 @@ test.describe.serial("D106: profile hint on the تشبيك request form", () => 
     const hint = dialog.getByTestId("chat-profile-hint");
     await expect(hint).toBeVisible();
     await expect(hint).toContainText("صورتك");
-    await expect(hint).toContainText("دورك الحالي");
+    await expect(hint).toContainText("ودورك الحالي");
     await expect(hint).toContainText("مجالات المساعدة");
     await expect(hint.getByRole("link", { name: "إكمال الملف" })).toHaveAttribute("href", "/ar/app/profile/edit/basics");
     await page.screenshot({ path: `test-results/d106-hint-${info.project.name}.png`, fullPage: false });
