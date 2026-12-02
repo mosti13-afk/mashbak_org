@@ -81,7 +81,7 @@ export function prepareNotification(
   const emailOn = ov ? ov.email_enabled : true;
   const phone = to.phone ? toE164(to.phone) : null;
   const waOn = ov ? ov.whatsapp_enabled : !!t.wa;
-  const waWanted = waOn && phone && to.whatsappOk !== false && wants(to.prefs, cat, "whatsapp") ? waTemplateFor(key, locale, all, ov) : null;
+  const waWanted = waOn && phone && to.whatsappOk !== false && wants(to.prefs, cat, "whatsapp") ? waTemplateFor(key, locale, all, ov, r.cta?.path) : null;
   // A template Meta is reviewing again, rejected or paused is refused on every send (132001, 30 Nov 2026): no WhatsApp
   // row then, so the message goes by the member's other channels until Meta approves it (meta-templates.ts).
   const wa = waWanted && phone && (whatsappMode(phone) !== "real" || waTemplateSendable(waWanted.name, waWanted.lang)) ? waWanted : null;
@@ -313,7 +313,7 @@ export async function sendTestMessage(
     } else if (channel === "whatsapp") {
       const real = whatsappMode(phone!) === "real";
       // The test always uses the broadcast template, whatever the admin toggles say, so the Meta side can be checked.
-      const payload = waTemplateFor("broadcast", lang, vars, ov);
+      const payload = waTemplateFor("broadcast", lang, vars, ov, r.cta?.path);
       if (!payload) return "failed";
       row = { channel, provider: real ? "meta" : "simulated", template: "broadcast", recipient: phone!, status: real ? "pending" : "simulated",
         body: r.short, locale: lang, payload };
