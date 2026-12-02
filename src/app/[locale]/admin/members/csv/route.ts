@@ -31,8 +31,8 @@ export async function GET(req: Request, ctx: { params: Promise<{ locale: string 
     (!needle || [m.full_name_ar, m.full_name_en, m.email, m.company, m.headline].some((s) => s?.toLowerCase().includes(needle))) &&
     (!status || m.status === status) && (!role || m.role === role) && (!deletion || !!m.deletion_requested_at));
   const rows = list.map((m) =>
-    [m.full_name_ar, m.full_name_en, m.email, m.phone, m.status, m.role, m.company, m.headline, m.sector, m.city, m.years_experience, m.created_at].map(cell).join(","));
-  const body = "﻿" + ["name_ar,name_en,email,phone,status,role,company,headline,sector,city,years_experience,joined_at", ...rows].join("\r\n") + "\r\n";
+    [m.full_name_ar, m.full_name_en, m.email, m.phone, m.status, m.role, m.company, m.headline, m.sector, m.sector_2, m.city, m.years_experience, m.created_at].map(cell).join(","));
+  const body = "﻿" + ["name_ar,name_en,email,phone,status,role,company,headline,sector,sector_2,city,years_experience,joined_at", ...rows].join("\r\n") + "\r\n";
   await repo.audit("members.export", { rows: list.length, ...(needle ? { q: true } : {}), ...(status || deletion ? { status: status || "deletion" } : {}), ...(role ? { role } : {}) }).catch(() => {});
   return new Response(body, {
     headers: {

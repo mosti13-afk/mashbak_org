@@ -64,7 +64,9 @@
       "التأثير المجتمعي والتطوع",
       "البيانات والتحليل",
       "التوظيف وبناء الفرق"
-    ]
+    ],
+    "sector2": "مجال ثانٍ (اختياري)",
+    "sector2Hint": "عند العمل في مجالين، يظهر ملفك في كليهما."
   },
   "en": {
     "groups": {
@@ -131,7 +133,9 @@
       "Social impact and volunteering",
       "Data and analytics",
       "Hiring and team building"
-    ]
+    ],
+    "sector2": "Second field (optional)",
+    "sector2Hint": "If you work across two fields, your profile appears in both."
   },
   "he": {
     "groups": {
@@ -198,6 +202,8 @@
       "השפעה חברתית והתנדבות",
       "דאטה ואנליטיקה",
       "גיוס ובניית צוותים"
-    ]
+    ],
+    "sector2": "תחום נוסף (לא חובה)",
+    "sector2Hint": "למי שעובדים בשני תחומים: הפרופיל מופיע בשניהם."
   }
 }

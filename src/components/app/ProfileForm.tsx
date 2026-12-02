@@ -83,10 +83,10 @@ function Answers({ q, name, labels, saved, E, sep, chips, legend, quiet, error }
   );
 }
 /** A select of approved dropdown values that keeps a stored value missing from the list. */
-function ListSelect({ name, value, options }: { name: string; value: string | null | undefined; options: Opt[] }) {
+function ListSelect({ name, value, options, testid }: { name: string; value: string | null | undefined; options: Opt[]; testid?: string }) {
   const all = value && !options.some((o) => o.value === value) ? [{ value, label: value }, ...options] : options;
   return (
-    <select name={name} defaultValue={value ?? ""} className="select">
+    <select name={name} defaultValue={value ?? ""} className="select" data-testid={testid}>
       <option value="" />
       {all.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
     </select>
@@ -165,8 +165,12 @@ export function ProfileSectionForm({ section, v, locale, t, M, O, companies, sec
               <input name="company" list="mb-companies" defaultValue={v.company ?? ""} maxLength={120} className="input" dir="auto" autoComplete="off" />
               <datalist id="mb-companies">{companies.map((c) => <option key={c.id} value={c.name}>{[c.name_ar, c.name_he].filter(Boolean).join(" · ")}</option>)}</datalist>
             </F>
-            <div className="grid gap-4 sm:grid-cols-3">
+            {/* Up to two fields of work (PLAN D107, Mostafa 2 Dec 2026): the second is optional and from the same list */}
+            <div className="grid gap-4 sm:grid-cols-2">
               <F label={t.common.sector}><ListSelect name="sector" value={v.sector} options={sectors} /></F>
+              <F label={E.sector2} hint={E.sector2Hint}><ListSelect name="sector_2" value={v.sector_2} options={sectors} testid="sector-2" /></F>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
               <F label={t.common.city}><ListSelect name="city" value={v.city} options={cities} /></F>
               <F label={t.common.years} error={err("years_experience", t.common.years)}>
                 <input name="years_experience" type="number" inputMode="numeric" min={0} max={60} defaultValue={v.years_experience ?? ""} className="input" dir="ltr" />

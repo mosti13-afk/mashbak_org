@@ -1,3 +1,4 @@
+import { fieldsOf } from "./fields";
 import type { Locale } from "@/i18n/config";
 import copy from "@/i18n/messages/onboarding.json";
 import places from "@/i18n/messages/place-names.json";
@@ -30,8 +31,13 @@ export function listLabel(dropdowns: DropdownOption[], type: Kind, key: string |
 }
 
 /** A member's field of work and city in the page's language. */
-export function placeLabels(dropdowns: DropdownOption[], m: { sector?: string | null; city?: string | null }, locale: Locale) {
-  return { field: listLabel(dropdowns, "WORK_SECTOR", m.sector, locale), city: listLabel(dropdowns, "CITY", m.city, locale) };
+export function placeLabels(dropdowns: DropdownOption[], m: { sector?: string | null; sector_2?: string | null; city?: string | null }, locale: Locale) {
+  return { field: fieldLabel(dropdowns, m, locale), city: listLabel(dropdowns, "CITY", m.city, locale) };
+}
+
+/** A member's one or two fields of work (PLAN D107) as one label in the page's language. */
+export function fieldLabel(dropdowns: DropdownOption[], m: { sector?: string | null; sector_2?: string | null }, locale: Locale) {
+  return fieldsOf(m).map((k) => listLabel(dropdowns, "WORK_SECTOR", k, locale)).filter(Boolean).join(locale === "ar" ? "، " : ", ");
 }
 
 /** The approved, active options of a list for a filter or a form, labelled in the page's language. */

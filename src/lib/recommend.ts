@@ -1,3 +1,4 @@
+import { fieldsOf, sharedField } from "./fields";
 import { cvFieldTerms, fieldSearchTerms, fieldTerms, isJobField, jobFieldTerms } from "./job-fields";
 import { prefFit, prefsOf } from "./job-prefs";
 import { MGMT, wantsManagement } from "./match";
@@ -15,7 +16,7 @@ import type { EventWithStats, JobWithPoster, Profile } from "./types";
 
 export type Why = { key: string; x?: string };
 
-type Viewer = Pick<Profile, "career_goals" | "headline" | "years_experience" | "sector" | "city" | "interests" | "current_interests" | "company_id"> & { bio?: string | null; company_sector?: string | null; cv_text?: string | null; job_fields?: string[] | null; job_roles?: string[] | null;
+type Viewer = Pick<Profile, "career_goals" | "headline" | "years_experience" | "sector" | "city" | "interests" | "current_interests" | "company_id"> & { sector_2?: string | null; bio?: string | null; company_sector?: string | null; cv_text?: string | null; job_fields?: string[] | null; job_roles?: string[] | null;
   job_regions?: string[] | null; job_modes?: string[] | null; job_types?: string[] | null; job_manage?: string | null };
 
 /** What the member said they are looking for (PLAN D91): job-field keys and role names in their own words. */
@@ -94,7 +95,7 @@ export function roleOf(title: string | null | undefined): { family: string | nul
 
 /** Words to look jobs up by, so a fitting job older than the newest ones is still found: the subject of the
  *  member's role and the first stated interests. */
-export function jobSearchTerms(v: Pick<Viewer, "headline" | "interests"> & { sector?: string | null; bio?: string | null; cv_text?: string | null; job_fields?: string[] | null; job_roles?: string[] | null }): string[] {
+export function jobSearchTerms(v: Pick<Viewer, "headline" | "interests"> & { sector?: string | null; sector_2?: string | null; bio?: string | null; cv_text?: string | null; job_fields?: string[] | null; job_roles?: string[] | null }): string[] {
   // What the member is looking for comes first (PLAN D91), and the CV is left out once it is set
   const t = targetsOf(v);
   if (t.fields.length || t.roles.length) {
@@ -105,7 +106,7 @@ export function jobSearchTerms(v: Pick<Viewer, "headline" | "interests"> & { sec
   const interests = (v.interests ?? []).map((i) => i.trim()).filter((i) => i.length >= 3).slice(0, 2);
   // The field and the interests as job titles name them (14 Nov 2026): "محاسبة" is looked up as "finance", "accounting";
   // the work the member's own title and bio name, too (15 Nov 2026, D78: "تشبيك وأفكار تسويقية" is looked up as "marketing")
-  const fields = [...fieldSearchTerms(v.sector, 3), ...fieldSearchTerms(v.headline, 2), ...interests.flatMap((i) => fieldSearchTerms(i, 1)), ...fieldSearchTerms(v.bio, 1),
+  const fields = [...fieldSearchTerms(v.sector, 3), ...fieldSearchTerms(v.sector_2, 2), ...fieldSearchTerms(v.headline, 2), ...interests.flatMap((i) => fieldSearchTerms(i, 1)), ...fieldSearchTerms(v.bio, 1),
     ...cvFieldTerms(v.cv_text).filter((t) => /^[a-z&+ -]{4,}$/.test(t)).slice(0, 1)];
   const terms = [...(r.head.length ? r.head : r.topics).slice(0, 2), ...interests, ...fields];
   return [...new Set(terms.map((t) => t.toLowerCase()))].slice(0, 8);
@@ -153,7 +154,8 @@ export function jobFit(j: RecJob, v: Viewer, followed: string[]): { score: numbe
   const interest = (v.interests ?? []).find((i) => has(text, i)) ?? (v.interests ?? []).find(names);
   if (interest && level) { score += 2.5; why.push({ key: "interest", x: interest, w: 3 }); }
   // The member's field, named in the job's title (a member in accounting and a "Financial Controller")
-  const inField = level && names(v.sector);
+  // either of the member's two fields (PLAN D107)
+  const inField = level && fieldsOf(v).some(names);
   if (inField) { score += 2.5; why.push({ key: "field", w: 2.8 }); }
   // The position itself (Mostafa, 15 Nov 2026, D78: "you are only taking the field, take the position itself"): the
   // work the member's own title names, in any language, against the job's title, for the same kind of role ("قائد
@@ -167,8 +169,7 @@ export function jobFit(j: RecJob, v: Viewer, followed: string[]): { score: numbe
   }
   // A management role, only for a member who chose management as a goal or named it as the challenge
   if (j.is_managerial && wantsMgmt) { score += 2; why.push({ key: "mgmt", w: 2 }); }
-  const sector = (v.sector ?? "").trim().toLowerCase();
-  if (!inField && sector && has(text, sector)) { score += 1; why.push({ key: "sector", w: 1 }); }
+  if (!inField && fieldsOf(v).some((s) => has(text, s))) { score += 1; why.push({ key: "sector", w: 1 }); }
   const where = `${j.location ?? ""} ${j.city ?? ""}`.toLowerCase();
   if (v.city && has(where, v.city)) { score += 1; why.push({ key: "city", w: 0.8 }); }
   // The same part of the country (Mostafa, 15 Nov 2026: a member whose role and field match no open job saw "newest
@@ -230,7 +231,7 @@ export function recommendJobs<J extends RecJob>(jobs: J[], v: Viewer, followed: 
 
 // ---------- people ----------
 type RecMember = {
-  id: string; headline?: string | null; sector?: string | null; city?: string | null; company?: string | null; company_id?: string | null;
+  id: string; headline?: string | null; sector?: string | null; sector_2?: string | null; city?: string | null; company?: string | null; company_id?: string | null;
   interests?: string[] | null; help_offers?: string[] | null; open_to_mentoring?: boolean | null; expertise?: string[] | null;
 };
 const MENTOR = /mentor|إرشاد|مرشد|חניכ|מנטור/i;
@@ -250,7 +251,7 @@ export function personFit(m: RecMember, v: Viewer, followed: string[]): { score:
     const hit = ws.filter((w) => need.has(w) || (needsInterview && INTERVIEW.test(w)));
     if (!hit.length) return false;
     if (!hit.every((w) => INTERVIEW.test(w))) return true;
-    return ws.every((w) => INTERVIEW.test(w) || GENERAL_OFFER.has(w)) || same(m.sector, v.sector);
+    return ws.every((w) => INTERVIEW.test(w) || GENERAL_OFFER.has(w)) || !!sharedField(v, m);
   });
   if (offer) { score += 3; why.push({ key: "pHelp", x: offer, w: 3 }); }
   if (m.company_id && followed.includes(m.company_id) && m.company) { score += 2.5; why.push({ key: "pFollow", x: m.company, w: 2.5 }); }
@@ -260,7 +261,13 @@ export function personFit(m: RecMember, v: Viewer, followed: string[]): { score:
   const wants = new Set([...need, ...(v.interests ?? []).flatMap(needWords)]);
   const expert = (m.expertise ?? []).find((x) => needWords(x).some((w) => wants.has(w)));
   if (expert) { score += 2.5; why.push({ key: "pExpert", x: expert, w: 2.8 }); }
-  if (same(m.sector, v.sector)) { score += 2; why.push({ key: "sector", w: 1.8 }); }
+  // Someone who already does the work the member is looking for (PLAN D107 review, 2 Dec 2026): the chosen job fields
+  // and role names (D91) against this person's title. The reason is shown to the member only, about their own choice.
+  const tg = targetsOf(v);
+  const title = (m.headline ?? "").toLowerCase();
+  const inTarget = !!title && (tg.fields.some((k) => jobFieldTerms(k).some((t) => has(title, t))) || tg.roles.some((r) => has(title, r.toLowerCase())));
+  if (inTarget) { score += 2.5; why.push({ key: "pTarget", w: 2.6 }); }
+  if (sharedField(v, m)) { score += 2; why.push({ key: "sector", w: 1.8 }); }
   // Interests are private since D93: shared ones still count, and the reason names none of them
   const mine = new Set((v.interests ?? []).map((s) => s.trim().toLowerCase()));
   const shared = (m.interests ?? []).filter((s) => mine.has(s.trim().toLowerCase()));
@@ -298,7 +305,7 @@ export function eventFit(e: RecEvent, v: Viewer): { score: number; why: Why[] } 
   const need = new Set([...(v.career_goals ?? []), ...(v.current_interests ?? [])].flatMap(needWords));
   const title = new Set(needWords(l10nText(e.title)));
   if ([...need].some((w) => title.has(w))) { score += 1.5; why.push({ key: "eNeed", w: 1.7 }); }
-  if (v.sector && has(text, v.sector)) { score += 1; why.push({ key: "sector", w: 1 }); }
+  if (fieldsOf(v).some((s) => has(text, s))) { score += 1; why.push({ key: "sector", w: 1 }); }
   if (!e.is_online && v.city && has(l10nText(e.location).toLowerCase(), v.city)) { score += 1; why.push({ key: "city", w: 0.8 }); }
   return { score, why: why.sort((a, z) => z.w - a.w).slice(0, 1).map(({ key, x }) => (x ? { key, x } : { key })) };
 }
@@ -318,7 +325,7 @@ export function askFit(a: RecAsk, v: Viewer & { help_offers?: string[] | null })
   const hit = (xs: (string | null | undefined)[]) => xs.flatMap(needWords).filter((w) => text.has(w)).length;
   if (a.kind === "ask") {
     // the headline counts by the words that name the work, not "senior" or "manager"
-    const n = hit([...(v.help_offers ?? []), v.sector, ...(v.interests ?? [])]) + topicWords(v.headline).filter((w) => text.has(w)).length;
+    const n = hit([...(v.help_offers ?? []), ...fieldsOf(v), ...(v.interests ?? [])]) + topicWords(v.headline).filter((w) => text.has(w)).length;
     return n ? { score: 2 + Math.min(n, 3), why: [{ key: "aHelp" }] } : { score: 0, why: [] };
   }
   const n = hit([...(v.career_goals ?? []), ...(v.current_interests ?? []), ...(v.interests ?? [])]);
@@ -369,7 +376,7 @@ export function recommendHelpees<M extends RecHelpee>(members: M[], v: Viewer & 
     const goal = (m.career_goals ?? []).find((g) => serves.has(goalKind(g)));
     if (!goal) continue;
     // The goal itself is private since D93: the reason says only that the member's experience can help
-    out.push({ m, why: [{ key: "gGoal" }], score: (same(m.sector, v.sector) ? 1 : 0) + o.rotate(m.id) });
+    out.push({ m, why: [{ key: "gGoal" }], score: (sharedField(v, m) ? 1 : 0) + o.rotate(m.id) });
   }
   return out.sort((a, z) => z.score - a.score).slice(0, o.limit);
 }

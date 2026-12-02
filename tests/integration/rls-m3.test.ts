@@ -11,6 +11,7 @@ const VIEW_COLUMNS = [
   "linkedin_url", "bio", "career_goals", "interests", "help_offers", "open_to_mentoring", "open_to_referrals", "open_to_chats", "created_at", "open_to",
   "role_insight", // "from my experience" (PLAN D77): written by the member to be read by members
   "expertise", // areas of expertise (PLAN D93), shown on the profile
+  "sector_2", // a second field of work (PLAN D107), public like the first
 ];
 
 beforeAll(async () => {

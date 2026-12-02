@@ -9,7 +9,7 @@ import { communityDict, memberDict } from "@/i18n/member";
 import guidance from "@/i18n/messages/guidance.json";
 import { EventSurvey } from "@/components/app/EventSurvey";
 import { repo } from "@/lib/data";
-import { listLabel } from "@/lib/member-labels";
+import { fieldLabel, listLabel } from "@/lib/member-labels";
 import { pageLocale, sp, type SearchParams } from "@/lib/page";
 import { requireMember } from "@/lib/session";
 
@@ -70,7 +70,7 @@ export default async function AppEvent({ params, searchParams }: { params: Promi
         <section className="mx-auto mt-8 max-w-3xl" data-testid="event-attendees">
           <h2 className="t-h2">{H.title} <span className="text-[14px] font-normal text-ink-2" dir="ltr">({attendees.length})</span></h2>
           <p className="t-small mb-3 mt-1">{H.sub}</p>
-          <div className="list">{attendees.map((m) => <PersonRow key={m.id} m={m} locale={locale} M={memberDict[locale]} field={listLabel(dropdowns, "WORK_SECTOR", m.sector, locale)} city={listLabel(dropdowns, "CITY", m.city, locale)} />)}</div>
+          <div className="list">{attendees.map((m) => <PersonRow key={m.id} m={m} locale={locale} M={memberDict[locale]} field={fieldLabel(dropdowns, m, locale)} city={listLabel(dropdowns, "CITY", m.city, locale)} />)}</div>
         </section>
       )}
     </>

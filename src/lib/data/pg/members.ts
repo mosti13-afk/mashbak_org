@@ -11,7 +11,7 @@ import { likeAny, mapProgram, pgCode, plain, UUID, type Row } from "./map";
 
 /** Columns a member may change on their own profile (ProfilePatch); everything else is ignored. */
 const PATCH_KEYS = [
-  "full_name_ar", "full_name_en", "phone", "headline", "company", "sector", "city", "years_experience", "linkedin_url", "bio",
+  "full_name_ar", "full_name_en", "phone", "headline", "company", "sector", "sector_2", "city", "years_experience", "linkedin_url", "bio",
   "career_goals", "interests", "open_to_mentoring", "show_phone_to_connections", "locale", "notify_email", "notify_whatsapp",
   "notify_sms", "notify_prefs", "company_id", "open_to_referrals", "open_to_chats", "help_offers", "cv_url", "ai_opt_out", "job_search", "open_to", "mentor_requested_at", "role_insight", "job_fields", "job_roles", "expertise",
   "job_regions", "job_modes", "job_types", "job_manage",
@@ -147,7 +147,7 @@ export const membersRepo: Pick<
       vals.push(v);
       where.push(sql(`$${vals.length}`));
     };
-    if (sector) add((n) => `sector = ${n}`, sector);
+    if (sector) add((n) => `(sector = ${n} or sector_2 = ${n})`, sector); // either field (PLAN D107)
     if (mentor) where.push("open_to_mentoring");
     if (companyId) add((n) => `company_id = ${n}::uuid`, companyId);
     if (chats) where.push("open_to_chats");
@@ -160,7 +160,7 @@ export const membersRepo: Pick<
           // areas of expertise (PLAN D93; interests are private now and no longer searched)
           // The company by every spelling and sector the Companies page knows (review 16 Nov 2026, UX-02: «تيفع», «إنتل»
           // and «pharma» found nobody while the Companies search found Teva)
-          `(full_name_ar ilike ${n} or full_name_en ilike ${n} or headline ilike ${n} or company ilike ${n} or sector ilike ${n} or city ilike ${n}
+          `(full_name_ar ilike ${n} or full_name_en ilike ${n} or headline ilike ${n} or company ilike ${n} or sector ilike ${n} or sector_2 ilike ${n} or city ilike ${n}
             or exists (select 1 from unnest(help_offers || expertise) t where t ilike ${n})
             or company_id in (select co.id from companies co where co.name ilike ${n} or co.name_ar ilike ${n} or co.name_he ilike ${n}
               or co.sector ilike ${n} or exists (select 1 from unnest(co.aliases) a where a ilike ${n})))`,

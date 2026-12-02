@@ -25,7 +25,7 @@ export const assistantRepo: Pick<Repo, "listAssistantMembers" | "aiUsageSummary"
     return withViewer(viewerId, async (c) =>
       (
         await c.query<AssistantMember>(
-          `select m.id, m.full_name_ar, m.full_name_en, m.headline, m.company, m.sector, m.city, m.years_experience,
+          `select m.id, m.full_name_ar, m.full_name_en, m.headline, m.company, m.sector, m.sector_2, m.city, m.years_experience,
                   m.open_to_mentoring, m.role_insight, m.expertise, k.status as connection, m.open_to_chats, m.open_to_referrals,
                   coalesce(p.help_offers[1:3], '{}') as help_offers
              from assistant_members m
@@ -42,7 +42,7 @@ export const assistantRepo: Pick<Repo, "listAssistantMembers" | "aiUsageSummary"
                         or coalesce(co.name_ar ilike any($2::text[]), false) or coalesce(co.name_he ilike any($2::text[]), false)
                         or exists (select 1 from unnest(co.aliases) a where a ilike any($2::text[])))::int * 3
                       + (coalesce(m.full_name_ar ilike any($2::text[]), false) or coalesce(m.full_name_en ilike any($2::text[]), false))::int * 3
-                      + coalesce(m.sector ilike any($2::text[]), false)::int + coalesce(m.city ilike any($2::text[]), false)::int
+                      + (coalesce(m.sector ilike any($2::text[]), false) or coalesce(m.sector_2 ilike any($2::text[]), false))::int + coalesce(m.city ilike any($2::text[]), false)::int
                       + coalesce(m.headline ilike any($2::text[]), false)::int
                       + (exists (select 1 from unnest(m.expertise) x where x ilike any($2::text[])))::int * 2) desc,
                      (k.status = 'accepted') is true desc, date_trunc('day', m.last_seen_at) desc nulls last, m.id

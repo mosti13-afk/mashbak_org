@@ -53,7 +53,7 @@ interface MemberRow {
   job_regions?: string[] | null; job_modes?: string[] | null; job_types?: string[] | null; job_manage?: string | null;
 }
 const MEMBER_COLS = "p.id, p.email, p.phone, p.locale, p.full_name_ar, p.full_name_en, p.company_id, p.notify_email, p.notify_whatsapp, p.notify_prefs, "
-  + "p.headline, p.company, p.sector, p.city, p.years_experience, p.interests, p.career_goals, p.current_interests, p.help_offers, p.expertise, p.open_to_mentoring, p.job_search, p.job_fields, p.job_roles, p.job_regions, p.job_modes, p.job_types, p.job_manage";
+  + "p.headline, p.company, p.sector, p.sector_2, p.city, p.years_experience, p.interests, p.career_goals, p.current_interests, p.help_offers, p.expertise, p.open_to_mentoring, p.job_search, p.job_fields, p.job_roles, p.job_regions, p.job_modes, p.job_types, p.job_manage";
 
 const localeOf = (m: Pick<MemberRow, "locale">): Locale => (isLocale(m.locale ?? "") ? (m.locale as Locale) : "ar");
 /** The display name in the member's language (the person named in someone else's digest). */

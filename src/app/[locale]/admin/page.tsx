@@ -19,6 +19,10 @@ import type { Locale } from "@/i18n";
 import type { MemberHealth } from "@/lib/data/repo";
 import type { AnalyticsSummary } from "@/lib/types";
 import { seedDefaults } from "@/server/actions/admin";
+import guidance from "@/i18n/messages/guidance.json";
+import onboarding from "@/i18n/messages/onboarding.json";
+import { communityInsights, type CommunityInsights } from "@/lib/insights";
+import { listLabel } from "@/lib/member-labels";
 
 // Admin overview (D0, D1 page), ported from H/06-source-code/src/app/[locale]/admin/page.tsx. M2 adds the cookieless
 // analytics card (decision 5). The tiles, "New event" and the event cards lead to the admin pages: the list includes
@@ -35,6 +39,9 @@ export default async function AdminHome({ params, searchParams }: { params: Prom
     repo.listPrograms({ all: true }), repo.listFaqs({ all: true }), repo.listReviews({ all: true }), repo.analyticsSummary(30),
     repo.memberHealth().catch(() => null), adminAttention(),
   ]);
+  // Community insights (PLAN D107): totals from the profiles of active members; lib/insights.ts
+  const [everyone, dropdowns, ai] = await Promise.all([repo.listAllMembers().catch(() => []), repo.listDropdowns().catch(() => []), repo.aiUsageSummary().catch(() => null)]);
+  const insights = communityInsights(everyone);
   const cmsEmpty = !programs.length && !faqs.length && !reviews.length;
   const b = `/${locale}/admin`;
   const O = opsDict[locale].attention;
@@ -152,6 +159,7 @@ export default async function AdminHome({ params, searchParams }: { params: Prom
         { l: t.admin.stats.connections, v: s.connections },
         { l: t.admin.stats.referrals, v: s.referrals },
       ]} usageTitle={O.usage} />}
+      <Insights i={insights} A={A} locale={locale} fieldName={(k) => listLabel(dropdowns, "WORK_SECTOR", k, locale)} ai={ai ? { members: ai.members, calls: ai.calls } : null} />
       <Analytics s={stats} A={A} />
     </>
   );
@@ -209,6 +217,47 @@ function Health({ h, A, locale, usage, usageTitle }: { h: MemberHealth; A: (type
   );
 }
 
+/** Who is in the community and what they wrote on their profiles (PLAN D107): totals only, never a name. */
+function Insights({ i, A, locale, fieldName, ai }: { i: CommunityInsights; A: (typeof adminDict)["ar"]; locale: Locale; fieldName: (key: string) => string; ai: { members: number; calls: number } | null }) {
+  const O = A.overview.insights;
+  const OB = onboarding[locale];
+  const G = guidance[locale];
+  const opt = (q: "goals" | "challenges" | "help", k: number) => (k >= 0 ? OB[q].options[k] ?? O.ownWords : O.ownWords);
+  const top = <K,>(rows: { key: K; n: number }[], name: (k: K) => string, max = 6) => rows.slice(0, max).map((r) => ({ k: name(r.key), v: r.n }));
+  const js = G.next.jobSearch.options;
+  const cards = [
+    { id: "insight-fields", title: O.fields, rows: top(i.fields, fieldName) },
+    { id: "insight-goals", title: O.goals, rows: top(i.goals, (k) => opt("goals", k)) },
+    { id: "insight-challenges", title: O.challenges, rows: top(i.challenges, (k) => opt("challenges", k)) },
+    { id: "insight-help", title: O.help, rows: top(i.help, (k) => opt("help", k)) },
+    { id: "insight-jobs", title: O.jobs, rows: [{ k: js[0], v: i.jobSearch.yes }, { k: js[1], v: i.jobSearch.maybe }, { k: js[2], v: i.jobSearch.no }, { k: O.unanswered, v: i.jobSearch.unanswered }] },
+    { id: "insight-regions", title: O.regions, rows: top(i.regions, (k) => (k === "other" ? O.otherPlace : G.next.regions[k])) },
+    { id: "insight-profile", title: O.profile, rows: [{ k: O.profileAvg, v: `${i.profile.average}%` }, { k: O.profileDone, v: i.profile.complete }] },
+    { id: "insight-mentors", title: O.mentors, rows: [{ k: O.mentorsOn, v: i.mentors.approved }, { k: O.mentorsAsk, v: i.mentors.requested }] },
+    ...(ai ? [{ id: "insight-ai", title: O.ai, rows: [{ k: O.aiMembers, v: ai.members }, { k: O.aiCalls, v: ai.calls }] }] : []),
+  ];
+  return (
+    <section className="mt-8" aria-labelledby="insights-title" data-testid="community-insights">
+      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <h2 id="insights-title" className="t-h2 flex items-center gap-2"><BarChart3 className="h-5 w-5 text-green" aria-hidden />{O.title}</h2>
+        <p className="text-[12px] leading-5 text-ink-2">{O.sub}</p>
+      </div>
+      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3 [&>*]:min-w-0">
+        {cards.map((c) => (
+          <div key={c.id} className="card p-5" data-testid={c.id}>
+            <p className="mb-2 text-[14px] font-bold leading-6 text-ink-2">{c.title}</p>
+            {c.rows.length ? (
+              <dl className="space-y-1.5 text-[14px]">
+                {c.rows.map((r) => <Row key={r.k} k={<span dir="auto">{r.k}</span>} v={<span dir="ltr">{r.v}</span>} />)}
+              </dl>
+            ) : <p className="text-[14px] text-ink-2">{O.none}</p>}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 const pct = (n: number, of: number) => (of > 0 ? `${Math.round((n / of) * 100)}%` : "0%");
 
 function Analytics({ s, A }: { s: AnalyticsSummary; A: (typeof adminDict)["ar"] }) {
@@ -252,7 +301,7 @@ function Analytics({ s, A }: { s: AnalyticsSummary; A: (typeof adminDict)["ar"] 
   );
 }
 
-function Row({ k, v }: { k: string; v: ReactNode }) {
+function Row({ k, v }: { k: ReactNode; v: ReactNode }) {
   return <div className="flex items-baseline justify-between gap-3"><dt className="min-w-0 text-ink-2">{k}</dt><dd className="shrink-0 font-bold text-navy-ink">{v}</dd></div>;
 }
 

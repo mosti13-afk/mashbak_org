@@ -9,7 +9,7 @@ import { PersonRow } from "@/components/v2";
 import { memberDict } from "@/i18n/member";
 import { shellDict } from "@/i18n/shell";
 import { repo } from "@/lib/data";
-import { listLabel, listOptions } from "@/lib/member-labels";
+import { fieldLabel, listLabel, listOptions } from "@/lib/member-labels";
 import { HELP_FILTERS, helpOptionTexts } from "@/lib/onboarding-answers";
 import { dayHash } from "@/lib/insiders";
 import { MEMBERS_MORE, MEMBERS_STEP, listWindow, orderBlocks, pageLocale, sp, type SearchParams } from "@/lib/page";
@@ -42,7 +42,6 @@ export default async function Members({ params, searchParams }: { params: Promis
   const dropdowns = await repo.listDropdowns();
   const sectors = listOptions(dropdowns, "WORK_SECTOR", locale);
   // The field of work and the city as the member card shows them: the label in this language (UX-03), or the stored word
-  const fieldOf = (key?: string | null) => listLabel(dropdowns, "WORK_SECTOR", key, locale);
   const cityOf = (key?: string | null) => listLabel(dropdowns, "CITY", key, locale);
   const sRaw = sp(q.s) ?? (raw === "sector" ? v.sector ?? "" : "");
   const sector = sectors.some((o) => o.value === sRaw) ? sRaw : "";
@@ -106,13 +105,13 @@ export default async function Members({ params, searchParams }: { params: Promis
         empty={sorted.length ? undefined : M.members.empty} />
       {sorted.length ? (
         <>
-          <div className="list" data-testid="member-list">{sorted.map((m) => <PersonRow key={m.id} m={m} locale={locale} M={M} stats={stats[m.id]} field={fieldOf(m.sector)} city={cityOf(m.city)} />)}</div>
+          <div className="list" data-testid="member-list">{sorted.map((m) => <PersonRow key={m.id} m={m} locale={locale} M={M} stats={stats[m.id]} field={fieldLabel(dropdowns, m, locale)} city={cityOf(m.city)} />)}</div>
           {/* The member's own card, under the list (Mostafa, 15 Nov 2026: "when you go to the member list, you don't
               see yourself ... maybe at the bottom of the list"). It shows what the others see of them and opens the
               profile as members see it. Only on the plain list: a search or a filter lists other people. */}
           {me && (
             <div className="list mt-4" data-testid="member-self">
-              <PersonRow m={me} locale={locale} M={M} field={fieldOf(me.sector)} city={cityOf(me.city)} href={`${b}/members/${me.id}?preview=1`} you={guidance[locale].find.you} />
+              <PersonRow m={me} locale={locale} M={M} field={fieldLabel(dropdowns, me, locale)} city={cityOf(me.city)} href={`${b}/members/${me.id}?preview=1`} you={guidance[locale].find.you} />
             </div>
           )}
         </>

@@ -1,4 +1,5 @@
 import { CalendarDays, HandHelping, Handshake, MessageCircle, Search, Sparkles } from "lucide-react";
+import { sharedField } from "@/lib/fields";
 import Link from "next/link";
 import { MashbakniMark } from "@/components/app/MashbakniButton";
 import { Chevron } from "@/components/shell/page";
@@ -128,10 +129,10 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
   const helpees = giver ? recommendHelpees(open, v, { limit: 3, rotate: (id) => dayHash(`${v.id}|${day}|h|${id}`) }) : [];
   const helped = new Set(helpees.map((x) => x.m.id));
   const people = recommendPeople(open.filter((m) => !helped.has(m.id)), v, followed, { limit: 3, rotate: (id) => dayHash(`${v.id}|${day}|${id}`) });
-  // One introduction a week (UX review 13 Nov 2026, item 37): the best match, stable for the week, and a button that
-  // asks Mashbakni to draft the chat request (its answer has "Send to <name>")
-  const week = Math.floor(Date.parse(`${day}T00:00:00Z`) / (7 * 86_400_000)); // the Jerusalem day, so the week is stable
-  const intro = (giver ? helpees : recommendPeople(open, v, followed, { limit: 1, rotate: (id) => dayHash(`${v.id}|w${week}|${id}`) })).find((x) => x.why.length) ?? null;
+  // One introduction a day (PLAN D107, Mostafa 2 Dec 2026: «تعارف هذا اليوم»; it was one a week since the UX review of
+  // 13 Nov, item 37): the best match, stable for the Jerusalem day, and a button that asks Mashbakni to draft the chat
+  // request (its answer has "Send to <name>")
+  const intro = (giver ? helpees : recommendPeople(open, v, followed, { limit: 1, rotate: (id) => dayHash(`${v.id}|d${day}|${id}`) })).find((x) => x.why.length) ?? null;
   // Events: the ones the member registered for first, then the best fit for the profile, then the soonest
   const upcoming = recommendEvents(events, v, { limit: 3 });
 
@@ -143,7 +144,7 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
   // ---- 1. the line under the greeting -------------------------------------------------------------------------------
   // "Since your last visit": new members (in the member's field when there are any), new jobs that fit, new posts
   const isNew = (at: string | null | undefined) => !!since && !!at && at > since;
-  const newField = members.filter((m) => isNew(m.created_at) && !!v.sector && m.sector === v.sector).length;
+  const newField = members.filter((m) => isNew(m.created_at) && !!sharedField(v, m)).length;
   const newAll = members.filter((m) => isNew(m.created_at)).length;
   const showJobs = !notLooking && jobsMatched;
   // The jobs block is there for every member (Mostafa, 15 Nov 2026: "I don't see much", then "I would add 2-3
@@ -177,7 +178,7 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
   //   c. an event the member registered for that starts within 48 hours;
   //   d. a new member who has not asked anyone yet: one suggested person and a 20-minute chat;
   //   e. a member who mostly gives: one member their experience could help;
-  //   f. the introduction of the week.
+  //   f. the introduction of the day.
   const soon = events.filter((e) => e.my_registration?.status === "registered" && isSoon(e.starts_at)).sort((a, z) => a.starts_at.localeCompare(z.starts_at))[0] ?? null;
   const suggested = giver ? helpees[0] ?? null : intro ?? people[0] ?? null;
   const step: "waiting" | "survey" | "event" | "first" | "give" | "intro" | null =

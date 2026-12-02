@@ -50,6 +50,6 @@ export const pgCode = (e: unknown) => (e as { code?: string } | null)?.code;
 export function audienceFilter(audience: string, param: number): { sql: string; val: string | null } {
   if (audience === "all") return { sql: "true", val: null };
   if (audience === "mentors") return { sql: "p.open_to_mentoring", val: null };
-  if (audience.startsWith("sector:") && audience.length > "sector:".length) return { sql: `p.sector = $${param}`, val: audience.slice("sector:".length) };
+  if (audience.startsWith("sector:") && audience.length > "sector:".length) return { sql: `(p.sector = $${param} or p.sector_2 = $${param})`, val: audience.slice("sector:".length) };
   throw new Error(`unknown broadcast audience ${JSON.stringify(audience.slice(0, 40))}`);
 }

@@ -1,4 +1,5 @@
 import "server-only";
+import { fieldsOf } from "@/lib/fields";
 import { tr, type Locale } from "@/i18n/config";
 import { shellDict } from "@/i18n/shell";
 import { repo } from "@/lib/data";
@@ -288,7 +289,7 @@ ${faqLines}`;
   const v = viewer;
   const me = [
     `Name: ${nameOf(v, locale)}`, `Title: ${clip(v.headline, 120)}`, `Company: ${clip(v.company, 80)}`,
-    `Sector: ${clip(v.sector, 80)}`, `City: ${clip(v.city, 60)}`, `Years of experience: ${v.years_experience ?? ""}`,
+    `Sector: ${clip(fieldsOf(v).join(", "), 120)}`, `City: ${clip(v.city, 60)}`, `Years of experience: ${v.years_experience ?? ""}`,
     `Open to job offers: ${jobOffers(v)}`,
     // What they are looking for (PLAN D91): chosen on the profile, private; for jobs it outweighs the CV and the title
     `Looking for (fields and roles the member chose; when set, suggest jobs from these first, even if the CV or title is in another field): ${clip([...(v.job_fields ?? []), ...(v.job_roles ?? [])].join(", "), 300) || "(not set)"}`,
@@ -310,7 +311,7 @@ ${faqLines}`;
   const chosen = (members as DirRow[]).filter((m) => m.id !== v.id).slice(0, 250).sort((a, z) => (a.id < z.id ? -1 : a.id > z.id ? 1 : 0));
   const memberLines = chosen.map((m) => {
     const offers = (m.help_offers ?? []).map((o) => clip(o, 30).trim().replace(/,/g, " ")).filter(Boolean).slice(0, 3);
-    return `- ${nameOf(m, locale)} | ${clip(m.headline, 80)} | ${clip(m.company, 60)} | ${clip(m.sector, 60)} | ${clip(m.city, 40)} | ${
+    return `- ${nameOf(m, locale)} | ${clip(m.headline, 80)} | ${clip(m.company, 60)} | ${clip(fieldsOf(m).join(", "), 90)} | ${clip(m.city, 40)} | ${
       m.years_experience ?? "?"}y${m.open_to_mentoring ? " | open to mentoring" : ""}${m.connection ? ` | connection: ${m.connection}` : ""}${
       m.open_to_chats === false ? " | chats: no" : ""}${m.open_to_referrals === false ? " | referrals: no" : ""}${
       offers.length ? ` | offers: ${offers.join(", ")}` : ""}${

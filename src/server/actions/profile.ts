@@ -7,6 +7,7 @@ import { defaultLocale, locales, type Locale } from "@/i18n/config";
 import { repo } from "@/lib/data";
 import { DRAFT_MAX, DRAFT_MIN } from "@/lib/drafts";
 import { isProfileSection } from "@/lib/profile-sections";
+import { twoFields } from "@/lib/fields";
 import { EXPERTISE_MAX, SECTION_SCHEMAS, WriterHeadline } from "@/lib/schemas/profile";
 import { formInput } from "@/lib/schemas/shared";
 import { requireMember } from "@/lib/session";
@@ -50,7 +51,9 @@ export async function saveProfile(f: FormData): Promise<void> {
     if (!r.success) return back(String(r.error.issues[0]?.path[0] ?? "form"));
     // The company field is free text with a datalist; a match links the profile to the company page (reference).
     const match = r.data.company ? await matchCompany(v.id, r.data.company) : null;
-    patch = { ...r.data, company: match?.name ?? r.data.company, company_id: match?.id ?? null };
+    // Two fields at most (PLAN D107): a second without a first becomes the first, and the same field twice is one field
+    const [sector, sector_2] = twoFields(r.data.sector, r.data.sector_2);
+    patch = { ...r.data, sector, sector_2, company: match?.name ?? r.data.company, company_id: match?.id ?? null };
   } else if (section === "about") {
     const r = SECTION_SCHEMAS.about.safeParse(formInput(f));
     if (!r.success) return back(String(r.error.issues[0]?.path[0] ?? "form"));

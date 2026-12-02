@@ -1,4 +1,5 @@
 import guidance from "@/i18n/messages/guidance.json";
+import { fieldLabel } from "@/lib/member-labels";
 import { Download, Search } from "lucide-react";
 import Link from "next/link";
 import { Pager } from "@/components/admin/Pager";
@@ -42,7 +43,7 @@ export default async function AdminMembers({ params, searchParams }: { params: P
   // eslint-disable-next-line react-hooks/purity -- server component, rendered per request
   const now = Date.now();
   const role = ROLES.find((r) => r === sp(q.role)) ?? "";
-  const all = await repo.listAllMembers();
+  const [all, dropdowns] = await Promise.all([repo.listAllMembers(), repo.listDropdowns().catch(() => [])]);
   const list = all.filter((m) =>
     (!needle || [m.full_name_ar, m.full_name_en, m.email, m.company, m.headline].some((s) => s?.toLowerCase().includes(needle))) &&
     (!status || m.status === status) && (!role || m.role === role) && (!deletion || !!m.deletion_requested_at));
@@ -79,7 +80,7 @@ export default async function AdminMembers({ params, searchParams }: { params: P
                 <Avatar src={m.avatar_url} name={displayName(m, locale)} size={36} gender={m.gender} />
                 <span className="min-w-0 flex-1">
                   <Link href={`/${locale}/app/members/${m.id}`} className="-my-2.5 block truncate py-2.5 font-bold hover:underline" dir="auto">{displayName(m, locale)}</Link>
-                  <span className="block truncate text-xs text-ink-2" dir="auto">{[m.headline, m.company, m.years_experience != null ? `${m.years_experience}y` : null].filter(Boolean).join(" · ")}</span>
+                  <span className="block truncate text-xs text-ink-2" dir="auto">{[m.headline, m.company, fieldLabel(dropdowns, m, locale), m.years_experience != null ? `${m.years_experience}y` : null].filter(Boolean).join(" · ")}</span>
                 </span>
                 <form action={adminUpdateMember}>{hidden(m.id)}<input type="hidden" name="mentor" value="approve" /><SubmitButton className="btn btn-secondary btn-sm max-lg:h-11">{MN.approve}</SubmitButton></form>
                 <form action={adminUpdateMember}>{hidden(m.id)}<input type="hidden" name="mentor" value="decline" /><SubmitButton className="btn btn-outline btn-sm max-lg:h-11">{MN.decline}</SubmitButton></form>

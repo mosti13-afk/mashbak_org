@@ -94,7 +94,8 @@
         "industry": "في قطاع شركتك",
         "cv": "قريبة من خبرتك في سيرتك الذاتية",
         "target": "ضمن المجالات والأدوار التي اخترتها",
-        "prefs": "تناسب تفضيلاتك في العمل"
+        "prefs": "تناسب تفضيلاتك في العمل",
+        "pTarget": "من المجال الذي تبحث عن عمل فيه"
       },
       "blocked": "هذه الشركة غير مدرجة في مشبك.",
       "jobsMore": "وظائف أخرى تناسبك؟ مشبكني يبحث معك في كل الوظائف المفتوحة.",
@@ -220,7 +221,7 @@
         "none": "لا أعضاء في المجموعة بعد.",
         "back": "البرامج"
       },
-      "introTitle": "تعارف هذا الأسبوع",
+      "introTitle": "تعارف هذا اليوم",
       "introCta": "مسودة رسالة مع مشبكني",
       "introAsk": "اكتب لي رسالة قصيرة لطلب تشبيك 20 دقيقة مع {name}.",
       "mentor": {
@@ -490,7 +491,8 @@
         "industry": "Same industry as your company",
         "cv": "Close to the experience in your CV",
         "target": "In the fields and roles you chose",
-        "prefs": "Fits your work preferences"
+        "prefs": "Fits your work preferences",
+        "pTarget": "Works in the field you are looking at"
       },
       "blocked": "Mashbak does not list this company.",
       "jobsMore": "More jobs like this? Mashbakni can look through every open job with you.",
@@ -616,7 +618,7 @@
         "none": "No members in this group yet.",
         "back": "Programs"
       },
-      "introTitle": "This week's introduction",
+      "introTitle": "Today's introduction",
       "introCta": "Draft a message with Mashbakni",
       "introAsk": "Write me a short message to ask {name} for a 20-minute chat.",
       "mentor": {
@@ -886,7 +888,8 @@
         "industry": "באותו ענף כמו החברה שלך",
         "cv": "קרוב לניסיון שבקורות החיים שלך",
         "target": "בתחומים ובתפקידים שבחרת",
-        "prefs": "מתאימה להעדפות העבודה שלך"
+        "prefs": "מתאימה להעדפות העבודה שלך",
+        "pTarget": "מהתחום שבו מעניין אותך לעבוד"
       },
       "blocked": "החברה הזו אינה מופיעה במשבק.",
       "jobsMore": "עוד משרות כאלה? משבקני יחפש איתך בכל המשרות הפתוחות.",
@@ -1012,7 +1015,7 @@
         "none": "עדיין אין חברות וחברים בקבוצה.",
         "back": "תוכניות"
       },
-      "introTitle": "היכרות השבוע",
+      "introTitle": "היכרות היום",
       "introCta": "ניסוח הודעה עם משבקני",
       "introAsk": "כתוב לי הודעה קצרה כדי לבקש מ{name} שיחה של 20 דקות.",
       "mentor": {

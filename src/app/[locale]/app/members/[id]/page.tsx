@@ -26,9 +26,10 @@ import type { Connection } from "@/lib/types";
 import { MashbakniMark } from "@/components/app/MashbakniButton";
 import { requestConnection } from "@/server/actions/community";
 import { localeOf } from "@/lib/member-titles";
-import { answerIn, placeLabels } from "@/lib/member-labels";
+import { answerIn, listLabel, placeLabels } from "@/lib/member-labels";
 import { langOf } from "@/lib/text-lang";
 import { requestReadiness } from "@/lib/profile-completion";
+import { sharedField } from "@/lib/fields";
 import { COMPLETION_SECTION } from "@/lib/profile-sections";
 
 // Member profile (A6, M5 entry point), ported from H/06-source-code/src/app/[locale]/app/members/[id]/page.tsx.
@@ -183,7 +184,7 @@ export default async function MemberPage({ params, searchParams }: { params: Pro
   const common = self ? [] : [
     (m.company_id && m.company_id === v.company_id) || same(m.company, v.company) ? P.sameCompany : null,
     same(m.city, v.city) ? fmt(P.sameCity, { x: place.city }) : null,
-    same(m.sector, v.sector) ? fmt(P.sameSector, { x: place.field }) : null,
+    sharedField(v, m) ? fmt(P.sameSector, { x: listLabel(dropdowns, "WORK_SECTOR", sharedField(v, m), locale) }) : null,
   ].filter((s): s is string => !!s);
   const coName = company ? companyName(company, locale) : m.company ?? "";
   // The help this member gave, as numbers with their names (D93: "how many members I helped" said better)
@@ -214,7 +215,7 @@ export default async function MemberPage({ params, searchParams }: { params: Pro
               {m.city && <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5" /><span dir="auto" lang={langOf(place.city)}>{place.city}</span></span>}
               {m.years_experience != null && <span data-testid="member-experience">{fmt(extra[locale].experience, { x: count(locale, "year", m.years_experience) })}</span>}
             </p>
-            {m.sector && (
+            {place.field && (
               <p className="t-small mt-1 flex flex-wrap items-center justify-center gap-x-3 sm:justify-start" data-testid="member-meta">
                 <span className="inline-flex min-w-0 items-center gap-1"><Briefcase className="h-3.5 w-3.5 shrink-0" /><span className="truncate" dir="auto" lang={langOf(place.field)}>{place.field}</span></span>
               </p>

@@ -53,6 +53,29 @@
         "survey": "متوسط التقييم",
         "of": "{a} من {b}",
         "none": "لا بيانات بعد"
+      },
+      "insights": {
+        "title": "ملامح المجتمع",
+        "sub": "أرقام مجمّعة مما كتبه الأعضاء النشطون في ملفاتهم، دون أسماء.",
+        "fields": "مجالات العمل",
+        "goals": "ما يبحث عنه الأعضاء",
+        "challenges": "أبرز التحديات",
+        "help": "ما يعرضه الأعضاء من مساعدة",
+        "jobs": "الاهتمام بعروض العمل",
+        "regions": "المناطق",
+        "unanswered": "دون إجابة",
+        "ownWords": "إجابات بكلمات الأعضاء",
+        "otherPlace": "غير محدد",
+        "profile": "اكتمال الملفات",
+        "profileAvg": "متوسط الاكتمال",
+        "profileDone": "ملفات مكتملة بنسبة 80% فأكثر",
+        "mentors": "الإرشاد",
+        "mentorsOn": "مرشدون ومرشدات",
+        "mentorsAsk": "طلبات بانتظار الموافقة",
+        "ai": "مشبكني هذا الشهر",
+        "aiMembers": "أعضاء استخدموه",
+        "aiCalls": "عدد الطلبات",
+        "none": "لا بيانات بعد."
       }
     },
     "members": {
@@ -695,6 +718,29 @@
         "survey": "Average rating",
         "of": "{a} of {b}",
         "none": "No data yet"
+      },
+      "insights": {
+        "title": "Community insights",
+        "sub": "Totals from what active members wrote on their profiles. No names.",
+        "fields": "Fields of work",
+        "goals": "What members are looking for",
+        "challenges": "Top challenges",
+        "help": "Help members offer",
+        "jobs": "Interest in job offers",
+        "regions": "Regions",
+        "unanswered": "No answer",
+        "ownWords": "Answers in members' own words",
+        "otherPlace": "Not set",
+        "profile": "Profile completion",
+        "profileAvg": "Average completion",
+        "profileDone": "Profiles at 80% or more",
+        "mentors": "Mentoring",
+        "mentorsOn": "Mentors",
+        "mentorsAsk": "Requests waiting for approval",
+        "ai": "Mashbakni this month",
+        "aiMembers": "Members who used it",
+        "aiCalls": "Requests",
+        "none": "No data yet."
       }
     },
     "members": {
@@ -1337,6 +1383,29 @@
         "survey": "דירוג ממוצע",
         "of": "{a} מתוך {b}",
         "none": "אין עדיין נתונים"
+      },
+      "insights": {
+        "title": "תמונת הקהילה",
+        "sub": "נתונים מצטברים ממה שחברות וחברים פעילים כתבו בפרופיל, ללא שמות.",
+        "fields": "תחומי עיסוק",
+        "goals": "מה מחפשים בקהילה",
+        "challenges": "האתגרים הבולטים",
+        "help": "במה מציעים לעזור",
+        "jobs": "עניין בהצעות עבודה",
+        "regions": "אזורים",
+        "unanswered": "ללא תשובה",
+        "ownWords": "תשובות בניסוח חופשי",
+        "otherPlace": "לא צוין",
+        "profile": "השלמת פרופילים",
+        "profileAvg": "השלמה ממוצעת",
+        "profileDone": "פרופילים ב-80% ומעלה",
+        "mentors": "מנטורינג",
+        "mentorsOn": "מנטוריות ומנטורים",
+        "mentorsAsk": "בקשות שממתינות לאישור",
+        "ai": "משבקני החודש",
+        "aiMembers": "השתמשו בו",
+        "aiCalls": "מספר הפניות",
+        "none": "אין נתונים עדיין."
       }
     },
     "members": {

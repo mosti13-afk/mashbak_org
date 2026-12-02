@@ -14,6 +14,7 @@ export const ProfileFields = z
     headline: optional(80),
     company: optional(120),
     sector: optional(80),
+    sector_2: optional(80),
     city: optional(80),
     years_experience: z.string().trim().optional().transform((v) => (v ? v : null))
       .pipe(z.string().regex(/^\d+$/).transform(Number).pipe(z.number().int().min(0).max(60)).nullable()),
@@ -43,7 +44,7 @@ export type ProfileForm = z.output<typeof ProfileSchema>;
  *  fields and roles) and the areas of expertise are read from the form by the action, not here. Since D93 nobody is
  *  asked about referrals or about sharing the phone after an accepted chat: both are on for every member. */
 export const SECTION_SCHEMAS = {
-  basics: ProfileFields.pick({ full_name_ar: true, full_name_en: true, headline: true, company: true, sector: true, city: true, years_experience: true, linkedin_url: true }).superRefine(named),
+  basics: ProfileFields.pick({ full_name_ar: true, full_name_en: true, headline: true, company: true, sector: true, sector_2: true, city: true, years_experience: true, linkedin_url: true }).superRefine(named),
   // "From my experience" is no longer asked (Mostafa, 22 Nov): saving this part leaves an older answer as it is
   about: ProfileFields.pick({ bio: true }),
   help: ProfileFields.pick({ open_to_mentoring: true, mentor_request: true }),

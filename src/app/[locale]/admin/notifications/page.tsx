@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { fieldsOf } from "@/lib/fields";
 import { Mail, MessageCircle, Smartphone } from "lucide-react";
 import Link from "next/link";
 import { BroadcastForm } from "@/components/admin/BroadcastForm";
@@ -100,7 +101,7 @@ export default async function AdminNotifications({ params, searchParams }: { par
     ]);
     const aiState: AiState = st.ai === "on" ? (ai?.paused || usage?.paused ? "paused" : "on") : st.ai;
     const sectorName = (key: string) => fmtA(L.sectorOpt, { name: labelFor(dropdowns, "WORK_SECTOR", key, locale) });
-    const sectors = [...new Set(members.filter((m) => m.status === "active" && m.sector).map((m) => m.sector as string))]
+    const sectors = [...new Set(members.filter((m) => m.status === "active").flatMap((m) => fieldsOf(m)))]
       .map((key) => ({ value: `sector:${key}`, label: sectorName(key) }))
       .sort((a, z) => a.label.localeCompare(z.label, locale));
     const audienceLabel = (a: string) => (a === "all" ? L.all : a === "mentors" ? L.mentors : a.startsWith("sector:") ? sectorName(a.slice(7)) : a);

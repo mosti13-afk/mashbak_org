@@ -109,6 +109,7 @@ export function MemberTile({ m, locale, t }: { m: MemberCardT; locale: Locale; t
       </div>
       <div className="mt-4 flex flex-wrap gap-1.5">
         {m.sector && <span className="badge badge-gray">{m.sector}</span>}
+        {m.sector_2 && m.sector_2 !== m.sector && <span className="badge badge-gray">{m.sector_2}</span>}
         {m.years_experience != null && <span className="badge badge-gray">{extra[locale].experience.replace("{x}", count(locale, "year", m.years_experience))}</span>}
         {m.open_to_mentoring && <span className="badge badge-mint">{t.app.members.mentor}</span>}
         {st === "accepted" && <span className="badge badge-navy"><Users className="h-3 w-3" />{t.app.members.connected}</span>}

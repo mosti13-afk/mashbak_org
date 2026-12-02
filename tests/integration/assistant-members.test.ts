@@ -35,7 +35,7 @@ describe("listAssistantMembers (Q22 B)", () => {
     expect(list[0].id).toBe(match);
     expect(list.some((m) => m.id === viewer)).toBe(false);
     expect(list[0]).toEqual({
-      id: match, full_name_ar: "Company Match", full_name_en: "Company Match", headline: null, company: `${tag} Labs`, sector: null,
+      id: match, full_name_ar: "Company Match", full_name_en: "Company Match", headline: null, company: `${tag} Labs`, sector: null, sector_2: null,
       city: null, years_experience: null, open_to_mentoring: false, connection: null, role_insight: null, expertise: [],
       open_to_chats: expect.any(Boolean), open_to_referrals: expect.any(Boolean), help_offers: [],
     });

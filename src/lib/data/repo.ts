@@ -31,7 +31,7 @@ export interface JobInput {
   company_id?: string | null; source?: "member" | "link"; external_url?: string | null; location?: string | null;
 }
 export type ProfilePatch = Partial<Pick<Profile,
-  "full_name_ar" | "full_name_en" | "phone" | "headline" | "company" | "sector" | "city" | "years_experience" | "linkedin_url" |
+  "full_name_ar" | "full_name_en" | "phone" | "headline" | "company" | "sector" | "sector_2" | "city" | "years_experience" | "linkedin_url" |
   "bio" | "career_goals" | "interests" | "open_to_mentoring" | "show_phone_to_connections" | "locale" | "notify_email" |
   "notify_whatsapp" | "notify_sms" | "notify_prefs" | "company_id" | "open_to_referrals" | "open_to_chats" | "help_offers" |
   "cv_url" | "ai_opt_out" | "job_search" | "open_to" | "mentor_requested_at" | "role_insight" | "job_fields" | "job_roles" | "expertise" |

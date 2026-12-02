@@ -12,7 +12,7 @@ import { fmt, memberDict } from "@/i18n/member";
 import engagement from "@/i18n/messages/member-engagement.json";
 import guidance from "@/i18n/messages/guidance.json";
 import { repo } from "@/lib/data";
-import { listLabel } from "@/lib/member-labels";
+import { fieldLabel, listLabel } from "@/lib/member-labels";
 import { groupTag } from "@/lib/groups";
 import { pageLocale } from "@/lib/page";
 import { requireMember } from "@/lib/session";
@@ -91,7 +91,7 @@ export default async function Group({ params }: { params: Promise<{ locale: stri
       <section data-testid="group-members">
         <SectionHeader title={N.groupMembers} href={`${b}/members`} more={M.home.seeAll} />
         {members.length
-          ? <div className="list">{members.slice(0, 30).map((m) => <PersonRow key={m.id} m={m} locale={locale} M={M} field={listLabel(dropdowns, "WORK_SECTOR", m.sector, locale)} city={listLabel(dropdowns, "CITY", m.city, locale)} />)}</div>
+          ? <div className="list">{members.slice(0, 30).map((m) => <PersonRow key={m.id} m={m} locale={locale} M={M} field={fieldLabel(dropdowns, m, locale)} city={listLabel(dropdowns, "CITY", m.city, locale)} />)}</div>
           : <p className="t-small rounded-[20px] border border-dashed border-line bg-white px-4 py-3">{N.noMembers}</p>}
       </section>
       </div>
