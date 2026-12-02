@@ -119,6 +119,7 @@ describe("D113: the topic of a question to Mashbakni", () => {
       ["من وين أبدأ بكتابة السيرة الذاتية؟", "cv"],
       ["من تجربتي في المقابلات، ما الذي يجب أن أحسّنه؟", "interview"],
       ["مين بشتغل في إنتل؟", "people"],
+      ["من غير خبرة كيف أحصل على وظيفة؟", "jobs"],
       // «أجري» is "I conduct", not a wage; «חברות» is mostly "companies"; "my name is" is not "who"
       ["كيف أجري مقابلة عمل ناجحة؟", "interview"],
       ["كم الأجر المعتاد لمهندس برمجيات؟", "salary"],

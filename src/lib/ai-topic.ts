@@ -11,8 +11,9 @@ export type AiTopic = (typeof AI_TOPICS)[number];
 // or Hebrew (ו, ש, ה, ב, ל, מ, כ) and a pronoun ending; other forms are listed as their own words.
 const EDGE_A = "(?<![\\p{L}\\p{N}])";
 const EDGE_Z = "(?![\\p{L}\\p{N}])";
-/** The words after «من» that make it "who": here, in (my field), works, can, has, went through, changed, knows */
-const AR_WHO = "(?:هنا|في|يعمل|تعمل|يشتغل|بشتغل|يستطيع|يمكن|يمكنه|يقدر|بقدر|عنده|لديه|مر|غير|سبق|سبقني|يعرف|بيعرف)";
+/** The words after «من» that make it "who": here, in (my field), works, can, has, went through, knows. Not «غير»:
+ *  «من غير خبرة» is "without experience". */
+const AR_WHO = "(?:هنا|في|يعمل|تعمل|يشتغل|بشتغل|يستطيع|يمكن|يمكنه|يقدر|بقدر|عنده|لديه|مر|سبق|سبقني|يعرف|بيعرف)";
 const AR_PRONOUN = "(?:ي|ك|ه|ها|نا|كم|هم)";
 const AR_PREFIX = "(?:[وف]?[بلك]?(?:ال|لل)?)";
 /** An Arabic word with its endings. A final «ة» is read as «ه» (`plain` writes it so, and many type it so) and turns
