@@ -23,3 +23,15 @@ export function profileCompletion(p: P): { percent: number; missing: CompletionI
   const done = state.filter(([, ok]) => ok).length;
   return { percent: Math.round((done / state.length) * 100), missing: state.filter(([, ok]) => !ok).map(([k]) => k), total: state.length };
 }
+
+/*
+ * What the member's own profile lacks before a تشبيك request (PLAN D106): the three things the other member looks at
+ * before answering, in the order they are filled in. The request form names them and links to the part that holds the
+ * first one; the request is never blocked. Pure.
+ */
+export const REQUEST_READY_ITEMS = ["photo", "role", "help"] as const satisfies readonly CompletionItem[];
+
+export function requestReadiness(p: P): CompletionItem[] {
+  const { missing } = profileCompletion(p);
+  return REQUEST_READY_ITEMS.filter((k) => missing.includes(k));
+}

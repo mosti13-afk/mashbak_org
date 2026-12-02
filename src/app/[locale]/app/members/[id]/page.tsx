@@ -28,6 +28,8 @@ import { requestConnection } from "@/server/actions/community";
 import { localeOf } from "@/lib/member-titles";
 import { answerIn, placeLabels } from "@/lib/member-labels";
 import { langOf } from "@/lib/text-lang";
+import { requestReadiness } from "@/lib/profile-completion";
+import { COMPLETION_SECTION } from "@/lib/profile-sections";
 
 // Member profile (A6, M5 entry point), ported from H/06-source-code/src/app/[locale]/app/members/[id]/page.tsx.
 // Data from member_profiles (decision 1); the phone comes only from connection_phone() after an accepted chat request
@@ -115,11 +117,21 @@ export default async function MemberPage({ params, searchParams }: { params: Pro
   const chatLabel = offer ? X.offerChat : M.members.requestChat;
   const first = name.split(" ")[0];
   const offerText = offer ? fmt(X.offerTextNoGoal, { first }) : "";
+  // D106: what my own profile lacks before I ask (photo, current role, what I can help with). Named, linked, never blocking.
+  const NX = guidance[locale].next;
+  const lacks = self ? [] : requestReadiness(v);
+  const lacksNote = lacks.length > 0 && (
+    <div data-testid="chat-profile-hint" className="rounded-[16px] bg-mint-soft px-4 pt-3 text-start text-[14px] leading-6 text-ink-2">
+      <p>{fmt(NX.requestHint.text, { x: lacks.map((k) => NX.completion.items[k]).join(locale === "ar" ? "، " : ", ") })}</p>
+      <Link href={`${b}/profile/edit/${COMPLETION_SECTION[lacks[0]]}`} className="flex min-h-11 items-center font-bold text-navy underline-offset-2 hover:underline">{NX.requestHint.cta}</Link>
+    </div>
+  );
   const form = (
     <Dialog openInitially={error === "invalid" || sp(q.draft) === "1"} trigger={<><Coffee className="h-5 w-5" aria-hidden />{chatLabel}</>} triggerClass="btn btn-primary btn-lg w-full sm:w-auto" title={chatLabel}>
       <KeptForm keep={`chat-${m.id}`} restore={error === "invalid"} action={requestConnection} className="space-y-4">
         <input type="hidden" name="locale" value={locale} /><input type="hidden" name="to" value={m.id} />
         {!offer && <p className="text-[14px] leading-6 text-ink-2">{t.app.members.connectHint}</p>}
+        {lacksNote}
         <label className="block">
           <span className="sr-only">{chatLabel}</span>
           <ChatMessageField memberId={m.id} placeholder={M.members.chatPh} draftNote={guidance[locale].mashbakni.drafted} initial={offerText} />

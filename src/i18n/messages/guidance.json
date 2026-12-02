@@ -294,6 +294,10 @@
           "linkedin": "LinkedIn",
           "companyLink": "ربط ملفك بشركتك"
         }
+      },
+      "requestHint": {
+        "text": "قبل أن يردّ العضو على طلبك، يطّلع على ملفك. ينقص ملفك: {x}.",
+        "cta": "إكمال الملف"
       }
     },
     "hub": {
@@ -686,6 +690,10 @@
           "linkedin": "LinkedIn",
           "companyLink": "Link your profile to your company"
         }
+      },
+      "requestHint": {
+        "text": "Before replying, the member looks at your profile. Your profile is missing: {x}.",
+        "cta": "Complete your profile"
       }
     },
     "hub": {
@@ -1078,6 +1086,10 @@
           "linkedin": "LinkedIn",
           "companyLink": "קישור הפרופיל לחברה שלך"
         }
+      },
+      "requestHint": {
+        "text": "לפני שעונים לבקשה, מסתכלים על הפרופיל שלך. חסר בפרופיל: {x}.",
+        "cta": "השלמת הפרופיל"
       }
     },
     "hub": {
