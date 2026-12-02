@@ -3179,6 +3179,7 @@ No other new string in D102 (the hero, the closing band, the fade above the tab 
 | File | Key | Change | ar | en | he |
 |---|---|---|---|---|---|
 | guidance | next.mentee.request | new (profile, the private part "What I'm looking for", a switch) | أبحث عن مرشد أو مرشدة | I'm looking for a mentor | מעניין אותי למצוא מנטורית או מנטור |
-| guidance | next.mentee.hint | new | لا يراه الأعضاء. يظهر لفريق مشبك فقط، لمعرفة من يبحث عن إرشاد. | Members don't see this. Only the Mashbak team does, to know who is looking for mentoring. | חברי הקהילה לא רואים את זה. רק צוות משבק, כדי לדעת מי מחפשים מנטורינג. |
+| guidance | next.mentee.hint | new | لا يراه الأعضاء. يظهر لفريق مشبك فقط، لمعرفة من يبحث عن إرشاد. | Members don't see this. Only the Mashbak team does, to know who is looking for mentoring. | חברות וחברי הקהילה לא רואים את זה. רק צוות משבק, כדי לדעת מי מחפשים מנטורינג. |
 | guidance | next.mentee.adminTitle, adminSub, none | new (Admin, Members, under the mentor requests) | يبحثون عن إرشاد / أعضاء فعّلوا «أبحث عن مرشد أو مرشدة» في ملفهم، أو اختاروا ذلك هدفًا عند الانضمام. لا يراه الأعضاء الآخرون. / لا أحد حاليًا. | Looking for a mentor / see guidance.json / Nobody right now. | מחפשים מנטורינג / see guidance.json / אין כרגע. |
+| guidance | next.mentee.more | new (Admin, Members: opens the rest of the list after the first eight) | عرض الكل ({n}) | Show all ({n}) | הצגת הכול ({n}) |
 | admin | overview.insights.mentorsSeek | new (a row of the mentoring card in Community insights) | يبحثون عن مرشد أو مرشدة | Looking for a mentor | מחפשים מנטורינג |

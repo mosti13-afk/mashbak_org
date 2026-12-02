@@ -1,6 +1,6 @@
 import { fieldsOf } from "./fields";
 import { isJobSearch, type JobSearch } from "./job-search";
-import { optionIndex, type OnboardingQuestion } from "./onboarding-answers";
+import { MENTOR_GOAL, optionIndex, type OnboardingQuestion } from "./onboarding-answers";
 import { profileCompletion } from "./profile-completion";
 import { regionOf, type Region } from "./regions";
 import type { Profile } from "./types";
@@ -42,7 +42,6 @@ const answers = (rows: Row[], q: OnboardingQuestion, pick: (r: Row) => string[] 
 /** Looking for a mentor: the profile switch (PLAN D108) or the goal "Finding a mentor" from the welcome questions. */
 export const seeksMentor = (r: { mentee_requested_at?: string | null; career_goals?: string[] | null }) =>
   !!r.mentee_requested_at || (r.career_goals ?? []).some((g) => optionIndex("goals", g) === MENTOR_GOAL);
-const MENTOR_GOAL = 4;
 
 export function communityInsights(all: Row[]): CommunityInsights {
   const rows = all.filter((r) => r.status === "active");
