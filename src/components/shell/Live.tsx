@@ -2,6 +2,7 @@
 
 import { Bell, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Locale } from "@/i18n/config";
 import { LIVE_EVERY_MS, LIVE_TOAST_MS, nextLive, type LivePayload } from "@/lib/live";
@@ -10,7 +11,9 @@ import { LIVE_EVERY_MS, LIVE_TOAST_MS, nextLive, type LivePayload } from "@/lib/
    one the server rendered with the page, so a member with Mashbak open learned about a new request only after a reload.
    Now the open member area asks /api/live once a minute while its tab is visible, and when the member returns to the
    tab. The bell takes the new number, and a notification that arrived since the last answer shows once as a small
-   toast with a link to the updates. Nothing on the page itself is reloaded, so a form being filled in is left alone. */
+   toast with a link to the updates. Nothing on the page itself is reloaded, so a form being filled in is left alone.
+   It also asks after every move to another page, so the bell drops right after a notification is opened or a request
+   answered (review of D112: it kept the old number for up to a minute). */
 
 const Badge = createContext<number | null>(null);
 /** The number for the bell: the live one inside the member area, else the one the server rendered. */
@@ -23,7 +26,9 @@ export function LiveProvider({ initial, locale, href, copy, off, children }: Pro
   const [state, setState] = useState({ from: initial, badge: initial });
   if (state.from !== initial) setState({ from: initial, badge: initial });
   const [toast, setToast] = useState<{ id: string; title: string } | null>(null);
-  const known = useRef<string | null | undefined>(undefined);
+  const seen = useRef<string | null | undefined>(undefined);
+  const asker = useRef<() => void>(() => {});
+  const path = usePathname();
 
   useEffect(() => {
     if (off) return;
@@ -33,25 +38,34 @@ export function LiveProvider({ initial, locale, href, copy, off, children }: Pro
       try {
         const res = await fetch(`/api/live?l=${locale}`, { cache: "no-store", credentials: "same-origin" });
         if (!res.ok || stopped) return;
-        const step = nextLive(known.current, (await res.json()) as LivePayload);
+        const step = nextLive(seen.current, (await res.json()) as LivePayload);
         if (stopped) return;
-        known.current = step.latestId;
+        seen.current = step.seen;
         setState((s) => (s.badge === step.badge ? s : { ...s, badge: step.badge }));
         if (step.toast) setToast(step.toast);
       } catch {
         // Offline or a deploy in progress: the next minute asks again
       }
     };
+    asker.current = () => void ask();
     const timer = setInterval(() => void ask(), LIVE_EVERY_MS);
     const onShow = () => void ask();
     document.addEventListener("visibilitychange", onShow);
     void ask(); // the baseline: what is already unread is on the bell, and gets no toast
     return () => {
       stopped = true;
+      asker.current = () => {};
       clearInterval(timer);
       document.removeEventListener("visibilitychange", onShow);
     };
   }, [locale, off]);
+
+  // Another page: the count may have changed there (a notification opened, a request answered)
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    asker.current();
+  }, [path]);
 
   useEffect(() => {
     if (!toast) return;

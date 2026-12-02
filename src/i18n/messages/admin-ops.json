@@ -30,7 +30,8 @@
     },
     "applications": {
       "rejectTitle": "رفض الطلب: {name}",
-      "rejectBody": "يُرسل الرفض بعد يوم واحد بالبريد وواتساب. إعادة الطلب إلى «قيد المراجعة» قبل ذلك تلغي الإرسال.",
+      "rejectBody": "يُرسل الرفض صباح يوم العمل التالي بالبريد وواتساب. إعادة الطلب إلى «قيد المراجعة» قبل ذلك تلغي الإرسال.",
+      "rejectNoNotice": "لا إشعار مجدول لهذا الطلب.",
       "rejectNoticeDue": "يُرسل إشعار الرفض في {when}.",
       "rejectNoticeSent": "أُرسل إشعار الرفض في {when}.",
       "rejectSilentBody": "مع اختيار \"دون إرسال إشعار\" لا نرسل شيئًا.",
@@ -143,7 +144,8 @@
     },
     "applications": {
       "rejectTitle": "Reject application: {name}",
-      "rejectBody": "The rejection is sent one day from now by email and WhatsApp. Moving the application back to pending before then cancels it.",
+      "rejectBody": "The rejection is sent on the morning of the next working day, by email and WhatsApp. Moving the application back to pending before then cancels it.",
+      "rejectNoNotice": "No notice is planned for this application.",
       "rejectNoticeDue": "The rejection notice goes out on {when}.",
       "rejectNoticeSent": "The rejection notice went out on {when}.",
       "rejectSilentBody": "With \"Don't notify the applicant\" chosen, nothing is sent.",
@@ -256,7 +258,8 @@
     },
     "applications": {
       "rejectTitle": "דחיית הבקשה: {name}",
-      "rejectBody": "הדחייה תישלח בעוד יום במייל ובוואטסאפ. החזרת הבקשה למצב \"בבדיקה\" לפני כן מבטלת את השליחה.",
+      "rejectBody": "הדחייה תישלח בבוקר יום העבודה הבא, במייל ובוואטסאפ. החזרת הבקשה למצב \"ממתין\" לפני כן מבטלת את השליחה.",
+      "rejectNoNotice": "לא מתוכננת הודעה לבקשה הזו.",
       "rejectNoticeDue": "הודעת הדחייה תישלח ב-{when}.",
       "rejectNoticeSent": "הודעת הדחייה נשלחה ב-{when}.",
       "rejectSilentBody": "כשנבחר \"לא לשלוח הודעה\", לא נשלח דבר.",

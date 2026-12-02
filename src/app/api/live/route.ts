@@ -19,7 +19,7 @@ export async function GET(req: Request): Promise<Response> {
     const [unread, pending, latest] = await Promise.all([repo.unreadCount(v.id), repo.pendingCounts(v.id), repo.latestUnread(v.id)]);
     const body: LivePayload = {
       badge: unread + pending.referrals + pending.connections,
-      latest: latest ? { id: latest.id, title: tr(latest.title, locale).slice(0, 200) } : null,
+      latest: latest ? { id: latest.id, title: tr(latest.title, locale).slice(0, 200), at: new Date(latest.created_at).toISOString() } : null,
     };
     return Response.json(body, { headers: noStore });
   } catch (e) {

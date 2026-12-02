@@ -23,14 +23,16 @@ afterAll(async () => {
 });
 
 describe("/api/live (D112)", () => {
-  it("refuses a signed-out caller and a suspended member, and is never cached", async () => {
+  it("refuses a signed-out caller, a suspended member and one whose application is still pending, and is never cached", async () => {
     h.viewer = null;
     const out = await ask();
     expect(out.status).toBe(401);
     expect(out.headers.get("cache-control")).toBe("no-store");
-    const id = await makeMember({ status: "suspended" });
-    h.viewer = { id, role: "member", status: "suspended", locale: "ar" };
-    expect((await ask()).status).toBe(401);
+    for (const status of ["suspended", "pending"] as const) {
+      const id = await makeMember({ status });
+      h.viewer = { id, role: "member", status, locale: "ar" };
+      expect((await ask()).status, status).toBe(401);
+    }
   });
 
   it("answers the member with their own count and newest unread notification, in the asked language", async () => {
@@ -51,6 +53,8 @@ describe("/api/live (D112)", () => {
     expect((await (await ask("en")).json()).latest.title).toBe("New chat request");
     // A language the notification was not written in falls back; an unknown one reads as the member's own
     expect((await (await ask("xx")).json()).latest.title).toBe("طلب تشبيك جديد");
+
+    expect(ar.latest.at).toBe("2026-12-02T08:00:00.000Z"); // the page compares times to tell new from old
 
     await service("update notifications set read_at = now() where member_id = $1", [me]);
     expect(await (await ask()).json()).toEqual({ badge: 1, latest: null });

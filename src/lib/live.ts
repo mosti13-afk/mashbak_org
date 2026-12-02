@@ -7,16 +7,19 @@ export const LIVE_EVERY_MS = 60_000;
 /** How long the toast stays */
 export const LIVE_TOAST_MS = 8_000;
 
-export type LivePayload = { badge: number; latest: { id: string; title: string } | null };
-export type LiveStep = { badge: number; latestId: string | null; toast: { id: string; title: string } | null };
+export type LivePayload = { badge: number; latest: { id: string; title: string; at: string } | null };
+export type LiveStep = { badge: number; seen: string | null; toast: { id: string; title: string } | null };
 
 /**
- * What one answer from the server means. `known` is the newest unread notification seen so far: undefined before the
- * first answer, which only sets the baseline (a member who opens the app with unread notifications gets the bell, not a
- * toast for something that arrived yesterday). After that a different newest notification is new, and shows once.
+ * What one answer from the server means. `seen` is the time of the newest notification the page has heard of:
+ * undefined before the first answer, which only sets the baseline (a member who opens the app with unread
+ * notifications gets the bell, not a toast for something that arrived yesterday). After that only a notification newer
+ * than `seen` is new, and shows once. Reading the newest one leaves an older unread one as "newest unread": it is not
+ * newer than what was seen, so it gets no toast (review of D112).
  */
-export function nextLive(known: string | null | undefined, now: LivePayload): LiveStep {
-  const latestId = now.latest?.id ?? null;
-  const fresh = known !== undefined && !!now.latest && latestId !== known;
-  return { badge: Math.max(0, Math.trunc(now.badge) || 0), latestId, toast: fresh ? now.latest : null };
+export function nextLive(seen: string | null | undefined, now: LivePayload): LiveStep {
+  const at = now.latest?.at ?? null;
+  const fresh = seen !== undefined && !!now.latest && !!at && (seen === null || at > seen);
+  const newest = at && (!seen || at > seen) ? at : seen ?? null;
+  return { badge: Math.max(0, Math.trunc(now.badge) || 0), seen: newest, toast: fresh && now.latest ? { id: now.latest.id, title: now.latest.title } : null };
 }

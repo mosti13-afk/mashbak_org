@@ -3,7 +3,7 @@ import { sql } from "./db";
 import { createMember, e2eEmail, expectNoOverflow, signInAs } from "./members";
 
 // The decisions of 2 Dec 2026 after the full analysis, in a real browser, Arabic:
-// D109 the jobs question on a phone and the seventh goal, D110 a rejection told a day later, D111 a slimmer home page,
+// D109 the jobs question on a phone and the seventh goal, D110 a rejection told the next working morning, D111 a slimmer home page,
 // D112 live notifications, D113 the topics of questions to Mashbakni for the team.
 
 test("D109: the three answers to «هل تهمّك عروض عمل جديدة؟» fit a phone, one per row", async ({ browser }, info) => {
@@ -50,7 +50,7 @@ test("D110: rejecting an application sends nothing now and says when the notice 
   await page.goto(`/ar/admin/applications?id=${id}`);
   const form = page.getByTestId("review-form");
   await form.getByRole("button", { name: "رفض", exact: true }).click();
-  await expect(page.getByRole("dialog")).toContainText("يُرسل الرفض بعد يوم واحد");
+  await expect(page.getByRole("dialog")).toContainText("يُرسل الرفض صباح يوم العمل التالي");
   await page.screenshot({ path: `test-results/d110-dialog-${info.project.name}.png` });
   await page.locator('textarea[name="reject_reason"]').fill("خبرة أقل من أربع سنوات");
   await page.getByTestId("reject-send").click();
@@ -59,7 +59,7 @@ test("D110: rejecting an application sends nothing now and says when the notice 
   await expect(page.getByTestId("reject-notice")).toContainText("يُرسل إشعار الرفض في");
   await page.screenshot({ path: `test-results/d110-notice-${info.project.name}.png` });
   expect(await sql("select 1 from message_log where template = 'application_rejected' and lower(recipient) = lower($1)", [email])).toHaveLength(0);
-  const [row] = await sql<{ due: boolean }>("select reject_notify_at > now() + interval '23 hours' as due from applications where id = $1", [id]);
+  const [row] = await sql<{ due: boolean }>("select reject_notify_at > now() and extract(hour from reject_notify_at at time zone 'Asia/Jerusalem') = 10 as due from applications where id = $1", [id]);
   expect(row.due).toBe(true);
   await page.context().close();
 });
@@ -136,7 +136,7 @@ test("D112: a new notification reaches the open page: the bell counts it and a t
 test("D113: the admin overview shows what members ask Mashbakni about", async ({ browser }, info) => {
   const admin = e2eEmail("d113", info, "admin");
   await createMember(admin, { role: "admin" });
-  await sql("insert into ai_topics_daily (day, topic, n) values ((now() at time zone 'Asia/Jerusalem')::date, 'salary', 3) on conflict (day, topic) do update set n = ai_topics_daily.n + 3");
+  await sql("insert into ai_topics_weekly (week, topic, n) values (date_trunc('week', now() at time zone 'Asia/Jerusalem')::date, 'salary', 3) on conflict (week, topic) do update set n = ai_topics_weekly.n + 3");
   const page = await signInAs(browser, admin);
   await page.goto("/ar/admin");
   const card = page.getByTestId("insight-topics");

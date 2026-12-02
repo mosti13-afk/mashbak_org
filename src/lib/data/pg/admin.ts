@@ -11,6 +11,14 @@ import { mapContactMessage, mapProfile, plain, type Row } from "./map";
 // Admin reads and writes use the viewer: RLS gives admins every row; for anyone else the counts and lists come back
 // limited and writes touch nothing (the audit insert then refuses, so a non-admin write fails loudly).
 const mapApplication = (r: Row): Application => plain<Application>(r);
+
+/**
+ * When a rejection is told (PLAN D110, Mostafa 2 Dec 2026: "Rejection sent a day after"): 10:00 the next day in
+ * Israel, and Sunday when the next day is a Friday or a Saturday, so the message never arrives at night or on the
+ * weekend (review of D110: 24 hours after a 23:40 decision is 23:40).
+ */
+const REJECT_NOTICE_AT = `(select ((d + case extract(dow from d)::int when 5 then 2 when 6 then 1 else 0 end) + time '10:00') at time zone 'Asia/Jerusalem'
+   from (select (now() at time zone 'Asia/Jerusalem')::date + 1 as d) next_day)`;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export const adminRepo: Pick<
@@ -166,8 +174,9 @@ export const adminRepo: Pick<
   // Review R17: the old status is read under the row lock, so a double click reports changed = false the second time
   // (the action notifies only on a change); the note is still saved. Moving an application back to pending while the
   // email has another pending one hits applications_one_pending_idx and comes back as "duplicate".
-  // PLAN D110: a rejection sets the time its notice is due, one day later (rejectNotice false: none). The time stays when
-  // a rejected application is saved again, and any other status clears it, which cancels a notice not yet sent.
+  // PLAN D110: a rejection sets the time its notice is due (REJECT_NOTICE_AT; rejectNotice false: none). Saving a
+  // rejected application again keeps the time, or with "don't notify" cancels a notice not yet sent (review: the dialog
+  // says nothing is sent then). Any other status clears it.
   async reviewApplication(id, status, note, rejectReason, rejectNotice = true): Promise<ReviewApplicationResult> {
     if (!UUID.test(id)) return { result: "not_found", app: null };
     try {
@@ -181,7 +190,8 @@ export const adminRepo: Pick<
                     reviewed_at = case when $5 then now() else reviewed_at end,
                     reviewed_by = case when $5 then auth.uid() else reviewed_by end,
                     reject_notify_at = case when $7 then null
-                                            when $5 then (case when $6 then now() + interval '1 day' end)
+                                            when $5 then (case when $6 then ${REJECT_NOTICE_AT} end)
+                                            when not $6 and reject_notify_at > now() then null
                                             else reject_notify_at end
               where id = $1 returning *`,
             [id, status, note, status === "rejected" ? (rejectReason ?? null) : null, changed, rejectNotice, status !== "rejected"],

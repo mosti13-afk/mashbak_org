@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import assistant from "@/i18n/messages/assistant.json";
 import guidance from "@/i18n/messages/guidance.json";
 import onboarding from "@/i18n/messages/onboarding.json";
 import { topicOf, AI_TOPICS } from "@/lib/ai-topic";
@@ -27,14 +28,13 @@ describe("D109: a goal for members who are not moving jobs, and the wording fixe
     expect(givesMostly({ career_goals: [G[5]], headline: "Engineer" })).toBe(true);
     expect(givesMostly({ career_goals: [G[5], G[6]], headline: "Engineer" })).toBe(false);
   });
-  it("the Arabic says «أصبحت», and the welcome names the email or the phone number", () => {
+  it("the Arabic says «أصبحت»; the welcome still names the email, the only way in for a first sign-in", () => {
     expect(onboarding.ar.saved).toContain("أصبحت");
     expect(JSON.stringify(onboarding.ar) + JSON.stringify(templates)).not.toMatch(/صرت|صارت/);
     const body = templates.application_approved.body;
     expect(body.ar).toContain("أصبحت من أعضاء مشبك");
-    expect(body.ar).toContain("رقم الهاتف");
-    expect(body.en).toContain("phone number");
-    expect(body.he).toContain("מספר הטלפון");
+    // A phone number signs in only once the profile exists (server/auth/phone-login.ts), so the welcome must not offer it
+    for (const l of LOCALES) expect(body[l]).not.toMatch(/رقم الهاتف|phone number|מספר הטלפון/);
   });
 });
 
@@ -54,18 +54,25 @@ describe("D110 and D111: time rules", () => {
 });
 
 describe("D112: what one answer from the server means for the bell and the toast", () => {
-  const n = (id: string) => ({ id, title: "طلب تشبيك" });
+  const n = (id: string, at: string) => ({ id, title: "طلب تشبيك", at });
+  const T1 = "2026-12-02T10:00:00.000Z", T2 = "2026-12-02T11:00:00.000Z";
   it("the first answer sets the bell and shows no toast for what was already unread", () => {
-    expect(nextLive(undefined, { badge: 3, latest: n("a") })).toEqual({ badge: 3, latestId: "a", toast: null });
+    expect(nextLive(undefined, { badge: 3, latest: n("a", T1) })).toEqual({ badge: 3, seen: T1, toast: null });
+    expect(nextLive(undefined, { badge: 0, latest: null })).toEqual({ badge: 0, seen: null, toast: null });
   });
-  it("a different newest notification shows once", () => {
-    expect(nextLive("a", { badge: 4, latest: n("b") }).toast).toEqual(n("b"));
-    expect(nextLive("b", { badge: 4, latest: n("b") }).toast).toBeNull();
-    expect(nextLive(null, { badge: 1, latest: n("c") }).toast).toEqual(n("c")); // nothing was unread, now one is
+  it("a newer notification shows once", () => {
+    expect(nextLive(T1, { badge: 4, latest: n("b", T2) }).toast).toEqual({ id: "b", title: "طلب تشبيك" });
+    expect(nextLive(T2, { badge: 4, latest: n("b", T2) }).toast).toBeNull();
+    expect(nextLive(null, { badge: 1, latest: n("c", T1) }).toast).toEqual({ id: "c", title: "طلب تشبيك" }); // nothing was unread, now one is
+  });
+  it("opening the newest leaves an older unread one, which is not announced as new", () => {
+    const step = nextLive(T2, { badge: 1, latest: n("a", T1) });
+    expect(step.toast).toBeNull();
+    expect(step.seen).toBe(T2); // the page still knows the newest it heard of
   });
   it("reading everything clears the bell without a toast, and a bad number reads as zero", () => {
-    expect(nextLive("b", { badge: 0, latest: null })).toEqual({ badge: 0, latestId: null, toast: null });
-    expect(nextLive("b", { badge: Number.NaN, latest: null }).badge).toBe(0);
+    expect(nextLive(T2, { badge: 0, latest: null })).toEqual({ badge: 0, seen: T2, toast: null });
+    expect(nextLive(T2, { badge: Number.NaN, latest: null }).badge).toBe(0);
   });
 });
 
@@ -90,5 +97,44 @@ describe("D113: the topic of a question to Mashbakni", () => {
       ["", "other"],
     ];
     for (const [q, t] of cases) expect(topicOf(q), q).toBe(t);
+  });
+  it("matches whole words only (review: «سيرتي» inside «مسيرتي», «כנס» inside «להיכנס», \"about me\" inside \"about members\")", () => {
+    const cases: [string, (typeof AI_TOPICS)[number]][] = [
+      ["Tell me about members who work in fintech", "people"],
+      ["كيف أطوّر مسيرتي المهنية؟", "career"],
+      ["أريد أن أجرب مجالًا جديدًا", "career"],
+      ["איך להיכנס לתחום ההייטק?", "other"],
+      ["איך לשווק את עצמי טוב יותר?", "other"],
+      ["كيف أطلب لقاء تشبيك مع عضو؟", "people"],
+      ["Do you remember what I asked?", "other"],
+      ["كيف ألغي عضويتي؟", "other"],
+      ["How do I switch off email notifications?", "platform"],
+      ["How do I raise my chances of getting an interview?", "interview"],
+      ["How do I improve my profile?", "cv"],
+      ["איך לחזק את קורות החיים שלי?", "cv"],
+      ["من أين أبدأ؟", "other"],
+    ];
+    for (const [q, t] of cases) expect(topicOf(q), q).toBe(t);
+  });
+  it("a question that opens with \"who\" is about people, whatever else it names", () => {
+    for (const q of ["Who here is a product manager at Wix?", "من هنا مدير منتج؟", "מי כאן מנהל מוצר?", "את מי בתחום שלי כדאי להכיר קודם?", "למי כאן הניסיון שלי יכול לעזור עכשיו?"]) expect(topicOf(q), q).toBe("people");
+  });
+  it("the app's own questions get the same topic in the three languages", () => {
+    const N = { ar: guidance.ar.next, en: guidance.en.next, he: guidance.he.next };
+    for (const list of ["askGoal", "askChallenge"] as const) {
+      N.en[list].forEach((q, i) => {
+        const t = topicOf(q);
+        expect(topicOf(N.ar[list][i]), `${list}[${i}] ar: ${N.ar[list][i]} (en: ${t})`).toBe(t);
+        expect(topicOf(N.he[list][i]), `${list}[${i}] he: ${N.he[list][i]} (en: ${t})`).toBe(t);
+      });
+    }
+    assistant.en.chat.suggestions.forEach((q, i) => {
+      const t = topicOf(q);
+      expect(topicOf(assistant.ar.chat.suggestions[i]), `suggestions[${i}] ar (en: ${t})`).toBe(t);
+      expect(topicOf(assistant.he.chat.suggestions[i]), `suggestions[${i}] he (en: ${t})`).toBe(t);
+    });
+    expect(topicOf(N.en.askGoal[1])).toBe("career");
+    expect(topicOf(N.en.askGoal[0])).toBe("jobs");
+    expect(topicOf(N.en.askChallenge[5])).toBe("cv");
   });
 });

@@ -75,7 +75,7 @@
         "ai": "مشبكني هذا الشهر",
         "aiMembers": "أعضاء استخدموه",
         "aiCalls": "عدد الطلبات",
-        "topics": "مواضيع الأسئلة لمشبكني، آخر 30 يومًا",
+        "topics": "مواضيع الأسئلة لمشبكني، آخر 4 أسابيع",
         "topicNames": { "jobs": "وظائف وتوصيات", "cv": "السيرة الذاتية والملف", "interview": "مقابلات العمل", "salary": "الراتب والتفاوض", "career": "المسار المهني والإدارة", "people": "أشخاص وتشبيك", "events": "فعاليات", "platform": "استخدام مشبك", "other": "مواضيع أخرى" },
         "none": "لا بيانات بعد.",
         "mentorsSeek": "يبحثون عن مرشد أو مرشدة"
@@ -743,7 +743,7 @@
         "ai": "Mashbakni this month",
         "aiMembers": "Members who used it",
         "aiCalls": "Requests",
-        "topics": "What members ask Mashbakni, last 30 days",
+        "topics": "What members ask Mashbakni, last 4 weeks",
         "topicNames": { "jobs": "Jobs and referrals", "cv": "CV and profile", "interview": "Job interviews", "salary": "Salary and negotiation", "career": "Career path and management", "people": "People and networking", "events": "Events", "platform": "Using Mashbak", "other": "Other topics" },
         "none": "No data yet.",
         "mentorsSeek": "Looking for a mentor"
@@ -1411,7 +1411,7 @@
         "ai": "משבקני החודש",
         "aiMembers": "השתמשו בו",
         "aiCalls": "מספר הפניות",
-        "topics": "על מה שואלים את משבקני, 30 הימים האחרונים",
+        "topics": "על מה שואלים את משבקני, 4 השבועות האחרונים",
         "topicNames": { "jobs": "משרות והמלצות", "cv": "קורות חיים ופרופיל", "interview": "ראיונות עבודה", "salary": "שכר ומשא ומתן", "career": "מסלול קריירה וניהול", "people": "אנשים ונטוורקינג", "events": "אירועים", "platform": "שימוש במשבק", "other": "נושאים אחרים" },
         "none": "אין נתונים עדיין.",
         "mentorsSeek": "מחפשים מנטורינג"

@@ -13,6 +13,7 @@ import { repo } from "@/lib/data";
 import { labelFor } from "@/lib/dropdowns";
 import { fmtDate, fmtDateTime, fmtRelative } from "@/lib/format";
 import { isAhead } from "@/lib/newcomer";
+import { rejectionNoticeSent } from "@/server/notify/hooks";
 import { pageLocale, sp, type SearchParams } from "@/lib/page";
 import { ageOn, jerusalemToday } from "@/lib/schemas/application";
 import { requireAdmin } from "@/lib/session";
@@ -51,6 +52,10 @@ export default async function Applications({ params, searchParams }: { params: P
   const id = sp(q.id);
   const picked = id ? all.find((a) => a.id === id) : undefined;
   const selected = picked ?? list[0];
+  // PLAN D110: the time the rejection notice is due, whether that is still ahead, and whether it really went out
+  const noticeAt = selected?.status === "rejected" ? selected.reject_notify_at ?? null : null;
+  const noticeAhead = !!noticeAt && isAhead(noticeAt);
+  const noticeSent = !!noticeAt && !noticeAhead && (await rejectionNoticeSent(selected.id).catch(() => false));
   const b = `/${locale}/admin/applications`;
   const qs = (o: Record<string, string | undefined>) => {
     const p = new URLSearchParams(Object.entries(o).filter((e): e is [string, string] => !!e[1])).toString();
@@ -135,10 +140,10 @@ export default async function Applications({ params, searchParams }: { params: P
                 </div>
               )}
               <p className="mt-3 text-xs text-mist">{fmtDate(selected.created_at, locale)}{selected.age_confirmed ? " · 18+" : ""}{selected.flagged ? ` · ${L.flagged}` : ""}</p>
-              {/* PLAN D110: the rejection notice goes out a day after the decision; the page says when, or that it went */}
-              {selected.status === "rejected" && selected.reject_notify_at && (
+              {/* PLAN D110: when the rejection notice goes out, or that it went (only once it really did) */}
+              {noticeAt && (noticeAhead || noticeSent) && (
                 <p className="mt-2 text-[14px] leading-6 text-ink-2" data-testid="reject-notice">
-                  {fmtA(isAhead(selected.reject_notify_at) ? OP.rejectNoticeDue : OP.rejectNoticeSent, { when: fmtDateTime(selected.reject_notify_at, locale) })}
+                  {fmtA(noticeAhead ? OP.rejectNoticeDue : OP.rejectNoticeSent, { when: fmtDateTime(noticeAt, locale) })}
                 </p>
               )}
               <form action={reviewApplication} className="mt-5 space-y-3 border-t border-line pt-5" data-testid="review-form">
@@ -169,7 +174,8 @@ export default async function Applications({ params, searchParams }: { params: P
                   {/* ADM-06: rejecting opens a dialog with the reason. The notice goes out a day later (PLAN D110). The
                       dialog sits inside this form, so its reason field and its button submit with the note above. */}
                   <Dialog trigger={t.admin.reject} triggerClass="btn btn-outline" title={fmtA(OP.rejectTitle, { name: selected.full_name })}>
-                    <p className="text-[14px] font-bold leading-6 text-ink">{OP.rejectBody}</p>
+                    {/* An application already rejected: what is planned for it, not a new promise (review of D110) */}
+                    <p className="text-[14px] font-bold leading-6 text-ink">{selected.status !== "rejected" ? OP.rejectBody : noticeAhead && noticeAt ? fmtA(OP.rejectNoticeDue, { when: fmtDateTime(noticeAt, locale) }) : OP.rejectNoNotice}</p>
                     <p className="mb-4 text-[12px] leading-5 text-ink-2">{OP.rejectSilentBody}</p>
                     <label className="block"><span className="label">{L.reason}</span><textarea name="reject_reason" rows={3} maxLength={1000} defaultValue={selected.reject_reason ?? ""} className="textarea min-h-0" dir="auto" /></label>
                     <div className="mt-5 flex flex-wrap justify-end gap-2">

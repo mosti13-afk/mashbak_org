@@ -44,7 +44,7 @@ export default async function AdminHome({ params, searchParams }: { params: Prom
   // Community insights (PLAN D107): totals from the profiles of active members; lib/insights.ts
   const [everyone, dropdowns, ai] = await Promise.all([repo.listAllMembers().catch(() => []), repo.listDropdowns().catch(() => []), repo.aiUsageSummary().catch(() => null)]);
   // What members ask Mashbakni about (PLAN D113): a count per topic, no text and no member
-  const topics = await topicCounts(30).catch(() => []);
+  const topics = await topicCounts(4).catch(() => []);
   const insights = communityInsights(everyone);
   const cmsEmpty = !programs.length && !faqs.length && !reviews.length;
   const b = `/${locale}/admin`;

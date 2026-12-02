@@ -283,7 +283,7 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
           {/* Enter searches: a form's default button is its first submit button, so the search one comes first */}
           <button type="submit" className="sr-only" tabIndex={-1}>{H.field}</button>
           <button formAction={`${b}/mashbakni`} className="tap hidden h-12 shrink-0 items-center gap-1.5 rounded-xl border border-line bg-white px-3 text-[14px] font-bold text-navy hover:border-navy lg:flex lg:px-4" data-testid="home-ask">
-            <MashbakniMark className="h-6 w-6" /><span className="sm:hidden" aria-hidden>{S.mashbakni}</span><span className="max-sm:sr-only">{N.askTitle}</span>
+            <MashbakniMark className="h-6 w-6" /><span>{N.askTitle}</span>
           </button>
         </form>
         <div className="hidden shrink-0 gap-3 lg:flex" data-testid="home-post-wide">{post(true)}</div>

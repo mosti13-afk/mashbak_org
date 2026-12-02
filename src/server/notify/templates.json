@@ -31,9 +31,9 @@
       "he": "ברוכים הבאים למשבק"
     },
     "body": {
-      "ar": "أهلًا {name}،\n\nقُبل طلب انضمامك، وأصبحت من أعضاء مشبك: مجتمع من المهنيين والمهنيات العرب يدعم بعضهم بعضًا في العمل.\n\nللبدء:\n• الدخول إلى مشبك بالبريد الإلكتروني أو رقم الهاتف المسجَّل في طلبك.\n• إكمال ملفك الشخصي، ليعرف الأعضاء بماذا يمكن سؤالك.\n• التعرّف على الأعضاء وطلب أول تشبيك.",
-      "en": "Hi {name},\n\nYour application was approved, and you are now a member of Mashbak: a community of Arab professionals who support each other at work.\n\nTo get started:\n• Sign in to Mashbak with the email address or phone number you registered with.\n• Complete your profile, so members know what they can ask you about.\n• Meet the members and ask for your first chat.",
-      "he": "שלום {name},\n\nהבקשה שלך אושרה, ומעכשיו יש לך מקום במשבק: קהילה של אנשי ונשות מקצוע ערבים שתומכים זה בזה בעבודה.\n\nכדי להתחיל:\n• כניסה למשבק עם כתובת המייל או מספר הטלפון שנרשמת איתם.\n• השלמת הפרופיל, כדי שיהיה ברור במה אפשר לפנות אליך.\n• היכרות עם החברות והחברים ובקשת שיחה ראשונה."
+      "ar": "أهلًا {name}،\n\nقُبل طلب انضمامك، وأصبحت من أعضاء مشبك: مجتمع من المهنيين والمهنيات العرب يدعم بعضهم بعضًا في العمل.\n\nللبدء:\n• الدخول إلى مشبك بهذا البريد الإلكتروني.\n• إكمال ملفك الشخصي، ليعرف الأعضاء بماذا يمكن سؤالك.\n• التعرّف على الأعضاء وطلب أول تشبيك.",
+      "en": "Hi {name},\n\nYour application was approved, and you are now a member of Mashbak: a community of Arab professionals who support each other at work.\n\nTo get started:\n• Sign in to Mashbak with this email address.\n• Complete your profile, so members know what they can ask you about.\n• Meet the members and ask for your first chat.",
+      "he": "שלום {name},\n\nהבקשה שלך אושרה, ומעכשיו יש לך מקום במשבק: קהילה של אנשי ונשות מקצוע ערבים שתומכים זה בזה בעבודה.\n\nכדי להתחיל:\n• כניסה למשבק עם כתובת המייל הזו.\n• השלמת הפרופיל, כדי שיהיה ברור במה אפשר לפנות אליך.\n• היכרות עם החברות והחברים ובקשת שיחה ראשונה."
     },
     "cta": {
       "label": {

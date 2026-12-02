@@ -46,34 +46,42 @@ export async function onApplicationReviewed(app: Application, status: Applicatio
   else await notify("application_rejected", to, { reason: reason ?? "" });
 }
 
+/** The key that makes a rejection notice go out once per decision: the application and the time its notice was due. */
+const REJECT_KEY = "'reject:' || a.id || ':' || extract(epoch from a.reject_notify_at)::bigint::text";
+/** A rejection whose notice may go out now: still rejected, due, not sent yet, not older than fourteen days, and the
+ *  person has neither applied again since nor become a member (a welcome followed by an old rejection, review of D110). */
+const REJECT_DUE = `a.status = 'rejected' and a.reject_notify_at <= $1::timestamptz and a.reject_notify_at > $1::timestamptz - interval '14 days'
+            and not exists (select 1 from notify_once o where o.key = ${REJECT_KEY})
+            and not exists (select 1 from applications b where lower(b.email) = lower(a.email) and b.id <> a.id and b.created_at > a.created_at)
+            and not exists (select 1 from profiles p where lower(p.email) = lower(a.email) and p.status = 'active')`;
+
 /**
- * The rejection notices that are due (PLAN D110, Mostafa 2 Dec 2026: "Rejection sent a day after"): applications still
- * rejected whose notice time has passed. Once per decision: the key carries the due time, so an application rejected,
- * reopened and rejected again is told again, and a second run of the job is not. Never older than fourteen days, so a
- * long outage does not write to people about last month.
+ * The rejection notices that are due (PLAN D110, Mostafa 2 Dec 2026: "Rejection sent a day after"). Once per decision:
+ * the key carries the due time, so an application rejected, reopened and rejected again is told again, and a second
+ * run of the job is not. Each row is read again right before its message, so a decision the admin changed while the
+ * job was working through the list is respected.
  */
 export async function sendDueRejections(now: Date = new Date()): Promise<{ sent: number }> {
-  const due = (
-    await withService((db) =>
-      db.query<Application & { due: string }>(
-        `select a.*, extract(epoch from a.reject_notify_at)::bigint::text as due from applications a
-          where a.status = 'rejected' and a.reject_notify_at <= $1::timestamptz and a.reject_notify_at > $1::timestamptz - interval '14 days'
-            and not exists (select 1 from notify_once o where o.key = 'reject:' || a.id || ':' || extract(epoch from a.reject_notify_at)::bigint::text)
-          order by a.reject_notify_at limit 100`,
-        [now],
-      ),
-    )
-  ).rows;
+  const ids = (await withService((db) => db.query<{ id: string }>(`select a.id from applications a where ${REJECT_DUE} order by a.reject_notify_at limit 100`, [now]))).rows;
   let sent = 0;
-  for (const a of due) {
+  for (const { id } of ids) {
     try {
-      const res = await notify("application_rejected", applicant(a as Application & { whatsapp_opt_in?: boolean }), { reason: a.reject_reason ?? "" }, { once: `reject:${a.id}:${a.due}` });
+      const a = (
+        await withService((db) => db.query<Application & { once: string }>(`select a.*, ${REJECT_KEY} as once from applications a where a.id = $2 and ${REJECT_DUE}`, [now, id]))
+      ).rows[0];
+      if (!a) continue;
+      const res = await notify("application_rejected", applicant(a as Application & { whatsapp_opt_in?: boolean }), { reason: a.reject_reason ?? "" }, { once: a.once });
       if (res === "queued") sent++;
     } catch (e) {
       logHookError("sendDueRejections", e);
     }
   }
   return { sent };
+}
+
+/** Whether the notice of this rejection went out (the admin page says "went out on" only then). */
+export async function rejectionNoticeSent(id: string): Promise<boolean> {
+  return !!(await withService((db) => db.query(`select 1 from applications a join notify_once o on o.key = ${REJECT_KEY} where a.id = $1`, [id]))).rowCount;
 }
 
 /**

@@ -351,7 +351,7 @@ export function givesMostly(v: Pick<Viewer, "career_goals" | "headline">): boole
 }
 
 // What each kind of help offer is good for, as goals members share on their profile (goal option indexes)
-const HELP_SERVES: Record<number, number[]> = { 0: [0], 1: [2, 3], 2: [0, 2], 3: [0, 1], 4: [4, 1] };
+const HELP_SERVES: Record<number, number[]> = { 0: [0], 1: [2, 3, 6], 2: [0, 2], 3: [0, 1], 4: [4, 1, 6] }; // 6: growing in the current role (D109)
 /** A goal as an option index; a goal in the member's own words is read by its words (a mentor, management, a job). */
 const goalKind = (g: string) => {
   const i = optionIndex("goals", g);
