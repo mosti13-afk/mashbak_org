@@ -11,10 +11,22 @@ export type AiTopic = (typeof AI_TOPICS)[number];
 // or Hebrew (ו, ש, ה, ב, ל, מ, כ) and a pronoun ending; other forms are listed as their own words.
 const EDGE_A = "(?<![\\p{L}\\p{N}])";
 const EDGE_Z = "(?![\\p{L}\\p{N}])";
-const AR = (words: string[]) => `${EDGE_A}(?:[وف]?[بلك]?(?:ال|لل)?)(?:${words.join("|")})(?:ي|ك|ه|ها|نا|كم|هم)?${EDGE_Z}`;
+/** The words after «من» that make it "who": here, in (my field), works, can, has, went through, changed, knows */
+const AR_WHO = "(?:هنا|في|يعمل|تعمل|يشتغل|بشتغل|يستطيع|يمكن|يمكنه|يقدر|بقدر|عنده|لديه|مر|غير|سبق|سبقني|يعرف|بيعرف)";
+const AR_PRONOUN = "(?:ي|ك|ه|ها|نا|كم|هم)";
+const AR_PREFIX = "(?:[وف]?[بلك]?(?:ال|لل)?)";
+/** An Arabic word with its endings. A final «ة» is read as «ه» (`plain` writes it so, and many type it so) and turns
+ *  into «ت» before a pronoun: «وظيفة», «وظيفه», «وظيفتي». */
+const arWord = (w: string) => {
+  const x = w.replace(/ة(?=.)/g, "ه");
+  return x.endsWith("ة") ? `${x.slice(0, -1)}(?:ه|ت${AR_PRONOUN})` : `${x}${AR_PRONOUN}?`;
+};
+const AR = (words: string[]) => `${EDGE_A}${AR_PREFIX}(?:${words.map(arWord).join("|")})${EDGE_Z}`;
+/** Arabic words that take no pronoun ending: «أجر» is a wage, «أجري» is "I conduct". */
+const AR_BARE = (words: string[]) => `${EDGE_A}${AR_PREFIX}(?:${words.join("|")})${EDGE_Z}`;
 const HE = (words: string[]) => `${EDGE_A}[ושהבלמכ]{0,3}(?:${words.join("|")})(?:ים|ות|י|ך|נו)?${EDGE_Z}`;
-const EN = (words: string[]) => `\\b(?:${words.join("|")})\\b`;
-const rule = (en: string[], ar: string[], he: string[]) => new RegExp([EN(en), AR(ar), HE(he)].join("|"), "iu");
+const EN = (words: string[]) => `${EDGE_A}(?:${words.join("|")})${EDGE_Z}`;
+const rule = (en: string[], ar: string[], he: string[], more: string[] = []) => new RegExp([EN(en), AR(ar), HE(he), ...more].join("|"), "iu");
 
 // The first rule that matches decides, so the narrow topics come before the wide ones: "how do I prepare for a salary
 // talk in an interview for a management job" is about salary, not about jobs. Arabic words are written the way
@@ -22,12 +34,13 @@ const rule = (en: string[], ar: string[], he: string[]) => new RegExp([EN(en), A
 const RULES: [AiTopic, RegExp][] = [
   ["salary", rule(
     ["salary", "salaries", "compensation", "pay", "paid", "pay raise", "salary raise", "a raise", "equity", "stock options", "negotiat\\w*"],
-    ["راتب", "رواتب", "اجر", "اجور", "تفاوض", "علاوة", "معاش"],
-    ["שכר", "משכורת", "העלאה", "אופציות", "משא ומתן"])],
-  ["interview", rule(["interviews?", "interviewing"], ["مقابلة", "مقابلات", "مقابله"], ["ראיון", "ראיונות", "ריאיון"])],
+    ["راتب", "رواتب", "تفاوض", "علاوة", "معاش"],
+    ["שכר", "משכורת", "העלאה", "אופציות", "משא ומתן"],
+    [AR_BARE(["اجر", "اجور"])])],
+  ["interview", rule(["interviews?", "interviewing"], ["مقابلة", "مقابلات"], ["ראיון", "ראיונות", "ריאיון"])],
   ["cv", rule(
     ["cv", "resume", "résumé", "linkedin", "about me", "bio", "cover letter", "headline", "profile"],
-    ["سيرة ذاتية", "سيرة", "سيرتي", "سيرتك", "نبذة", "لينكد ?ان", "رسالة تغطية", "ملف"],
+    ["سيرة ذاتية", "سيرة", "نبذة", "لينكد ?ان", "رسالة تغطية", "ملف"],
     ["קורות ה?חיים", "לינקדאין", "על עצמי", "פרופיל"])],
   ["events", rule(
     ["events?", "meetups?", "workshops?", "conferences?", "webinars?"],
@@ -39,24 +52,27 @@ const RULES: [AiTopic, RegExp][] = [
     ["משרה", "משרות", "המלצה", "המלצות", "להמליץ", "מועמדות"])],
   ["career", rule(
     ["career", "promotion", "promoted", "managers?", "management", "managing", "leadership", "team", "chang(?:e|ing) (?:my )?fields?", "transition", "skills?", "grow", "growing", "growth"],
-    ["مسيرة", "مسيرتي", "مسار", "ترقية", "ادارة", "اداري", "ادارية", "قيادة", "قيادي", "قيادية", "مدير", "مديرة", "تغيير (?:ال)?مجال", "اغير مجال", "مجال(?:ا)? جديد(?:ا)?", "مهارة", "مهارات", "تطور", "اتطور", "تطوير", "فريق"],
+    ["مسيرة", "مسار", "ترقية", "ادارة", "اداري", "ادارية", "قيادة", "قيادي", "قيادية", "مدير", "مديرة", "تغيير (?:ال)?مجال", "اغير مجال", "مجال(?:ا)? جديد(?:ا)?", "مهارة", "مهارات", "تطور", "اتطور", "تطوير", "فريق"],
     ["קריירה", "קידום", "ניהול", "ניהולי", "מנהל", "מנהלת", "מעבר תחום", "שינוי תחום", "מיומנויות", "להתפתח", "התפתחות", "צוות"])],
   ["people", rule(
-    ["who", "mentors?", "mentoring", "introduc\\w*", "meet", "connect", "network(?:ing)?", "members?"],
-    ["من (?:في|هنا|يعمل|يستطيع|يمكن)", "مرشد", "مرشدة", "ارشاد", "تعرف", "تعارف", "تشبيك", "اعضاء", "عضو", "عضوة"],
-    ["מי", "מנטור", "מנטורית", "מנטורינג", "להכיר", "חברים", "חברות", "נטוורקינג"])],
+    ["who", "mentors?", "mentoring", "introduc\\w*", "meet", "connect", "network(?:ing)?", "members?", "chat"],
+    ["مرشد", "مرشدة", "ارشاد", "تعرف", "تعارف", "تشبيك", "اعضاء", "عضو", "عضوة", "مين"],
+    ["מנטור", "מנטורית", "מנטורינג", "להכיר", "חברים", "חברי הקהילה", "נטוורקינג", "שיחה"],
+    // «من» as "who" only before the words that make it one; «מי» alone or as «ומי», «למי», «את מי» (not «שמי», "my name")
+    [`${EDGE_A}و?من ${AR_WHO}${EDGE_Z}`, `${EDGE_A}(?:ו|ל)?מי${EDGE_Z}`])],
   ["platform", rule(
     ["mashbak", "mashbakni", "notifications?", "settings", "account", "how do i use"],
     ["مشبك", "مشبكني", "اشعار", "اشعارات", "اعدادات", "حساب"],
-    ["משבק", "משבקני", "התראות", "הגדרות", "חשבון"])],
+    ["משבק", "משבקני", "התראות", "הגדרות", "חשבון שלי"])],
 ];
 
 /** A question that opens with "who" is looking for a person, whatever else it names ("Who here is a product manager?").
- *  Arabic «من» is also "from": «من أين أبدأ؟» and the like are not a "who". */
-const WHO_FIRST = /^\s*(?:(?:and\s+)?who\b|و?من\s+(?!اين|فضلك|خلال|المهم|الممكن|اجل|بين)|(?:את\s+|ו|ל)?מי(?![\p{L}\p{N}]))/iu;
+ *  Arabic «من» is also "from", "since" and "it is better to": it is a "who" only before a word that makes it one
+ *  («من هنا», «من يعمل»); the spoken «مين» always is. */
+const WHO_FIRST = new RegExp(`^\\s*(?:(?:and\\s+)?who${EDGE_Z}|و?(?:من ${AR_WHO}|مين)${EDGE_Z}|(?:את\\s+|ו|ל)?מי${EDGE_Z})`, "iu");
 
-/** Arabic as the rules read it: no vowel marks or stretching, one alef, and «ى» as «ي». */
-const plain = (s: string) => s.replace(/[ً-ْٰـ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي");
+/** Arabic as the rules read it: no vowel marks or stretching, one alef, «ى» as «ي» and «ة» as «ه». */
+const plain = (s: string) => s.replace(/[\u064B-\u0652\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
 
 /** The topic of one question, by its words. Nothing matches: "other". */
 export function topicOf(question: string): AiTopic {

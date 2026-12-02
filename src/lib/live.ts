@@ -4,6 +4,9 @@
 
 /** How often an open, visible tab asks */
 export const LIVE_EVERY_MS = 60_000;
+/** A mark of one render of the member layout on the server. The shell compares it to tell "the server has just counted
+ *  again" (after an action that re-renders the layout) from "the same page as before", even when the number is equal. */
+export const renderStamp = (): number => Date.now();
 /** How long the toast stays */
 export const LIVE_TOAST_MS = 8_000;
 

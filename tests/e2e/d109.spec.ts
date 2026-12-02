@@ -130,6 +130,10 @@ test("D112: a new notification reaches the open page: the bell counts it and a t
   await page.getByTestId("live-toast-view").click();
   await page.waitForURL(/\/ar\/app\/activity\?tab=updates/);
   await expect(page.locator("main")).toContainText(title);
+  // Marked read on the same page: the server counts again and the bell follows at once, although the number it sends
+  // (0) is the one this page was loaded with (review of D112)
+  await page.getByRole("button", { name: "اعتبار الكل مقروءًا" }).click();
+  await expect(page.locator('a[href$="/app/activity"]:visible .dot')).toHaveCount(0);
   await page.context().close();
 });
 

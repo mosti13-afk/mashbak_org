@@ -171,7 +171,7 @@ export default async function Applications({ params, searchParams }: { params: P
                         </div>
                       </Dialog>
                     )}
-                  {/* ADM-06: rejecting opens a dialog with the reason. The notice goes out a day later (PLAN D110). The
+                  {/* ADM-06: rejecting opens a dialog with the reason. The notice goes out the next working morning (PLAN D110). The
                       dialog sits inside this form, so its reason field and its button submit with the note above. */}
                   <Dialog trigger={t.admin.reject} triggerClass="btn btn-outline" title={fmtA(OP.rejectTitle, { name: selected.full_name })}>
                     {/* An application already rejected: what is planned for it, not a new promise (review of D110) */}

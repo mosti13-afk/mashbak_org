@@ -113,6 +113,24 @@ describe("D113: the topic of a question to Mashbakni", () => {
       ["How do I improve my profile?", "cv"],
       ["איך לחזק את קורות החיים שלי?", "cv"],
       ["من أين أبدأ؟", "other"],
+      // «من» that is not "who" (second review)
+      ["من الأفضل أن أطلب زيادة راتب الآن؟", "salary"],
+      ["من سنة وأنا أبحث عن وظيفة، ماذا أفعل؟", "jobs"],
+      ["من وين أبدأ بكتابة السيرة الذاتية؟", "cv"],
+      ["من تجربتي في المقابلات، ما الذي يجب أن أحسّنه؟", "interview"],
+      ["مين بشتغل في إنتل؟", "people"],
+      // «أجري» is "I conduct", not a wage; «חברות» is mostly "companies"; "my name is" is not "who"
+      ["كيف أجري مقابلة عمل ناجحة؟", "interview"],
+      ["كم الأجر المعتاد لمهندس برمجيات؟", "salary"],
+      ["אילו חברות מגייסות עכשיו?", "other"],
+      ["שמי דנה, מה אפשר לעשות כאן?", "other"],
+      ["איך להיות רואה חשבון טוב יותר?", "other"],
+      // «ة» typed as «ه», and «ة» before a pronoun
+      ["أبحث عن وظيفه جديده", "jobs"],
+      ["كيف أستعد لمقابلتي القادمة؟", "interview"],
+      ["Can you review my résumé?", "cv"],
+      ["Write me a short message to ask Rana for a 20-minute chat.", "people"],
+      ["כתוב לי הודעה קצרה כדי לבקש מרנא שיחה של 20 דקות.", "people"],
     ];
     for (const [q, t] of cases) expect(topicOf(q), q).toBe(t);
   });

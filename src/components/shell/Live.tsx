@@ -19,12 +19,14 @@ const Badge = createContext<number | null>(null);
 /** The number for the bell: the live one inside the member area, else the one the server rendered. */
 export const useLiveBadge = (fromServer: number) => useContext(Badge) ?? fromServer;
 
-type Props = { initial: number; locale: Locale; href: string; copy: { view: string; close: string }; off?: boolean; children: ReactNode };
+type Props = { initial: number; stamp: number; locale: Locale; href: string; copy: { view: string; close: string }; off?: boolean; children: ReactNode };
 
-export function LiveProvider({ initial, locale, href, copy, off, children }: Props) {
-  // The server's number wins whenever it changes (an action that marks notifications read re-renders the layout)
-  const [state, setState] = useState({ from: initial, badge: initial });
-  if (state.from !== initial) setState({ from: initial, badge: initial });
+export function LiveProvider({ initial, stamp, locale, href, copy, off, children }: Props) {
+  // The server's number wins every time the layout is rendered again (an action that answers a request or marks
+  // notifications read re-renders it). By the render's stamp, not by the number: after a poll raised the bell, the
+  // server may come back with the number it had at page load, and that is still the newer truth (review of D112).
+  const [state, setState] = useState({ from: stamp, badge: initial });
+  if (state.from !== stamp) setState({ from: stamp, badge: initial });
   const [toast, setToast] = useState<{ id: string; title: string } | null>(null);
   const seen = useRef<string | null | undefined>(undefined);
   const asker = useRef<() => void>(() => {});
