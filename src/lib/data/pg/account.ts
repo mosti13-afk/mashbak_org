@@ -62,6 +62,8 @@ export const accountRepo: Pick<Repo, "deleteMemberAccount"> = {
         [id],
       );
       await c.query("delete from applications where lower(email) = lower($1)", [email]);
+      // PLAN D114: the verification of a first sign-in by phone is kept under the application's email until a day after it expires
+      await c.query("delete from phone_verifications where applicant_email = $1", [email]);
       await c.query("delete from contact_messages where lower(email) = lower($1)", [email]);
       await c.query(
         "update message_log set recipient = 'deleted', subject = null, body = null, html = null, payload = null where member_id = $1 or lower(recipient) = lower($2)",

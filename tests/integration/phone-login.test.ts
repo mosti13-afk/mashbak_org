@@ -5,7 +5,7 @@ import { linkIdentity } from "@/server/auth/identity";
 import { closePools, withService } from "@/server/db";
 import { __setDriversForTest } from "@/server/notify/providers/select";
 import type { VerifyChannel, VerifyCheck, VerifyStart } from "@/server/notify/providers/types";
-import { pendingApplicantVerification, pendingPhoneVerification, startPhoneVerification } from "@/server/notify/verify";
+import { confirmApplicantVerification, pendingApplicantVerification, pendingPhoneVerification, startPhoneVerification } from "@/server/notify/verify";
 import { dbNow, makeMember, service } from "./helpers";
 
 // Sign-in with a code sent to the mobile number (PLAN D62, src/server/auth/phone-login.ts): who the number belongs
@@ -314,6 +314,46 @@ describe("an approved applicant's first sign-in (PLAN D114)", () => {
     await service("update applications set status = 'rejected' where lower(email) = lower($1)", [email]);
     expect(await verifyPhoneLoginCode(p.e164, code)).toBe("invalid");
     expect(await users(email)).toBe(0);
+  });
+
+  it("the same person approved twice with the same number signs in; a member's unverified number an applicant also gave locks both out", async () => {
+    const p = number();
+    const email = await applicant(p.e164, "approved", mail(), "now() - interval '2 days'");
+    await applicant(p.typed, "approved", email);
+    expect(await ask(p.e164)).toEqual({ sent: p.e164 });
+    expect(await verifyPhoneLoginCode(p.e164, await simCode(email))).toEqual({ userId: (await account(email)).id });
+
+    // Known cost of failing closed (review of D114): a member who never verified their number and is approved again
+    // under another email cannot use the number until they verify it in their settings; email sign-in still works
+    const q = number();
+    const member = await makeMember({ phone: q.e164 });
+    await applicant(q.e164);
+    expect(await ask(q.e164)).toBe("notfound");
+    await service("update profiles set phone_verified_at = now() where id = $1", [member]);
+    expect(await ask(q.e164)).toEqual({ sent: q.e164 });
+  });
+
+  it("a right code whose account must not be opened after all rolls everything back, simulated and through Twilio", async () => {
+    // The safety net behind the checks above: the opener says no (here: after it already inserted the users row)
+    const refuse = (email: string) => async (c: { query: (sql: string, args: unknown[]) => Promise<unknown> }) => {
+      await c.query("insert into users (email) values ($1)", [email]);
+      return null;
+    };
+    const p = number();
+    const email = await applicant(p.e164);
+    await ask(p.e164);
+    expect(await confirmApplicantVerification(email, await simCode(email), p.e164, refuse(email))).toBeNull();
+    expect(await users(email)).toBe(0);
+    expect(await waiting(email)).toBe(1);
+
+    const t = number();
+    Object.assign(process.env, TWILIO, { SEND_ALLOWLIST: t.e164 });
+    const other = await applicant(t.e164);
+    await ask(t.e164);
+    expect(await confirmApplicantVerification(other, "654321", t.e164, refuse(other))).toBeNull();
+    expect(check).toHaveBeenCalledWith(t.e164, "654321", expect.any(Number));
+    expect(await users(other)).toBe(0);
+    expect(await waiting(other)).toBe(1);
   });
 
   it("two requests at the same moment leave one open verification, and three codes an hour is the limit", async () => {

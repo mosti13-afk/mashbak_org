@@ -95,6 +95,7 @@ async function applicantByPhone(e164: string): Promise<string | null> {
       ),
     )
   ).rows;
+  if (rows.length >= 40) return null; // more than the query reads: the "every application" check could miss one, so nobody
   const emails = new Set(rows.filter((r) => toE164(r.phone ?? "") === e164).map((r) => r.email));
   if (emails.size !== 1) return null;
   const [email] = [...emails];
