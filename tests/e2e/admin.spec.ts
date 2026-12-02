@@ -232,7 +232,7 @@ test.describe("admin as the demo admin", () => {
     expect(csv.headers()["content-type"]).toContain("text/csv");
     expect(csv.headers()["content-disposition"]).toMatch(/^attachment; filename="mashbak-members-\d{4}-\d{2}-\d{2}\.csv"$/);
     const lines = (await csv.text()).replace(/^\uFEFF/, "").trim().split("\r\n");
-    expect(lines[0]).toBe("name_ar,name_en,email,phone,status,role,company,headline,sector,city,years_experience,joined_at");
+    expect(lines[0]).toBe("name_ar,name_en,email,phone,status,role,company,headline,sector,sector_2,city,years_experience,joined_at"); // sector_2: PLAN D107
     expect(lines).toHaveLength(2);
     expect(lines[1]).toContain('"demo-admin@mashbak.test"');
     expect((await sql("select 1 from audit_log where action = 'members.export'")).length).toBe(before + 1);
