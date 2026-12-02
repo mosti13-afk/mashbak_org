@@ -51,7 +51,16 @@ async function overLimit(key: string, limit: number, windowSec: number): Promise
   return n >= limit;
 }
 
-interface Row { id: string; member_id: string; phone: string; channel: VerifyChannel; provider: "twilio" | "simulated" }
+interface Row { id: string; owner: string | null; phone: string; channel: VerifyChannel; provider: "twilio" | "simulated" }
+
+/**
+ * Who a verification is for: a member, or (PLAN D114) an approved applicant who has no account yet, known by the
+ * email of the application. `col` is one of two fixed column names, never input. Each owner has one open verification
+ * and its own hourly limit.
+ */
+type Owner = { col: "member_id" | "applicant_email"; value: string; key: string };
+const ofMember = (memberId: string): Owner => ({ col: "member_id", value: memberId, key: memberKey(memberId) });
+const ofApplicant = (email: string): Owner => ({ col: "applicant_email", value: email.trim().toLowerCase(), key: `verify:a:${email.trim().toLowerCase()}` });
 
 /**
  * Starts a verification: E.164 or invalid; the same nonce again returns the first result; over the limits is rate;
@@ -59,20 +68,31 @@ interface Row { id: string; member_id: string; phone: string; channel: VerifyCha
  * created (simulated). A failed Twilio start removes the new row and does not count against the limits.
  */
 export async function startPhoneVerification(memberId: string, rawPhone: string, channel: VerifyChannel, nonce: string): Promise<StartVerifyResult> {
+  if (!UUID_RE.test(memberId)) return { ok: false, error: "invalid" };
+  return startFor(ofMember(memberId), rawPhone, channel, nonce);
+}
+
+/** The same for an approved applicant who has no account yet (PLAN D114; src/server/auth/phone-login.ts decides who that is). */
+export async function startApplicantVerification(email: string, rawPhone: string, channel: VerifyChannel, nonce: string): Promise<StartVerifyResult> {
+  if (typeof email !== "string" || !email.includes("@") || email.length > 320) return { ok: false, error: "invalid" };
+  return startFor(ofApplicant(email), rawPhone, channel, nonce);
+}
+
+async function startFor(o: Owner, rawPhone: string, channel: VerifyChannel, nonce: string): Promise<StartVerifyResult> {
   if (channel !== "sms" && channel !== "whatsapp") return { ok: false, error: "invalid" }; // lesson k
-  if (typeof nonce !== "string" || !UUID_RE.test(nonce) || !UUID_RE.test(memberId)) return { ok: false, error: "invalid" };
+  if (typeof nonce !== "string" || !UUID_RE.test(nonce)) return { ok: false, error: "invalid" };
   const phone = toE164(rawPhone);
   if (!phone) return { ok: false, error: "invalid" };
   try {
     const first = async (): Promise<StartVerifyResult | null> => {
-      const r = (await withService((c) => c.query<Row>("select id, member_id, phone, channel, provider from phone_verifications where nonce = $1", [nonce]))).rows[0];
+      const r = (await withService((c) => c.query<Row>(`select id, ${o.col}::text as owner, phone, channel, provider from phone_verifications where nonce = $1`, [nonce]))).rows[0];
       if (!r) return null;
-      return r.member_id === memberId ? { ok: true, phone: r.phone, channel: r.channel, provider: r.provider } : { ok: false, error: "invalid" };
+      return r.owner === o.value ? { ok: true, phone: r.phone, channel: r.channel, provider: r.provider } : { ok: false, error: "invalid" };
     };
     const seen = await first();
     if (seen) return seen;
     if (
-      (await overLimit(memberKey(memberId), VERIFY_LIMITS.member.limit, VERIFY_LIMITS.member.windowSec)) ||
+      (await overLimit(o.key, VERIFY_LIMITS.member.limit, VERIFY_LIMITS.member.windowSec)) ||
       (await overLimit(phoneKey(phone), VERIFY_LIMITS.phone.limit, VERIFY_LIMITS.phone.windowSec))
     ) {
       return { ok: false, error: "rate" };
@@ -84,12 +104,12 @@ export async function startPhoneVerification(memberId: string, rawPhone: string,
     let id: string;
     try {
       id = await withService(async (c) => {
-        await c.query("update phone_verifications set closed_at = now() where member_id = $1 and closed_at is null", [memberId]);
+        await c.query(`update phone_verifications set closed_at = now() where ${o.col} = $1 and closed_at is null`, [o.value]);
         return (
           await c.query<{ id: string }>(
-            `insert into phone_verifications (member_id, phone, channel, provider, code_hash, sim_code, nonce, expires_at)
+            `insert into phone_verifications (${o.col}, phone, channel, provider, code_hash, sim_code, nonce, expires_at)
              values ($1, $2, $3, $4, $5, $6, $7, now() + make_interval(mins => $8)) returning id`,
-            [memberId, phone, channel, provider, code ? codeHash(nonce, phone, code) : null, code, nonce, VERIFY_TTL_MIN],
+            [o.value, phone, channel, provider, code ? codeHash(nonce, phone, code) : null, code, nonce, VERIFY_TTL_MIN],
           )
         ).rows[0].id;
       });
@@ -107,7 +127,7 @@ export async function startPhoneVerification(memberId: string, rawPhone: string,
       }
     }
     // Counted only now that a code went out (lesson e).
-    await hit(memberKey(memberId), VERIFY_LIMITS.member.limit, VERIFY_LIMITS.member.windowSec);
+    await hit(o.key, VERIFY_LIMITS.member.limit, VERIFY_LIMITS.member.windowSec);
     await hit(phoneKey(phone), VERIFY_LIMITS.phone.limit, VERIFY_LIMITS.phone.windowSec);
     log("INFO", `verification started to ${maskRecipient(phone)}`, { channel, provider });
     return { ok: true, phone, channel, provider };
@@ -137,14 +157,42 @@ async function markVerified(c: Db, memberId: string, row: OpenRow): Promise<bool
  * `onlyPhone` (E.164): "none" unless the open verification is for that number.
  */
 export async function confirmPhoneVerification(memberId: string, code: string, onlyPhone?: string): Promise<ConfirmVerifyResult> {
+  return confirmFor(ofMember(memberId), code, onlyPhone, (c, row) => markVerified(c, memberId, row));
+}
+
+/** Thrown inside the transaction of a right code when the applicant's account must not be opened after all: everything rolls back. */
+class OpenRefused extends Error {}
+
+/**
+ * The code of an approved applicant's first sign-in (PLAN D114). When it is right, and only then, `open` opens the
+ * account in the same transaction (the users row, whose insert builds the profile) and returns its id; the number
+ * becomes the profile's verified number. `open` returning null (the application was rejected meanwhile, the account
+ * exists by now, the profile came out without this number) rolls everything back and nobody is signed in.
+ */
+export async function confirmApplicantVerification(email: string, code: string, phone: string, open: (c: Db) => Promise<string | null>): Promise<{ userId: string } | null> {
+  let userId: string | null = null;
+  const result = await confirmFor(ofApplicant(email), code, phone, async (c, row) => {
+    const closed = await c.query("update phone_verifications set closed_at = now() where id = $1 and closed_at is null", [row.id]);
+    if (!closed.rowCount) return false;
+    const id = await open(c);
+    if (!id) throw new OpenRefused();
+    await c.query("update profiles set phone = $2, phone_verified_at = now(), phone_verified_via = $3 where id = $1", [id, row.phone, row.provider]);
+    await c.query("insert into audit_log (actor, action, detail) values ($1, 'account.open_by_phone', $2::jsonb), ($1, 'phone.verify', $2::jsonb)", [id, JSON.stringify({ via: row.provider })]);
+    userId = id;
+    return true;
+  });
+  return result === "done" && userId ? { userId } : null;
+}
+
+async function confirmFor(o: Owner, code: string, onlyPhone: string | undefined, done: (c: Db, row: OpenRow) => Promise<boolean>): Promise<ConfirmVerifyResult> {
   const clean = typeof code === "string" && code.length <= 32 ? code.replace(/\s/g, "") : "";
   try {
     const step = await withService(async (c): Promise<ConfirmVerifyResult | { twilio: OpenRow }> => {
       const row = (
         await c.query<OpenRow>(
           `select id, phone, provider, code_hash, nonce::text as nonce, attempts, expires_at <= now() as expired
-             from phone_verifications where member_id = $1 and closed_at is null for update`,
-          [memberId],
+             from phone_verifications where ${o.col} = $1 and closed_at is null for update`,
+          [o.value],
         )
       ).rows[0];
       if (!row) return "none";
@@ -162,7 +210,7 @@ export async function confirmPhoneVerification(memberId: string, code: string, o
       if (row.provider === "twilio") return { twilio: { ...row, attempts } };
       const want = Buffer.from(row.code_hash ?? "", "hex");
       const got = Buffer.from(codeHash(row.nonce, row.phone, clean), "hex");
-      if (want.length === got.length && timingSafeEqual(want, got)) return (await markVerified(c, memberId, row)) ? "done" : "none";
+      if (want.length === got.length && timingSafeEqual(want, got)) return (await done(c, row)) ? "done" : "none";
       return attempts >= VERIFY_MAX_ATTEMPTS ? "locked" : "bad";
     });
     if (typeof step === "string") {
@@ -173,7 +221,7 @@ export async function confirmPhoneVerification(memberId: string, code: string, o
     const row = step.twilio;
     const check = await verifyDriver().check(row.phone, clean, TWILIO_TIMEOUT_MS);
     if (check === "approved") {
-      const ok = await withService((c) => markVerified(c, memberId, row));
+      const ok = await withService((c) => done(c, row));
       if (ok) log("INFO", "phone verified", { via: "twilio" });
       return ok ? "done" : "none";
     }
@@ -188,7 +236,8 @@ export async function confirmPhoneVerification(memberId: string, code: string, o
     }
     return row.attempts >= VERIFY_MAX_ATTEMPTS ? "locked" : "bad";
   } catch (e) {
-    log("ERROR", "verification confirm error", { error: errMsg(e) });
+    if (e instanceof OpenRefused) log("WARNING", "applicant account not opened after a right code");
+    else log("ERROR", "verification confirm error", { error: errMsg(e) });
     return "bad";
   }
 }
@@ -202,16 +251,23 @@ export async function cancelPhoneVerification(memberId: string): Promise<void> {
   }
 }
 
+/** The applicant's open, unexpired verification (PLAN D114; the local run prints its simulated code). */
+export async function pendingApplicantVerification(email: string) {
+  return pendingFor(ofApplicant(email));
+}
+
 /** The member's open, unexpired verification, with the plain code only for simulated rows (shown on screen). */
-export async function pendingPhoneVerification(
-  memberId: string,
-): Promise<{ phone: string; channel: VerifyChannel; expiresAt: string; simulatedCode: string | null } | null> {
+export async function pendingPhoneVerification(memberId: string) {
+  return pendingFor(ofMember(memberId));
+}
+
+async function pendingFor(o: Owner): Promise<{ phone: string; channel: VerifyChannel; expiresAt: string; simulatedCode: string | null } | null> {
   const r = (
     await withService((c) =>
       c.query<{ phone: string; channel: VerifyChannel; expires_at: Date; provider: string; sim_code: string | null }>(
         `select phone, channel, expires_at, provider, sim_code from phone_verifications
-          where member_id = $1 and closed_at is null and expires_at > now()`,
-        [memberId],
+          where ${o.col} = $1 and closed_at is null and expires_at > now()`,
+        [o.value],
       ),
     )
   ).rows[0];

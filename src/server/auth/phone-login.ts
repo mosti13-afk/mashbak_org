@@ -1,9 +1,11 @@
 import "server-only";
 import { APP_ENV } from "@/lib/env";
 import { toE164 } from "@/lib/phone";
-import { withService } from "@/server/db";
+import { withService, type Db } from "@/server/db";
 import { verifyChannels, verifyMode, verifyProvider } from "@/server/notify/providers/select";
-import { confirmPhoneVerification, pendingPhoneVerification, startPhoneVerification } from "@/server/notify/verify";
+import {
+  confirmApplicantVerification, confirmPhoneVerification, pendingApplicantVerification, pendingPhoneVerification, startApplicantVerification, startPhoneVerification,
+} from "@/server/notify/verify";
 import { canSignIn } from "./gate";
 import { hit } from "./rate-limit";
 
@@ -15,12 +17,15 @@ import { hit } from "./rate-limit";
 //    A simulated code is readable in the database and on the member's settings page, so outside local and test runs
 //    it must never open a session.
 //  - The number has to be on exactly one profile (or on exactly one profile that verified it).
-//  - An approved applicant who never signed in has no profile yet. Their first sign-in may be by mobile too (PLAN
-//    D114, Mostafa 2 Dec 2026: "They should be able to sign in through their phone"): when no profile has the number
-//    and exactly one approved applicant without an account gave it on the join form, the account is opened from that
-//    application, exactly as the first sign-in by email opens it (the users row, and the profile by handle_new_user),
-//    and the code goes to the number. Only the code opens a session. Before D114 such a member read "sign in with
-//    your email or phone number" in the welcome message, typed the number and was told it was not found.
+//  - An approved applicant who never signed in has no account yet. Their first sign-in may be by mobile too (PLAN
+//    D114, Mostafa 2 Dec 2026: "They should be able to sign in through their phone"; before, such a member read "your
+//    email or phone number" in the welcome message, typed the number and was told it was not found). The code goes
+//    to the number when no profile has it, exactly one approved applicant without an account gave it on the join
+//    form, and every approved application of that email carries it. Nothing is created by asking: the verification
+//    belongs to the application's email, and the account (the users row, and the profile by handle_new_user) is
+//    opened in the transaction that accepts the right code, and only if the profile comes out active with this
+//    number. The account's email stays unverified until a code or a provider verifies it.
+//  - A number that an unverified profile and such an applicant both claim belongs to nobody: both sign in by email.
 //  - Nothing is sent to a number that is neither a member's nor such an applicant's, so an unknown number costs nothing.
 //  - A code that was right also proves the number: the profile's phone becomes verified.
 
@@ -52,8 +57,8 @@ export async function memberByPhone(e164: string): Promise<Member | null> {
   return (await profilesByPhone(e164)).member;
 }
 
-/** The member a number belongs to (see memberByPhone), and how many profiles carry the number at all. */
-async function profilesByPhone(e164: string): Promise<{ member: Member | null; profiles: number }> {
+/** The member a number belongs to (see memberByPhone), whether that member verified it, and how many profiles carry it at all. */
+async function profilesByPhone(e164: string): Promise<{ member: Member | null; verified: boolean; profiles: number }> {
   const rows = (
     await withService((c) =>
       c.query<{ id: string; status: string; phone: string; verified: boolean }>(
@@ -64,46 +69,65 @@ async function profilesByPhone(e164: string): Promise<{ member: Member | null; p
     )
   ).rows.filter((r) => toE164(r.phone) === e164);
   const pick = rows.length === 1 ? rows[0] : rows.filter((r) => r.verified).length === 1 ? rows.find((r) => r.verified) : undefined;
-  return { member: pick ? { id: pick.id, status: pick.status } : null, profiles: rows.length };
+  return { member: pick ? { id: pick.id, status: pick.status } : null, verified: !!pick?.verified, profiles: rows.length };
 }
 
 /**
  * The approved applicant this number belongs to, when they have no account yet (PLAN D114): the email of the one
- * approved application that gave the number, where that email has neither a users row nor a profile. Two applicants
- * with one number, or an applicant the sign-in gate would not let in by email: nobody.
+ * approved application that gave the number, where that email has neither a users row nor a profile, and every
+ * approved application of that email gave this number (handle_new_user builds the profile from the latest one by
+ * email; a second approved application with another number must not decide whose phone opens the account). Two
+ * applicants with one number, or an applicant the sign-in gate would not let in by email: nobody.
  */
 async function applicantByPhone(e164: string): Promise<string | null> {
-  const emails = new Set(
-    (
-      await withService((c) =>
-        c.query<{ email: string; phone: string }>(
-          `select lower(a.email) as email, a.phone from applications a
-            where a.status = 'approved' and a.phone is not null and right(regexp_replace(a.phone, '\\D', '', 'g'), 8) = $1
-              and not exists (select 1 from users u where lower(u.email::text) = lower(a.email))
-              and not exists (select 1 from profiles p where lower(p.email) = lower(a.email))
-            limit 20`,
-          [e164.slice(-8)],
-        ),
-      )
-    ).rows.filter((r) => toE164(r.phone) === e164).map((r) => r.email),
-  );
+  const tail = e164.slice(-8);
+  const rows = (
+    await withService((c) =>
+      c.query<{ email: string; phone: string | null; id: string }>(
+        `select lower(a.email) as email, a.phone, a.id from applications a
+          where a.status = 'approved'
+            and lower(a.email) in (select lower(m.email) from applications m
+                                    where m.status = 'approved' and m.phone is not null and right(regexp_replace(m.phone, '\\D', '', 'g'), 8) = $1)
+            and not exists (select 1 from users u where lower(u.email::text) = lower(a.email))
+            and not exists (select 1 from profiles p where lower(p.email) = lower(a.email))
+          limit 40`,
+        [tail],
+      ),
+    )
+  ).rows;
+  const emails = new Set(rows.filter((r) => toE164(r.phone ?? "") === e164).map((r) => r.email));
   if (emails.size !== 1) return null;
   const [email] = [...emails];
+  if (rows.some((r) => r.email === email && toE164(r.phone ?? "") !== e164)) return null;
   return (await canSignIn(email)) === "ok" ? email : null;
 }
 
 /**
- * Opens the account of an approved applicant, as their first sign-in by email would: the users row, whose insert
- * builds the profile from the application (handle_new_user). The email stays unverified (only a code or a provider
- * verifies it). Then the number is looked up again among the profiles, so every rule of memberByPhone holds for the
- * new account too.
+ * Opens the applicant's account inside the transaction that accepted the code: the gate once more (the application
+ * may have been rejected since the code was sent), then the users row, whose insert builds the profile from the
+ * application. The id, or null when the account must not be opened: the gate says no, the account exists by now, or
+ * the profile did not come out active with this very number. The caller rolls back on null.
  */
-async function openApplicantAccount(email: string, e164: string): Promise<Member | null> {
-  const created = (await withService((c) => c.query<{ id: string }>("insert into users (email) values ($1) on conflict (email) do nothing returning id", [email]))).rows[0];
-  if (created) {
-    await withService((c) => c.query("insert into audit_log (actor, action, detail) values ($1, 'account.open_by_phone', '{}'::jsonb)", [created.id]));
-  }
-  return memberByPhone(e164);
+async function openApplicantAccount(c: Db, email: string, e164: string): Promise<string | null> {
+  const gate = (await c.query<{ ok: boolean; has: boolean }>("select can_sign_in($1) as ok, exists (select 1 from profiles where lower(email) = lower($1)) as has", [email])).rows[0];
+  if (!gate?.ok || gate.has) return null;
+  const created = (await c.query<{ id: string }>("insert into users (email) values ($1) on conflict (email) do nothing returning id", [email])).rows[0];
+  if (!created) return null;
+  const profile = (await c.query<{ status: string; phone: string | null }>("select status::text as status, phone from profiles where id = $1", [created.id])).rows[0];
+  return profile && profile.status === "active" && toE164(profile.phone ?? "") === e164 ? created.id : null;
+}
+
+/**
+ * Who may get a code for this number: the member, or the approved applicant signing in for the first time, or
+ * nobody. An applicant is looked for only where the code really goes out, and only when no profile has the number
+ * or the one that has it never verified it; in that second case the number is claimed twice and belongs to nobody.
+ */
+async function ownerOf(e164: string): Promise<{ member: Member } | { applicant: string } | null> {
+  const found = await profilesByPhone(e164);
+  const contested = !!found.member && !found.verified;
+  const applicant = realCode(e164) && (found.profiles === 0 || contested) ? await applicantByPhone(e164) : null;
+  if (found.member) return applicant ? null : { member: found.member };
+  return applicant ? { applicant } : null;
 }
 
 /** "phone": not a phone number. "notfound": no single member has it. "send": the code could not go out. */
@@ -115,22 +139,18 @@ export async function requestPhoneLoginCode(rawPhone: string, ip: string, nonce:
   if (!phone) return "phone";
   if (!phoneLoginOffered()) return "send";
   if (!(await hit(`code:ip:${ip}`, LIMIT_PER_IP.hits, LIMIT_PER_IP.windowSec))) return "rate";
-  const found = await profilesByPhone(phone);
-  let member = found.member;
-  // PLAN D114: an approved applicant's first sign-in. Only when no profile has the number at all (a number two
-  // members share stays "not found"), and only where the code really goes out.
-  if (!member && found.profiles === 0 && realCode(phone)) {
-    const email = await applicantByPhone(phone);
-    if (email) member = await openApplicantAccount(email, phone);
-  }
-  if (!member) return "notfound";
-  if (member.status === "suspended") return "suspended";
+  const who = await ownerOf(phone);
+  if (!who) return "notfound";
+  if ("member" in who && who.member.status === "suspended") return "suspended";
   if (!realCode(phone)) return "send";
   const offered = verifyChannels();
-  const r = await startPhoneVerification(member.id, phone, offered.includes("sms") ? "sms" : offered[0], nonce);
+  const channel = offered.includes("sms") ? "sms" : offered[0];
+  // PLAN D114: for an applicant nothing is created here; the verification waits under the application's email
+  const r = "member" in who ? await startPhoneVerification(who.member.id, phone, channel, nonce) : await startApplicantVerification(who.applicant, phone, channel, nonce);
   if (!r.ok) return r.error === "rate" ? "rate" : "send";
   if (APP_ENV === "local" && r.provider === "simulated") {
-    console.log(`[local] sign-in code for ${phone}: ${(await pendingPhoneVerification(member.id))?.simulatedCode ?? ""}`);
+    const pending = "member" in who ? await pendingPhoneVerification(who.member.id) : await pendingApplicantVerification(who.applicant);
+    console.log(`[local] sign-in code for ${phone}: ${pending?.simulatedCode ?? ""}`);
   }
   return { sent: phone };
 }
@@ -138,7 +158,8 @@ export async function requestPhoneLoginCode(rawPhone: string, ip: string, nonce:
 export type VerifyPhoneCodeResult = { userId: string } | "invalid" | "suspended";
 
 /**
- * Checks the code against the open verification of the member who has this number. The open verification must be
+ * Checks the code against the open verification of the member who has this number (or of the approved applicant
+ * signing in for the first time, PLAN D114). The open verification must be
  * for this very number: a member may have another one open in their settings for a number that is not theirs yet,
  * and its code must not sign anyone in. Wrong, expired, locked and missing all read "invalid" (one message, as with
  * the email code; "send the code again" starts over).
@@ -146,8 +167,14 @@ export type VerifyPhoneCodeResult = { userId: string } | "invalid" | "suspended"
 export async function verifyPhoneLoginCode(rawPhone: string, code: string): Promise<VerifyPhoneCodeResult> {
   const phone = toE164(rawPhone);
   if (!phone || !realCode(phone)) return "invalid";
-  const member = await memberByPhone(phone);
-  if (!member) return "invalid";
+  const who = await ownerOf(phone);
+  if (!who) return "invalid";
+  if ("applicant" in who) {
+    // PLAN D114: the right code opens the account and the session together; anything else opens nothing
+    const { applicant } = who;
+    return (await confirmApplicantVerification(applicant, code, phone, (c) => openApplicantAccount(c, applicant, phone))) ?? "invalid";
+  }
+  const { member } = who;
   if (member.status === "suspended") return "suspended";
   return (await confirmPhoneVerification(member.id, code, phone)) === "done" ? { userId: member.id } : "invalid";
 }

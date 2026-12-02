@@ -104,7 +104,8 @@
       "whatsapp.optout": "إيقاف رسائل واتساب لعضو",
       "calendar.connect": "ربط تقويم Google",
       "calendar.disconnect": "فصل تقويم Google",
-      "phone.verify": "تأكيد رقم هاتف"
+      "phone.verify": "تأكيد رقم هاتف",
+      "account.open_by_phone": "أول دخول برقم الهاتف"
     },
     "groups": {
       "emails": "عناوين البريد الإلكتروني، عنوان في كل سطر",
@@ -218,7 +219,8 @@
       "whatsapp.optout": "WhatsApp messages stopped for a member",
       "calendar.connect": "Google Calendar connected",
       "calendar.disconnect": "Google Calendar disconnected",
-      "phone.verify": "Phone number verified"
+      "phone.verify": "Phone number verified",
+      "account.open_by_phone": "First sign-in by phone number"
     },
     "groups": {
       "emails": "Email addresses, one per line",
@@ -332,7 +334,8 @@
       "whatsapp.optout": "עצירת הודעות וואטסאפ",
       "calendar.connect": "חיבור יומן Google",
       "calendar.disconnect": "ניתוק יומן Google",
-      "phone.verify": "אימות מספר טלפון"
+      "phone.verify": "אימות מספר טלפון",
+      "account.open_by_phone": "כניסה ראשונה עם מספר טלפון"
     },
     "groups": {
       "emails": "כתובות מייל, כתובת בכל שורה",

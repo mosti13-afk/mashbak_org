@@ -1,10 +1,11 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { memberByPhone, phoneLoginOffered, requestPhoneLoginCode, verifyPhoneLoginCode } from "@/server/auth/phone-login";
-import { closePools } from "@/server/db";
+import { linkIdentity } from "@/server/auth/identity";
+import { closePools, withService } from "@/server/db";
 import { __setDriversForTest } from "@/server/notify/providers/select";
 import type { VerifyChannel, VerifyCheck, VerifyStart } from "@/server/notify/providers/types";
-import { pendingPhoneVerification, startPhoneVerification } from "@/server/notify/verify";
+import { pendingApplicantVerification, pendingPhoneVerification, startPhoneVerification } from "@/server/notify/verify";
 import { dbNow, makeMember, service } from "./helpers";
 
 // Sign-in with a code sent to the mobile number (PLAN D62, src/server/auth/phone-login.ts): who the number belongs
@@ -163,12 +164,14 @@ describe("Twilio Verify", () => {
 });
 
 describe("an approved applicant's first sign-in (PLAN D114)", () => {
-  // Before D114 an approved applicant had no profile until the first sign-in by email, so the number they gave on the
-  // join form was "not found", while the welcome message said "your email or phone number".
-  const applicant = async (phone: string, status: "approved" | "pending" | "rejected" = "approved", email = `d114-${randomUUID().slice(0, 8)}@mashbak.test`) => {
+  // Before D114 an approved applicant had no account until the first sign-in by email, so the number they gave on the
+  // join form was "not found", while the welcome message said "your email or phone number". Now the code goes to
+  // that number, and the account is opened by the right code, never by asking for one.
+  const mail = () => `d114-${randomUUID().slice(0, 8)}@mashbak.test`;
+  const applicant = async (phone: string, status: "approved" | "pending" | "rejected" = "approved", email = mail(), reviewed = "now()") => {
     await service(
       `insert into applications (full_name, email, phone, headline, company, years_experience, motivation, age_confirmed, status, reviewed_at)
-       values ('Applicant By Phone', $1, $2, 'Product Manager', 'Acme', 6, '', true, $3::application_status, case when $3 = 'pending' then null else now() end)`,
+       values ('Applicant By Phone', $1, $2, 'Product Manager', 'Acme', 6, '', true, $3::application_status, case when $3 = 'pending' then null else ${reviewed} end)`,
       [email, phone, status],
     );
     return email;
@@ -179,79 +182,162 @@ describe("an approved applicant's first sign-in (PLAN D114)", () => {
          from users u join profiles p on p.id = u.id where lower(u.email::text) = lower($1)`,
       [email],
     )).rows[0];
+  const users = async (email: string) => (await service("select 1 from users where lower(email::text) = lower($1)", [email])).rowCount;
+  const waiting = async (email: string) => (await service("select 1 from phone_verifications where applicant_email = $1 and closed_at is null", [email])).rowCount;
+  const simCode = async (email: string) => (await pendingApplicantVerification(email))!.simulatedCode!;
+  const ask = (phone: string) => requestPhoneLoginCode(phone, ip(), randomUUID());
 
-  it("the number from the join form gets a code, and the right code signs the new member in", async () => {
+  it("asking for the code creates nothing; the right code opens the account and signs the new member in", async () => {
     const p = number();
     const email = await applicant(p.typed);
-    expect(await account(email)).toBeUndefined();
-    expect(await requestPhoneLoginCode(p.typed, ip(), randomUUID())).toEqual({ sent: p.e164 });
-    // The account is the one the first sign-in by email would have opened: active, filled from the application
+    expect(await ask(p.typed)).toEqual({ sent: p.e164 });
+    // Nothing exists yet but the verification, which waits under the application's email
+    expect(await users(email)).toBe(0);
+    expect(await waiting(email)).toBe(1);
+    expect(await memberByPhone(p.e164)).toBeNull();
+    // A wrong code opens nothing
+    const code = await simCode(email);
+    expect(await verifyPhoneLoginCode(p.e164, code === "000000" ? "111111" : "000000")).toBe("invalid");
+    expect(await users(email)).toBe(0);
+    // The right one opens the account the first sign-in by email would have opened, with the number verified
+    const signed = await verifyPhoneLoginCode(p.e164, code);
     const opened = await account(email);
-    expect(opened).toMatchObject({ status: "active", headline: "Product Manager", verified: false, email_verified: false });
-    expect(await memberByPhone(p.e164)).toEqual({ id: opened.id, status: "active" });
-    // A wrong code opens nothing; the right one signs in and verifies the number
-    expect(await verifyPhoneLoginCode(p.e164, "000000")).toBe("invalid");
-    expect(await verifyPhoneLoginCode(p.e164, await codeOf(opened.id))).toEqual({ userId: opened.id });
-    expect((await account(email)).verified).toBe(true);
-    expect((await service("select 1 from audit_log where actor = $1 and action = 'account.open_by_phone'", [opened.id])).rowCount).toBe(1);
-    // Asking again is the ordinary member path: no second account
-    expect(await requestPhoneLoginCode(p.e164, ip(), randomUUID())).toEqual({ sent: p.e164 });
-    expect((await service("select 1 from users where lower(email::text) = lower($1)", [email])).rowCount).toBe(1);
+    expect(signed).toEqual({ userId: opened.id });
+    expect(opened).toMatchObject({ status: "active", headline: "Product Manager", phone: p.e164, verified: true, email_verified: false });
+    expect((await service("select action from audit_log where actor = $1 order by action", [opened.id])).rows.map((r) => r.action)).toEqual(["account.open_by_phone", "phone.verify"]);
+    expect(await waiting(email)).toBe(0);
+    // The same code again opens nothing more; asking again is the ordinary member path
+    expect(await verifyPhoneLoginCode(p.e164, code)).toBe("invalid");
+    expect(await ask(p.e164)).toEqual({ sent: p.e164 });
+    expect(await openRows(opened.id)).toBe(1);
+    expect(await users(email)).toBe(1);
   });
 
-  it("an application still under review, or a rejected one, opens no account and gets no code", async () => {
+  it("through Twilio: the SMS goes to the number from the join form, and a failed send leaves nothing behind", async () => {
+    const p = number();
+    Object.assign(process.env, TWILIO, { SEND_ALLOWLIST: p.e164 });
+    const email = await applicant(p.typed);
+    start.mockResolvedValueOnce({ ok: false, error: "failed" });
+    expect(await ask(p.typed)).toBe("send");
+    expect(await waiting(email)).toBe(0);
+    expect(await users(email)).toBe(0);
+    expect(await ask(p.typed)).toEqual({ sent: p.e164 });
+    expect(start).toHaveBeenLastCalledWith(p.e164, "sms", expect.any(Number));
+    check.mockResolvedValueOnce("wrong");
+    expect(await verifyPhoneLoginCode(p.e164, "123456")).toBe("invalid");
+    expect(await users(email)).toBe(0);
+    expect(await verifyPhoneLoginCode(p.e164, "654321")).toEqual({ userId: (await account(email)).id });
+  });
+
+  it("an application under review or rejected, and a number the form took but that is not one, get no code", async () => {
+    const twilio = number();
+    Object.assign(process.env, TWILIO, { SEND_ALLOWLIST: twilio.e164 }); // so "nothing was sent" is a real check
     for (const status of ["pending", "rejected"] as const) {
       const p = number();
+      Object.assign(process.env, { SEND_ALLOWLIST: p.e164 });
       const email = await applicant(p.e164, status);
-      expect(await requestPhoneLoginCode(p.e164, ip(), randomUUID()), status).toBe("notfound");
-      expect(await account(email), status).toBeUndefined();
-      expect((await service("select 1 from users where lower(email::text) = lower($1)", [email])).rowCount, status).toBe(0);
+      expect(await ask(p.e164), status).toBe("notfound");
+      expect(await users(email), status).toBe(0);
+      expect(await waiting(email), status).toBe(0);
     }
+    // The join form accepts "5XXXXXXXX" without the leading zero; it is not a number the sign-in can match
+    const odd = number();
+    const email = await applicant(odd.e164.slice(4));
+    expect(await ask(odd.e164)).toBe("notfound");
+    expect(await users(email)).toBe(0);
     expect(start).not.toHaveBeenCalled();
   });
 
-  it("a number two approved applicants gave belongs to nobody, and no account is opened", async () => {
+  it("a number two approved applicants gave belongs to nobody", async () => {
     const p = number();
     const a = await applicant(p.e164);
     const b = await applicant(p.typed);
-    expect(await requestPhoneLoginCode(p.e164, ip(), randomUUID())).toBe("notfound");
-    expect(await account(a)).toBeUndefined();
-    expect(await account(b)).toBeUndefined();
+    expect(await ask(p.e164)).toBe("notfound");
+    expect((await users(a))! + (await users(b))!).toBe(0);
   });
 
-  it("a member's number wins over an applicant who gave the same one; a number two members share stays not found", async () => {
+  it("two approved applications of one email with different numbers: neither number opens the account", async () => {
+    // The profile is built from the latest approved application of the email. A second application (by the person,
+    // or by someone else using their email) must not decide whose phone gets in: both sign in by email.
+    const first = number();
+    const second = number();
+    const email = await applicant(first.e164, "approved", mail(), "now() - interval '2 days'");
+    await applicant(second.e164, "approved", email);
+    expect(await ask(first.e164)).toBe("notfound");
+    expect(await ask(second.e164)).toBe("notfound");
+    expect(await users(email)).toBe(0);
+    expect(await waiting(email)).toBe(0);
+  });
+
+  it("a member who verified the number keeps it; a number an unverified profile and an applicant both claim belongs to nobody", async () => {
     const p = number();
     const member = await makeMember({ phone: p.e164 });
+    await service("update profiles set phone_verified_at = now() where id = $1", [member]);
     const email = await applicant(p.e164);
-    expect(await requestPhoneLoginCode(p.e164, ip(), randomUUID())).toEqual({ sent: p.e164 });
+    expect(await ask(p.e164)).toEqual({ sent: p.e164 });
     expect(await openRows(member)).toBe(1);
-    expect(await account(email)).toBeUndefined();
+    expect(await waiting(email)).toBe(0);
 
+    // A member typed an applicant's number into their own profile and never verified it: the applicant following the
+    // welcome message must not be signed in to that member's account, and the member must not take the code either
     const q = number();
-    await makeMember({ phone: q.e164 });
-    await makeMember({ phone: q.typed });
-    const other = await applicant(q.e164);
-    expect(await requestPhoneLoginCode(q.e164, ip(), randomUUID())).toBe("notfound");
-    expect(await account(other)).toBeUndefined();
+    const other = await makeMember({ phone: q.e164 });
+    const applied = await applicant(q.typed);
+    expect(await ask(q.e164)).toBe("notfound");
+    expect(await verifyPhoneLoginCode(q.e164, "123456")).toBe("invalid");
+    expect(await openRows(other)).toBe(0);
+    expect(await users(applied)).toBe(0);
   });
 
-  it("an applicant who already has an account is found by the number on their profile, not by the one on the old form", async () => {
+  it("an applicant who already has an account is found by the number on their profile, and a suspended one is kept out", async () => {
     // Signed in by email before and then changed the number: the number from the join form no longer signs in
     const old = number();
     const now = number();
-    const email = `d114-${randomUUID().slice(0, 8)}@mashbak.test`;
+    const email = mail();
     await makeMember({ email, phone: now.e164 });
     await applicant(old.e164, "approved", email);
-    expect(await requestPhoneLoginCode(old.e164, ip(), randomUUID())).toBe("notfound");
-    expect(await requestPhoneLoginCode(now.e164, ip(), randomUUID())).toEqual({ sent: now.e164 });
+    expect(await ask(old.e164)).toBe("notfound");
+    expect(await ask(now.e164)).toEqual({ sent: now.e164 });
+
+    const p = number();
+    const suspended = mail();
+    await makeMember({ email: suspended, status: "suspended" });
+    await applicant(p.e164, "approved", suspended);
+    expect(await ask(p.e164)).toBe("notfound");
   });
 
-  it("a suspended profile with the applicant's email keeps the number out", async () => {
+  it("an application rejected after the code was sent: the right code opens nothing", async () => {
     const p = number();
-    const email = `d114-${randomUUID().slice(0, 8)}@mashbak.test`;
-    await makeMember({ email, status: "suspended" });
-    await applicant(p.e164, "approved", email);
-    expect(await requestPhoneLoginCode(p.e164, ip(), randomUUID())).toBe("notfound");
+    const email = await applicant(p.e164);
+    expect(await ask(p.e164)).toEqual({ sent: p.e164 });
+    const code = await simCode(email);
+    await service("update applications set status = 'rejected' where lower(email) = lower($1)", [email]);
+    expect(await verifyPhoneLoginCode(p.e164, code)).toBe("invalid");
+    expect(await users(email)).toBe(0);
+  });
+
+  it("two requests at the same moment leave one open verification, and three codes an hour is the limit", async () => {
+    const p = number();
+    const email = await applicant(p.e164);
+    const both = await Promise.all([ask(p.e164), ask(p.e164)]);
+    expect(both.filter((r) => typeof r === "object")).not.toHaveLength(0);
+    expect(await waiting(email)).toBe(1);
+    await ask(p.e164);
+    await ask(p.e164);
+    expect(await ask(p.e164)).toBe("rate");
+    expect(await users(email)).toBe(0);
+  });
+
+  it("the first sign-in by email after a phone-opened account lands in the same account and verifies the email", async () => {
+    const p = number();
+    const email = await applicant(p.e164);
+    await ask(p.e164);
+    const signed = await verifyPhoneLoginCode(p.e164, await simCode(email));
+    const id = (await account(email)).id;
+    expect(signed).toEqual({ userId: id });
+    expect(await withService((c) => linkIdentity(c, email, "email", email))).toBe(id);
+    expect(await account(email)).toMatchObject({ id, email_verified: true, verified: true });
+    expect(await users(email)).toBe(1);
   });
 });
 
@@ -281,7 +367,7 @@ describe("outside local and test runs", () => {
     expect(await openRows(m)).toBe(0);
   });
 
-  it("an approved applicant's number opens no account where the code would not really go out (D114)", async () => {
+  it("an approved applicant's number gets no code and opens no account where the code would not really go out (D114)", async () => {
     const p = number();
     const email = `d114-${randomUUID().slice(0, 8)}@mashbak.test`;
     await service(
@@ -293,10 +379,12 @@ describe("outside local and test runs", () => {
     const { login, db } = await staging();
     try {
       expect(await login.requestPhoneLoginCode(p.e164, ip(), randomUUID())).toBe("notfound");
+      expect(await login.verifyPhoneLoginCode(p.e164, "123456")).toBe("invalid");
     } finally {
       await db.closePools();
     }
     expect((await service("select 1 from users where lower(email::text) = lower($1)", [email])).rowCount).toBe(0);
+    expect((await service("select 1 from phone_verifications where applicant_email = $1", [email])).rowCount).toBe(0);
   });
 
   it("with Twilio, a number the SMS would not really go to (simulated on staging) gets no code, and its simulated code opens nothing", async () => {

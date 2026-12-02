@@ -405,7 +405,7 @@ export type AuditAction =
   | "event.save" | "event.delete" | "event.checkin" | "event.promote" | "job.update" | "job.delete"
   | "company.save" | "company.delete" | "member.delete"
   | "company.sync" | "broadcast.send"
-  | "phone.verify" | "whatsapp.optout" | "members.export"
+  | "phone.verify" | "account.open_by_phone" | "whatsapp.optout" | "members.export"
   | "event.whatsapp" | "event.autoflow" | "event.answer" | "campaign.send" | "campaign.test" | "whatsapp.reply"
   | "calendar.connect" | "calendar.disconnect";
 export interface AuditEntry { id: number; actor: string | null; actor_name: string | null; action: AuditAction; detail: Record<string, unknown>; created_at: string }

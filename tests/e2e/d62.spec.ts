@@ -60,14 +60,20 @@ test.describe("sign-in with a code sent to the mobile number", () => {
     await askCode(page, "ar", p.typed);
     await expect(page).toHaveURL(/\/ar\/login\?by=phone&step=code$/);
     await expect(page.getByText(L.codeSentPhone)).toContainText(p.e164);
-    const [{ id }] = await sql<{ id: string }>("select id from profiles where lower(email) = lower($1)", [email]);
-    await page.locator('input[name="code"]').fill(await simCode(id));
+    // Asking for the code created nothing: the account is opened by the right code
+    expect(await sql("select 1 from users where lower(email::text) = lower($1)", [email])).toHaveLength(0);
+    const [{ sim_code }] = await sql<{ sim_code: string }>("select sim_code from phone_verifications where applicant_email = $1 and closed_at is null", [email]);
+    await page.locator('input[name="code"]').fill(sim_code === "000000" ? "111111" : "000000");
+    await page.locator('input[name="code"]').press("Enter");
+    await expect(page.getByRole("alert").filter({ hasText: L.badCode })).toBeVisible();
+    expect(await sql("select 1 from users where lower(email::text) = lower($1)", [email])).toHaveLength(0);
+    await page.locator('input[name="code"]').fill(sim_code);
     await page.locator('input[name="code"]').press("Enter");
     await page.waitForURL(/\/ar\/app(?:[/?#]|$)/);
     // The member area of a new member: the welcome questions, with the name from the application
     await expect(page.getByRole("dialog")).toContainText("ما هدفك المهني الحالي؟");
     await page.screenshot({ path: `test-results/d114-first-signin-${info.project.name}.png` });
-    const [prof] = await sql<{ status: string; verified: boolean; headline: string }>("select status::text as status, phone_verified_at is not null as verified, headline from profiles where id = $1", [id]);
+    const [prof] = await sql<{ status: string; verified: boolean; headline: string }>("select status::text as status, phone_verified_at is not null as verified, headline from profiles where lower(email) = lower($1)", [email]);
     expect(prof).toEqual({ status: "active", verified: true, headline: "Product Manager" });
   });
 
