@@ -1,4 +1,5 @@
 import { CalendarDays, HandHelping, Handshake, MessageCircle, Search, Sparkles } from "lucide-react";
+import { introOfDay } from "@/lib/intro";
 import { sharedField } from "@/lib/fields";
 import Link from "next/link";
 import { MashbakniMark } from "@/components/app/MashbakniButton";
@@ -132,7 +133,9 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
   // One introduction a day (PLAN D107, Mostafa 2 Dec 2026: «تعارف هذا اليوم»; it was one a week since the UX review of
   // 13 Nov, item 37): the best match, stable for the Jerusalem day, and a button that asks Mashbakni to draft the chat
   // request (its answer has "Send to <name>")
-  const intro = (giver ? helpees : recommendPeople(open, v, followed, { limit: 1, rotate: (id) => dayHash(`${v.id}|d${day}|${id}`) })).find((x) => x.why.length) ?? null;
+  // The five best matches take turns, one a day: a clear best match would otherwise stay "today's" for weeks (review).
+  const introPool = giver ? [] : recommendPeople(open, v, followed, { limit: 5, rotate: (id) => dayHash(`${v.id}|intro|${id}`) }).filter((x) => x.why.length);
+  const intro = giver ? helpees.find((x) => x.why.length) ?? null : introOfDay(introPool, day);
   // Events: the ones the member registered for first, then the best fit for the profile, then the soonest
   const upcoming = recommendEvents(events, v, { limit: 3 });
 

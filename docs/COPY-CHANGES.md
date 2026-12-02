@@ -3168,8 +3168,8 @@ No other new string in D102 (the hero, the closing band, the fade above the tab 
 
 | File | Key | Change | ar | en | he |
 |---|---|---|---|---|---|
-| guidance | next.introTitle | changed (Mostafa: «تعارف هذا اليوم»; was «تعارف هذا الأسبوع», and the person now changes daily) | تعارف هذا اليوم | Today's introduction | היכרות היום |
+| guidance | next.introTitle | changed (Mostafa: «تعارف هذا اليوم»; was «تعارف هذا الأسبوع»; the person now takes turns daily among the five best matches) | تعارف هذا اليوم | Today's introduction | היכרות היום |
 | profile-edit | sector2 | new (profile, "Name and work", next to the field) | مجال ثانٍ (اختياري) | Second field (optional) | תחום נוסף (לא חובה) |
 | profile-edit | sector2Hint | new | عند العمل في مجالين، يظهر ملفك في كليهما. | If you work across two fields, your profile appears in both. | למי שעובדים בשני תחומים: הפרופיל מופיע בשניהם. |
-| guidance | rec.why.pTarget | new (why a person is suggested: their title is in the job field or role the member chose) | من المجال الذي تبحث عن عمل فيه | Works in the field you are looking at | מהתחום שבו מעניין אותך לעבוד |
+| guidance | rec.why.pTarget | new (why a person is suggested: their title is in the job field or role the member chose) | من المجال أو الدور الذي اخترته للبحث عن عمل | Works in a field or role you chose | מהתחום או מהתפקיד שבחרת |
 | admin | overview.insights.* | new (admin overview, "Community insights": title, sub and the card titles and rows) | ملامح المجتمع / أرقام مجمّعة مما كتبه الأعضاء النشطون في ملفاتهم، دون أسماء. / see admin.json | Community insights / Totals from what active members wrote on their profiles. No names. / see admin.json | תמונת הקהילה / see admin.json |

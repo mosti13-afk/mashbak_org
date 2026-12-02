@@ -16,7 +16,7 @@ import type { EventWithStats, JobWithPoster, Profile } from "./types";
 
 export type Why = { key: string; x?: string };
 
-type Viewer = Pick<Profile, "career_goals" | "headline" | "years_experience" | "sector" | "city" | "interests" | "current_interests" | "company_id"> & { sector_2?: string | null; bio?: string | null; company_sector?: string | null; cv_text?: string | null; job_fields?: string[] | null; job_roles?: string[] | null;
+type Viewer = Pick<Profile, "career_goals" | "headline" | "years_experience" | "sector" | "city" | "interests" | "current_interests" | "company_id"> & { sector_2?: string | null; job_search?: string | null; bio?: string | null; company_sector?: string | null; cv_text?: string | null; job_fields?: string[] | null; job_roles?: string[] | null;
   job_regions?: string[] | null; job_modes?: string[] | null; job_types?: string[] | null; job_manage?: string | null };
 
 /** What the member said they are looking for (PLAN D91): job-field keys and role names in their own words. */
@@ -262,10 +262,11 @@ export function personFit(m: RecMember, v: Viewer, followed: string[]): { score:
   const expert = (m.expertise ?? []).find((x) => needWords(x).some((w) => wants.has(w)));
   if (expert) { score += 2.5; why.push({ key: "pExpert", x: expert, w: 2.8 }); }
   // Someone who already does the work the member is looking for (PLAN D107 review, 2 Dec 2026): the chosen job fields
-  // and role names (D91) against this person's title. The reason is shown to the member only, about their own choice.
+  // and role names (D91) against this person's title. The reason is shown to the member only, about their own choice,
+  // and never to a member who answered "no" to job offers.
   const tg = targetsOf(v);
   const title = (m.headline ?? "").toLowerCase();
-  const inTarget = !!title && (tg.fields.some((k) => jobFieldTerms(k).some((t) => has(title, t))) || tg.roles.some((r) => has(title, r.toLowerCase())));
+  const inTarget = v.job_search !== "no" && !!title && (tg.fields.some((k) => jobFieldTerms(k).some((t) => has(title, t))) || tg.roles.some((r) => has(title, r.toLowerCase())));
   if (inTarget) { score += 2.5; why.push({ key: "pTarget", w: 2.6 }); }
   if (sharedField(v, m)) { score += 2; why.push({ key: "sector", w: 1.8 }); }
   // Interests are private since D93: shared ones still count, and the reason names none of them

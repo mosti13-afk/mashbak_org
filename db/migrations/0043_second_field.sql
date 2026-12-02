@@ -22,10 +22,3 @@ create or replace view public.assistant_members with (security_barrier = true) a
          open_to_mentoring, open_to_referrals, open_to_chats, last_seen_at, role_insight, expertise, sector_2
     from public.profiles
    where status = 'active' and not ai_opt_out and public.is_active_member();
-
--- The full-text index carries both fields.
-drop index if exists public.profiles_search_idx;
-create index profiles_search_idx on public.profiles using gin (
-  to_tsvector('simple', coalesce(full_name_ar,'') || ' ' || coalesce(full_name_en,'') || ' ' ||
-    coalesce(headline,'') || ' ' || coalesce(company,'') || ' ' || coalesce(sector,'') || ' ' || coalesce(sector_2,''))
-);

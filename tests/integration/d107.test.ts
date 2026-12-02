@@ -5,6 +5,7 @@ import type { Profile } from "@/lib/types";
 vi.mock("@/lib/session", () => ({ getViewer: vi.fn() }));
 
 import { repo } from "@/lib/data";
+import { audienceFilter } from "@/lib/data/pg/map";
 import { getViewer } from "@/lib/session";
 import { closePools } from "@/server/db";
 import { makeMember, service } from "./helpers";
@@ -46,7 +47,8 @@ describe("a second field of work", () => {
   it("a message to one field reaches members who named it as their second", async () => {
     const id = await makeMember({ name: `${tag} audience` });
     await service("update profiles set sector = $2, sector_2 = $3 where id = $1", [id, f1, `${tag}-law`]);
-    const { rows } = await service<{ id: string }>("select p.id from profiles p where (p.sector = $1 or p.sector_2 = $1)", [`${tag}-law`]);
+    const a = audienceFilter(`sector:${tag}-law`, 1);
+    const { rows } = await service<{ id: string }>(`select p.id from profiles p where ${a.sql}`, [a.val]);
     expect(rows.map((r) => r.id)).toEqual([id]);
   });
 });

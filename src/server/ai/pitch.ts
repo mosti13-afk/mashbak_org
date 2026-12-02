@@ -3,6 +3,7 @@ import type { Locale } from "@/i18n/config";
 import { count } from "@/i18n/count";
 import { assistantDict, fmt } from "@/i18n/member";
 import { repo } from "@/lib/data";
+import { fieldsOf } from "@/lib/fields";
 import { ANTHROPIC_MODEL } from "@/lib/env";
 import type { Profile } from "@/lib/types";
 import { aiOnce, textOf } from "./once";
@@ -39,7 +40,7 @@ export async function draftPitch(viewer: Profile, jobId: string, insiderId: stri
       model: ANTHROPIC_MODEL, max_tokens: 1000, output_config: { effort: "low" },
       system: `You write short referral requests between members of Mashbak, a community of Arab professionals. Write in ${LANG[locale]}. 4 to 6 short lines, warm and specific, no flattery, no long dashes, no emojis. Mention one concrete reason the member fits the role. End by asking for a referral or a quick tip. Never invent facts that are not in the input. ${GENDER_RULES} The recipient's gender is not known. Output only the message.`,
       messages: [{ role: "user", content: `Insider (recipient): ${insider ? `${nameOf(insider, locale)}, ${clip(insider.headline, 120)} at ${clip(insider.company ?? job.company, 80)}` : "a member at the company"}
-Member (sender): ${nameOf(v, locale)}; title: ${clip(v.headline, 120)}; company: ${clip(v.company, 80)}; sector: ${clip(v.sector, 80)}; years: ${v.years_experience ?? ""}; goals: ${clip((v.career_goals ?? []).join(", "), 300)}; bio: ${clip(v.bio, 400)}
+Member (sender): ${nameOf(v, locale)}; title: ${clip(v.headline, 120)}; company: ${clip(v.company, 80)}; sector: ${clip(fieldsOf(v).join(", "), 120)}; years: ${v.years_experience ?? ""}; goals: ${clip((v.career_goals ?? []).join(", "), 300)}; bio: ${clip(v.bio, 400)}
 Job: ${clip(job.title, 120)} at ${clip(job.company, 80)}; location: ${clip(job.location ?? job.city, 60)}; managerial: ${job.is_managerial ? "yes" : "no"}; description: ${clip(job.description, 1200)}` }],
     }),
   });

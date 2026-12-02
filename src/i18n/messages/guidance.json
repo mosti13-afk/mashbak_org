@@ -95,7 +95,7 @@
         "cv": "قريبة من خبرتك في سيرتك الذاتية",
         "target": "ضمن المجالات والأدوار التي اخترتها",
         "prefs": "تناسب تفضيلاتك في العمل",
-        "pTarget": "من المجال الذي تبحث عن عمل فيه"
+        "pTarget": "من المجال أو الدور الذي اخترته للبحث عن عمل"
       },
       "blocked": "هذه الشركة غير مدرجة في مشبك.",
       "jobsMore": "وظائف أخرى تناسبك؟ مشبكني يبحث معك في كل الوظائف المفتوحة.",
@@ -492,7 +492,7 @@
         "cv": "Close to the experience in your CV",
         "target": "In the fields and roles you chose",
         "prefs": "Fits your work preferences",
-        "pTarget": "Works in the field you are looking at"
+        "pTarget": "Works in a field or role you chose"
       },
       "blocked": "Mashbak does not list this company.",
       "jobsMore": "More jobs like this? Mashbakni can look through every open job with you.",
@@ -889,7 +889,7 @@
         "cv": "קרוב לניסיון שבקורות החיים שלך",
         "target": "בתחומים ובתפקידים שבחרת",
         "prefs": "מתאימה להעדפות העבודה שלך",
-        "pTarget": "מהתחום שבו מעניין אותך לעבוד"
+        "pTarget": "מהתחום או מהתפקיד שבחרת"
       },
       "blocked": "החברה הזו אינה מופיעה במשבק.",
       "jobsMore": "עוד משרות כאלה? משבקני יחפש איתך בכל המשרות הפתוחות.",

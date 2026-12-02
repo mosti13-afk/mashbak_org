@@ -5,6 +5,7 @@ import guidance from "@/i18n/messages/guidance.json";
 import onboarding from "@/i18n/messages/onboarding.json";
 import { fieldsOf, sharedField, twoFields } from "@/lib/fields";
 import { communityInsights } from "@/lib/insights";
+import { introOfDay } from "@/lib/intro";
 import { jobFit, personFit } from "@/lib/recommend";
 import { SECTION_SCHEMAS } from "@/lib/schemas/profile";
 
@@ -62,6 +63,8 @@ describe("suggestions read both fields", () => {
     const fit = personFit({ id: "m4", headline: "Senior Product Manager", sector: "Tech" }, seeker, []);
     expect(fit.why).toEqual([{ key: "pTarget" }]);
     expect(personFit({ id: "m5", headline: "Accountant", sector: "Tech" }, seeker, []).why).toEqual([]);
+    // never for a member who said no to job offers
+    expect(personFit({ id: "m4", headline: "Senior Product Manager", sector: "Tech" }, { ...seeker, job_search: "no" }, []).why).toEqual([]);
     for (const l of ["ar", "en", "he"] as const) expect(guidance[l].rec.why.pTarget.length).toBeGreaterThan(0);
   });
 });
@@ -71,6 +74,15 @@ describe("«تعارف هذا اليوم»", () => {
     expect(guidance.ar.next.introTitle).toBe("تعارف هذا اليوم");
     expect(guidance.en.next.introTitle).toBe("Today's introduction");
     expect(guidance.he.next.introTitle).toBe("היכרות היום");
+  });
+
+  it("gives each of the best matches a day in turn, and nobody two days running", () => {
+    const pool = ["a", "b", "c"];
+    const days = ["2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05"].map((d) => introOfDay(pool, d));
+    expect(new Set(days.slice(0, 3)).size).toBe(3);
+    expect(days[3]).toBe(days[0]);
+    expect(introOfDay(["only"], "2026-12-02")).toBe("only");
+    expect(introOfDay([], "2026-12-02")).toBeNull();
   });
 });
 
