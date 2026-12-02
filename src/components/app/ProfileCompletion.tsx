@@ -1,9 +1,10 @@
-import { CircleUserRound } from "lucide-react";
+import { CircleUserRound, X } from "lucide-react";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { Chevron } from "@/components/shell/page";
 import type { CompletionItem } from "@/lib/profile-completion";
 
-export type CompletionCopy = { title: string; why: string; missing: string; done: string; pick: string; more: string; items: Record<CompletionItem, string> };
+export type CompletionCopy = { title: string; why: string; missing: string; done: string; pick: string; more: string; hide?: string; items: Record<CompletionItem, string> };
 
 type Props = {
   percent: number; missing: CompletionItem[]; copy: CompletionCopy; sep: string; slim?: boolean;
@@ -11,6 +12,8 @@ type Props = {
   itemHref?: (k: CompletionItem) => string;
   /** Without `itemHref`: the whole card is one link (the first missing part). With it on the home page: "all of it". */
   href?: string;
+  /** The home bar can be put away for two weeks (PLAN D111): hidden fields of the form whose button is the X. */
+  hide?: { action: (f: FormData) => Promise<void>; fields: ReactNode };
 };
 
 /** The bar fills from empty when the card appears, and each missing item settles into place after it (D104, Mostafa
@@ -39,7 +42,7 @@ function Items({ missing, copy, itemHref, max }: { missing: CompletionItem[]; co
 }
 
 /** The profile completion bar (PLAN D81): how full the profile is, why it matters, and what is still missing. */
-export function ProfileCompletion({ percent, missing, copy, href, sep, slim, itemHref }: Props) {
+export function ProfileCompletion({ percent, missing, copy, href, sep, slim, itemHref, hide }: Props) {
   const full = percent >= 100;
   // The home page (D101): one line under the greeting, where it is seen, in place of a card at the end of the page
   if (slim) {
@@ -49,6 +52,12 @@ export function ProfileCompletion({ percent, missing, copy, href, sep, slim, ite
           <span className="flex items-center gap-2">
             <span className="min-w-0 flex-1 text-[14px] font-bold leading-6 text-ink">{copy.title}</span>
             <span className="shrink-0 text-[14px] font-bold text-navy" dir="ltr" data-testid="completion-percent">{percent}%</span>
+            {hide && copy.hide && (
+              <form action={hide.action} className="-my-2 -me-3 shrink-0">
+                {hide.fields}
+                <button className="tap flex h-11 w-11 items-center justify-center rounded-xl text-mist hover:text-navy" aria-label={copy.hide} title={copy.hide} data-testid="completion-hide"><X className="h-5 w-5" aria-hidden /></button>
+              </form>
+            )}
           </span>
           <Bar percent={percent} label={copy.title} thin />
           <Items missing={missing} copy={copy} itemHref={itemHref} max={3} />

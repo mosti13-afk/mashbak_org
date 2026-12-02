@@ -98,6 +98,8 @@ test.describe("member area after the review", () => {
     await expect(page).toHaveURL(/\/ar\/app\/mashbakni\?q=zz-no-such-company$/);
     // the same field sends the words to Mashbakni as a question
     await page.goto("/ar/app");
+    // PLAN D111: on a phone Mashbakni is the centre tab, and this button shows from the wide layout up
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.getByRole("search").getByPlaceholder(G.hub.field).fill("zz-question");
     await page.getByTestId("home-ask").click();
     await expect(page).toHaveURL(/\/ar\/app\/mashbakni\?q=zz-question$/);

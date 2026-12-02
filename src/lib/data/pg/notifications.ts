@@ -4,7 +4,7 @@ import { asViewer } from "./db";
 import { mapNotification } from "./map";
 
 // RLS shows members their own notifications only, whatever viewerId a caller passes; members may update read_at only.
-export const notificationsRepo: Pick<Repo, "listNotifications" | "unreadCount" | "markAllRead" | "markRead"> = {
+export const notificationsRepo: Pick<Repo, "listNotifications" | "unreadCount" | "latestUnread" | "markAllRead" | "markRead"> = {
   async listNotifications(viewerId) {
     return asViewer(async (c) =>
       (await c.query("select * from notifications where member_id = $1 order by created_at desc, id limit 50", [viewerId])).rows.map(mapNotification),
@@ -15,6 +15,13 @@ export const notificationsRepo: Pick<Repo, "listNotifications" | "unreadCount" |
     return asViewer(async (c) =>
       (await c.query<{ n: number }>("select count(*)::int as n from notifications where member_id = $1 and read_at is null", [viewerId])).rows[0].n,
     );
+  },
+
+  async latestUnread(viewerId) {
+    return asViewer(async (c) => {
+      const row = (await c.query("select * from notifications where member_id = $1 and read_at is null order by created_at desc, id limit 1", [viewerId])).rows[0];
+      return row ? mapNotification(row) : null;
+    });
   },
 
   async markRead(id) {

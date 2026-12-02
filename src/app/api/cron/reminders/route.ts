@@ -1,7 +1,7 @@
 import { cronAuthorized } from "@/server/cron";
 import { withService } from "@/server/db";
 import { flushOutbox } from "@/server/notify/outbox";
-import { remindWaitingRequests, sendMonthlyThanks } from "@/server/notify/hooks";
+import { remindWaitingRequests, sendDueRejections, sendMonthlyThanks } from "@/server/notify/hooks";
 import { sendEventReminders, sendEventSurveys } from "@/server/notify/reminders";
 import { runEventFlow } from "@/server/notify/event-wa";
 
@@ -32,12 +32,17 @@ export async function GET(req: Request): Promise<Response> {
       console.error(JSON.stringify({ severity: "ERROR", message: "cron monthly thanks failed", error: e instanceof Error ? e.message : String(e) }));
       return { sent: 0 };
     });
+    // Rejection notices, one day after the decision (PLAN D110)
+    const rejections = await sendDueRejections().catch((e) => {
+      console.error(JSON.stringify({ severity: "ERROR", message: "cron rejection notices failed", error: e instanceof Error ? e.message : String(e) }));
+      return { sent: 0 };
+    });
     // Event WhatsApp messages with buttons, for events whose automatic flow is on (PLAN D84)
     const flow = await runEventFlow().catch((e) => {
       console.error(JSON.stringify({ severity: "ERROR", message: "cron event flow failed", error: e instanceof Error ? e.message : String(e) }));
       return { events: 0, queued: 0 };
     });
-    const result = { ...reminders, surveys, waiting, thanks, flow };
+    const result = { ...reminders, surveys, waiting, thanks, rejections, flow };
     if (reminders.sent || surveys.sent) {
       const ids = (
         await withService((c) =>

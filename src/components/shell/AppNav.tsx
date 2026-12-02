@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { Avatar, Logo } from "@/components/ui";
 import { MashbakniButton, MashbakniMark } from "@/components/app/MashbakniButton";
 import type { ShellDict } from "@/i18n/shell";
+import { useLiveBadge } from "./Live";
 
 /* Member-app navigation. Since the member experience review of 13 Nov 2026 people and events have their own tabs and
    jobs are called "Jobs": Home, Members (people, asks and offers, groups), Events, Jobs (jobs, companies). The account
@@ -32,7 +33,8 @@ function TabIcon({ Icon, className, strokeWidth }: { Icon: typeof House; classNa
   return <Icon className={clsx(className, "transition-opacity", pending && "opacity-50")} strokeWidth={strokeWidth} aria-hidden />;
 }
 
-export function Sidebar({ base, S, me, badge }: { base: string; S: ShellDict; me: Me; badge: number }) {
+export function Sidebar({ base, S, me, badge: fromServer }: { base: string; S: ShellDict; me: Me; badge: number }) {
+  const badge = useLiveBadge(fromServer); // follows the server while the page is open (PLAN D112)
   const path = usePathname();
   const s = SECTIONS(base);
   const item = (key: "home" | "members" | "events" | "jobs" | "activity", Icon: typeof House, count?: number) => {
@@ -75,7 +77,8 @@ export function Sidebar({ base, S, me, badge }: { base: string; S: ShellDict; me
   );
 }
 
-export function TopBar({ base, S, badge, me }: { base: string; S: ShellDict; badge: number; me: Me }) {
+export function TopBar({ base, S, badge: fromServer, me }: { base: string; S: ShellDict; badge: number; me: Me }) {
+  const badge = useLiveBadge(fromServer);
   const path = usePathname();
   const s = SECTIONS(base);
   const on = s.activity.match(path);

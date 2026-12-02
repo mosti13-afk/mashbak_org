@@ -2,6 +2,7 @@ import { Suspense, type ReactNode } from "react";
 import { AppTour } from "@/components/app/AppTour";
 import { OnboardingWizard } from "@/components/app/OnboardingWizard";
 import { BottomBar, Sidebar, TopBar } from "@/components/shell/AppNav";
+import { LiveProvider } from "@/components/shell/Live";
 import onboarding from "@/i18n/messages/onboarding.json";
 import tour from "@/i18n/messages/tour.json";
 import { pagesDict } from "@/i18n/pages";
@@ -48,12 +49,16 @@ export default async function AppLayout({ children, params }: { children: ReactN
     <div className="min-h-dvh bg-sky lg:flex" inert={onboard || undefined}>
       {/* A11Y-10: past the sidebar links straight to the page, as on the public site */}
       <a href="#main-content" className="sr-only z-50 rounded-[14px] bg-navy px-4 py-3 font-bold text-white focus:not-sr-only focus:fixed focus:start-3 focus:top-3">{pagesDict[locale].a11y.skip}</a>
+      {/* PLAN D112: the bell follows the server once a minute while the page is open, and a new notification shows as
+          a toast. Off during the welcome questions. */}
+      <LiveProvider initial={badge} locale={locale} href={`${base}/activity?tab=updates`} copy={S.live} off={onboard}>
       <Sidebar base={base} S={S} badge={badge} me={me} />
       <div className="min-w-0 flex-1">
         <TopBar base={base} S={S} badge={badge} me={me} />
         <main id="main-content" tabIndex={-1} className="mx-auto w-full outline-none max-w-[1080px] px-4 pb-32 pt-5 sm:px-6 lg:px-10 lg:pb-16 lg:pt-10">{children}</main>
         <BottomBar base={base} S={S} />
       </div>
+      </LiveProvider>
     </div>
     </>
   );

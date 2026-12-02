@@ -11,7 +11,8 @@ import { adminTitle } from "@/lib/admin-meta";
 import { siteDict } from "@/i18n/site";
 import { repo } from "@/lib/data";
 import { labelFor } from "@/lib/dropdowns";
-import { fmtDate, fmtRelative } from "@/lib/format";
+import { fmtDate, fmtDateTime, fmtRelative } from "@/lib/format";
+import { isAhead } from "@/lib/newcomer";
 import { pageLocale, sp, type SearchParams } from "@/lib/page";
 import { ageOn, jerusalemToday } from "@/lib/schemas/application";
 import { requireAdmin } from "@/lib/session";
@@ -134,6 +135,12 @@ export default async function Applications({ params, searchParams }: { params: P
                 </div>
               )}
               <p className="mt-3 text-xs text-mist">{fmtDate(selected.created_at, locale)}{selected.age_confirmed ? " · 18+" : ""}{selected.flagged ? ` · ${L.flagged}` : ""}</p>
+              {/* PLAN D110: the rejection notice goes out a day after the decision; the page says when, or that it went */}
+              {selected.status === "rejected" && selected.reject_notify_at && (
+                <p className="mt-2 text-[14px] leading-6 text-ink-2" data-testid="reject-notice">
+                  {fmtA(isAhead(selected.reject_notify_at) ? OP.rejectNoticeDue : OP.rejectNoticeSent, { when: fmtDateTime(selected.reject_notify_at, locale) })}
+                </p>
+              )}
               <form action={reviewApplication} className="mt-5 space-y-3 border-t border-line pt-5" data-testid="review-form">
                 {/* The form's first submit button, disabled: Enter in a field submits nothing, so accepting and rejecting
                     happen only through their own dialogs (review of D97) */}
@@ -159,7 +166,7 @@ export default async function Applications({ params, searchParams }: { params: P
                         </div>
                       </Dialog>
                     )}
-                  {/* ADM-06: rejecting sends at once and cannot be recalled, so it opens a dialog with the reason. The
+                  {/* ADM-06: rejecting opens a dialog with the reason. The notice goes out a day later (PLAN D110). The
                       dialog sits inside this form, so its reason field and its button submit with the note above. */}
                   <Dialog trigger={t.admin.reject} triggerClass="btn btn-outline" title={fmtA(OP.rejectTitle, { name: selected.full_name })}>
                     <p className="text-[14px] font-bold leading-6 text-ink">{OP.rejectBody}</p>

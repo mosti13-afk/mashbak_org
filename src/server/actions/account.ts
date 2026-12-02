@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { defaultLocale, locales, type Locale } from "@/i18n/config";
@@ -8,6 +9,7 @@ import { repo } from "@/lib/data";
 import { ALWAYS_WHATSAPP, CATEGORIES, resolvePrefs, type NotifyPrefs } from "@/lib/notify/prefs";
 import { LocaleSchema, PrefsSchema } from "@/lib/schemas/community";
 import { formInput } from "@/lib/schemas/shared";
+import { PROFILE_BAR_COOKIE } from "@/lib/hints";
 import { toE164 } from "@/lib/phone";
 import { requireMember } from "@/lib/session";
 import { withService } from "@/server/db";
@@ -71,6 +73,15 @@ export async function answerNewsWhatsApp(f: FormData): Promise<void> {
   ));
   revalidatePath("/", "layout");
   redirect(`/${locale}/app?newsWa=${yes && canWa ? "yes" : "no"}`);
+}
+
+/** Home's profile bar put away for two weeks (PLAN D111, Mostafa 2 Dec 2026: a slimmer home page). A cookie on this
+ *  device, nothing saved on the profile: the bar returns by itself, and the Profile page always shows it. */
+export async function hideProfileBar(f: FormData): Promise<void> {
+  const locale = loc(f);
+  await requireMember(locale);
+  (await cookies()).set(PROFILE_BAR_COOKIE, "1", { maxAge: 14 * 24 * 60 * 60, httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/" });
+  redirect(`/${locale}/app`);
 }
 
 /** Account language rows: saves profiles.locale (notifications follow it) and opens the same page in the new locale. */

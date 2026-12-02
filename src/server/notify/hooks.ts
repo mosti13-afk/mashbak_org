@@ -47,6 +47,36 @@ export async function onApplicationReviewed(app: Application, status: Applicatio
 }
 
 /**
+ * The rejection notices that are due (PLAN D110, Mostafa 2 Dec 2026: "Rejection sent a day after"): applications still
+ * rejected whose notice time has passed. Once per decision: the key carries the due time, so an application rejected,
+ * reopened and rejected again is told again, and a second run of the job is not. Never older than fourteen days, so a
+ * long outage does not write to people about last month.
+ */
+export async function sendDueRejections(now: Date = new Date()): Promise<{ sent: number }> {
+  const due = (
+    await withService((db) =>
+      db.query<Application & { due: string }>(
+        `select a.*, extract(epoch from a.reject_notify_at)::bigint::text as due from applications a
+          where a.status = 'rejected' and a.reject_notify_at <= $1::timestamptz and a.reject_notify_at > $1::timestamptz - interval '14 days'
+            and not exists (select 1 from notify_once o where o.key = 'reject:' || a.id || ':' || extract(epoch from a.reject_notify_at)::bigint::text)
+          order by a.reject_notify_at limit 100`,
+        [now],
+      ),
+    )
+  ).rows;
+  let sent = 0;
+  for (const a of due) {
+    try {
+      const res = await notify("application_rejected", applicant(a as Application & { whatsapp_opt_in?: boolean }), { reason: a.reject_reason ?? "" }, { once: `reject:${a.id}:${a.due}` });
+      if (res === "queued") sent++;
+    } catch (e) {
+      logHookError("sendDueRejections", e);
+    }
+  }
+  return { sent };
+}
+
+/**
  * account_deletion_requested: a member asked to delete the account (PLAN D97; audit 22 Nov 2026, U2: the page said so and
  * nothing reached the inbox, so a request made from someone's open session went unseen). Email only, never capped; the
  * date is the day the settings page shows, 30 days after the request, in the member's language.

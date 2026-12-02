@@ -87,7 +87,8 @@ export async function submitApplication(f: FormData) {
 }
 
 /**
- * Admin review (D2): approve, reject or move back to pending; notifies the applicant unless "do not notify", and only
+ * Admin review (D2): approve, reject or move back to pending; notifies the applicant unless "do not notify" (an
+ * approval at once, a rejection one day later, PLAN D110), and only
  * when this call changed the status (a double click notifies once, review R17). Moving an application back to pending
  * while the email has another pending one redirects with ?error=dup.
  */
@@ -102,11 +103,11 @@ export async function reviewApplication(f: FormData) {
   // by the shared validator (security review 11 Nov: a dot-segment path left the admin area)
   const asked = safeAreaPath(parsed.data.redirect, locale, ["admin"]);
   const back = asked && (asked === list || asked.startsWith(`${list}?`)) ? asked : list;
-  const r = await repo.reviewApplication(id, status, note, reject_reason);
+  const r = await repo.reviewApplication(id, status, note, reject_reason, !silent);
   if (r.result === "duplicate") redirect(`${back}${back.includes("?") ? "&" : "?"}error=dup`);
-  if (r.result === "ok" && r.changed && status !== "pending" && !silent) {
-    await onApplicationReviewed(r.app, status, status === "rejected" ? reject_reason : null);
-  }
+  // The welcome goes out at once. A rejection waits a day (PLAN D110): the repository set the time it is due, and the
+  // reminders job sends it (sendDueRejections), unless the decision changes before then.
+  if (r.result === "ok" && r.changed && status === "approved" && !silent) await onApplicationReviewed(r.app, status, null);
   revalidatePath("/", "layout");
   // Tell the admin it worked (product review 11 Nov 2026: the row just left the list without a word)
   redirect(r.result === "ok" && status !== "pending" ? `${back}${back.includes("?") ? "&" : "?"}done=${status}` : back);

@@ -131,7 +131,8 @@
         "أغيّر مجالي. من هنا غيّر مجاله من قبل؟",
         "من في مجالي يستحق التعرّف عليه أولًا؟",
         "من هنا يمكن أن يكون مرشدًا أو مرشدة لي؟",
-        "من هنا قد يستفيد من خبرتي الآن؟"
+        "من هنا قد يستفيد من خبرتي الآن؟",
+        "كيف أتطوّر في دوري الحالي، ومن هنا في دور مشابه؟"
       ],
       "askChallenge": [
         "كيف أحصل على مقابلات عمل أكثر؟",
@@ -281,6 +282,7 @@
         "done": "ملفك مكتمل",
         "pick": "اختاروا ما تضيفونه أولًا:",
         "more": "كل ما ينقص ملفك",
+        "hide": "إخفاء لمدة أسبوعين",
         "items": {
           "role": "دورك الحالي",
           "field": "مجالك",
@@ -536,7 +538,8 @@
         "I am changing field. Who here made a similar move?",
         "Who in my field should I meet first?",
         "Who here could mentor me?",
-        "Who here could use my experience right now?"
+        "Who here could use my experience right now?",
+        "How do I grow in my current role, and who here is in a similar one?"
       ],
       "askChallenge": [
         "How do I get more job interviews?",
@@ -686,6 +689,7 @@
         "done": "Your profile is complete",
         "pick": "Pick what to add first:",
         "more": "Everything your profile is missing",
+        "hide": "Hide for two weeks",
         "items": {
           "role": "Your current role",
           "field": "Your field",
@@ -941,7 +945,8 @@
         "אני בשלב של מעבר תחום. מי כאן עשה מעבר דומה?",
         "את מי בתחום שלי כדאי להכיר קודם?",
         "מי כאן יכול לחנוך אותי?",
-        "למי כאן הניסיון שלי יכול לעזור עכשיו?"
+        "למי כאן הניסיון שלי יכול לעזור עכשיו?",
+        "איך להתפתח בתפקיד הנוכחי, ומי כאן בתפקיד דומה?"
       ],
       "askChallenge": [
         "איך להגיע ליותר ראיונות עבודה?",
@@ -1091,6 +1096,7 @@
         "done": "הפרופיל שלך מלא",
         "pick": "בחרו מה להוסיף קודם:",
         "more": "כל מה שחסר בפרופיל",
+        "hide": "הסתרה לשבועיים",
         "items": {
           "role": "התפקיד הנוכחי",
           "field": "התחום שלך",

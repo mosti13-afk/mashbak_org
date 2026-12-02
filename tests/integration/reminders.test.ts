@@ -212,6 +212,6 @@ describe("GET /api/cron/reminders", () => {
     const res = await call("Bearer cron-test-secret");
     expect(res.status).toBe(200);
     expect(res.headers.get("cache-control")).toBe("no-store");
-    expect(await res.json()).toEqual({ events: expect.any(Number), sent: expect.any(Number), surveys: { events: expect.any(Number), sent: expect.any(Number) }, waiting: { sent: expect.any(Number), told: expect.any(Number) }, thanks: { sent: expect.any(Number) }, flow: { events: expect.any(Number), queued: expect.any(Number) } });
+    expect(await res.json()).toEqual({ events: expect.any(Number), sent: expect.any(Number), surveys: { events: expect.any(Number), sent: expect.any(Number) }, waiting: { sent: expect.any(Number), told: expect.any(Number) }, thanks: { sent: expect.any(Number) }, rejections: { sent: expect.any(Number) }, flow: { events: expect.any(Number), queued: expect.any(Number) } });
   });
 });

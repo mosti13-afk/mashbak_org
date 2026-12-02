@@ -116,7 +116,8 @@ describe("community insights", () => {
   it("has its labels in the three languages", () => {
     for (const l of ["ar", "en", "he"] as const) {
       const O = admin[l].overview.insights;
-      for (const v of Object.values(O)) { expect(v.length).toBeGreaterThan(0); expect(v).not.toMatch(/[–—]/); }
+      // A label, or a group of labels (the topic names of D113)
+      for (const v of Object.values(O).flatMap((x) => (typeof x === "string" ? [x] : Object.values(x)))) { expect(v.length).toBeGreaterThan(0); expect(v).not.toMatch(/[–—]/); }
     }
   });
 });

@@ -346,7 +346,7 @@ const HELPING_GOAL = 5;
 export function givesMostly(v: Pick<Viewer, "career_goals" | "headline">): boolean {
   const idx = (v.career_goals ?? []).map((g) => optionIndex("goals", g));
   const helps = idx.includes(HELPING_GOAL);
-  const seeks = idx.some((i) => i >= 0 && i < HELPING_GOAL) || idx.some((i) => i < 0);
+  const seeks = idx.some((i) => i >= 0 && i !== HELPING_GOAL) || idx.some((i) => i < 0); // any other goal, the ones added later too (D109)
   return (helps && !seeks) || LEADER.test(v.headline ?? "");
 }
 

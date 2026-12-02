@@ -220,6 +220,8 @@ export interface Repo {
   // notifications
   listNotifications(viewerId: string): Promise<Notification[]>;
   unreadCount(viewerId: string): Promise<number>;
+  /** The newest unread notification, for the live toast (PLAN D112) */
+  latestUnread(viewerId: string): Promise<Notification | null>;
   markAllRead(viewerId: string): Promise<void>;
   /** Marks one of the viewer's notifications as read; returns its link (null when it has none or is not theirs). */
   markRead(id: string): Promise<string | null>;
@@ -230,7 +232,7 @@ export interface Repo {
   adminStats(): Promise<AdminStats>;
   memberHealth(): Promise<MemberHealth>;
   listApplications(status?: ApplicationStatus): Promise<Application[]>;
-  reviewApplication(id: string, status: ApplicationStatus, note: string | null, rejectReason?: string | null): Promise<ReviewApplicationResult>;
+  reviewApplication(id: string, status: ApplicationStatus, note: string | null, rejectReason?: string | null, rejectNotice?: boolean): Promise<ReviewApplicationResult>;
   getApplication(id: string): Promise<Application | null>;
   listAllMembers(): Promise<Profile[]>;
   addNotifications(memberIds: string[], kind: string, title: L10n, body: L10n, link: string | null): Promise<void>;

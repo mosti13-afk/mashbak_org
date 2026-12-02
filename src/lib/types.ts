@@ -107,6 +107,8 @@ export interface Application {
   is_manager: boolean | null;
   mentoring_participated: boolean | null;
   reject_reason: string | null;
+  /** When the rejection notice is due (PLAN D110); null: none planned (not rejected, or rejected without notice) */
+  reject_notify_at?: string | null;
   flagged: boolean;
   locale: Locale;
   status: ApplicationStatus;

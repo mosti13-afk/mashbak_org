@@ -1,6 +1,7 @@
 import { CalendarDays, HandHelping, Handshake, MessageCircle, Search, Sparkles } from "lucide-react";
 import { introOfDay } from "@/lib/intro";
 import { sharedField } from "@/lib/fields";
+import { cookies } from "next/headers";
 import Link from "next/link";
 import { MashbakniMark } from "@/components/app/MashbakniButton";
 import { Chevron } from "@/components/shell/page";
@@ -33,7 +34,9 @@ import { Notice } from "@/components/ui";
 import { sp, type SearchParams } from "@/lib/page";
 import { memberTitle } from "@/lib/member-titles";
 import { wants } from "@/lib/notify/prefs";
-import { answerNewsWhatsApp } from "@/server/actions/account";
+import { PROFILE_BAR_COOKIE } from "@/lib/hints";
+import { joinedWithin, NEW_MEMBERS_DAYS, NEWS_ASK_DAYS } from "@/lib/newcomer";
+import { answerNewsWhatsApp, hideProfileBar } from "@/server/actions/account";
 import { channelOffered } from "@/server/notify/providers/select";
 
 // Member Home. Rebuilt after the member experience review of 13 Nov 2026 (Mostafa: "when I enter the main page I feel
@@ -68,7 +71,8 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
   const newsWaDone = sp(query.newsWa);
   // PLAN D90 (Mostafa, 17 Nov 2026: "ask once in the app"): community news goes by email unless the member chooses
   // WhatsApp too (D87). One light card in the side column asks once, only a member who could get it there.
-  const askNewsWa = !v.news_wa_asked_at && channelOffered("whatsapp") && !!v.phone && v.notify_whatsapp !== false && !wants(v.notify_prefs, "news", "whatsapp");
+  // PLAN D111: asked in the member's first week only; later the choice is in the notification settings
+  const askNewsWa = joinedWithin(v.created_at, NEWS_ASK_DAYS) && !v.news_wa_asked_at && channelOffered("whatsapp") && !!v.phone && v.notify_whatsapp !== false && !wants(v.notify_prefs, "news", "whatsapp");
   const followed = await repo.followedCompanyIds(v.id);
   // The visit before this one (UX review 13 Nov 2026, item 10), for "Since your last visit"
   const since = await repo.touchSeen().catch(() => null);
@@ -204,6 +208,7 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
   // PLAN D81 (Mostafa: "a bar for profile completion: the CV, the about me and all the other things"): eleven items,
   // in the order that helps the job and people matching most (lib/profile-completion.ts)
   const completion = profileCompletion(v);
+  const barHidden = (await cookies()).get(PROFILE_BAR_COOKIE)?.value === "1";
 
   const when = (iso: string) => `${fmtTileDay(iso, locale)} · ${fmtTime(iso, locale)}`;
   const personLine = (m: { headline?: string | null; company?: string | null }) => [m.headline, m.company].filter(Boolean).join(" · ");
@@ -229,7 +234,8 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
       </section>
   );
 
-  const membersBlock = newest.length >= 3 && (
+  // PLAN D111: for a member's first two weeks; later the line under the greeting counts who joined since the last visit
+  const membersBlock = joinedWithin(v.created_at, NEW_MEMBERS_DAYS) && newest.length >= 3 && (
       <section data-testid="home-new-members">
         <div className="mb-3 flex items-center justify-between gap-3">
           <h2 className="t-h2">{F.newMembers}</h2>
@@ -273,17 +279,20 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
             <Search className="pointer-events-none absolute start-4 top-1/2 h-5 w-5 -translate-y-1/2 text-mist" aria-hidden />
             <input name="q" placeholder={H.field} aria-label={H.field} className="h-12 w-full rounded-xl border border-line bg-white ps-11 pe-3 text-[16px] text-ink placeholder:text-[14px] placeholder:text-mist focus:border-navy focus:outline-none focus:ring-4 focus:ring-mint/25" enterKeyHint="search" />
           </label>
+          {/* PLAN D111: on a phone Mashbakni is the centre tab right below, so this button shows from the wide layout up */}
           {/* Enter searches: a form's default button is its first submit button, so the search one comes first */}
           <button type="submit" className="sr-only" tabIndex={-1}>{H.field}</button>
-          <button formAction={`${b}/mashbakni`} className="tap flex h-12 shrink-0 items-center gap-1.5 rounded-xl border border-line bg-white px-3 text-[14px] font-bold text-navy hover:border-navy lg:px-4" data-testid="home-ask">
+          <button formAction={`${b}/mashbakni`} className="tap hidden h-12 shrink-0 items-center gap-1.5 rounded-xl border border-line bg-white px-3 text-[14px] font-bold text-navy hover:border-navy lg:flex lg:px-4" data-testid="home-ask">
             <MashbakniMark className="h-6 w-6" /><span className="sm:hidden" aria-hidden>{S.mashbakni}</span><span className="max-sm:sr-only">{N.askTitle}</span>
           </button>
         </form>
         <div className="hidden shrink-0 gap-3 lg:flex" data-testid="home-post-wide">{post(true)}</div>
       </div>
 
-      {completion.percent < 100 && (
-        <ProfileCompletion slim percent={completion.percent} missing={completion.missing} copy={N.completion} itemHref={(k) => `${b}/profile/edit/${COMPLETION_SECTION[k] ?? "basics"}`} href={`${b}/profile`} sep={sep} />
+      {/* PLAN D111: the member can put the bar away for two weeks (the Profile page keeps it) */}
+      {completion.percent < 100 && !barHidden && (
+        <ProfileCompletion slim percent={completion.percent} missing={completion.missing} copy={N.completion} itemHref={(k) => `${b}/profile/edit/${COMPLETION_SECTION[k] ?? "basics"}`} href={`${b}/profile`} sep={sep}
+          hide={{ action: hideProfileBar, fields: <input type="hidden" name="locale" value={locale} /> }} />
       )}
 
       {welcomed && <div role="status" className="mb-4"><Notice>{W.saved}</Notice></div>}

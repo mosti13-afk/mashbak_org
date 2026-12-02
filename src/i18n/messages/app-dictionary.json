@@ -457,7 +457,7 @@
         "mentoring": "مشاركة سابقة في برنامج الإرشاد",
         "reason": "سبب الرفض (يُرسل مع الرد)",
         "silent": "دون إرسال إشعار",
-        "notifyHint": "عند القبول أو الرفض تصل رسالة بريد وواتساب تلقائيًا إلى من قدّم الطلب.",
+        "notifyHint": "عند القبول تصل رسالة بريد وواتساب فورًا إلى من قدّم الطلب، وعند الرفض بعد يوم واحد.",
         "flagged": "مُعلَّم",
         "doneApproved": "تم قبول الطلب.",
         "doneRejected": "تم رفض الطلب."
@@ -922,7 +922,7 @@
         "mentoring": "Took part in mentoring",
         "reason": "Rejection reason (sent to the applicant)",
         "silent": "Don't notify the applicant",
-        "notifyHint": "On approve or reject, the applicant automatically gets an email and a WhatsApp message.",
+        "notifyHint": "The applicant gets an email and a WhatsApp message: at once on approval, one day later on rejection.",
         "flagged": "Flagged",
         "doneApproved": "Application approved.",
         "doneRejected": "Application rejected."
@@ -1387,7 +1387,7 @@
         "mentoring": "השתתפות בתוכנית מנטורינג",
         "reason": "סיבת הדחייה (נשלחת למגישי הבקשה)",
         "silent": "בלי הודעה למגישי הבקשה",
-        "notifyHint": "באישור או בדחייה נשלחים אוטומטית מייל והודעת וואטסאפ למגישי הבקשה.",
+        "notifyHint": "מייל והודעת וואטסאפ נשלחים למגישי הבקשה: מיד באישור, ויום אחרי בדחייה.",
         "flagged": "מסומן",
         "doneApproved": "הבקשה אושרה.",
         "doneRejected": "הבקשה נדחתה."

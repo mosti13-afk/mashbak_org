@@ -21,7 +21,9 @@ import type { AnalyticsSummary } from "@/lib/types";
 import { seedDefaults } from "@/server/actions/admin";
 import guidance from "@/i18n/messages/guidance.json";
 import onboarding from "@/i18n/messages/onboarding.json";
+import type { AiTopic } from "@/lib/ai-topic";
 import { communityInsights, type CommunityInsights } from "@/lib/insights";
+import { topicCounts } from "@/server/ai/topics";
 import { listLabel } from "@/lib/member-labels";
 
 // Admin overview (D0, D1 page), ported from H/06-source-code/src/app/[locale]/admin/page.tsx. M2 adds the cookieless
@@ -41,6 +43,8 @@ export default async function AdminHome({ params, searchParams }: { params: Prom
   ]);
   // Community insights (PLAN D107): totals from the profiles of active members; lib/insights.ts
   const [everyone, dropdowns, ai] = await Promise.all([repo.listAllMembers().catch(() => []), repo.listDropdowns().catch(() => []), repo.aiUsageSummary().catch(() => null)]);
+  // What members ask Mashbakni about (PLAN D113): a count per topic, no text and no member
+  const topics = await topicCounts(30).catch(() => []);
   const insights = communityInsights(everyone);
   const cmsEmpty = !programs.length && !faqs.length && !reviews.length;
   const b = `/${locale}/admin`;
@@ -159,7 +163,7 @@ export default async function AdminHome({ params, searchParams }: { params: Prom
         { l: t.admin.stats.connections, v: s.connections },
         { l: t.admin.stats.referrals, v: s.referrals },
       ]} usageTitle={O.usage} />}
-      <Insights i={insights} A={A} locale={locale} fieldName={(k) => listLabel(dropdowns, "WORK_SECTOR", k, locale)} ai={ai ? { members: ai.members, calls: ai.calls } : null} />
+      <Insights i={insights} A={A} locale={locale} fieldName={(k) => listLabel(dropdowns, "WORK_SECTOR", k, locale)} ai={ai ? { members: ai.members, calls: ai.calls } : null} topics={topics} />
       <Analytics s={stats} A={A} />
     </>
   );
@@ -218,7 +222,7 @@ function Health({ h, A, locale, usage, usageTitle }: { h: MemberHealth; A: (type
 }
 
 /** Who is in the community and what they wrote on their profiles (PLAN D107): totals only, never a name. */
-function Insights({ i, A, locale, fieldName, ai }: { i: CommunityInsights; A: (typeof adminDict)["ar"]; locale: Locale; fieldName: (key: string) => string; ai: { members: number; calls: number } | null }) {
+function Insights({ i, A, locale, fieldName, ai, topics }: { i: CommunityInsights; A: (typeof adminDict)["ar"]; locale: Locale; fieldName: (key: string) => string; ai: { members: number; calls: number } | null; topics: { topic: AiTopic; n: number }[] }) {
   const O = A.overview.insights;
   const OB = onboarding[locale];
   const G = guidance[locale];
@@ -235,6 +239,7 @@ function Insights({ i, A, locale, fieldName, ai }: { i: CommunityInsights; A: (t
     { id: "insight-profile", title: O.profile, rows: [{ k: O.profileAvg, v: `${i.profile.average}%` }, { k: O.profileDone, v: i.profile.complete }] },
     { id: "insight-mentors", title: O.mentors, rows: [{ k: O.mentorsOn, v: i.mentors.approved }, { k: O.mentorsAsk, v: i.mentors.requested }, { k: O.mentorsSeek, v: i.mentors.seeking }] },
     ...(ai ? [{ id: "insight-ai", title: O.ai, rows: [{ k: O.aiMembers, v: ai.members }, { k: O.aiCalls, v: ai.calls }] }] : []),
+    ...(ai || topics.length ? [{ id: "insight-topics", title: O.topics, rows: topics.map((t) => ({ k: O.topicNames[t.topic], v: t.n })) }] : []),
   ];
   return (
     <section className="mt-8" aria-labelledby="insights-title" data-testid="community-insights">

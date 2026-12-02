@@ -171,9 +171,10 @@ export default async function Jobs({ params, searchParams }: { params: Promise<{
           <input type="hidden" name="locale" value={locale} /><input type="hidden" name="back" value="jobs" />
           <p className="text-[16px] font-bold leading-6 text-ink">{N.jobSearch.q}</p>
           <p className="mt-0.5 text-[14px] leading-6 text-ink-2">{N.jobSearch.hint}</p>
-          <div className="mt-3 flex flex-wrap gap-2">
+          {/* One answer per row on a phone: the middle answer is long, and three in a row cut it (review 2 Dec 2026, F1) */}
+          <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
             {JOB_SEARCH.map((k, i) => (
-              <button key={k} name="job_search" value={k} className={`btn ${k === "yes" ? "btn-secondary" : "btn-outline"} min-w-24 flex-1 sm:flex-none`}>{N.jobSearch.options[i]}</button>
+              <button key={k} name="job_search" value={k} className={`btn ${k === "yes" ? "btn-secondary" : "btn-outline"} w-full sm:w-auto sm:min-w-24`}>{N.jobSearch.options[i]}</button>
             ))}
           </div>
         </form>

@@ -85,6 +85,7 @@ const FIT: Record<number, number[]> = {
   3: [6, 1, 4], // growing the network: time for it, knowing someone inside, language at work
   4: [4, 2, 6], // finding a mentor: language at work, salary, time for networking
   5: [6, 7], // helping other members: time for networking, hiring
+  6: [2, 4, 6], // growing in the current role (PLAN D109): salary, language at work, time for networking
 };
 /** A goal in the member's own words only, or none yet */
 const FIT_DEFAULT = [1, 0, 6, 4];

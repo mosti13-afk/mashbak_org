@@ -15,6 +15,7 @@
     "sent": "المُرسَلة",
     "updates": "التحديثات",
     "back": "رجوع",
+    "live": { "view": "عرض", "close": "إغلاق" },
     "acc": {
       "myProfile": "ملفي الشخصي",
       "editProfile": "تعديل الملف",
@@ -49,6 +50,7 @@
     "sent": "Sent",
     "updates": "Updates",
     "back": "Back",
+    "live": { "view": "View", "close": "Close" },
     "acc": {
       "myProfile": "My profile",
       "editProfile": "Edit profile",
@@ -83,6 +85,7 @@
     "sent": "ששלחתי",
     "updates": "עדכונים",
     "back": "חזרה",
+    "live": { "view": "לצפייה", "close": "סגירה" },
     "acc": {
       "myProfile": "הפרופיל שלי",
       "editProfile": "עריכת פרופיל",

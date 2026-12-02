@@ -10,6 +10,7 @@ import { encodePrefs, fromTemplate, prefsBefore, prefsChange, prefsFromText, pre
 import type { ChatRequest } from "@/lib/schemas/ai";
 import type { Profile } from "@/lib/types";
 import { costUsd, finishAiCall, reserveAiCall, type AiUsage } from "./budget";
+import { countTopic } from "./topics";
 import { aiClient, aiMode } from "./client";
 import { FAKE_USAGE, fakeChatStream } from "./fake";
 import { errorCode, logCall, NO_STORE } from "./http";
@@ -137,6 +138,8 @@ export async function chatResponse(member: Profile, body: ChatRequest, reqSignal
 
   // The member's newest message (the schema makes the last one theirs)
   const asked = body.messages[body.messages.length - 1]?.content ?? "";
+  // PLAN D113: the topic of the question is counted for the team (a word and a number; no text, no member)
+  void countTopic(asked);
   const learned = await learnPrefs(viewer, asked, body.prefilled === true);
   const saved = learned?.saved ?? null;
   if (saved) viewer = { ...viewer, ...saved };
