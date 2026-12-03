@@ -42,7 +42,7 @@ export const dirOf = (l: Locale) => (l === "en" ? "ltr" : "rtl");
 export type EmailKind = "people" | "event" | "jobs" | "question" | "request" | "news" | "account" | "thanks" | "summary" | "message" | "team";
 export const TEMPLATE_KIND: Record<TemplateKey, EmailKind> = {
   application_received: "account", application_approved: "account", application_rejected: "account",
-  account_deletion_requested: "account",
+  account_deletion_requested: "account", account_opened_by_phone: "account",
   contact_received: "message", contact_reply: "message",
   // the two notices to the team are not "your application" or "a message to you": they carry the team's own label
   admin_new_application: "team", admin_new_contact: "team",

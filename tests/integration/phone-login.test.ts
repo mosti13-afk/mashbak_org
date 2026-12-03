@@ -206,11 +206,21 @@ describe("an approved applicant's first sign-in (PLAN D114)", () => {
     expect(opened).toMatchObject({ status: "active", headline: "Product Manager", phone: p.e164, verified: true, email_verified: false });
     expect((await service("select action from audit_log where actor = $1 order by action", [opened.id])).rows.map((r) => r.action)).toEqual(["account.open_by_phone", "phone.verify"]);
     expect(await waiting(email)).toBe(0);
+    // PLAN D115: the address on the account hears about it, by email only, with the last four digits and not the number
+    const notice = (await service<{ channel: string; recipient: string; body: string }>(
+      "select channel, recipient, coalesce(body, '') as body from message_log where template = 'account_opened_by_phone' and member_id = $1", [opened.id])).rows;
+    expect(notice.map((n) => n.channel)).toEqual(["email"]);
+    expect(notice[0].recipient.toLowerCase()).toBe(email);
+    expect(notice[0].body).toContain(p.e164.slice(-4));
+    expect(notice[0].body).not.toContain(p.e164);
     // The same code again opens nothing more; asking again is the ordinary member path
     expect(await verifyPhoneLoginCode(p.e164, code)).toBe("invalid");
     expect(await ask(p.e164)).toEqual({ sent: p.e164 });
     expect(await openRows(opened.id)).toBe(1);
     expect(await users(email)).toBe(1);
+    // ...and a member's later sign-ins by phone send no such notice
+    expect(await verifyPhoneLoginCode(p.e164, await codeOf(opened.id))).toEqual({ userId: opened.id });
+    expect((await service("select 1 from message_log where template = 'account_opened_by_phone' and member_id = $1", [opened.id])).rowCount).toBe(1);
   });
 
   it("through Twilio: the SMS goes to the number from the join form, and a failed send leaves nothing behind", async () => {

@@ -34,7 +34,7 @@ export function templateLabel(key: string | null | undefined, locale: Locale): s
 /** Reference lib/notify/index.ts: "account" templates ignore the member's category preferences. */
 export const TEMPLATE_CATEGORY: Record<TemplateKey, TemplateCategory> = {
   application_received: "account", application_approved: "account", application_rejected: "account",
-  account_deletion_requested: "account",
+  account_deletion_requested: "account", account_opened_by_phone: "account",
   contact_received: "account", contact_reply: "account", admin_new_application: "account", admin_new_contact: "account",
   connection_request: "requests", job_application: "requests",
   connection_accepted: "updates", job_application_update: "updates", ask_reply: "updates",

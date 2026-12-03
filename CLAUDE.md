@@ -24,7 +24,7 @@ This file stays short on purpose: it loads on every turn. Read the linked file w
 | **How we work**: branches, tests, browser validation, code review gate, parallel agents | `docs/WORKFLOW.md` |
 | Product rules that must not drift, mobile rules | `docs/DOMAIN-RULES.md` |
 | Environments, GCP resources, external systems, people, stack details | `docs/ENVIRONMENTS.md` |
-| Plan, milestones, decisions log (D1 to D114), risks | `docs/PLAN.md` |
+| Plan, milestones, decisions log (D1 to D115), risks | `docs/PLAN.md` |
 | Task plan per milestone (contracts, file ownership, findings) | `docs/plans/M<n>.md` |
 | Engineering specs | `docs/specs/01-architecture.md` to `09-testing-qa.md` |
 | Mostafa's answers Q1 to Q33 | `docs/OPEN-QUESTIONS.md` |

@@ -43,9 +43,11 @@ const logError = (message: string, e: unknown, extra: Record<string, unknown> = 
 /**
  * Messages that go by email even to a member who switched email off: a request to delete the account, which may come from
  * someone else using the member's open session (PLAN D98; Mostafa, 23 Nov 2026: "yes" to the deletion email reaching
- * members with email off). Account messages otherwise follow the email switch.
+ * members with email off), and the notice that an account was first opened with a phone number, which is how the owner of
+ * the email learns of it when the account was applied for with their address by someone else (PLAN D115). Account
+ * messages otherwise follow the email switch.
  */
-export const ALWAYS_EMAIL: readonly TemplateKey[] = ["account_deletion_requested"];
+export const ALWAYS_EMAIL: readonly TemplateKey[] = ["account_deletion_requested", "account_opened_by_phone"];
 
 /** A rendered notification ready to be written: message_log rows and the in-app item (members only). */
 export interface PreparedNotification {

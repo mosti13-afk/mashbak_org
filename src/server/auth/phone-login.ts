@@ -6,6 +6,7 @@ import { verifyChannels, verifyMode, verifyProvider } from "@/server/notify/prov
 import {
   confirmApplicantVerification, confirmPhoneVerification, pendingApplicantVerification, pendingPhoneVerification, startApplicantVerification, startPhoneVerification,
 } from "@/server/notify/verify";
+import { onAccountOpenedByPhone } from "@/server/notify/hooks";
 import { canSignIn } from "./gate";
 import { hit } from "./rate-limit";
 
@@ -173,7 +174,11 @@ export async function verifyPhoneLoginCode(rawPhone: string, code: string): Prom
   if ("applicant" in who) {
     // PLAN D114: the right code opens the account and the session together; anything else opens nothing
     const { applicant } = who;
-    return (await confirmApplicantVerification(applicant, code, phone, (c) => openApplicantAccount(c, applicant, phone))) ?? "invalid";
+    const opened = await confirmApplicantVerification(applicant, code, phone, (c) => openApplicantAccount(c, applicant, phone));
+    if (!opened) return "invalid";
+    // PLAN D115: the address on the account hears that it was opened by phone (it was never proven to be this person's)
+    await onAccountOpenedByPhone(opened.userId, phone);
+    return opened;
   }
   const { member } = who;
   if (member.status === "suspended") return "suspended";

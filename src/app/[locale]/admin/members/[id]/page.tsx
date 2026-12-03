@@ -94,6 +94,9 @@ export default async function AdminMember({ params, searchParams }: Params & { s
             <h2 className="mb-3 font-bold text-navy-ink">{P.channels}</h2>
             <dl className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-2 text-[14px]">
               <dt>{L.channels.email}</dt><dd>{yesNo(m.notify_email !== false)}</dd>
+              {/* PLAN D115: an account first opened by phone has an email nobody proved yet */}
+              <dt>{P.email}</dt>
+              <dd><span className={`badge ${m.email_verified ? "badge-mint" : "badge-amber"}`} data-testid="email-verified">{m.email_verified ? P.emailVerified : P.emailUnverified}</span></dd>
               <dt>{P.whatsapp}</dt><dd>{yesNo(!!m.phone && m.notify_whatsapp !== false)}</dd>
               <dt>{P.sms}</dt><dd>{yesNo(!!m.notify_sms)}</dd>
               <dt>{P.phone}</dt>

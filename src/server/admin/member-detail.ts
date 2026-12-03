@@ -9,7 +9,7 @@ import type { NotifyPrefs } from "@/lib/notify/prefs";
 
 export interface MemberDetail {
   id: string; email: string; full_name_ar: string; full_name_en: string; phone: string | null;
-  phone_verified_at: string | null; notify_email: boolean; notify_whatsapp: boolean; notify_sms: boolean; notify_prefs: NotifyPrefs | null;
+  phone_verified_at: string | null; /** The sign-in email was proven by a code or a provider (false after a first sign-in by phone, PLAN D115) */ email_verified: boolean; notify_email: boolean; notify_whatsapp: boolean; notify_sms: boolean; notify_prefs: NotifyPrefs | null;
   status: string; role: string; avatar_url: string | null; gender: string | null; created_at: string;
   headline: string | null; company: string | null;
   groups: { id: string; title: Record<string, string> }[];
@@ -33,8 +33,10 @@ export async function memberDetail(adminId: string, id: string): Promise<MemberD
         where r.member_id = $1 order by e.starts_at desc limit 20`, [id])).rows;
     const messages = (await c.query(
       `select id::text, channel, template, status, error, created_at from message_log where member_id = $1 order by created_at desc limit 20`, [id])).rows;
+    // users is not readable through the viewer's policies: one read as the owner, for this member only
+    const email_verified = !!(await withService((s) => s.query("select 1 from users where id = $1 and email_verified_at is not null", [id]))).rowCount;
     return {
-      ...p, phone_verified_at: iso(p.phone_verified_at), created_at: iso(p.created_at) ?? "",
+      ...p, email_verified, phone_verified_at: iso(p.phone_verified_at), created_at: iso(p.created_at) ?? "",
       groups, events: events.map((e) => ({ ...e, starts_at: iso(e.starts_at) ?? "" })),
       messages: messages.map((m) => ({ ...m, created_at: iso(m.created_at) ?? "" })),
     } as MemberDetail;

@@ -85,6 +85,22 @@ export async function rejectionNoticeSent(id: string): Promise<boolean> {
 }
 
 /**
+ * account_opened_by_phone (PLAN D115, security review of D114): the account was opened for the first time with the
+ * code sent to the phone number, so the email on it was never proven to be this person's. A short notice goes to that
+ * address, by email only (never to the phone, which is the thing in question), once per account, and to members with
+ * email switched off too. Only the last four digits of the number are named.
+ */
+export async function onAccountOpenedByPhone(memberId: string, e164: string): Promise<void> {
+  try {
+    const to = await memberRecipient(memberId);
+    if (!to) return;
+    await notify("account_opened_by_phone", to, { digits: e164.slice(-4) }, { once: `openphone:${memberId}` });
+  } catch (e) {
+    logHookError("onAccountOpenedByPhone", e);
+  }
+}
+
+/**
  * account_deletion_requested: a member asked to delete the account (PLAN D97; audit 22 Nov 2026, U2: the page said so and
  * nothing reached the inbox, so a request made from someone's open session went unseen). Email only, never capped; the
  * date is the day the settings page shows, 30 days after the request, in the member's language.

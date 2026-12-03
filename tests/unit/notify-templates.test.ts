@@ -6,7 +6,7 @@ import { TEMPLATE_CATEGORY, TEMPLATE_KEYS, TEMPLATE_VARS, TEMPLATES } from "@/se
 // Notification templates (docs/plans/M2.md task B6; CL-15): every template renders in ar, en and he with sample vars,
 // every placeholder is listed in TEMPLATE_VARS, and nothing like {x} is left over.
 const SAMPLE: Vars = {
-  name: "Lina", reason: "R", from: "Omar", message: "M", job: "PM", jobId: "j1", event: "Meetup", eventId: "e1", when: "Thu 18:00",
+  name: "Lina", reason: "R", digits: "1234", from: "Omar", message: "M", job: "PM", jobId: "j1", event: "Meetup", eventId: "e1", when: "Thu 18:00",
   where: "Haifa", soon: "tomorrow", title: "T", askId: "a1", fromId: "u1", applicant: "A", pending: 3, headline: "H", company: "C", years: 5,
   email: "a@mashbak.test", phone: "+972500000000", subject: "S", status: "St", digest: "D", month: "October", people: "2 members", lines: "L",
   seat: "Your seat is still held.", date: "22 December 2026",
@@ -15,7 +15,7 @@ const SAMPLE: Vars = {
 describe("notification templates", () => {
   it("has the 18 reference templates, each with a category", () => {
     // event_survey, request_waiting, request_no_answer and monthly_thanks (13 Nov 2026); event_cancelled, event_changed (16 Nov 2026)
-    expect(TEMPLATE_KEYS).toHaveLength(25); // 24 and the email after a deletion request (D97)
+    expect(TEMPLATE_KEYS).toHaveLength(26); // 24, the email after a deletion request (D97) and the notice of a first sign-in by phone (D115)
     for (const k of TEMPLATE_KEYS) expect(TEMPLATE_CATEGORY[k]).toBeTruthy();
   });
 

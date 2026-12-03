@@ -63,7 +63,7 @@ describe("D98: the deletion email reaches a member who switched email off", () =
   const emails = (key: "account_deletion_requested" | "application_approved", notify_email: boolean, overrides = new Map()) =>
     prepareNotification(key, recipientFromRow({ ...base, notify_email }), { date: "23 December 2026" }, overrides)?.rows.filter((r) => r.channel === "email").length ?? 0;
   it("goes by email with the switch on or off", () => {
-    expect(ALWAYS_EMAIL).toEqual(["account_deletion_requested"]);
+    expect(ALWAYS_EMAIL).toEqual(["account_deletion_requested", "account_opened_by_phone"]); // the second since PLAN D115
     expect(emails("account_deletion_requested", true)).toBe(1);
     expect(emails("account_deletion_requested", false)).toBe(1);
   });
