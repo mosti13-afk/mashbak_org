@@ -2,6 +2,7 @@
 
 import clsx from "clsx";
 import { Bell, Briefcase, CalendarDays, House, Users } from "lucide-react";
+import { useEffect, useState } from "react";
 import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { Avatar, Logo } from "@/components/ui";
@@ -110,9 +111,26 @@ const EDITING = /\/app\/(profile\/edit\/|account\/notifications)/;
 /** An event's page has its own action bar resting on the tab bar: no fade over it (code review, D102). */
 const OWN_BAR = /\/app\/events\/[^/]+$/;
 
+/** D116 (UI-29): from 23:00 to 06:00 in Israel the Mashbakni tab shows its resting face (read after the page loads, so
+ *  the server's clock never decides it). */
+function useNight() {
+  const [night, setNight] = useState(false);
+  useEffect(() => {
+    const look = () => {
+      const h = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: "Asia/Jerusalem" }).format(new Date()));
+      setNight(h >= 23 || h < 6);
+    };
+    look();
+    const t = setInterval(look, 10 * 60_000);
+    return () => clearInterval(t);
+  }, []);
+  return night;
+}
+
 export function BottomBar({ base, S }: { base: string; S: ShellDict }) {
   const path = usePathname();
   const s = SECTIONS(base);
+  const night = useNight();
   // A render helper, not a nested component (react-hooks/static-components)
   const tab = (k: "home" | "members" | "events" | "jobs", Icon: typeof House) => {
     const on = s[k].match(path);
@@ -125,13 +143,13 @@ export function BottomBar({ base, S }: { base: string; S: ShellDict }) {
   const mb = s.mashbakni.match(path);
   if (EDITING.test(path)) return null;
   return (
-    <nav aria-label={S.home} className="fixed inset-x-0 bottom-0 z-30 grid h-[calc(64px+env(safe-area-inset-bottom))] grid-cols-5 items-center rounded-t-[22px] bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_24px_rgba(10,40,70,0.08)] lg:hidden">
+    <nav aria-label={S.home} className="fixed inset-x-0 bottom-0 z-30 grid h-[calc(64px+env(safe-area-inset-bottom))] grid-cols-5 items-center rounded-t-[24px] bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_24px_rgba(10,40,70,0.08)] lg:hidden">
       {/* D102: the page fades out just above the bar, so a line of text never runs under the raised Mashbakni button */}
       {!OWN_BAR.test(path) && <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-full h-12 bg-gradient-to-t from-sky to-sky/0" />}
       {tab("home", House)}
       {tab("members", Users)}
       <div className="relative self-stretch" data-testid="mashbakni-entry" data-tour="mashbakni">
-        <MashbakniButton href={s.mashbakni.href} active={mb} label={S.mashbakni} className="mbk--ring !absolute start-1/2 top-[-24px] ms-[-30px]" />
+        <MashbakniButton href={s.mashbakni.href} active={mb} label={S.mashbakni} state={night && !mb ? "rest" : "idle"} className="mbk--ring !absolute start-1/2 top-[-24px] ms-[-30px]" />
         <span className="absolute inset-x-0 bottom-[10px] text-center text-[12px] font-bold leading-tight text-navy">{S.mashbakni}</span>
       </div>
       {tab("events", CalendarDays)}

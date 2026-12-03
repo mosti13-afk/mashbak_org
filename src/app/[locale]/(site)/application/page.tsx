@@ -43,7 +43,7 @@ export default async function Application({ params, searchParams }: { params: Pr
     return (
       <div className="container-x max-w-3xl py-10 sm:py-16" data-testid="application-submitted">
         <ClearApplyDraft />
-        <span className="grid h-14 w-14 place-items-center rounded-[18px] bg-mint-soft text-green-deep"><BadgeCheck className="h-7 w-7" /></span>
+        <span className="grid h-14 w-14 place-items-center rounded-[20px] bg-mint-soft text-green-deep"><BadgeCheck className="h-6 w-6" /></span>
         <h1 className="mt-5 t-h1">{t.application.successTitle}</h1>
         <p className="mt-2 text-[16px] leading-8 text-ink-2">{t.application.successBody}</p>
         <ol className="mt-8 space-y-0">
@@ -60,12 +60,12 @@ export default async function Application({ params, searchParams }: { params: Pr
           {/* The WhatsApp card shows only once WhatsApp is connected (launch may come first, Mostafa 11 Nov 2026):
               the page must not promise a message that will not arrive. */}
           <div className={`mt-4 grid gap-3 ${wa ? "sm:grid-cols-2" : ""}`}>
-            <div className="min-w-0 rounded-[18px] bg-white p-4 ring-1 ring-line">
+            <div className="min-w-0 rounded-[20px] bg-white p-4 ring-1 ring-line">
               <p className="flex items-center gap-2 text-[14px] text-mist"><Mail className="h-4 w-4 shrink-0" /><span dir="ltr">info@mashbak.org</span></p>
               <p className="mt-2 font-bold text-ink">{t.application.successTitle}</p>
             </div>
             {wa && (
-              <div className="min-w-0 rounded-[18px] bg-white p-4 ring-1 ring-line" data-testid="confirmation-whatsapp">
+              <div className="min-w-0 rounded-[20px] bg-white p-4 ring-1 ring-line" data-testid="confirmation-whatsapp">
                 <p className="flex items-center justify-between text-[14px] text-mist"><span className="flex items-center gap-2"><MessageCircle className="h-4 w-4 text-green-deep" />{S.wa}</span><span>{S.now}</span></p>
                 <p className="mt-2 text-[14px] leading-6 text-ink">{S.msg}</p>
               </div>

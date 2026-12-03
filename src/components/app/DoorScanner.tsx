@@ -6,6 +6,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { fmtTime } from "@/lib/format";
 import { confirmTicket, scanTicket } from "@/server/actions/door-scan";
+import { buzz } from "@/lib/haptics";
 
 /* The door scanner (PLAN D97; Mostafa, 23 Nov 2026). One button opens the camera inside the page; it stays open from one
    ticket to the next: a code is read, the name is shown, the helper confirms (Enter works), and the camera reads again.
@@ -227,7 +228,7 @@ export function DoorScanner({ locale, eventId, labels, checked, total, byName, t
         // The ticket just handled is still in front of the camera: wait for the next one
         if (raw && TICKETISH.test(raw) && !(last.current.code && raw.toLowerCase().replace(/\s+/g, "").includes(last.current.code) && Date.now() - last.current.at < SAME_TICKET_MS)) {
           clearInterval(timer);
-          navigator.vibrate?.(60);
+          buzz("read");
           void lookUp(raw);
         }
       } catch { /* a frame that could not be read: the next one is 160 ms away */ } finally {
@@ -242,7 +243,8 @@ export function DoorScanner({ locale, eventId, labels, checked, total, byName, t
   // after a refused ticket "Another ticket" does
   useEffect(() => {
     if (state.s === "found") confirmBtn.current?.focus();
-    if (state.s === "dup" || state.s === "waitlist" || state.s === "bad" || state.s === "failed") againBtn.current?.focus();
+    // D116 (UI-25): a refused ticket buzzes twice, so the helper at the door feels it without looking
+    if (state.s === "dup" || state.s === "waitlist" || state.s === "bad" || state.s === "failed") { againBtn.current?.focus(); buzz("error"); }
     if (state.s !== "ok") return;
     const t = setTimeout(() => setState((cur) => (cur.s === "ok" ? { s: "scanning" } : cur)), AFTER_OK_MS);
     return () => clearTimeout(t);
@@ -303,9 +305,9 @@ export function DoorScanner({ locale, eventId, labels, checked, total, byName, t
               {state.s === "scanning" && <p className="text-center text-[16px] text-ink-2">{labels.hint}</p>}
               {state.s === "looking" && <p className="text-center text-[16px] text-ink-2">{labels.looking}</p>}
               {state.s === "nocamera" && <p className="text-center text-[16px] leading-7 text-ink-2" data-testid="scan-nocamera">{labels.denied}</p>}
-              {state.s === "found" && <p className="break-words text-center text-[22px] font-bold leading-8 text-ink" dir="auto" data-testid="scan-name">{state.name}</p>}
+              {state.s === "found" && <p className="break-words text-center text-[20px] font-bold leading-8 text-ink" dir="auto" data-testid="scan-name">{state.name}</p>}
               {(state.s === "ok" || state.s === "dup" || state.s === "waitlist" || state.s === "bad" || state.s === "failed") && (
-                <p className={`flex items-start justify-center gap-2 rounded-2xl px-4 py-3 text-center text-[16px] font-bold leading-7 ${tone}`} data-testid="scan-result">
+                <p className={`flex items-start justify-center gap-2 rounded-[20px] px-4 py-3 text-center text-[16px] font-bold leading-7 ${tone}`} data-testid="scan-result">
                   {state.s === "ok" && <Check className="mt-1 h-5 w-5 shrink-0" aria-hidden />}
                   <span>
                     {state.s === "ok" && labels.ok}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { demoLogin, logout, resetLogin, sendLoginCode, sendPhoneLoginCode, verifyLoginCode, verifyPhoneLoginCode } from "@/app/actions";
+import { CodeBoxes, ResendAfter } from "@/components/auth/CodeBoxes";
 import { GoogleButton } from "@/components/auth/GoogleButton";
 import { PageBeacon } from "@/components/site/PageBeacon";
 import { SocialIcon } from "@/components/site/Social";
@@ -75,13 +76,8 @@ export default async function Login({ params, searchParams }: { params: Promise<
       <Link href={`/${locale}/login?by=phone${nx ? `&${nx}` : ""}`} aria-current={by === "phone" ? "page" : undefined}><Smartphone className="h-4 w-4" aria-hidden />{L.phoneTab}</Link>
     </nav>
   );
-  const codeInput = (
-    <label className="block">
-      <span className="label">{L.code}</span>
-      <input name="code" required autoFocus inputMode="numeric" autoComplete="one-time-code" pattern="[0-9٠-٩۰-۹]{6}" maxLength={6} dir="ltr" placeholder={L.codePh}
-        className="input h-14 text-center text-[24px] tracking-[0.5em] placeholder:text-[16px] placeholder:tracking-normal" />
-    </label>
-  );
+  // D116 (UI-02): six boxes over one real input (paste and the phone's code suggestion keep working)
+  const codeInput = <CodeBoxes label={L.code} />;
   const linkedin = linkedinEnabled();
   const divider = <div className="my-6 flex items-center gap-3 text-[14px] text-mist"><span className="h-px flex-1 bg-line" />{L.or}<span className="h-px flex-1 bg-line" /></div>;
   const social = (GOOGLE_CLIENT_ID || linkedin) && (
@@ -108,11 +104,11 @@ export default async function Login({ params, searchParams }: { params: Promise<
       </header>
 
       <div className="flex flex-1 flex-col items-center justify-start px-4 pb-10 pt-4 sm:justify-center sm:pt-0">
-        <section className="w-full max-w-[440px] rounded-[28px] bg-white p-6 ring-1 ring-line sm:p-8">
+        <section className="w-full max-w-[440px] rounded-[24px] bg-white p-6 ring-1 ring-line sm:p-8">
           <h1 className="t-h1">{L.heading}</h1>
 
           {underReview && (
-            <div role="status" data-testid="login-pending" className="mt-5 rounded-[18px] bg-mint-soft p-4">
+            <div role="status" data-testid="login-pending" className="mt-5 rounded-[20px] bg-mint-soft p-4">
               <p className="font-bold text-navy">{L.pendingTitle}</p>
               <p className="mt-1 text-[16px] text-ink-2">{L.pendingBody}</p>
               {viewer && <form action={logout} className="mt-3">{hidden}<SubmitButton className="btn btn-outline btn-sm">{t.common.logout}</SubmitButton></form>}
@@ -121,11 +117,11 @@ export default async function Login({ params, searchParams }: { params: Promise<
 
           {/* A form sent after the session ended (A11Y-12): say why the member is here; they come back to the page after sign-in */}
           {sp(q.expired) === "1" && !underReview && (
-            <p role="status" data-testid="login-expired" className="mt-5 rounded-[18px] bg-mint-soft p-4 text-[16px] leading-7 text-ink">{L.expired}</p>
+            <p role="status" data-testid="login-expired" className="mt-5 rounded-[20px] bg-mint-soft p-4 text-[16px] leading-7 text-ink">{L.expired}</p>
           )}
 
           <div className="mt-6">
-            {errText && <p role="alert" className="mb-4 rounded-[14px] bg-[#fdecea] px-4 py-3 text-[14px] text-[#b3261e]">{errText}</p>}
+            {errText && <p role="alert" className="mb-4 rounded-xl bg-[#fdecea] px-4 py-3 text-[14px] text-[#b3261e]">{errText}</p>}
 
             {step === "email" ? (
               <>
@@ -179,20 +175,22 @@ export default async function Login({ params, searchParams }: { params: Promise<
                   <SubmitButton className="btn btn-primary btn-lg w-full">{L.verify}</SubmitButton>
                 </form>
                 <div className="mt-4 flex items-center justify-center gap-5 text-[14px]">
-                  <form action={sendPhoneLoginCode}>{hidden}<input type="hidden" name="phone" value={pendingPhone} /><input type="hidden" name="nonce" value={randomUUID()} /><input type="hidden" name="step" value="code" /><button className="h-11 font-bold text-navy">{L.resend}</button></form>
+                  <form action={sendPhoneLoginCode}>{hidden}<input type="hidden" name="phone" value={pendingPhone} /><input type="hidden" name="nonce" value={randomUUID()} /><input type="hidden" name="step" value="code" /><ResendAfter label={L.resend} waiting={L.resendIn} /></form>
                   <form action={resetLogin}>{hidden}<input type="hidden" name="by" value="phone" /><button className="h-11 text-ink-2">{L.changePhone}</button></form>
                 </div>
               </>
             ) : (
               <>
-                <p className="text-[16px] leading-7 text-ink-2">{L.codeSent} <b dir="ltr" className="break-all text-ink">{pendingEmail}</b></p>
+                {/* D116 (UI-02): the address on its own line, never broken inside a word; a very long one is cut with an ellipsis */}
+                <p className="text-[16px] leading-7 text-ink-2">{L.codeSent}</p>
+                <p dir="ltr" className="bidi truncate text-[16px] font-bold text-ink" title={pendingEmail} data-testid="login-email">{pendingEmail}</p>
                 <form action={verifyLoginCode} className="mt-5 space-y-4">
                   {hidden}
                   {codeInput}
                   <SubmitButton className="btn btn-primary btn-lg w-full">{L.verify}</SubmitButton>
                 </form>
                 <div className="mt-4 flex items-center justify-center gap-5 text-[14px]">
-                  <form action={sendLoginCode}>{hidden}<input type="hidden" name="email" value={pendingEmail} /><input type="hidden" name="step" value="code" /><button className="h-11 font-bold text-navy">{L.resend}</button></form>
+                  <form action={sendLoginCode}>{hidden}<input type="hidden" name="email" value={pendingEmail} /><input type="hidden" name="step" value="code" /><ResendAfter label={L.resend} waiting={L.resendIn} /></form>
                   <form action={resetLogin}>{hidden}<button className="h-11 text-ink-2">{L.change}</button></form>
                 </div>
               </>

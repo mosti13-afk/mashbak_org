@@ -2,6 +2,8 @@ import clsx from "clsx";
 import { ChevronLeft, MessageCircle, Search, X } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { MashbakniButton, type MashbakniState } from "@/components/app/MashbakniButton";
+import { Buzz } from "@/components/ui/Haptics";
 import { FoldOnPhone } from "./FoldOnPhone";
 import { FilterSelect, LiveSearch } from "./LiveSearch";
 
@@ -68,7 +70,7 @@ export function Filters({ chips, selects = [], clear, fold, extra }: {
   chips: { href: string; label: string; on: boolean; testid?: string }[];
   selects?: { label: string; value: string; options: { value: string; label: string; href: string }[]; testid?: string }[];
   clear?: { href: string; label: string } | null;
-  fold?: { label: string; open: boolean };
+  fold?: { label: string; open: boolean; everywhere?: boolean; count?: number };
   /** More choices under the lists; with `fold` a phone opens them with the same button (the Jobs page, D101). */
   extra?: ReactNode;
 }) {
@@ -88,7 +90,7 @@ export function Filters({ chips, selects = [], clear, fold, extra }: {
       <div className="no-scrollbar fade-end -mx-4 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
         {chips.map((i) => <Link key={i.href + i.label} href={i.href} scroll={false} aria-current={i.on ? "page" : undefined} className="chip shrink-0" data-testid={i.testid}>{i.label}</Link>)}
       </div>
-      {(lists || extra) && fold ? <FoldOnPhone label={fold.label} open={fold.open}>{lists}{extra}</FoldOnPhone> : <>{lists}{extra}</>}
+      {(lists || extra) && fold ? <FoldOnPhone label={fold.label} open={fold.open} everywhere={fold.everywhere} count={fold.count}>{lists}{extra}</FoldOnPhone> : <>{lists}{extra}</>}
     </div>
   );
 }
@@ -115,10 +117,29 @@ export function SearchBox({ name = "q", defaultValue, placeholder, hidden, actio
   );
 }
 
-export function EmptyState({ title, text, action }: { title: string; text?: string; action?: ReactNode }) {
+/** D116 (UI-24): the moment something finished (a request sent, a seat booked): Mashbakni with its "answered" face,
+ *  one line, the next step, and a short success vibration on Android. Arrives in the base time; announced politely. */
+export function DoneCard({ title, text, actions, testid = "done-card" }: { title: string; text?: string; actions?: ReactNode; testid?: string }) {
+  return (
+    <section role="status" className="toast-in mb-4 flex items-start gap-3 rounded-[20px] border border-line bg-mint-soft p-4" data-testid={testid}>
+      <MashbakniButton state="answered" size={48} still label={title} className="shrink-0" />
+      <div className="min-w-0 flex-1">
+        <p className="text-[16px] font-bold leading-6 text-ink">{title}</p>
+        {text && <p className="mt-0.5 text-[14px] leading-6 text-ink-2">{text}</p>}
+        {actions && <div className="mt-1 flex flex-wrap items-center gap-x-5">{actions}</div>}
+      </div>
+      <Buzz kind="success" />
+    </section>
+  );
+}
+
+// D116 (UI-13): `face` shows Mashbakni with one of its approved faces in place of the speech-bubble icon
+export function EmptyState({ title, text, action, face }: { title: string; text?: string; action?: ReactNode; face?: MashbakniState }) {
   return (
     <div className="flex flex-col items-center rounded-[20px] border border-dashed border-line bg-white px-6 py-12 text-center">
-      <span className="grid h-14 w-14 place-items-center rounded-[20px] bg-mint-soft text-navy"><MessageCircle className="h-7 w-7" strokeWidth={1.7} /></span>
+      {face
+        ? <MashbakniButton state={face} size={56} still label={title} />
+        : <span className="grid h-14 w-14 place-items-center rounded-[20px] bg-mint-soft text-navy"><MessageCircle className="h-6 w-6" strokeWidth={1.7} /></span>}
       <p className="mt-4 text-[16px] font-bold text-ink">{title}</p>
       {text && <p className="mt-1 max-w-sm text-[14px] leading-6 text-ink-2">{text}</p>}
       {action && <div className="mt-5">{action}</div>}

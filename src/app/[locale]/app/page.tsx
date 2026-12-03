@@ -1,4 +1,4 @@
-import { CalendarDays, HandHelping, Handshake, MessageCircle, Search, Sparkles } from "lucide-react";
+import { CalendarDays, HandHelping, Handshake, MessageCircle, Search } from "lucide-react";
 import { introOfDay } from "@/lib/intro";
 import { sharedField } from "@/lib/fields";
 import { cookies } from "next/headers";
@@ -404,8 +404,9 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
             );
           })()}
 
-          <section data-testid="home-week">
-            <h2 className="t-h2 mb-3">{H.week}</h2>
+          {/* D116 (UI-09): what is suggested for the member sits on a light green surface, so Home is not all white cards */}
+          <section data-testid="home-week" className="rounded-[20px] bg-mint-soft p-3 lg:p-4">
+            <h2 className="t-h2 mb-3 px-1">{H.week}</h2>
             <div className="list">
               {person && (
                 <WeekRow href={`${b}/members/${person.m.id}${giver && helped.has(person.m.id) ? "?offer=1" : ""}`} testid="home-people" label={giver && helped.has(person.m.id) ? H.kinds.helpee : H.kinds.person}
@@ -490,7 +491,7 @@ function WeekRow({ href, testid, label, icon, title, meta, reason, tone }: {
         <span className={`block text-[12px] font-bold leading-5 ${tone === "sand" ? "text-navy" : "text-ink-2"}`} dir="auto">{label}</span>
         <span className="line-clamp-2 text-[16px] font-bold leading-6 text-ink" dir="auto">{title}</span>
         {meta && <span className="line-clamp-2 text-[14px] leading-6 text-ink-2" dir="auto">{meta}</span>}
-        {reason && <span className="mt-0.5 flex items-start gap-1 text-[14px] leading-6 text-green-deep" data-testid="why"><Sparkles className="mt-1 h-3.5 w-3.5 shrink-0" aria-hidden /><span className="line-clamp-2 min-w-0" dir="auto">{reason}</span></span>}
+        {reason && <span className="mt-0.5 flex items-start gap-1 text-[14px] leading-6 text-green-deep" data-testid="why"><span className="line-clamp-2 min-w-0" dir="auto">{reason}</span></span>}
       </span>
       <Chevron />
     </Link>

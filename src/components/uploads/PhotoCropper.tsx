@@ -77,8 +77,8 @@ export function PhotoCropper({ file, labels, onCancel, onDone }: { file: File; l
 
   return (
     <div className="fixed inset-0 z-[130] flex items-end justify-center bg-navy-deep/70 sm:items-center sm:p-6" data-testid="photo-cropper">
-      <div role="dialog" aria-modal="true" aria-labelledby="crop-title" className="w-full max-w-sm rounded-t-[28px] bg-white p-5 shadow-2xl sm:rounded-[28px] sm:p-6">
-        <h2 id="crop-title" className="text-[18px] font-bold text-navy-ink">{labels.title}</h2>
+      <div role="dialog" aria-modal="true" aria-labelledby="crop-title" className="w-full max-w-sm rounded-t-[24px] bg-white p-5 shadow-2xl sm:rounded-[24px] sm:p-6">
+        <h2 id="crop-title" className="text-[20px] font-bold text-navy-ink">{labels.title}</h2>
         <p className="mt-1 text-[14px] leading-6 text-ink-2">{labels.hint}</p>
         <div
           ref={frame} tabIndex={0} role="img" aria-label={labels.title} data-testid="crop-frame"

@@ -57,8 +57,8 @@ export function HeroDemo({ D }: { D: LandingDict["demo"] }) {
       {/* flat mint plate tilted behind the card: brand colour and depth without a shadow (drawn first, so the card covers it).
           From sm up only: on a phone the card is as wide as the screen and the plate would be cut at the edge. The 12 px shift
           plus the 2 degree tilt reach about 23 px sideways, inside the 24 px page gutter at 1024 px. */}
-      <span className="absolute inset-0 hidden translate-x-3 translate-y-4 rotate-2 rounded-[36px] bg-mint-soft sm:block rtl:-translate-x-3 rtl:-rotate-2" />
-      <div className="relative min-h-[640px] overflow-hidden rounded-[32px] bg-sky p-4 ring-1 ring-line sm:min-h-[600px] sm:p-5">
+      <span className="absolute inset-0 hidden translate-x-3 translate-y-4 rotate-2 rounded-[24px] bg-mint-soft sm:block rtl:-translate-x-3 rtl:-rotate-2" />
+      <div className="relative min-h-[640px] overflow-hidden rounded-[24px] bg-sky p-4 ring-1 ring-line sm:min-h-[600px] sm:p-5">
         {/* header: Mashbakni */}
         <div className="flex items-center gap-3">
           <MashbakniButton size={46} state={mbk} className="mbk--soft shrink-0" still={reduced} />
@@ -96,14 +96,14 @@ export function HeroDemo({ D }: { D: LandingDict["demo"] }) {
             <span className={clsx("btn mt-3 w-full transition-colors duration-300", step >= 4 ? "bg-mint-soft text-green-deep" : "btn-primary")}>
               {step >= 4 ? <><Check className="h-4 w-4" />{D.sent}</> : <><Send className="h-4 w-4 rtl:-scale-x-100" />{D.ask}</>}
             </span>
-            <p className="mt-3 flex items-center gap-1.5 text-[12px] text-mist"><RefreshCw className="h-3.5 w-3.5 shrink-0" />{D.fair}</p>
+            <p className="mt-3 flex items-center gap-1.5 text-[12px] text-mist"><RefreshCw className="h-4 w-4 shrink-0" />{D.fair}</p>
           </div>
         </div>
 
         {/* accepted notification */}
         <div className={clsx("absolute inset-x-4 bottom-4 sm:inset-x-5 sm:bottom-5", show(5))} data-hero-toast>
           <div className="flex items-center gap-3 rounded-[20px] bg-navy-deep p-3.5 text-white shadow-[0_18px_40px_-18px_rgba(6,42,64,0.7)]">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[12px] bg-white/10 text-mint"><Bell className="h-5 w-5" /></span>
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/10 text-mint"><Bell className="h-5 w-5" /></span>
             <span className="min-w-0">
               <span className="block text-[14px] font-bold">{D.toast}</span>
               <span className="block truncate text-[12px] text-white/70">{D.toastSub}</span>

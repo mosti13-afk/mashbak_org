@@ -44,8 +44,9 @@ export default async function Home({ params }: LocaleParams) {
           10 Nov 2026). A limit of three here (13 Nov) left the other stories nowhere on the site (Mostafa, 15 Nov). */}
       <ReviewsSection reviews={reviews} locale={locale} />
       <ProgramsStrip programs={programs} locale={locale} />
-      <HowToJoin L={L} locale={locale} />
-      <FaqSection faqs={faqs} locale={locale} limit={4} more nested />
+      <HowToJoin L={L} />
+      {/* D116 (UI-17): two questions and the link to all of them, so the page is shorter on a phone */}
+      <FaqSection faqs={faqs} locale={locale} limit={2} more nested />
       <FinalCta L={L} locale={locale} />
     </>
   );

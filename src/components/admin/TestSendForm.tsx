@@ -48,11 +48,11 @@ function Fields({ locale, L, templates, email, nonce, action, state }: Props & {
           phone; min-w-0 lets it shrink, and a long channel name wraps instead of being cut */}
       <fieldset className="min-w-0">
         <legend className="label">{L.channel}</legend>
-        <div className="flex w-full gap-1 rounded-[14px] bg-haze p-1">
+        <div className="flex w-full gap-1 rounded-xl bg-haze p-1">
           {CHANNELS.map((c) => {
             const Icon = ICON[c];
             return (
-              <label key={c} className="flex min-h-11 min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[10px] px-1.5 py-1 text-center text-[14px] leading-5 text-ink-2 has-[:checked]:bg-white has-[:checked]:font-bold has-[:checked]:text-navy has-[:checked]:shadow-[0_1px_2px_rgb(6_42_64/0.08)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-navy">
+              <label key={c} className="flex min-h-11 min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-1.5 py-1 text-center text-[14px] leading-5 text-ink-2 has-[:checked]:bg-white has-[:checked]:font-bold has-[:checked]:text-navy has-[:checked]:shadow-[0_1px_2px_rgb(6_42_64/0.08)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-navy">
                 <input type="radio" name="channel" value={c} checked={channel === c} onChange={() => setChannel(c)} className="sr-only" />
                 <Icon className="h-4 w-4 shrink-0 max-sm:hidden" aria-hidden /><span className="min-w-0 break-words">{L.channels[c]}</span>
               </label>

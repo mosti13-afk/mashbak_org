@@ -56,7 +56,7 @@ export function ReferralItem({ r, locale, back, copy }: { r: ReferralFull; local
   const outcomes = Object.entries(R.outcomes) as [ReferralOutcome, string][];
   return (
     <Item who={incoming ? r.requester : r.insider} fallback={r.job.company} locale={locale} M={M} status={r.status} when={r.created_at} testId="activity-referral"
-      kind={incoming ? R.referral : `${R.referral} · ${R.to}`} icon={<Briefcase className="h-3.5 w-3.5" aria-hidden />}>
+      kind={incoming ? R.referral : `${R.referral} · ${R.to}`} icon={<Briefcase className="h-4 w-4" aria-hidden />}>
       <Link href={`/${locale}/app/jobs/${r.job.id}`} className="mt-2 flex min-h-11 items-center gap-2 rounded-xl bg-sky px-3 py-2 text-[14px] text-navy">
         <Briefcase className="h-4 w-4 shrink-0" aria-hidden /><span className="min-w-0 truncate" dir="auto">{r.job.title} · {r.job.company}</span>
       </Link>
@@ -107,7 +107,7 @@ export function ConnectionItem({ c, locale, back, copy, cooldownDays }: { c: Con
   const until = !incoming && c.status === "declined" && c.responded_at ? Date.parse(c.responded_at) + cooldownDays * DAY : 0;
   return (
     <Item who={c.other} locale={locale} M={M} status={c.status} when={c.created_at} testId="activity-chat"
-      kind={incoming ? R.chat : `${R.chat} · ${R.to}`} icon={<Coffee className="h-3.5 w-3.5" aria-hidden />}>
+      kind={incoming ? R.chat : `${R.chat} · ${R.to}`} icon={<Coffee className="h-4 w-4" aria-hidden />}>
       <p className="bubble mt-3 whitespace-pre-line break-words text-[14px] leading-6 text-ink-2" dir="auto">{c.message}</p>
       {incoming && c.status === "pending" && (
         <form action={respondConnection} className="mt-4 flex gap-2"><Hidden locale={locale} back={back} id={c.id} />

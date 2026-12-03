@@ -33,7 +33,7 @@ const NAMES: Record<Locale, string> = { ar: "العربية", en: "English", he:
 function LinkRow({ href, icon, label, end }: { href: string; icon: ReactNode; label: string; end?: ReactNode }) {
   return (
     <Link href={href} className="row">
-      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-sky text-navy" aria-hidden>{icon}</span>
+      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-sky text-navy" aria-hidden>{icon}</span>
       <span className="min-w-0 flex-1 text-[16px] text-ink">{label}</span>
       {end}<Chevron />
     </Link>
@@ -90,7 +90,7 @@ export default async function Account({ params }: { params: Promise<{ locale: st
         <input type="hidden" name="locale" value={locale} /><input type="hidden" name="path" value="/app/account" />
         {locales.map((l) => (
           <button key={l} name="to" value={l} lang={l} aria-pressed={l === locale}
-            className={clsx("h-11 flex-1 rounded-[10px] px-3 text-[14px] transition-colors",
+            className={clsx("h-11 flex-1 rounded-xl px-3 text-[14px] transition-colors",
               l === locale ? "bg-white font-bold text-navy shadow-[0_1px_2px_rgb(6_42_64/0.08)]" : "text-ink-2")}>
             {NAMES[l]}
           </button>

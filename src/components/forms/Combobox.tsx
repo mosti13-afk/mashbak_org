@@ -63,7 +63,7 @@ export function Combobox({ name, options, placeholder, required, allowAdd, defau
         <ChevronDown className={clsx("h-4 w-4 shrink-0 text-mist transition", open && "rotate-180")} />
       </button>
       {open && (
-        <div className="absolute inset-x-0 top-full z-30 mt-1 rounded-[14px] border border-line bg-white p-2 shadow-[0_20px_40px_-20px_rgba(11,72,109,0.4)]">
+        <div className="absolute inset-x-0 top-full z-30 mt-1 rounded-xl border border-line bg-white p-2 shadow-[0_20px_40px_-20px_rgba(11,72,109,0.4)]">
           <label className="relative block">
             <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-mist" />
             <input autoFocus value={q} onChange={(e) => { setQ(e.target.value); setActive(0); }} onKeyDown={onKey} placeholder={searchPh}
@@ -73,13 +73,13 @@ export function Combobox({ name, options, placeholder, required, allowAdd, defau
           <ul id={listId} className="mt-1 max-h-60 overflow-y-auto overscroll-contain" role="listbox" aria-labelledby={labelledBy}>
             {list.map((o, i) => (
               <li key={o.value} id={optId(i)} role="option" aria-selected={val === o.value} onClick={() => pick(o.value)} onPointerMove={() => setActive(i)}
-                className={clsx("flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-[10px] px-3 py-2 text-start text-[16px]", active === i && "bg-sky")}>
+                className={clsx("flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-xl px-3 py-2 text-start text-[16px]", active === i && "bg-sky")}>
                 <span className="min-w-0 break-words" dir="auto">{o.label}</span>{val === o.value && <Check className="h-4 w-4 shrink-0 text-green-deep" />}
               </li>
             ))}
             {canAdd ? (
               <li id={optId(list.length)} role="option" aria-selected={false} onClick={() => pick(typed)} onPointerMove={() => setActive(list.length)}
-                className={clsx("flex min-h-11 cursor-pointer items-center gap-2 rounded-[10px] px-3 py-2 text-start text-[16px] font-bold text-navy", active === list.length && "bg-sky")}>
+                className={clsx("flex min-h-11 cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-start text-[16px] font-bold text-navy", active === list.length && "bg-sky")}>
                 <Plus className="h-4 w-4 shrink-0" /><span className="min-w-0 break-words">{addLabel}: <span dir="auto">{typed}</span></span>
               </li>
             ) : !list.length ? <li className="px-3 py-2 text-sm text-mist">{empty}</li> : null}

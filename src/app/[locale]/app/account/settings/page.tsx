@@ -21,7 +21,7 @@ const DAY = 86_400_000;
 function LinkRow({ href, icon, label }: { href: string; icon: ReactNode; label: string }) {
   return (
     <Link href={href} className="row">
-      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-sky text-navy" aria-hidden>{icon}</span>
+      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-sky text-navy" aria-hidden>{icon}</span>
       <span className="min-w-0 flex-1 text-[16px] text-ink">{label}</span>
       <Chevron />
     </Link>

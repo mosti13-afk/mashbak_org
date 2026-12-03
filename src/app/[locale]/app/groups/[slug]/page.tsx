@@ -64,7 +64,7 @@ export default async function Group({ params }: { params: Promise<{ locale: stri
               <input type="hidden" name="on" value={g.joined ? "0" : "1"} />
               <SubmitButton className={g.joined ? "btn btn-outline" : "btn btn-primary"} >{g.joined ? N.leave : N.join}</SubmitButton>
             </form>
-          ) : <span className="badge badge-navy" data-testid="group-closed" title={N.closedSub}><Lock className="h-3 w-3" aria-hidden />{N.closed}</span>}
+          ) : <span className="badge badge-navy" data-testid="group-closed" title={N.closedSub}><Lock className="h-4 w-4" aria-hidden />{N.closed}</span>}
           <span className="text-[14px] text-ink-2"><bdi>{fmt(N.members, { n: g.members })}</bdi>{g.joined ? ` · ${N.joined}` : ""}</span>
         </div>
       </header>

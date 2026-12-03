@@ -52,7 +52,7 @@ export function AskThread({ ask: a, replies, viewerId, locale, A, E }: {
 
       <section className="mt-8" aria-labelledby="ask-replies">
         <h2 id="ask-replies" className="t-h2">{mine ? `${A.repliesTitle} (${replies.length})` : A.reply}</h2>
-        <p className="t-small mb-4 mt-1 flex items-center gap-1"><Lock className="h-3.5 w-3.5 shrink-0" aria-hidden />{A.privateReplies}</p>
+        <p className="t-small mb-4 mt-1 flex items-center gap-1"><Lock className="h-4 w-4 shrink-0" aria-hidden />{A.privateReplies}</p>
         {mine ? (replies.length === 0 ? <EmptyState title={A.noReplies} /> : (
           <ul className="space-y-5" data-testid="ask-replies">
             {replies.map((r) => {

@@ -31,6 +31,8 @@ async function JobText({ j, title, empty, more }: { j: Parameters<typeof jobDesc
   const text = await jobDescription(j);
   // A long text opens on request (no script: a checkbox); a short one is shown whole
   const long = (text?.length ?? 0) + (j.requirements?.length ?? 0) > 900;
+  // D116 (UI-16): no text at all, no empty box (the page then goes straight to the people who can help)
+  if (!text && !j.requirements) return null;
   return (
     <section className="mt-6 rounded-[20px] border border-line bg-white p-5" data-testid="job-text">
       <h2 className="font-bold text-ink">{title}</h2>
@@ -44,7 +46,7 @@ async function JobText({ j, title, empty, more }: { j: Parameters<typeof jobDesc
             {long && <label htmlFor={`more-${j.id}`} className="absolute inset-x-0 bottom-0 flex min-h-16 cursor-pointer items-end justify-center bg-gradient-to-t from-white via-white/90 to-transparent pb-1 text-[14px] font-bold text-navy peer-checked:hidden">{more}</label>}
           </div>
         </>
-      ) : <p className="mt-2 text-[16px] leading-7 text-ink-2">{empty}</p>}
+      ) : <p className="mt-2 text-[16px] leading-7 text-ink-2">{empty}</p> /* kept for a text that arrives empty after trimming */}
     </section>
   );
 }
@@ -136,12 +138,17 @@ export default async function JobPage({ params, searchParams }: { params: Promis
           </div>
           {/* What to do with the job (PLAN D91, Mostafa 17 Nov 2026: "read about it here, then decide ... go to the
               website or maybe make someone recommend it to me"): a referral from a member inside, Mashbakni, the site */}
-          <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap" data-testid="job-actions">
-            {canAsk && <a href="#referral" className="btn btn-primary w-full sm:w-auto"><Users className="h-4 w-4" aria-hidden />{JX.referral}</a>}
-            <Link href={`${b}/mashbakni?q=${encodeURIComponent(JX.ask.replace("{title}", j.title).replace("{company}", cname))}`} className="btn btn-secondary w-full sm:w-auto" data-testid="job-ask-mashbakni">
-              <MashbakniMark className="h-5 w-5" />{JX.askMashbakni}
-            </Link>
-            {apply && <a href={apply} target="_blank" rel="noopener noreferrer" className="btn btn-outline w-full sm:w-auto"><ExternalLink className="h-4 w-4" />{M.jobs.apply}</a>}
+          {/* D116 (UI-16): one main action, the others as quiet links beside it (three stacked buttons before) */}
+          <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center" data-testid="job-actions">
+            {canAsk
+              ? <a href="#referral" className="btn btn-primary w-full sm:w-auto"><Users className="h-4 w-4" aria-hidden />{JX.referral}</a>
+              : apply && <a href={apply} target="_blank" rel="noopener noreferrer" className="btn btn-primary w-full sm:w-auto"><ExternalLink className="h-4 w-4" aria-hidden />{M.jobs.apply}</a>}
+            <div className="flex flex-wrap items-center justify-center gap-x-5 sm:justify-start">
+              <Link href={`${b}/mashbakni?q=${encodeURIComponent(JX.ask.replace("{title}", j.title).replace("{company}", cname))}`} className="inline-flex min-h-11 items-center gap-1.5 px-1 text-[14px] font-bold text-navy hover:underline" data-testid="job-ask-mashbakni">
+                <MashbakniMark className="h-5 w-5" />{JX.askMashbakni}
+              </Link>
+              {canAsk && apply && <a href={apply} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 px-1 text-[14px] font-bold text-navy hover:underline"><ExternalLink className="h-4 w-4" aria-hidden />{M.jobs.apply}</a>}
+            </div>
           </div>
 
           <Suspense fallback={<section className="mt-6 rounded-[20px] border border-line bg-white p-5" aria-busy="true"><h2 className="font-bold text-ink">{M.jobs.details}</h2><div className="mt-3 space-y-2" aria-hidden>{[0, 1, 2].map((k) => <span key={k} className="block h-4 rounded bg-sky" />)}</div></section>}>

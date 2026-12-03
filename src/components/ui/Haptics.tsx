@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { buzz } from "@/lib/haptics";
 
 // What counts as pressed: buttons, the bottom bar tabs and round icon links (.tap), list rows, switcher tabs and
 // cards that are one link. The press animation for the same things is in globals.css.
@@ -15,10 +16,16 @@ export function Haptics() {
     const tick = (e: MouseEvent) => {
       const el = e.target instanceof Element ? e.target.closest(PRESSABLE) : null;
       if (!el || el.matches(":disabled, [aria-disabled='true']")) return;
-      try { navigator.vibrate(8); } catch { /* a browser that refuses is a browser without the tick */ }
+      buzz("tick");
     };
     document.addEventListener("click", tick, { passive: true });
     return () => document.removeEventListener("click", tick);
   }, []);
+  return null;
+}
+
+/** D116 (UI-25): one vibration when it appears, for a moment that finished (a request sent, a seat booked). */
+export function Buzz({ kind }: { kind: "success" | "error" }) {
+  useEffect(() => { buzz(kind); }, [kind]);
   return null;
 }

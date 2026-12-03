@@ -40,7 +40,12 @@ export function AppTour({ auto, locale, C, S, base }: { auto: boolean; locale: s
   const [autoClosed, setAutoClosed] = useState(false);
   const [askedClosed, setAskedClosed] = useState(false);
   if (!asked && askedClosed) setAskedClosed(false);
-  const open = asked ? !askedClosed : auto && !autoClosed;
+  // D116 (UI-07): the automatic tour opens on Home only, and only once: it is recorded as seen the moment it shows, so
+  // leaving the page or closing the browser without touching it does not bring it back on every page.
+  const [autoShown, setAutoShown] = useState(false);
+  if (auto && !autoShown && !autoClosed && path === base) setAutoShown(true);
+  const open = asked ? !askedClosed : autoShown && !autoClosed;
+  useEffect(() => { if (autoShown) void finishTour(locale).catch(() => {}); }, [autoShown, locale]);
   const [i, setI] = useState(0);
   const [box, setBox] = useState<Box | null>(null);
   const [card, setCard] = useState({ w: 360, h: 240 });
@@ -144,7 +149,7 @@ export function AppTour({ auto, locale, C, S, base }: { auto: boolean; locale: s
       {/* Catches every click on the page behind */}
       <div className="absolute inset-0" aria-hidden onClick={(e) => e.stopPropagation()} />
       {box ? (
-        <div aria-hidden className="pointer-events-none absolute rounded-[16px] outline outline-2 outline-mint motion-safe:transition-all motion-safe:duration-300"
+        <div aria-hidden className="pointer-events-none absolute rounded-[20px] outline outline-2 outline-mint motion-safe:transition-all motion-safe:duration-300"
           style={{ left: box.left, top: box.top, width: box.width, height: box.height, boxShadow: `0 0 0 9999px ${DIM}` }} />
       ) : (
         <div aria-hidden className="absolute inset-0" style={{ background: DIM }} />

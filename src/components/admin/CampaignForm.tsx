@@ -125,8 +125,8 @@ function Fields({ locale, L, simulated, nonce, phone, catalog, options, refreshH
     <>
       <h3 className="font-bold">{L.preview}</h3>
       <p className="text-xs text-ink-2">{L.previewNote}</p>
-      <div className="rounded-[18px] bg-[#e7ddd3] p-3">
-        <div className="max-w-full overflow-hidden rounded-[14px] rounded-ss-[4px] bg-white text-[14px] leading-6 text-ink shadow-sm">
+      <div className="rounded-[20px] bg-[#e7ddd3] p-3">
+        <div className="max-w-full overflow-hidden rounded-xl rounded-ss-[4px] bg-white text-[14px] leading-6 text-ink shadow-sm">
           {imageMode !== "none" && (manual || tpl) && (image
             // eslint-disable-next-line @next/next/no-img-element
             ? <img src={new URL(image).pathname} alt="" className="max-h-48 w-full object-cover" />
@@ -223,7 +223,7 @@ function Fields({ locale, L, simulated, nonce, phone, catalog, options, refreshH
             <div className="space-y-2" data-testid="campaign-vars">
               <span className="label">{L.vars}</span>
               {nParams === 0 ? <p className="text-sm text-ink-2">{L.noVars}</p> : params.slice(0, nParams).map((p, i) => (
-                <div key={i} className="grid gap-2 rounded-[14px] bg-sky p-3 sm:grid-cols-[auto_minmax(15rem,auto)_minmax(0,1fr)] sm:items-center">
+                <div key={i} className="grid gap-2 rounded-xl bg-sky p-3 sm:grid-cols-[auto_minmax(15rem,auto)_minmax(0,1fr)] sm:items-center">
                   <span className="text-sm font-bold text-navy">{fmtA(L.varN, { n: i + 1 })}</span>
                   <select name={`p${i + 1}_kind`} value={p.kind} onChange={(e) => setParam(i, { kind: e.target.value === "text" ? "text" : "name" })} className="select" aria-label={fmtA(L.varN, { n: i + 1 })}>
                     <option value="name">{L.varName}</option>
@@ -244,7 +244,7 @@ function Fields({ locale, L, simulated, nonce, phone, catalog, options, refreshH
               {image ? (
                 <div className="flex items-start gap-3">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={new URL(image).pathname} alt="" className="h-28 w-auto max-w-[60%] rounded-[14px] border border-line object-contain" />
+                  <img src={new URL(image).pathname} alt="" className="h-28 w-auto max-w-[60%] rounded-xl border border-line object-contain" />
                   <button type="button" onClick={() => setImage("")} className="btn btn-outline btn-sm min-h-11"><X className="h-4 w-4" aria-hidden />{L.imageRemove}</button>
                 </div>
               ) : imageMode === "needed" && <p className="text-sm text-ink-2">{L.imageNeeded}</p>}
@@ -333,7 +333,7 @@ function Fields({ locale, L, simulated, nonce, phone, catalog, options, refreshH
                 <span className="font-bold text-navy">{fmtA(L.picked, { n: picks.length })}</span>
                 {picks.length > 0 && <button type="button" onClick={() => setPicks([])} className="text-sm font-bold text-navy underline-offset-2 hover:underline min-h-11">{L.pickClear}</button>}
               </div>
-              <ul className="max-h-72 divide-y divide-line overflow-y-auto rounded-[14px] border border-line">
+              <ul className="max-h-72 divide-y divide-line overflow-y-auto rounded-xl border border-line">
                 {shown.length === 0 && <li className="p-3 text-sm text-ink-2">{L.pickNone}</li>}
                 {shown.map((m) => (
                   <li key={m.id}>
@@ -362,7 +362,7 @@ function Fields({ locale, L, simulated, nonce, phone, catalog, options, refreshH
 
         {/* 3. Test and send */}
         <Step n={3} title={L.stepSend}>
-          <div className="grid items-end gap-3 rounded-[14px] bg-sky p-3 sm:grid-cols-[1fr_auto] [&>*]:min-w-0">
+          <div className="grid items-end gap-3 rounded-xl bg-sky p-3 sm:grid-cols-[1fr_auto] [&>*]:min-w-0">
             <Field label={L.testPhone}>
               <input name="test_phone" type="tel" inputMode="tel" autoComplete="off" defaultValue={v.testPhone} maxLength={32} placeholder="+972 5X XXX XXXX" className="input" dir="ltr" />
             </Field>

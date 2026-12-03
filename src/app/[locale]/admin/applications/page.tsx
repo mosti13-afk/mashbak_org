@@ -65,7 +65,7 @@ export default async function Applications({ params, searchParams }: { params: P
   const S = t.admin.statuses;
   const countOf = (s: ApplicationStatus) => all.filter((a) => a.status === s).length;
   const field = (label: string, value: React.ReactNode) => (
-    <div className="min-w-0"><dt className="text-xs text-mist">{label}</dt><dd className="break-words font-bold">{value}</dd></div>
+    <div className="min-w-0 rounded-xl bg-sky px-3 py-2.5"><dt className="text-[12px] text-ink-2">{label}</dt><dd className="break-words text-[16px] font-bold">{value}</dd></div>
   );
   return (
     <>
@@ -109,6 +109,9 @@ export default async function Applications({ params, searchParams }: { params: P
           </ul>
           {selected && (
             <article className={clsx("card min-w-0 p-5 sm:p-6", !picked && "hidden lg:block")} data-testid="application-detail">
+              {/* D116 (UI-05): the review form holds the whole card, so its bar of buttons can stay at the bottom of the
+                  screen on a phone while the application is read (a sticky element cannot leave its parent) */}
+              <form action={reviewApplication} data-testid="review-form">
               {picked && <div className="lg:hidden"><BackLink href={listHref} label={t.common.back} /></div>}
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
@@ -117,21 +120,23 @@ export default async function Applications({ params, searchParams }: { params: P
                 </div>
                 <StatusBadge status={selected.status} label={S[selected.status]} />
               </div>
-              <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
-                <div className="flex min-w-0 items-center gap-2"><dt className="sr-only">{t.common.email}</dt><dd className="flex min-w-0 items-center gap-2"><Mail aria-hidden className="h-4 w-4 shrink-0 text-mist" /><a href={`mailto:${selected.email}`} className="break-all font-semibold hover:underline" dir="ltr">{selected.email}</a></dd></div>
-                <div className="flex min-w-0 items-center gap-2"><dt className="sr-only">{t.common.phone}</dt><dd className="flex items-center gap-2"><Phone aria-hidden className="h-4 w-4 shrink-0 text-mist" /><a href={`tel:${selected.phone}`} className="font-semibold" dir="ltr">{selected.phone}</a></dd></div>
+              {/* D116 (UI-05): what the decision rests on first (experience, field, managing people, city), two tiles a row
+                  on a phone too; contact details after them */}
+              <dl className="mt-5 grid grid-cols-2 gap-2 text-sm" data-testid="application-fields">
                 {field(t.common.years, <span dir="ltr">{selected.years_experience}</span>)}
+                {field(t.common.sector, <span dir="auto">{labelFor(dd, "WORK_SECTOR", selected.sector, locale) || "-"}</span>)}
+                {field(L.manager, yn(selected.is_manager))}
+                {field(t.common.city, <span dir="auto">{labelFor(dd, "CITY", selected.city, locale) || "-"}</span>)}
+                {field(L.degree, labelFor(dd, "ACADEMIC_TITLE", selected.academic_title, locale) || "-")}
                 {/* ADM-22, UI-03: the age in words («36 سنة»), the raw birth date only on hover; it was glued to the age */}
                 {field(L.age, selected.date_of_birth ? <span title={selected.date_of_birth}>{count(locale, "year", ageOn(selected.date_of_birth, today))}</span> : "-")}
                 {field(L.gender, selected.gender ? L[selected.gender] : "-")}
-                {field(L.degree, labelFor(dd, "ACADEMIC_TITLE", selected.academic_title, locale) || "-")}
-                {field(t.common.sector, <span dir="auto">{labelFor(dd, "WORK_SECTOR", selected.sector, locale) || "-"}</span>)}
-                {field(t.common.city, <span dir="auto">{labelFor(dd, "CITY", selected.city, locale) || "-"}</span>)}
-                {field(L.manager, yn(selected.is_manager))}
                 {/* asked only on older applications (the form dropped both questions in Nov 2026) */}
                 {selected.mentoring_participated != null && field(L.mentoring, yn(selected.mentoring_participated))}
                 {selected.referral_source && field(t.apply.source, labelFor(dd, "REFERRAL_SOURCE", selected.referral_source, locale) || "-")}
-                {selected.linkedin_url && <div className="sm:col-span-2"><dt className="sr-only">{t.common.linkedin}</dt><dd><a href={selected.linkedin_url} target="_blank" rel="noreferrer noopener" className="inline-flex h-11 items-center gap-1 font-bold text-navy"><ExternalLink aria-hidden className="h-4 w-4" />LinkedIn</a></dd></div>}
+                {selected.linkedin_url && <div className="col-span-2"><dt className="sr-only">{t.common.linkedin}</dt><dd><a href={selected.linkedin_url} target="_blank" rel="noreferrer noopener" className="inline-flex h-11 items-center gap-1 font-bold text-navy"><ExternalLink aria-hidden className="h-4 w-4" />LinkedIn</a></dd></div>}
+                <div className="col-span-2 flex min-w-0 items-center gap-2"><dt className="sr-only">{t.common.email}</dt><dd className="flex min-w-0 items-center gap-2"><Mail aria-hidden className="h-4 w-4 shrink-0 text-mist" /><a href={`mailto:${selected.email}`} className="break-all font-semibold hover:underline" dir="ltr">{selected.email}</a></dd></div>
+                <div className="col-span-2 flex min-w-0 items-center gap-2"><dt className="sr-only">{t.common.phone}</dt><dd className="flex items-center gap-2"><Phone aria-hidden className="h-4 w-4 shrink-0 text-mist" /><a href={`tel:${selected.phone}`} className="font-semibold" dir="ltr">{selected.phone}</a></dd></div>
               </dl>
               {selected.motivation && (
                 <div className="mt-5 rounded-xl bg-sky p-4">
@@ -146,7 +151,7 @@ export default async function Applications({ params, searchParams }: { params: P
                   {fmtA(noticeAhead ? OP.rejectNoticeDue : OP.rejectNoticeSent, { when: fmtDateTime(noticeAt, locale) })}
                 </p>
               )}
-              <form action={reviewApplication} className="mt-5 space-y-3 border-t border-line pt-5" data-testid="review-form">
+              <div className="mt-5 space-y-3 border-t border-line pt-5">
                 {/* The form's first submit button, disabled: Enter in a field submits nothing, so accepting and rejecting
                     happen only through their own dialogs (review of D97) */}
                 <button type="submit" disabled hidden aria-hidden="true" tabIndex={-1} />
@@ -156,7 +161,10 @@ export default async function Applications({ params, searchParams }: { params: P
                 <label className="block"><span className="label">{t.admin.note}</span><textarea name="note" rows={2} maxLength={2000} defaultValue={selected.review_note ?? ""} className="textarea min-h-0" dir="auto" /></label>
                 <p className="text-[12px] leading-5 text-ink-2">{L.notifyHint}</p>
                 <label className="flex min-h-11 items-center gap-2 text-[14px] text-ink-2"><input type="checkbox" name="silent" value="1" className="h-5 w-5 accent-navy" />{L.silent}</label>
-                <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+              </div>
+                {/* D116 (UI-05): on a phone accept and reject stay at the bottom of the screen while the application is read
+                    (a direct child of the form, which holds the whole card: a sticky element cannot leave its parent) */}
+                <div className="mt-3 flex gap-2 max-lg:sticky max-lg:bottom-0 max-lg:z-10 max-lg:-mx-5 max-lg:border-t max-lg:border-line max-lg:bg-white max-lg:px-5 max-lg:py-3 max-lg:pb-[max(0.75rem,env(safe-area-inset-bottom))] max-lg:[&>*]:flex-1 sm:flex-wrap" data-testid="review-actions">
                   {/* Accepting sends the welcome at once and cannot be recalled either, so it asks first too (PLAN D97;
                       audit 22 Nov 2026, AD2: one click made a member and sent the welcome). Inside this form, like the
                       rejection dialog, so the note and the "don't notify" choice above go with it. */}

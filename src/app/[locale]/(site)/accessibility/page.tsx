@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: LocaleParams) {
 export default async function Accessibility({ params }: LocaleParams) {
   const { locale } = await pageLocale(params);
   const A = pagesDict[locale].accessibility;
-  const link = "inline-flex min-h-11 min-w-0 items-center gap-2 break-all rounded-[12px] bg-white/10 px-4 py-2";
+  const link = "inline-flex min-h-11 min-w-0 items-center gap-2 break-all rounded-xl bg-white/10 px-4 py-2";
   return (
     <LegalPage locale={locale} title={A.title} sub={A.sub} updated={A.lastUpdated} sections={A.sections}>
       <aside className="rounded-[24px] bg-navy-deep p-6 text-white" data-testid="a11y-contact">

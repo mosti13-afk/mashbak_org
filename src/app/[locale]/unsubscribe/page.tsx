@@ -42,7 +42,7 @@ export default async function UnsubscribePage({ params, searchParams }: { params
       </header>
 
       <div className="flex flex-1 items-start justify-center px-4 pb-10 pt-4 sm:items-center sm:pt-0">
-        <section className="w-full max-w-[440px] rounded-[28px] bg-white p-6 ring-1 ring-line sm:p-8" data-testid="unsubscribe">
+        <section className="w-full max-w-[440px] rounded-[24px] bg-white p-6 ring-1 ring-line sm:p-8" data-testid="unsubscribe">
           {!parsed ? (
             <>
               <h1 className="t-h1">{U.title}</h1>
@@ -60,7 +60,7 @@ export default async function UnsubscribePage({ params, searchParams }: { params
             <>
               <BellOff aria-hidden className="h-10 w-10 text-navy" strokeWidth={1.75} />
               <h1 className="t-h1 mt-3">{U.title}</h1>
-              {error && <p role="alert" className="mt-4 rounded-[14px] bg-[#fdecea] px-4 py-3 text-[14px] text-[#b3261e]">{U.error}</p>}
+              {error && <p role="alert" className="mt-4 rounded-xl bg-[#fdecea] px-4 py-3 text-[14px] text-[#b3261e]">{U.error}</p>}
               <p className="mt-4 text-[16px] leading-7 text-ink-2">{U.body.replace("{category}", category)}</p>
               <form action={confirmUnsubscribe} className="mt-6">
                 <input type="hidden" name="locale" value={locale} />

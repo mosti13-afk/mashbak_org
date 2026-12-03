@@ -10,6 +10,7 @@ import { normalizeLinkedIn } from "@/lib/linkedin";
 import { submitApplication } from "@/server/actions/apply";
 import { SubmitButton } from "../ui/client";
 import { Combobox, PhoneInput, type Opt } from "./Combobox";
+import { buzz } from "@/lib/haptics";
 
 // Ported from H/06-source-code/src/components/forms/ApplicationForm.tsx (P7, V3, CL-5). Changes: funnel beacons
 // (docs/plans/M2.md decision 5), the 18+ date limit computed in Jerusalem by the page, labelled controls, full-width
@@ -59,7 +60,7 @@ function YesNo({ name, yes, no, labelledBy, value }: { name: string; yes: string
   return (
     <div role="radiogroup" aria-labelledby={labelledBy} className="grid grid-cols-2 gap-3">
       {[["true", yes], ["false", no]].map(([v, l]) => (
-        <label key={v} className="flex h-12 cursor-pointer items-center gap-3 rounded-[14px] border border-line px-4 text-[16px] has-[:checked]:border-navy has-[:checked]:bg-sky">
+        <label key={v} className="flex h-12 cursor-pointer items-center gap-3 rounded-xl border border-line px-4 text-[16px] has-[:checked]:border-navy has-[:checked]:bg-sky">
           <input type="radio" name={name} value={v} required defaultChecked={value === v} className="h-4 w-4 accent-navy" />{l}
         </label>
       ))}
@@ -84,6 +85,42 @@ export function ApplicationForm({ t, locale, lists, maxDob, error }: { t: T; loc
     document.addEventListener("visibilitychange", save);
     return () => { window.removeEventListener("pagehide", save); document.removeEventListener("visibilitychange", save); };
   }, []);
+  // D116 (UI-03): a field that is not filled in right gets its message under it, in the page's language, instead of the
+  // browser's bubble (which sat partly under the sticky header). The first such field is brought to the middle of the
+  // screen and focused. The global FieldMessages listener has already put the words in the page's language.
+  useEffect(() => {
+    const f = form.current;
+    if (!f) return;
+    let first: HTMLElement | null = null;
+    const box = (el: HTMLElement) => (el.closest("[role=radiogroup], label, [data-field]") as HTMLElement | null) ?? el;
+    const drop = (el: HTMLElement) => { const b = box(el); if (b.nextElementSibling?.hasAttribute("data-field-error")) b.nextElementSibling.remove(); el.removeAttribute("aria-invalid"); };
+    const onInvalid = (e: Event) => {
+      const el = e.target as HTMLInputElement;
+      e.preventDefault();
+      drop(el);
+      const p = document.createElement("p");
+      p.setAttribute("data-field-error", "");
+      p.className = "mt-1.5 text-[14px] font-bold text-danger";
+      p.textContent = el.validationMessage;
+      box(el).insertAdjacentElement("afterend", p);
+      el.setAttribute("aria-invalid", "true");
+      if (!first) {
+        first = el;
+        buzz("error");
+        requestAnimationFrame(() => {
+          const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          box(el).scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+          el.focus({ preventScroll: true });
+          first = null;
+        });
+      }
+    };
+    const onEdit = (e: Event) => { const el = e.target as HTMLElement; if (el.getAttribute("aria-invalid")) drop(el); };
+    f.addEventListener("invalid", onInvalid, true);
+    f.addEventListener("input", onEdit, true);
+    f.addEventListener("change", onEdit, true);
+    return () => { f.removeEventListener("invalid", onInvalid, true); f.removeEventListener("input", onEdit, true); f.removeEventListener("change", onEdit, true); };
+  }, [round]);
   const save = () => { if (form.current) writeDraft(form.current); };
   const startOver = () => { clearDraft(); setDraft({}); setRestored(false); setRound((n) => n + 1); setStep(1); };
   const started = useRef(false);
@@ -97,7 +134,7 @@ export function ApplicationForm({ t, locale, lists, maxDob, error }: { t: T; loc
     if (n > step) {
       const inputs = [...(step1.current?.querySelectorAll("input,select,textarea") ?? [])] as HTMLInputElement[];
       const bad = inputs.find((i) => !i.checkValidity());
-      if (bad) { bad.reportValidity(); return; }
+      if (bad) { bad.reportValidity(); return; } // the message shows under the field (D116)
       beacon("application_step2");
     }
     setStep(n);
@@ -123,9 +160,9 @@ export function ApplicationForm({ t, locale, lists, maxDob, error }: { t: T; loc
           </li>
         ))}
       </ol>
-      {error && <p role="alert" className="mb-5 rounded-[14px] bg-danger-soft p-3 text-sm font-bold text-danger-deep">{error}</p>}
+      {error && <p role="alert" className="mb-5 rounded-xl bg-danger-soft p-3 text-sm font-bold text-danger-deep">{error}</p>}
       {restored && (
-        <p role="status" className="mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-[14px] bg-mint-soft px-4 py-3 text-[14px] leading-6 text-navy" data-testid="draft-restored">
+        <p role="status" className="mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-xl bg-mint-soft px-4 py-3 text-[14px] leading-6 text-navy" data-testid="draft-restored">
           <span className="font-bold">{t.draftRestored}</span>
           <button type="button" onClick={startOver} className="min-h-11 font-bold underline underline-offset-4">{t.draftClear}</button>
         </p>
@@ -136,7 +173,7 @@ export function ApplicationForm({ t, locale, lists, maxDob, error }: { t: T; loc
         <input type="text" name="website" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden />
         {/* Step 1: work (product decision 11 Nov 2026: professional details first, personal details second) */}
         <div ref={step1} className={clsx(step !== 1 && "hidden")}>
-          <h2 ref={head1} tabIndex={-1} className="mb-6 flex items-center gap-3 t-h2 outline-none"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-[12px] bg-mint-soft text-navy"><Briefcase className="h-5 w-5" aria-hidden /></span>{t.step2}</h2>
+          <h2 ref={head1} tabIndex={-1} className="mb-6 flex items-center gap-3 t-h2 outline-none"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-mint-soft text-navy"><Briefcase className="h-5 w-5" aria-hidden /></span>{t.step2}</h2>
           <div className="grid gap-5 sm:grid-cols-2">
             <label className="block min-w-0"><span className="label">{t.jobTitle}</span><input name="headline" required minLength={2} maxLength={60} defaultValue={draft.headline} placeholder={t.jobTitlePh} className="input" dir="auto" autoComplete="organization-title" /></label>
             <div className="min-w-0"><span id={lid("company")} className="label">{t.company}</span><Combobox name="company" labelledBy={lid("company")} options={lists.org} placeholder={t.companyPh} required allowAdd defaultValue={draft.company} {...common} /></div>
@@ -151,7 +188,7 @@ export function ApplicationForm({ t, locale, lists, maxDob, error }: { t: T; loc
 
         {/* Step 2: the person, the two consents and what happens next */}
         <div className={clsx(step !== 2 && "hidden")}>
-          <h2 ref={head2} tabIndex={-1} className="mb-6 flex items-center gap-3 t-h2 outline-none"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-[12px] bg-mint-soft text-navy"><UserRound className="h-5 w-5" aria-hidden /></span>{t.step1}</h2>
+          <h2 ref={head2} tabIndex={-1} className="mb-6 flex items-center gap-3 t-h2 outline-none"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-mint-soft text-navy"><UserRound className="h-5 w-5" aria-hidden /></span>{t.step1}</h2>
           <div className="grid gap-5 sm:grid-cols-2">
             <label className="block min-w-0"><span className="label">{t.fullName}</span><input name="full_name" required minLength={2} maxLength={50} defaultValue={draft.full_name} placeholder={t.fullNamePh} className="input" autoComplete="name" dir="auto" /></label>
             <label className="block min-w-0"><span className="label">{t.email}</span><input name="email" type="email" inputMode="email" required maxLength={80} defaultValue={draft.email} placeholder={t.emailPh} className="input rtl:text-right" dir="ltr" autoComplete="email" /></label>
@@ -165,7 +202,7 @@ export function ApplicationForm({ t, locale, lists, maxDob, error }: { t: T; loc
               <span id={lid("gender")} className="label">{t.gender}</span>
               <div role="radiogroup" aria-labelledby={lid("gender")} className="grid grid-cols-2 gap-3 sm:max-w-sm">
                 {[["male", t.male], ["female", t.female]].map(([v, l]) => (
-                  <label key={v} className="flex h-12 cursor-pointer items-center gap-3 rounded-[14px] border border-line px-4 has-[:checked]:border-navy has-[:checked]:bg-sky"><input type="radio" name="gender" value={v} required defaultChecked={draft.gender === v} className="h-4 w-4 accent-navy" />{l}</label>
+                  <label key={v} className="flex h-12 cursor-pointer items-center gap-3 rounded-xl border border-line px-4 has-[:checked]:border-navy has-[:checked]:bg-sky"><input type="radio" name="gender" value={v} required defaultChecked={draft.gender === v} className="h-4 w-4 accent-navy" />{l}</label>
                 ))}
               </div>
             </div>
@@ -203,7 +240,7 @@ export function ApplicationForm({ t, locale, lists, maxDob, error }: { t: T; loc
               <span>{c.consent}</span>
             </label>
           </div>
-          <p className="mt-5 flex items-center gap-2 rounded-[14px] bg-mint-soft px-4 py-3 text-[14px] font-bold leading-6 text-green-deep" data-testid="review-note"><Clock className="h-4 w-4 shrink-0" aria-hidden />{t.reviewNote}</p>
+          <p className="mt-5 flex items-center gap-2 rounded-xl bg-mint-soft px-4 py-3 text-[14px] font-bold leading-6 text-green-deep" data-testid="review-note"><Clock className="h-4 w-4 shrink-0" aria-hidden />{t.reviewNote}</p>
           <div className={clsx(nav, "!mt-5")}>
             <button type="button" onClick={() => go(1)} className={clsx(navBtn, "btn-outline")}><ChevronRight className="h-4 w-4 ltr:rotate-180" />{t.prev}</button>
             <SubmitButton className={clsx(navBtn, "btn-primary")}>{t.submit}</SubmitButton>

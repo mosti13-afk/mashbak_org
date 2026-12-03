@@ -82,8 +82,9 @@ export function Field({ label, hint, children, className }: { label: string; hin
 
 export function Check({ name, label, defaultChecked, required }: { name: string; label: string; defaultChecked?: boolean; required?: boolean }) {
   return (
-    <label className="flex cursor-pointer items-start gap-2.5 text-sm text-ink">
-      <input type="checkbox" name={name} defaultChecked={defaultChecked} required={required} className="mt-0.5 h-4.5 w-4.5 shrink-0 accent-navy" />
+    // D116 (UI-04, UI-37): the whole row is the tap area, at least 44 px high, with a 20 px box (18 px in a 22 px row before)
+    <label className="flex min-h-11 cursor-pointer items-center gap-3 py-1 text-[14px] text-ink">
+      <input type="checkbox" name={name} defaultChecked={defaultChecked} required={required} className="h-5 w-5 shrink-0 accent-navy" />
       <span>{label}</span>
     </label>
   );

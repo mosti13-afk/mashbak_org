@@ -23,8 +23,8 @@ describe("content seed", () => {
     expect(await count("member_reviews")).toBe(6);
     // counted by the seed's own slugs: other test files add companies of their own while this one runs
     expect((await service("select 1 from companies where slug = any($1)", [companiesSeed.defaultCompanies.map((c) => c.slug)])).rowCount).toBe(387); // 387 with 122 large employers (15 Nov 2026, D80); 265 after 127 unplaced companies left (15 Nov 2026, D73); 392 with Alpha Omega (15 Nov 2026, D67); 391 with the list of 14 Nov 2026 (D65: 310 more, 66 Co-Impact partners); 81 with the 46 companies outside high-tech (13 Nov 2026); 35 before; 36 until 12 Nov 2026: Elbit is not listed (lib/blocked-companies.ts)
-    expect(await count("dropdown_options")).toBe(322);
-    expect(dropdowns.length).toBe(322); // 318 from the handoff + 5 REFERRAL_SOURCE, less the test organisation zz_test_org (28 Nov 2026)
+    expect(await count("dropdown_options")).toBe(318);
+    expect(dropdowns.length).toBe(318); // 318 from the handoff + 5 REFERRAL_SOURCE, less the test organisation zz_test_org (28 Nov 2026), less four Egyptian cities (D116)
     const keys = (await service<{ key: string }>("select key from site_settings order by key")).rows.map((r) => r.key);
     expect(keys).toEqual(Object.keys(settings).sort());
   });

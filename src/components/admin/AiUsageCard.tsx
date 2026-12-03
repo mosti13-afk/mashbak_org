@@ -33,9 +33,9 @@ export function AiUsageCard({ L, s, flagged }: { L: AdminDict["notifications"]; 
       </div>
       <dl className="mt-4 grid grid-cols-3 gap-2">
         {stats.map(([k, label, value]) => (
-          <div key={k} className="min-w-0 rounded-[14px] bg-sky p-3" data-testid={`ai-${k}`}>
+          <div key={k} className="min-w-0 rounded-xl bg-sky p-3" data-testid={`ai-${k}`}>
             <dt className="text-xs leading-4 text-ink-2">{label}</dt>
-            <dd className="mt-1 text-lg font-bold text-ink" dir="ltr" style={{ textAlign: "start" }}>{value}</dd>
+            <dd className="mt-1 text-[20px] font-bold text-ink" dir="ltr" style={{ textAlign: "start" }}>{value}</dd>
           </div>
         ))}
       </dl>

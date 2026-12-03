@@ -51,14 +51,14 @@ export function Hero({ locale, L, faces, facts }: { locale: Locale; L: LandingDi
           {/* 28 Nov 2026, evening (Mostafa: the bubble and paperclip outline "is not very done well"): the photo stands on
               its own, large, with one soft shadow. No drawn imitation of the logo; the logo is in the header. */}
           {/* On a phone the photo is about 360 px wide; "62vw" keeps a dense screen on the 800 px file (80 KB, not 124) */}
-          <Picture src="/media/home/community.jpg" sizes="(min-width: 1024px) 560px, (max-width: 640px) 62vw, 100vw" alt={home[locale].heroAlt} width={1040} height={693} fetchPriority="high" className="relative aspect-[4/3] w-full rounded-[28px] object-cover shadow-[0_24px_60px_rgb(6_42_64/0.16)]" />
+          <Picture src="/media/home/community.jpg" sizes="(min-width: 1024px) 560px, (max-width: 640px) 62vw, 100vw" alt={home[locale].heroAlt} width={1040} height={693} fetchPriority="high" className="relative aspect-[4/3] w-full rounded-[24px] object-cover shadow-[0_24px_60px_rgb(6_42_64/0.16)]" />
         </figure>
         {/* Faces (three, rotating) beside the two headline numbers; the founding year lives on the About page */}
         <div className="flex flex-wrap items-center gap-x-5 gap-y-4 lg:col-start-1 lg:row-start-2 lg:self-start">
           {faces.length > 0 && <RotatingFaces faces={faces} />}
           <dl className="flex gap-2 sm:gap-3">
             {stats.map((s) => (
-              <div key={s.l} className="rounded-[18px] bg-white px-4 py-2.5 leading-tight ring-1 ring-line">
+              <div key={s.l} className="rounded-[20px] bg-white px-4 py-2.5 leading-tight ring-1 ring-line">
                 <dt className="sr-only">{s.l}</dt>
                 <dd className="text-[20px] font-bold text-navy"><bdi dir="ltr">{s.n}</bdi></dd>
                 <dd className="mt-0.5 text-[12px] leading-5 text-ink-2 sm:text-[14px]" aria-hidden>{s.l}</dd>
@@ -73,8 +73,8 @@ export function Hero({ locale, L, faces, facts }: { locale: Locale; L: LandingDi
 
 function UseCard({ icon, title, desc, children, className, tone = "bg-mint-soft text-navy" }: { icon: ReactNode; title: string; desc: string; children?: ReactNode; className?: string; tone?: string }) {
   return (
-    <article className={clsx("flex flex-col rounded-[28px] bg-white p-6 ring-1 ring-line sm:p-7", className)}>
-      <span className={clsx("grid h-12 w-12 place-items-center rounded-[14px]", tone)}>{icon}</span>
+    <article className={clsx("flex flex-col rounded-[24px] bg-white p-6 ring-1 ring-line sm:p-7", className)}>
+      <span className={clsx("grid h-12 w-12 place-items-center rounded-xl", tone)}>{icon}</span>
       <h3 className="mt-5 text-[20px] font-bold text-navy-ink">{title}</h3>
       <p className="mt-2 text-[16px] leading-7 text-ink-2">{desc}</p>
       {children && <div className="mt-6 flex flex-1 items-end">{children}</div>}
@@ -85,7 +85,7 @@ function UseCard({ icon, title, desc, children, className, tone = "bg-mint-soft 
 export function UseCases({ L }: { L: LandingDict }) {
   const U = L.uses;
   return (
-    <section data-landing-section="uses" className="bg-sky py-16 md:py-24">
+    <section data-landing-section="uses" className="bg-sky py-12 md:py-24">
       <div className="container-x">
         <div className="max-w-2xl">
           <h2 className="text-balance text-[28px] font-bold leading-[1.3] text-navy-ink md:text-[40px]">{U.title}</h2>
@@ -93,8 +93,8 @@ export function UseCases({ L }: { L: LandingDict }) {
         </div>
         <div className="mt-10 grid gap-4 md:grid-cols-2">
           <UseCard icon={<Building2 className="h-6 w-6" />} title={U.companies.t} desc={U.companies.d}>
-            <div className="flex w-full items-center gap-3 rounded-[18px] bg-sky p-3">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] bg-white font-bold text-navy ring-1 ring-line">{U.companies.co.slice(0, 1)}</span>
+            <div className="flex w-full items-center gap-3 rounded-[20px] bg-sky p-3">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white font-bold text-navy ring-1 ring-line">{U.companies.co.slice(0, 1)}</span>
               <span className="min-w-0 flex-1"><span className="block font-bold text-ink">{U.companies.co}</span><span className="block text-[14px] text-ink-2">{U.companies.members}</span></span>
               <span className="shrink-0 rounded-full bg-white px-3 py-1 text-[12px] font-bold text-navy ring-1 ring-line">{U.companies.jobs}</span>
             </div>
@@ -104,16 +104,16 @@ export function UseCases({ L }: { L: LandingDict }) {
               {U.referral.steps.map((s, i) => (
                 <li key={s} className="flex min-w-0 flex-1 flex-col gap-2">
                   <span className={clsx("h-1.5 rounded-full", i < 3 ? "bg-mint" : "bg-haze")} />
-                  <span className={clsx("flex items-center gap-1 truncate text-[12px]", i < 3 ? "font-bold text-green-deep" : "text-ink-2")}>{i < 3 && <Check className="h-3 w-3 shrink-0" />}{s}</span>
+                  <span className={clsx("flex items-center gap-1 truncate text-[12px]", i < 3 ? "font-bold text-green-deep" : "text-ink-2")}>{i < 3 && <Check className="h-4 w-4 shrink-0" />}{s}</span>
                 </li>
               ))}
             </ol>
           </UseCard>
           <UseCard icon={<Users className="h-6 w-6" />} title={U.asks.t} desc={U.asks.d} tone="bg-steel/20 text-navy">
-            <div className="w-full rounded-[18px] bg-sky p-3.5">
+            <div className="w-full rounded-[20px] bg-sky p-3.5">
               <span className="rounded-full bg-white px-2.5 py-0.5 text-[12px] font-bold text-navy ring-1 ring-line">{U.asks.tag}</span>
               <p className="mt-2 font-bold text-ink">{U.asks.text}</p>
-              <p className="mt-1 flex items-center gap-1.5 text-[14px] text-ink-2"><MessageSquareText className="h-3.5 w-3.5" />{U.asks.replies}</p>
+              <p className="mt-1 flex items-center gap-1.5 text-[14px] text-ink-2"><MessageSquareText className="h-4 w-4" />{U.asks.replies}</p>
             </div>
           </UseCard>
           <UseCard icon={<Bell className="h-6 w-6" />} title={U.notify.t} desc={U.notify.d} tone="bg-teal text-white">
@@ -148,7 +148,7 @@ export function MashbakniBand({ L }: { L: LandingDict }) {
           <p className="mt-3 max-w-2xl text-[16px] leading-8 text-white/75 md:text-[20px]">{M.sub}</p>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             {M.can.map((c) => (
-              <li key={c} className="flex gap-3 rounded-[18px] bg-white/[0.06] p-4 text-[16px] leading-7 text-white/90">
+              <li key={c} className="flex gap-3 rounded-[20px] bg-white/[0.06] p-4 text-[16px] leading-7 text-white/90">
                 <Check className="mt-1 h-5 w-5 shrink-0 text-mint" />{c}
               </li>
             ))}
@@ -163,12 +163,12 @@ export function MashbakniBand({ L }: { L: LandingDict }) {
   );
 }
 
-export function HowToJoin({ L, locale }: { L: LandingDict; locale: Locale }) {
+export function HowToJoin({ L }: { L: LandingDict }) {
   return (
-    <section id="how" data-landing-section="how" className="bg-sky py-16 md:py-24">
+    <section id="how" data-landing-section="how" className="bg-sky py-12 md:py-24">
       <div className="container-x">
         <h2 className="text-balance text-[28px] font-bold leading-[1.3] text-navy-ink md:text-[40px]">{L.how.title}</h2>
-        <ol className="mt-10 grid gap-8 md:grid-cols-3 md:gap-6">
+        <ol className="mt-6 grid gap-6 md:mt-10 md:grid-cols-3 md:gap-6">
           {L.how.steps.map((s, i) => (
             <li key={i} className="relative flex gap-4 md:flex-col">
               {i < L.how.steps.length - 1 && <span className="absolute start-5 top-12 h-[calc(100%-8px)] w-px bg-line md:start-14 md:top-5 md:h-px md:w-[calc(100%-40px)]" aria-hidden />}
@@ -180,7 +180,7 @@ export function HowToJoin({ L, locale }: { L: LandingDict; locale: Locale }) {
             </li>
           ))}
         </ol>
-        <Link href={`/${locale}/application`} className="btn btn-primary btn-lg mt-10">{L.hero.apply}</Link>
+        {/* D116 (UI-17): no join button here; the closing band right after the questions carries it */}
       </div>
     </section>
   );
@@ -188,7 +188,7 @@ export function HowToJoin({ L, locale }: { L: LandingDict; locale: Locale }) {
 
 export function FinalCta({ L, locale }: { L: LandingDict; locale: Locale }) {
   return (
-    <section data-landing-section="cta" className="container-x py-16 md:py-24">
+    <section data-landing-section="cta" className="container-x py-12 md:py-24">
       {/* The same navy band as the inner pages */}
       <BubbleBand>
         <h2 className="mx-auto max-w-2xl text-balance text-[28px] font-bold leading-[1.3] md:text-[40px]">{L.cta.title}</h2>
@@ -210,7 +210,7 @@ export function HomeEvents({ events, locale, past, coming }: { events: EventWith
   if (!events.length && !coming) return null;
   const labels = { registered: t.events.registered, online: t.events.online, waitlist: t.events.waitlisted };
   return (
-    <section data-landing-section="events" className="bg-white py-16 md:py-24">
+    <section data-landing-section="events" className="bg-white py-12 md:py-24">
       <div className="container-x">
         {/* D101: on the page's edge like every other section, with the link at the end of the heading row */}
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -251,7 +251,7 @@ export function Community({ locale, facts, photo }: { locale: Locale; facts: Her
           <p className="mt-4 text-[16px] font-bold leading-7 text-navy">{C.coimpact.replace("{year}", facts.since)}</p>
           {/* About page only: the Co-Impact logo on a white tile (the logo sits on white or navy, never on a tint) */}
           {photo && (
-            <a href={COIMPACT_URL} target="_blank" rel="noreferrer" data-testid="about-coimpact" className="mt-4 inline-flex rounded-[14px] bg-white px-4 py-3 ring-1 ring-line">
+            <a href={COIMPACT_URL} target="_blank" rel="noreferrer" data-testid="about-coimpact" className="mt-4 inline-flex rounded-xl bg-white px-4 py-3 ring-1 ring-line">
               <CoImpactLogo height={30} />
             </a>
           )}
@@ -308,12 +308,12 @@ export function Platform({ L, locale }: { L: LandingDict; locale: Locale }) {
           <p className="mt-3 text-[16px] leading-8 text-ink-2 md:text-[20px]">{P.sub}</p>
           <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
             {items.map((x) => (
-              <li key={x.t} className="flex items-center gap-3 rounded-[16px] bg-sky px-3.5 py-3">
-                <span className={clsx("grid h-10 w-10 shrink-0 place-items-center rounded-[12px]", x.tone)} aria-hidden>{x.icon}</span>
+              <li key={x.t} className="flex items-center gap-3 rounded-[20px] bg-sky px-3.5 py-3">
+                <span className={clsx("grid h-10 w-10 shrink-0 place-items-center rounded-xl", x.tone)} aria-hidden>{x.icon}</span>
                 <span className="text-[16px] font-bold text-navy-ink">{x.t}</span>
               </li>
             ))}
-            <li className="flex items-center gap-3 rounded-[16px] bg-navy-deep px-3.5 py-3 text-white">
+            <li className="flex items-center gap-3 rounded-[20px] bg-navy-deep px-3.5 py-3 text-white">
               <MashbakniButton size={40} label={L.demo.mbk} className="shrink-0" />
               <span className="text-[16px] font-bold">{L.mbk.title}</span>
             </li>

@@ -79,9 +79,9 @@ export function LiveProvider({ initial, stamp, locale, href, copy, off, children
     <Badge.Provider value={state.badge}>
       {children}
       {/* The region is always there, so a screen reader announces the text when it appears */}
-      <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-4 top-[68px] z-40 mx-auto max-w-sm lg:inset-x-auto lg:end-6 lg:top-6 lg:mx-0 lg:w-[360px]">
+      <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-4 bottom-[calc(100px+env(safe-area-inset-bottom))] z-40 mx-auto max-w-sm lg:inset-x-auto lg:bottom-auto lg:end-6 lg:top-6 lg:mx-0 lg:w-[360px]">
         {toast && (
-          <div className="pointer-events-auto flex items-center gap-3 rounded-[20px] border border-line bg-white p-3 ps-4 shadow-[0_10px_30px_rgb(10_71_109/0.18)]" data-testid="live-toast">
+          <div className="toast-in pointer-events-auto flex items-center gap-3 rounded-[20px] border border-line bg-white p-3 ps-4 shadow-[0_10px_30px_rgb(10_71_109/0.18)]" data-testid="live-toast">
             <Bell className="h-5 w-5 shrink-0 text-green-deep" aria-hidden />
             <p className="line-clamp-2 min-w-0 flex-1 text-[14px] font-bold leading-5 text-ink" dir="auto">{toast.title}</p>
             <Link href={href} onClick={() => setToast(null)} className="tap flex min-h-11 shrink-0 items-center rounded-xl px-2 text-[14px] font-bold text-navy hover:underline" data-testid="live-toast-view">{copy.view}</Link>

@@ -222,7 +222,7 @@ export function Mashbakni({ locale, copy, firstName, memberId, ask }: { locale: 
             <div className="mt-6 grid w-full gap-2 sm:grid-cols-2">
               {copy.suggestions.map((s) => (
                 <button key={s} type="button" onClick={() => send(s)} disabled={busy || !!limit} data-testid="mashbakni-starter"
-                  className="min-h-11 rounded-2xl border border-line bg-white px-4 py-3 text-start text-[14px] leading-6 text-ink-2 transition hover:border-mint hover:bg-mint-soft hover:text-ink disabled:opacity-60 sm:last:odd:col-span-2">{s}</button>
+                  className="min-h-11 rounded-[20px] border border-line bg-white px-4 py-3 text-start text-[14px] leading-6 text-ink-2 transition hover:border-mint hover:bg-mint-soft hover:text-ink disabled:opacity-60 sm:last:odd:col-span-2">{s}</button>
               ))}
             </div>
           </div>

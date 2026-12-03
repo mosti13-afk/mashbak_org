@@ -14,7 +14,7 @@ type L = AdminDict["notifications"]["inbox"];
 /** The reply box of one conversation (PLAN D83). Closed with a note after 24 hours (WhatsApp's rule). */
 export function InboxReply({ locale, phone, open, L }: { locale: Locale; phone: string; open: boolean; L: L }) {
   const [state, action] = useActionState(replyAction, {} satisfies ReplyState);
-  if (!open) return <p className="rounded-[14px] bg-sky px-4 py-3 text-sm leading-6 text-ink-2" data-testid="inbox-window">{L.window}</p>;
+  if (!open) return <p className="rounded-xl bg-sky px-4 py-3 text-sm leading-6 text-ink-2" data-testid="inbox-window">{L.window}</p>;
   return (
     <form key={state.n ?? 0} action={action} className="space-y-2" data-testid="inbox-reply">
       <input type="hidden" name="locale" value={locale} />
@@ -25,7 +25,7 @@ export function InboxReply({ locale, phone, open, L }: { locale: Locale; phone: 
       {state.result === "invalid" && <Notice tone="red">{L.invalid}</Notice>}
       <div className="flex items-end gap-2">
         <textarea name="text" required maxLength={4096} rows={2} defaultValue={state.text ?? ""} aria-label={L.reply} placeholder={L.reply}
-          className="min-h-12 flex-1 resize-y rounded-[14px] border border-line bg-white px-3 py-2 text-[15px] leading-6" data-testid="inbox-text" />
+          className="min-h-12 flex-1 resize-y rounded-xl border border-line bg-white px-3 py-2 text-[16px] leading-6" data-testid="inbox-text" />
         <SendButton label={L.send} />
       </div>
     </form>

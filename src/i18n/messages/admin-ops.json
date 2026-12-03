@@ -55,6 +55,7 @@
       "sendBody": "عدد من تصلهم الرسالة على واتساب: {n}."
     },
     "settings": {
+      "switchOn": "مفعّل", "switchOff": "متوقف",
       "groups": {
         "home": "الصفحة الرئيسية",
         "about": "صفحة عن مشبك",
@@ -170,6 +171,7 @@
       "sendBody": "People who get this on WhatsApp: {n}."
     },
     "settings": {
+      "switchOn": "On", "switchOff": "Off",
       "groups": {
         "home": "Home page",
         "about": "About page",
@@ -285,6 +287,7 @@
       "sendBody": "מספר האנשים שיקבלו את ההודעה בוואטסאפ: {n}."
     },
     "settings": {
+      "switchOn": "פעיל", "switchOff": "כבוי",
       "groups": {
         "home": "עמוד הבית",
         "about": "עמוד אודות",

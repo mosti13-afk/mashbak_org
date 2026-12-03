@@ -21,7 +21,8 @@ test("the app tour opens once, points at each place on screen, and can be replay
   const id = await createMember(email);
   await sql("update profiles set tour_done_at = null where id = $1", [id]);
   const page = await signInAs(browser, email);
-  await page.goto("/ar/app");
+  // D116: the tour shows on Home once (it is recorded as seen when it opens), so a second load of Home would not show it
+  if (!/\/ar\/app$/.test(new URL(page.url()).pathname)) await page.goto("/ar/app");
   const t = page.getByTestId("app-tour");
   await expect(t).toHaveAttribute("data-step", "welcome");
   await expect(t.getByRole("dialog")).toContainText(T.steps.welcome.t);

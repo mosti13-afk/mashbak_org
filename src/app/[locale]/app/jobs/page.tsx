@@ -121,7 +121,8 @@ export default async function Jobs({ params, searchParams }: { params: Promise<{
         clear={f !== "all" || narrowed ? { href: href({ f: "all", fld: "", r: "", p: "" }), label: F.clear } : null}
         // D101: on a phone the two lists and the four other choices open with one button, so the first job is on the
         // first screen (before: at 720 of 844 px); from sm they are all in view. Open while one of them is on.
-        fold={{ label: M.jobs.moreFilters, open: !!field || !!region || more4.includes(f) }}
+        // D116 (UI-11): folded at every width, with the number of filters that are on
+        fold={{ label: M.jobs.moreFilters, open: !!field || !!region || more4.includes(f), everywhere: true, count: Number(!!field) + Number(!!region) + Number(more4.includes(f)) }}
         extra={(
           <div className="no-scrollbar fade-end -mx-4 mt-2 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0" data-testid="more-filters">
             {([["mgr", M.jobs.managerial], ["members", M.jobs.members], ["careers", M.jobs.careers], ["mine", M.jobs.mine]] as const).map(([k, label]) => (

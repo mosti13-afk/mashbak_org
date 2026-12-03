@@ -178,7 +178,7 @@ export default async function AdminNotifications({ params, searchParams }: { par
                   <ol className="flex-1 space-y-2 overflow-y-auto" data-testid="inbox-messages">
                     {(items ?? []).map((m) => (
                       <li key={m.id} className={`flex ${m.direction === "out" ? "justify-end" : "justify-start"}`}>
-                        <div className={`max-w-[85%] rounded-[16px] px-3 py-2 text-[15px] leading-6 ${m.direction === "out" ? "bg-navy text-white" : "bg-sky text-ink"}`} data-testid={`inbox-${m.direction}`}>
+                        <div className={`max-w-[85%] rounded-[20px] px-3 py-2 text-[14px] leading-6 ${m.direction === "out" ? "bg-navy text-white" : "bg-sky text-ink"}`} data-testid={`inbox-${m.direction}`}>
                           {m.kind === "template" ? <span className="italic">{fmtA(I.template, { name: m.template ?? "" })}</span>
                             : m.kind === "reaction" ? <span>{fmtA(I.reacted, { emoji: m.body ?? "" })}</span>
                             : <span className="whitespace-pre-wrap break-words" dir="auto">{label(m.kind, m.body)}</span>}
@@ -232,8 +232,8 @@ export default async function AdminNotifications({ params, searchParams }: { par
                 <span className="min-w-0 flex-1 break-words font-bold" dir="auto">{def.subject[locale]}</span>
                 <code className="text-xs text-ink-2" dir="ltr">{k}</code>
                 {row && <span className="badge badge-mint">{adminDict[locale].settings.custom}</span>}
-                {emailOn && <span className="badge badge-navy" title={L.emailOn}><Mail className="h-3 w-3" aria-label={L.emailOn} /></span>}
-                {def.wa && waOn && <span className="badge badge-mint" title={L.waOn}><MessageCircle className="h-3 w-3" aria-label={L.waOn} /></span>}
+                {emailOn && <span className="badge badge-navy" title={L.emailOn}><Mail className="h-4 w-4" aria-label={L.emailOn} /></span>}
+                {def.wa && waOn && <span className="badge badge-mint" title={L.waOn}><MessageCircle className="h-4 w-4" aria-label={L.waOn} /></span>}
               </summary>
               <form action={saveNotificationTemplate} className="space-y-3 border-t border-line p-4 sm:p-5">
                 {hidden}<input type="hidden" name="key" value={k} />
@@ -242,7 +242,7 @@ export default async function AdminNotifications({ params, searchParams }: { par
                   {def.wa && <Check name="whatsapp_enabled" label={L.waOn} defaultChecked={waOn} />}
                 </div>
                 <p className="flex items-start gap-1.5 text-xs leading-5 text-ink-2" data-testid="meta-note">
-                  <MessageCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-green-deep" aria-hidden />
+                  <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-green-deep" aria-hidden />
                   {META.has(k)
                     ? <span>{L.metaApproved.split("{name}")[0]}<code dir="ltr" className="break-all">{waName(k)}</code>{L.metaApproved.split("{name}")[1]}</span>
                     : <span>{L.metaNone}</span>}
@@ -324,7 +324,7 @@ export default async function AdminNotifications({ params, searchParams }: { par
                   <details className="mt-1">
                     <summary className="flex min-h-11 cursor-pointer items-center text-xs font-bold text-navy lg:min-h-0">{L.preview}</summary>
                     {r.payload && (
-                      <div className="mt-2 max-w-md rounded-[14px] bg-mint-soft p-2.5 text-xs leading-5 text-ink" data-testid="wa-payload">
+                      <div className="mt-2 max-w-md rounded-xl bg-mint-soft p-2.5 text-xs leading-5 text-ink" data-testid="wa-payload">
                         <p className="break-all font-bold" dir="ltr" style={{ textAlign: "start" }}>{r.payload.name} <span className="font-normal text-ink-2">({r.payload.lang})</span></p>
                         {r.payload.params.length > 0 && (
                           <>
@@ -337,7 +337,7 @@ export default async function AdminNotifications({ params, searchParams }: { par
                       </div>
                     )}
                     {r.subject && <p className="mt-2 break-words text-xs font-bold text-ink" dir="auto">{r.subject}</p>}
-                    {r.body && <p className="mt-1 max-w-md whitespace-pre-line break-words rounded-[14px] rounded-ss-[4px] bg-sky p-2.5 text-xs leading-5 text-ink" dir="auto">{r.body}</p>}
+                    {r.body && <p className="mt-1 max-w-md whitespace-pre-line break-words rounded-xl rounded-ss-[4px] bg-sky p-2.5 text-xs leading-5 text-ink" dir="auto">{r.body}</p>}
                   </details>
                 )}
               </div>,

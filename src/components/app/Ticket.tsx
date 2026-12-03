@@ -29,11 +29,11 @@ export async function Ticket({ e, reg, locale, name, labels }: {
         <p className="text-[12px] text-mint">{labels.ticket}</p>
         <p className="break-words font-bold" dir="auto">{tr(e.title, locale)}</p>
         <p className="mt-2 flex items-center gap-1.5 text-[14px] text-white/80">
-          <CalendarDays className="h-3.5 w-3.5 shrink-0" aria-hidden />
+          <CalendarDays className="h-4 w-4 shrink-0" aria-hidden />
           <span>{fmtDate(e.starts_at, locale, { weekday: "short", day: "numeric", month: "long" })} · <span dir="ltr">{fmtTime(e.starts_at, locale)}</span></span>
         </p>
         <p className="mt-1 flex min-w-0 items-center gap-1.5 text-[14px] text-white/80">
-          {e.is_online ? <Video className="h-3.5 w-3.5 shrink-0" aria-hidden /> : <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden />}
+          {e.is_online ? <Video className="h-4 w-4 shrink-0" aria-hidden /> : <MapPin className="h-4 w-4 shrink-0" aria-hidden />}
           <span className="min-w-0 break-words" dir="auto">{e.is_online ? labels.online : tr(e.location, locale)}</span>
         </p>
       </div>

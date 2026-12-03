@@ -92,7 +92,7 @@
 /* D102: a question of the welcome steps arriving. Short and once. (A fade on every page of the member app was tried
    the same evening and removed: for its 200 ms the text is paler, and the contrast check caught it.) */
 @keyframes step-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-.step-in { animation: step-in 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.step-in { animation: step-in var(--dur-base) var(--ease-out-soft) backwards; }
 /* D104: the profile completion bar fills from empty, then each missing item settles in. Transform only (no fade), so
    the text never shows paler; the reduced-motion rule below stops both. */
 @keyframes completion-fill { from { transform: scaleX(0); } to { transform: none; } }
@@ -105,6 +105,17 @@
   from { opacity: 0; transform: translateY(-16px); }
   to { opacity: 1; transform: none; }
 }
+
+/* D116 (UI-26): three durations and one ease for everything that moves in answer to the member. Press feedback keeps
+   its own 80 ms in and 320 ms spring out (.btn, .tap). */
+:root { --dur-fast: 150ms; --dur-base: 240ms; --dur-slow: 400ms; --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1); }
+/* D116 (UI-01): the loading outline of a page. A soft light passes over grey shapes; reduced motion stops it. */
+@keyframes skel { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+.skel { background: linear-gradient(90deg, var(--color-haze) 30%, #f3f7f9 50%, var(--color-haze) 70%) 0 0 / 200% 100%; animation: skel 1.2s linear infinite; }
+/* D116 (UI-08, UI-24): a toast and a done sheet arrive in the base time, 8 px of travel */
+@keyframes toast-in { from { transform: translateY(8px); } to { transform: none; } }
+.toast-in { animation: toast-in var(--dur-base) var(--ease-out-soft) backwards; }
+@media (prefers-reduced-motion: reduce) { .skel { animation: none; } }
 
 html, body { overflow-x: clip; }
 html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; scroll-padding-top: 88px; }
@@ -189,7 +200,7 @@ body {
      The hover border colour stays a utility on the element: a utility border (border-line) outranks this layer. */
   .card-link { @apply transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)] focus-visible:-translate-y-0.5 focus-visible:shadow-[var(--shadow-lift)]; }
   .card-link:active { transform: scale(0.985); }
-  .panel { @apply rounded-[28px] bg-white; }
+  .panel { @apply rounded-[24px] bg-white; }
 
   /* Grouped lists, like a native app */
   .list { @apply overflow-hidden rounded-[20px] border border-line bg-white; }

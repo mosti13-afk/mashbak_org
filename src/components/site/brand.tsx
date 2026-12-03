@@ -9,7 +9,7 @@ import type { ReactNode } from "react";
  * few hours on 28 Nov 2026; Mostafa found the imitation of the logo not well done, so it is a plain rounded band.
  */
 export function BubbleBand({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={clsx("rounded-[28px] bg-navy-deep px-6 py-12 text-center text-white sm:px-12 sm:py-16", className)}>{children}</div>;
+  return <div className={clsx("rounded-[24px] bg-navy-deep px-6 py-12 text-center text-white sm:px-12 sm:py-16", className)}>{children}</div>;
 }
 
 /** The five station icons from the brand kit (03_Pillar_Icons, on their colour circle), in the order of the items:

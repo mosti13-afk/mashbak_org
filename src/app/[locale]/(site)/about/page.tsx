@@ -30,7 +30,7 @@ export default async function About({ params }: LocaleParams) {
       </PageHero>
 
       <section className="container-x pb-16 md:pb-24">
-        <div className="grid items-center gap-8 rounded-[32px] bg-sky p-4 sm:p-8 lg:grid-cols-[1fr_1.2fr] lg:gap-12">
+        <div className="grid items-center gap-8 rounded-[24px] bg-sky p-4 sm:p-8 lg:grid-cols-[1fr_1.2fr] lg:gap-12">
           <div className="px-2">
             <h2 className="t-h2">{t.about.cardTop}</h2>
             <p className="mt-3 text-[16px] leading-8 text-ink-2">{t.about.body.replace("{companies}", facts.companies.replace(/\D/g, "") || "300")}</p>

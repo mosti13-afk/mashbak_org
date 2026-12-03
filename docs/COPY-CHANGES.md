@@ -3210,3 +3210,14 @@ No other new string in D102 (the hero, the closing band, the fade above the tab 
 | notify templates | account_opened_by_phone.subject | new (email to the account's address when it is first opened by phone) | أول دخول إلى حسابك في مشبك برقم الهاتف | Your Mashbak account was opened by phone | החשבון שלך במשבק נפתח עם מספר טלפון |
 | notify templates | account_opened_by_phone.body | new | أهلًا {name}، فُتح حسابك في مشبك لأول مرة برقم الهاتف المنتهي بـ {digits}. إذا كان هذا الدخول منك، فلا حاجة إلى أي خطوة. إذا لم يكن منك، يُرجى الردّ على هذه الرسالة وسنتحقّق من الأمر. | Hi {name}, Your Mashbak account was opened for the first time with the phone number ending in {digits}. If this was you, there is nothing to do. If it was not you, please reply to this email and we will look into it. | שלום {name}, החשבון שלך במשבק נפתח לראשונה עם מספר הטלפון שמסתיים ב-{digits}. אם הכניסה הזו שלך, אין צורך לעשות דבר. אם לא, אפשר להשיב למייל הזה ונבדוק את העניין. |
 | admin-ops | members.page.emailCheck, emailVerified, emailUnverified | new (admin member page: row label and badge) | تأكيد البريد الإلكتروني / البريد مؤكد / البريد غير مؤكد | Email confirmation / Email confirmed / Email not confirmed | אישור המייל / המייל אושר / המייל לא אושר |
+
+### D116: the UI and UX review (3 Dec 2026)
+
+| File | Key | Change | ar | en | he |
+|---|---|---|---|---|---|
+| app-shell-navigation | loading | new (screen readers, while a member tab loads) | جارٍ التحميل | Loading | טוען |
+| public-site | login.resendIn | new (the sign-in code step, before a new code may be sent) | إرسال رمز جديد بعد {t} | New code in {t} | קוד חדש בעוד {t} |
+| member-area | requests.emptyUpdates, emptyUpdatesSub | new (Activity, Updates tab with nothing in it) | لا تحديثات بعد. / ستظهر هنا ردود الأعضاء على طلباتك وتذكيرات الفعاليات. | No updates yet. / Replies to your requests and event reminders will show here. | אין עדכונים עדיין. / כאן יופיעו תשובות לבקשות שלך ותזכורות לאירועים. |
+| app-dictionary | events.goingCount | new (Events, the next event, from five registrations) | سجّل {n} من الأعضاء | {n} members registered | {n} חברים וחברות נרשמו |
+| admin-ops | settings.switchOn, switchOff | new (admin Settings, an on/off setting) | مفعّل / متوقف | On / Off | פעיל / כבוי |
+| admin | companies.howItWorks | new (admin Companies, opens the rest of the intro) | كيف تعمل المزامنة | How sync works | איך הסנכרון עובד |

@@ -16,6 +16,7 @@
     "updates": "التحديثات",
     "back": "رجوع",
     "live": { "view": "عرض", "close": "إغلاق" },
+    "loading": "جارٍ التحميل",
     "acc": {
       "myProfile": "ملفي الشخصي",
       "editProfile": "تعديل الملف",
@@ -51,6 +52,7 @@
     "updates": "Updates",
     "back": "Back",
     "live": { "view": "View", "close": "Close" },
+    "loading": "Loading",
     "acc": {
       "myProfile": "My profile",
       "editProfile": "Edit profile",
@@ -86,6 +88,7 @@
     "updates": "עדכונים",
     "back": "חזרה",
     "live": { "view": "לצפייה", "close": "סגירה" },
+    "loading": "טוען",
     "acc": {
       "myProfile": "הפרופיל שלי",
       "editProfile": "עריכת פרופיל",

@@ -169,11 +169,11 @@ export function LanguageSeg({ locale, dark = false }: { locale: Locale; dark?: b
   const router = useRouter();
   const names: Record<Locale, string> = { ar: "العربية", en: "English", he: "עברית" };
   return (
-    <div className={clsx("flex gap-1 rounded-[14px] p-1", dark ? "bg-white/10" : "bg-haze")} role="radiogroup" data-testid="language-switcher">
+    <div className={clsx("flex gap-1 rounded-xl p-1", dark ? "bg-white/10" : "bg-haze")} role="radiogroup" data-testid="language-switcher">
       {locales.map((l) => (
         <button key={l} type="button" role="radio" aria-checked={l === locale} lang={l}
           onClick={() => { const p = path.split("/"); p[1] = l; router.push(p.join("/") + window.location.search); }}
-          className={clsx("h-11 flex-1 rounded-[10px] px-3 text-[14px] transition-colors",
+          className={clsx("h-11 flex-1 rounded-xl px-3 text-[14px] transition-colors",
             l === locale ? (dark ? "bg-white font-bold text-navy" : "bg-white font-bold text-navy shadow-[0_1px_2px_rgb(6_42_64/0.08)]") : dark ? "text-white/75 hover:text-white" : "text-ink-2")}>
           {names[l]}
         </button>

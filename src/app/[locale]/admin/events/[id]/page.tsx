@@ -285,7 +285,7 @@ export default async function AdminEvent({ params, searchParams }: { params: Pro
             <form action={checkinTicket} className="card space-y-4 p-5 sm:p-6" data-testid="checkin-preview">
               <h2 className="label">{E.confirmCheckin}</h2>
               <div className="flex min-w-0 items-center justify-between gap-3">
-                <span className="min-w-0 break-words text-lg font-bold" dir="auto">{preview.name}</span>
+                <span className="min-w-0 break-words text-[16px] font-bold" dir="auto">{preview.name}</span>
                 <StatusBadge status={preview.status} label={S[preview.status]} />
               </div>
               {preview.checked_in_at && (
@@ -305,7 +305,7 @@ export default async function AdminEvent({ params, searchParams }: { params: Pro
               waitlist: D.waitlist, counted: t.admin.checkedIn,
             }} />
           <form action={checkinTicket} className="card space-y-4 p-5 text-center sm:p-6">
-            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-navy text-white"><QrCode className="h-7 w-7" aria-hidden /></span>
+            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-[20px] bg-navy text-white"><QrCode className="h-6 w-6" aria-hidden /></span>
             <p className="text-sm text-ink-2">{E.scanHint}</p>
             <input type="hidden" name="locale" value={locale} />
             <input type="hidden" name="event_id" value={id} />

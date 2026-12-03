@@ -38,7 +38,8 @@ export default async function AdminDropdowns({ params, searchParams }: { params:
   const type = types.find((ty) => ty === sp(q.type)) ?? types[0];
   const b = `/${locale}/admin/dropdowns`;
   const pending = all.filter((d) => d.status === "pending");
-  const items = all.filter((d) => d.type === type && d.status === "approved").sort((a, z) => a.sort_order - z.sort_order);
+  // D116 (UI-34): the options in use first, the switched-off ones after them
+  const items = all.filter((d) => d.type === type && d.status === "approved").sort((a, z) => Number(z.is_active) - Number(a.is_active) || a.sort_order - z.sort_order);
   // 30 a page (site review, 13 Nov 2026): a list such as cities or skills runs to hundreds of rows, each with its form
   const pg = pageSlice(items, sp(q.page));
   const hidden = (ty = type) => <><input type="hidden" name="locale" value={locale} /><input type="hidden" name="type" value={ty} /></>;

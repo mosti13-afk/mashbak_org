@@ -59,7 +59,7 @@ export function InstallRow({ label, iosHint }: { label: string; iosHint: string 
           } else setHint((h) => !h);
         }}
       >
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-sky text-navy" aria-hidden><Download className="h-[18px] w-[18px]" /></span>
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-sky text-navy" aria-hidden><Download className="h-[18px] w-[18px]" /></span>
         <span className="min-w-0 flex-1 text-[16px] text-ink">{label}</span>
       </button>
       {hint && (

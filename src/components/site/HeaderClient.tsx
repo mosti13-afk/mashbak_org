@@ -75,7 +75,7 @@ export function MobileMenu({ links, join, login, menuLabel, closeLabel }: { link
       {open && createPortal(
         <div ref={sheet} className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label={menuLabel}>
           <button type="button" aria-label={closeLabel} tabIndex={-1} className="absolute inset-0 animate-[fade_0.2s_ease-out_both] bg-navy-deep/40 motion-reduce:animate-none" onClick={() => setOpen(false)} />
-          <div className="absolute inset-x-0 top-0 max-h-dvh animate-[sheet_0.28s_cubic-bezier(0.2,0.7,0.2,1)_both] overflow-y-auto overscroll-contain rounded-b-[28px] bg-white p-4 pb-6 shadow-[var(--shadow-float)] motion-reduce:animate-none">
+          <div className="absolute inset-x-0 top-0 max-h-dvh animate-[sheet_0.28s_cubic-bezier(0.2,0.7,0.2,1)_both] overflow-y-auto overscroll-contain rounded-b-[24px] bg-white p-4 pb-6 shadow-[var(--shadow-float)] motion-reduce:animate-none">
             <div className="flex justify-end">
               <button type="button" onClick={() => setOpen(false)} aria-label={closeLabel} autoFocus className="grid h-11 w-11 place-items-center rounded-full hover:bg-sky"><X className="h-6 w-6" aria-hidden /></button>
             </div>

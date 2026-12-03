@@ -16,6 +16,7 @@ import { displayName, fmtDate, fmtTime } from "@/lib/format";
 import type { EventWithStats, Profile } from "@/lib/types";
 import { loginPath } from "@/server/actions/back";
 import { cancelEvent, registerEvent } from "@/server/actions/community";
+import { DoneCard } from "@/components/shell/page";
 
 // Ported from H/06-source-code/src/components/EventDetail.tsx.
 // Public page (docs/plans/M2.md decision 14): visitors get "Sign in to register" (which returns to the member event page
@@ -27,7 +28,7 @@ export type RegNotice = "registered" | "waitlist" | "full" | "closed" | "cancell
 export interface MemberMode { C: CommunityDict; notice?: RegNotice | null }
 
 function Fact({ icon, children }: { icon: ReactNode; children: ReactNode }) {
-  return <div className="row min-h-[56px]"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-sky text-navy" aria-hidden>{icon}</span><span className="min-w-0 text-[14px] text-ink">{children}</span></div>;
+  return <div className="row min-h-[56px]"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-sky text-navy" aria-hidden>{icon}</span><span className="min-w-0 text-[14px] text-ink">{children}</span></div>;
 }
 
 /** Server components render per request, so reading the clock here is intended. */
@@ -103,10 +104,13 @@ export async function EventDetail({ e, locale, t, viewer, backHref, member, extr
         <ChevronLeft className="h-5 w-5 rtl:rotate-180" aria-hidden /><span className="-ms-0.5">{t.common.back}</span>
       </Link>
       {off && member && <div role="status" data-testid="event-cancelled"><Notice tone="amber">{member.C.events.eventCancelled}</Notice></div>}
-      {notice && !off && <div role="status" data-testid="reg-notice"><Notice tone={tone}>{notice}</Notice></div>}
+      {/* D116 (UI-24): a seat just booked is a done moment (Mashbakni, a short success vibration); the other notices stay */}
+      {notice && !off && (member?.notice === "registered"
+        ? <DoneCard title={notice} testid="reg-notice" />
+        : <div role="status" data-testid="reg-notice"><Notice tone={tone}>{notice}</Notice></div>)}
       {e.cover_url && <EventCover src={e.cover_url} className="mb-5 rounded-[24px]" />}
       <div className="mb-2 flex flex-wrap gap-1.5">
-        <span className="badge badge-navy">{e.is_online ? <Video className="h-3 w-3" aria-hidden /> : <MapPin className="h-3 w-3" aria-hidden />}{e.is_online ? t.events.online : t.events.inPerson}</span>
+        <span className="badge badge-navy">{e.is_online ? <Video className="h-4 w-4" aria-hidden /> : <MapPin className="h-4 w-4" aria-hidden />}{e.is_online ? t.events.online : t.events.inPerson}</span>
         {e.members_only && <span className="badge badge-gray" data-testid="members-only">{t.events.membersOnly}</span>}
       </div>
       <h1 className="t-h1 break-words" dir="auto">{tr(e.title, locale)}</h1>
@@ -135,7 +139,7 @@ export async function EventDetail({ e, locale, t, viewer, backHref, member, extr
       <p className="mt-6 whitespace-pre-line break-words text-[16px] leading-8 text-ink-2" dir="auto">{tr(e.description, locale)}</p>
       {/* The team's recap after the event (UX review 13 Nov 2026, item 31) */}
       {past && !!e.recap?.trim() && (
-        <section className="mt-6 rounded-[18px] bg-mint-soft p-4" data-testid="event-recap">
+        <section className="mt-6 rounded-[20px] bg-mint-soft p-4" data-testid="event-recap">
           <h2 className="text-[16px] font-bold text-green-deep">{guidance[locale].next.recap.label}</h2>
           <p className="mt-1 whitespace-pre-line break-words text-[14px] leading-7 text-ink" dir="auto">{e.recap}</p>
         </section>

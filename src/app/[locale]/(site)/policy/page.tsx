@@ -27,8 +27,8 @@ export default async function Policy({ params }: LocaleParams) {
         <h2 className="text-[20px] font-bold">{t.question}</h2>
         <p className="mt-1 text-white/75">{t.questionSub}</p>
         <div className="mt-4 flex flex-wrap gap-3">
-          <a href={`mailto:${email}`} className="inline-flex min-h-11 min-w-0 items-center gap-2 break-all rounded-[12px] bg-white/10 px-4 py-2" dir="ltr"><Mail className="h-4 w-4 shrink-0" aria-hidden />{email}</a>
-          {c.phoneNumber && <a href={`tel:${c.phoneNumber}`} className="inline-flex min-h-11 items-center gap-2 rounded-[12px] bg-white/10 px-4 py-2" dir="ltr"><Phone className="h-4 w-4" aria-hidden />{c.phoneNumber}</a>}
+          <a href={`mailto:${email}`} className="inline-flex min-h-11 min-w-0 items-center gap-2 break-all rounded-xl bg-white/10 px-4 py-2" dir="ltr"><Mail className="h-4 w-4 shrink-0" aria-hidden />{email}</a>
+          {c.phoneNumber && <a href={`tel:${c.phoneNumber}`} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white/10 px-4 py-2" dir="ltr"><Phone className="h-4 w-4" aria-hidden />{c.phoneNumber}</a>}
         </div>
       </aside>
     </LegalPage>

@@ -108,7 +108,21 @@ export default async function AdminCompanies({ params, searchParams }: { params:
   return (
     <>
       <PageHeader title={t.admin.nav.companies} />
-      <p className="mb-4 text-sm leading-6 text-ink-2">{L.intro}</p>
+      {/* D116 (UI-35): one line, the rest (the job sites and the daily sync) under "how sync works" */}
+      {(() => {
+        const [lead, ...rest] = L.intro.split(/(?<=\.)\s+/);
+        return (
+          <div className="mb-4 text-sm leading-6 text-ink-2" data-testid="companies-intro">
+            <p>{lead}</p>
+            {rest.length > 0 && (
+              <details>
+                <summary className="inline-flex min-h-11 cursor-pointer items-center font-bold text-navy">{L.howItWorks}</summary>
+                <p>{rest.join(" ")}</p>
+              </details>
+            )}
+          </div>
+        );
+      })()}
       {synced !== undefined && (sp(q.err) !== undefined
         ? <Notice tone="red"><span className="break-words">{fmtA(L.failed, { e: sp(q.err) ?? "" })}</span></Notice>
         : <Notice>{fmtA(L.synced, { c: synced, n: sp(q.n) ?? "0", new: sp(q.new) ?? "0" })}</Notice>)}

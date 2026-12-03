@@ -628,6 +628,7 @@
     },
     "companies": {
       "intro": "الشركات تربط الأعضاء العاملين فيها بالوظائف المفتوحة. يمكن إضافة رابط صفحة الوظائف (Workday, Greenhouse, Lever, SmartRecruiters, Ashby, Comeet أو أي صفحة تنشر بيانات الوظائف) ثم الضغط على «مزامنة الآن». المزامنة التلقائية تعمل يوميًا.",
+      "howItWorks": "كيف تعمل المزامنة",
       "introManual": "الشركات تربط الأعضاء العاملين فيها بالوظائف المفتوحة.",
       "name": "الاسم",
       "nameAr": "الاسم بالعربية",
@@ -1296,6 +1297,7 @@
     },
     "companies": {
       "intro": "Companies connect the members who work there with open jobs. Add the careers page link (Workday, Greenhouse, Lever, SmartRecruiters, Ashby, Comeet or any page that publishes job data) and press Sync now. Automatic sync runs daily.",
+      "howItWorks": "How sync works",
       "introManual": "Companies connect the members who work there with open jobs.",
       "name": "Name",
       "nameAr": "Arabic name",
@@ -1964,6 +1966,7 @@
     },
     "companies": {
       "intro": "החברות מחברות בין החברים שעובדים בהן לבין משרות פתוחות. הוסיפו קישור לעמוד המשרות (Workday, Greenhouse, Lever, SmartRecruiters, Ashby, Comeet או כל עמוד שמפרסם נתוני משרות) ולחצו \"סנכרון עכשיו\". סנכרון אוטומטי רץ פעם ביום.",
+      "howItWorks": "איך הסנכרון עובד",
       "introManual": "החברות מחברות בין חברות וחברי הקהילה שעובדים בהן לבין משרות פתוחות.",
       "name": "שם",
       "nameAr": "שם בערבית",

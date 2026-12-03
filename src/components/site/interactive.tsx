@@ -46,7 +46,7 @@ export function VideoCard({ src, poster, label }: { src: string; poster: string;
       {!playing && (
         <button type="button" onClick={() => void ref.current?.play()} aria-label={label}
           className="absolute inset-0 grid place-items-center bg-navy/10 transition hover:bg-navy/0">
-          <span className="grid h-16 w-16 place-items-center rounded-full bg-navy text-white shadow-[0_10px_30px_rgba(11,72,109,0.45)]"><Play className="ms-1 h-7 w-7" fill="currentColor" aria-hidden /></span>
+          <span className="grid h-16 w-16 place-items-center rounded-full bg-navy text-white shadow-[0_10px_30px_rgba(11,72,109,0.45)]"><Play className="ms-1 h-6 w-6" fill="currentColor" aria-hidden /></span>
         </button>
       )}
     </div>

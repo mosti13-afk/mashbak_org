@@ -1,29 +1,5 @@
 [
   {
-    "type": "CITY",
-    "key": "cairo",
-    "is_active": false,
-    "sort_order": 0
-  },
-  {
-    "type": "CITY",
-    "key": "alexandria",
-    "is_active": false,
-    "sort_order": 1
-  },
-  {
-    "type": "CITY",
-    "key": "giza",
-    "is_active": false,
-    "sort_order": 2
-  },
-  {
-    "type": "CITY",
-    "key": "mansoura",
-    "is_active": false,
-    "sort_order": 3
-  },
-  {
     "type": "ACADEMIC_TITLE",
     "key": "bachelor",
     "is_active": false,

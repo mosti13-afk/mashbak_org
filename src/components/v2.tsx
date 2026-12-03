@@ -1,6 +1,6 @@
 import { count } from "@/i18n/count";
 import clsx from "clsx";
-import { Award, Briefcase, Building2, Handshake, HeartHandshake, MapPin, Star, Users, Sparkles } from "lucide-react";
+import { Award, Briefcase, Building2, Handshake, HeartHandshake, MapPin, Star, Users } from "lucide-react";
 import Link from "next/link";
 import { LogoImg } from "@/components/LogoImg";
 import { logoLetterSize } from "@/lib/logo-letter";
@@ -74,7 +74,7 @@ export function JobRow({ j, locale, M, reason }: { j: JobWithPoster; locale: Loc
     !j.is_open ? <span key="closed" className="badge badge-gray">{M.jobs.closed}</span> : null,
     st === "pending" ? <span key="asked" className="badge badge-amber">{M.jobs.asked}</span> : null,
     st === "accepted" ? <span key="accepted" className="badge badge-mint">{M.jobs.accepted}</span> : null,
-    n > 0 ? <span key="insiders" className="badge badge-mint"><Users className="h-3 w-3" aria-hidden />{fmt(M.jobs.insiders, { n })}</span> : null,
+    n > 0 ? <span key="insiders" className="badge badge-mint"><Users className="h-4 w-4" aria-hidden />{fmt(M.jobs.insiders, { n })}</span> : null,
     j.company_ref?.is_partner ? <PartnerBadge key="partner" label={M.companies.partner} /> : null,
   ].filter(Boolean).slice(0, 2);
   return (
@@ -83,7 +83,7 @@ export function JobRow({ j, locale, M, reason }: { j: JobWithPoster; locale: Loc
       <span className="min-w-0 flex-1">
         <span className="line-clamp-2 text-[16px] font-bold leading-6 text-ink" dir="auto" lang={langOf(j.title)}>{j.title}</span>
         <span className="row-sub block" dir="auto"><span lang={langOf(coName)}>{coName}</span>{where ? <> · <span lang={langOf(where)}>{where}</span></> : ""}{j.is_managerial ? ` · ${M.jobs.managerialTag}` : ""}</span>
-        {reason && <span className="mt-1 flex items-center gap-1 text-[14px] font-bold text-green-deep" data-testid="why"><Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden /><span className="min-w-0" dir="auto">{reason}</span></span>}
+        {reason && <span className="mt-1 flex items-center gap-1 text-[14px] font-bold text-green-deep" data-testid="why"><span className="min-w-0" dir="auto">{reason}</span></span>}
         <span className="mt-1.5 flex flex-wrap items-center gap-1.5">
           {badges}
           <span className="text-[12px] text-ink-2">{fmtRelative(j.created_at, locale)}</span>
@@ -121,12 +121,12 @@ export function PersonRow({ m, locale, M, stats, right, reason, field, city, hre
         {m.headline && <span className="line-clamp-2 text-[14px] font-bold leading-6 text-ink-2" dir="auto" lang={langOf(m.headline)} data-testid="person-role">{m.headline}</span>}
         {(m.company || sector || place) && (
           <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[14px] leading-6 text-ink-2" data-testid="person-facts">
-            {m.company && <span className="inline-flex min-w-0 max-w-full items-center gap-1"><Building2 className="h-3.5 w-3.5 shrink-0 text-mist" aria-hidden /><bdi className="truncate" lang={langOf(m.company)}>{m.company}</bdi></span>}
-            {sector && <span className="inline-flex min-w-0 max-w-full items-center gap-1"><Briefcase className="h-3.5 w-3.5 shrink-0 text-mist" aria-hidden /><bdi className="truncate">{sector}</bdi></span>}
-            {place && <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5 shrink-0 text-mist" aria-hidden /><bdi lang={langOf(place)}>{place}</bdi></span>}
+            {m.company && <span className="inline-flex min-w-0 max-w-full items-center gap-1"><Building2 className="h-4 w-4 shrink-0 text-mist" aria-hidden /><bdi className="truncate" lang={langOf(m.company)}>{m.company}</bdi></span>}
+            {sector && <span className="inline-flex min-w-0 max-w-full items-center gap-1"><Briefcase className="h-4 w-4 shrink-0 text-mist" aria-hidden /><bdi className="truncate">{sector}</bdi></span>}
+            {place && <span className="inline-flex items-center gap-1"><MapPin className="h-4 w-4 shrink-0 text-mist" aria-hidden /><bdi lang={langOf(place)}>{place}</bdi></span>}
           </span>
         )}
-        {reason ? <span className="mt-1 flex items-start gap-1 text-[14px] font-bold leading-5 text-green-deep" data-testid="why"><Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0" /><span className="line-clamp-2 min-w-0" dir="auto">{reason}</span></span>
+        {reason ? <span className="mt-1 flex items-start gap-1 text-[14px] font-bold leading-5 text-green-deep" data-testid="why"><span className="line-clamp-2 min-w-0" dir="auto">{reason}</span></span>
           : (offers.length > 0 || helped > 0) && (
           <span className="mt-1 line-clamp-2 text-[14px] leading-6 text-green-deep" data-testid="person-more">
             {offers.length > 0 ? <bdi>{fmt(guidance[locale].find.helpsWith, { x: offers.slice(0, 2).join(locale === "ar" ? "، " : ", ") })}</bdi> : count(locale, "helped", helped)}
@@ -151,7 +151,7 @@ export function AskRow({ a, locale, M, noName, reason }: { a: AskWithAuthor; loc
           <span className="min-w-0 text-[12px] text-ink-2"><span dir="auto">{a.author ? name.split(" ")[0] : name}</span> · {fmtRelative(a.created_at, locale)}</span>
         </span>
         <span className="mt-1 line-clamp-2 text-[16px] font-bold leading-6 text-ink" dir="auto">{a.title}</span>
-        {reason && <span className="mt-0.5 flex items-start gap-1 text-[14px] font-bold leading-5 text-green-deep" data-testid="why"><Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0" /><span className="line-clamp-2 min-w-0" dir="auto">{reason}</span></span>}
+        {reason && <span className="mt-0.5 flex items-start gap-1 text-[14px] font-bold leading-5 text-green-deep" data-testid="why"><span className="line-clamp-2 min-w-0" dir="auto">{reason}</span></span>}
         {/* No "No replies yet" (UX review 13 Nov 2026, item 2): a count only from the first reply */}
         {(a.replies > 0 || a.my_reply) && <span className="t-small block">{[a.replies > 0 ? count(locale, "reply", a.replies) : "", a.my_reply ? M.asks.youReplied : ""].filter(Boolean).join(" · ")}</span>}
       </span>
@@ -170,20 +170,20 @@ export function EventRow({ e, locale, href, labels, reason }: { e: EventWithStat
   const st = e.my_registration?.status;
   return (
     <Link href={href} className="row py-4">
-      {/* With a cover photo the date sits on the photo (product decision 10 Nov 2026); without one, the navy date tile */}
-      <span className={clsx("relative grid shrink-0 place-items-center overflow-hidden bg-navy text-white", e.cover_url ? "h-[72px] w-[72px] rounded-[20px]" : "h-14 w-14 rounded-xl")}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        {e.cover_url && <img src={mediaVariant(e.cover_url, 160) ?? e.cover_url} alt="" loading="lazy" width={72} height={72} className="absolute inset-0 h-full w-full object-cover" />}
-        {e.cover_url && <span className="absolute inset-0 bg-navy-deep/55" aria-hidden />}
-        <span className="relative text-center leading-none"><span className="block text-[20px] font-bold">{day}</span><span className="block text-[12px] text-white/90">{mon}</span></span>
+      {/* D116 (UI-14): the date always on its own navy tile (on the photo its contrast changed with every photo); the
+          photo, when there is one, sits beside the text at the far end */}
+      <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-navy text-white">
+        <span className="text-center leading-none"><span className="block text-[20px] font-bold">{day}</span><span className="block text-[12px] text-white/90">{mon}</span></span>
       </span>
       <span className="min-w-0 flex-1">
         <span className="line-clamp-2 text-[16px] font-bold leading-6 text-ink">{tr(e.title, locale)}</span>
         <span className="block text-[14px] leading-6 text-ink-2"><bdi>{time}</bdi></span>
-        <span className="flex items-start gap-1 text-[14px] leading-6 text-ink-2"><MapPin className="mt-1 h-3.5 w-3.5 shrink-0" aria-hidden /><span className="line-clamp-2 min-w-0" dir="auto">{e.is_online ? labels.online : tr(e.location, locale)}</span></span>
-        {reason && <span className="mt-1 flex items-center gap-1 text-[14px] font-bold text-green-deep" data-testid="why"><Sparkles className="h-3.5 w-3.5 shrink-0" /><span className="line-clamp-2 min-w-0" dir="auto">{reason}</span></span>}
+        <span className="flex items-start gap-1 text-[14px] leading-6 text-ink-2"><MapPin className="mt-1 h-4 w-4 shrink-0" aria-hidden /><span className="line-clamp-2 min-w-0" dir="auto">{e.is_online ? labels.online : tr(e.location, locale)}</span></span>
+        {reason && <span className="mt-1 flex items-center gap-1 text-[14px] font-bold text-green-deep" data-testid="why"><span className="line-clamp-2 min-w-0" dir="auto">{reason}</span></span>}
         {st && <span className={`badge mt-1 ${st === "waitlist" ? "badge-amber" : "badge-mint"}`}>{st === "waitlist" ? labels.waitlist : labels.registered}</span>}
       </span>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {e.cover_url && <img src={mediaVariant(e.cover_url, 160) ?? e.cover_url} alt="" loading="lazy" width={64} height={64} className="hidden h-16 w-16 shrink-0 rounded-xl object-cover min-[360px]:block" />}
       <Chevron />
     </Link>
   );
@@ -220,7 +220,7 @@ export const helpedCount = (s?: MemberStats) => (s ? s.referrals + s.chats + s.a
 
 export function LocationLine({ text }: { text?: string | null }) {
   if (!text) return null;
-  return <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5" /><span dir="auto">{text}</span></span>;
+  return <span className="inline-flex items-center gap-1"><MapPin className="h-4 w-4" /><span dir="auto">{text}</span></span>;
 }
 
 /**
@@ -232,12 +232,12 @@ export function ComingEvent({ locale, className }: { locale: Locale; className?:
   const C = publicSite[locale].events.coming;
   return (
     <div className={clsx("flex items-center gap-4 rounded-[20px] border border-line bg-white p-4 sm:p-5", className)} data-testid="coming-event">
-      <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-navy text-center leading-none text-white" aria-hidden>
+      <span className="grid h-16 w-16 shrink-0 place-items-center rounded-[20px] bg-navy text-center leading-none text-white" aria-hidden>
         <span><span className="block text-[14px] font-bold">{C.month}</span><span className="mt-1 block text-[14px] text-white/90" dir="ltr">{C.year}</span></span>
       </span>
       <div className="min-w-0 flex-1">
         <span className="badge badge-mint">{C.badge}</span>
-        <p className="mt-1 text-balance text-[18px] font-bold leading-7 text-navy-ink sm:text-[20px]">{C.title}</p>
+        <p className="mt-1 text-balance text-[20px] font-bold leading-7 text-navy-ink sm:text-[20px]">{C.title}</p>
         <p className="sr-only">{C.month} <span dir="ltr">{C.year}</span></p>
         <p className="mt-0.5 text-[14px] leading-6 text-ink-2">{C.note}</p>
       </div>

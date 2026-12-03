@@ -1,7 +1,7 @@
 import guidance from "@/i18n/messages/guidance.json";
 import { seeksMentor } from "@/lib/insights";
 import { fieldLabel } from "@/lib/member-labels";
-import { Download, Search } from "lucide-react";
+import { ChevronDown, Download, Search } from "lucide-react";
 import Link from "next/link";
 import { Pager } from "@/components/admin/Pager";
 import { StackTable } from "@/components/admin/StackTable";
@@ -84,42 +84,6 @@ export default async function AdminMembers({ params, searchParams }: { params: P
       {sp(q.updated) && <Notice>{A.members.updated}</Notice>}
       {sp(q.deleted) && <Notice>{A.deletion.deleted}</Notice>}
       {sp(q.error) === "self" ? <Notice tone="red">{A.members.self}</Notice> : sp(q.error) && <Notice tone="red">{A.ui.error}</Notice>}
-      {/* Mentor requests (Mostafa, 13 Nov 2026): the mentor label shows only after an admin approves */}
-      <section id="mentor-requests" className="card mb-5 scroll-mt-20 p-4" data-testid="mentor-requests">
-        <h2 className="font-bold text-navy-ink">{MN.adminTitle}</h2>
-        <p className="mt-0.5 text-[14px] leading-6 text-ink-2">{MN.adminSub}</p>
-        {requests.length ? (
-          <ul className="mt-3 divide-y divide-line">
-            {requests.map((m) => (
-              <li key={m.id} className="flex flex-wrap items-center gap-3 py-2.5">
-                <Avatar src={m.avatar_url} name={displayName(m, locale)} size={36} gender={m.gender} />
-                <span className="min-w-0 flex-1">
-                  <Link href={`/${locale}/app/members/${m.id}`} className="-my-2.5 block truncate py-2.5 font-bold hover:underline" dir="auto">{displayName(m, locale)}</Link>
-                  <span className="block truncate text-xs text-ink-2" dir="auto">{[m.headline, m.company, fieldLabel(dropdowns, m, locale), m.years_experience != null ? `${m.years_experience}y` : null].filter(Boolean).join(" · ")}</span>
-                </span>
-                <form action={adminUpdateMember}>{hidden(m.id)}<input type="hidden" name="mentor" value="approve" /><SubmitButton className="btn btn-secondary btn-sm max-lg:h-11">{MN.approve}</SubmitButton></form>
-                <form action={adminUpdateMember}>{hidden(m.id)}<input type="hidden" name="mentor" value="decline" /><SubmitButton className="btn btn-outline btn-sm max-lg:h-11">{MN.decline}</SubmitButton></form>
-              </li>
-            ))}
-          </ul>
-        ) : <p className="mt-2 text-sm text-ink-2">{MN.none}</p>}
-      </section>
-      {/* Looking for a mentor (PLAN D108, Mostafa 2 Dec 2026): who asked, so the team knows; nothing to approve */}
-      <section id="mentee-requests" className="card mb-5 scroll-mt-20 p-4" data-testid="mentee-requests">
-        <h2 className="font-bold text-navy-ink">{ME.adminTitle} {seekers.length > 0 && <span className="text-ink-2" dir="ltr">({seekers.length})</span>}</h2>
-        <p className="mt-0.5 text-[14px] leading-6 text-ink-2">{ME.adminSub}</p>
-        {seekers.length ? (
-          <>
-            <ul className="mt-3 divide-y divide-line">{seekers.slice(0, SEEKERS_SHOWN).map(seeker)}</ul>
-            {seekers.length > SEEKERS_SHOWN && (
-              <details className="mt-1" data-testid="mentee-more">
-                <summary className="inline-flex min-h-11 cursor-pointer items-center text-[14px] font-bold text-navy">{ME.more.replace("{n}", String(seekers.length))}</summary>
-                <ul className="divide-y divide-line border-t border-line">{seekers.slice(SEEKERS_SHOWN).map(seeker)}</ul>
-              </details>
-            )}
-          </>
-        ) : <p className="mt-2 text-sm text-ink-2">{ME.none}</p>}
-      </section>
       <form className="card mb-5 grid gap-2 p-2 sm:grid-cols-[1fr_auto_auto_auto]" role="search">
         <label className="relative min-w-0">
           <span className="sr-only">{t.common.search}</span>
@@ -143,6 +107,51 @@ export default async function AdminMembers({ params, searchParams }: { params: P
         </label>
         <button className="btn btn-outline h-12">{t.common.search}</button>
       </form>
+      {/* D116 (UI-33): the search comes first; the two mentor lists are folded under their titles with a count (the
+          requests to approve open by themselves while there are any) */}
+      {/* Mentor requests (Mostafa, 13 Nov 2026): the mentor label shows only after an admin approves */}
+      <details id="mentor-requests" open={requests.length > 0} className="card group mb-3 scroll-mt-20 p-4" data-testid="mentor-requests">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
+          <h2 className="min-w-0 flex-1 font-bold text-navy-ink">{MN.adminTitle} <span className="text-ink-2" dir="ltr">({requests.length})</span></h2>
+          <ChevronDown className="h-5 w-5 shrink-0 text-ink-2 transition-transform group-open:rotate-180" aria-hidden />
+        </summary>
+        <p className="mt-0.5 text-[14px] leading-6 text-ink-2">{MN.adminSub}</p>
+        {requests.length ? (
+          <ul className="mt-3 divide-y divide-line">
+            {requests.map((m) => (
+              <li key={m.id} className="flex flex-wrap items-center gap-3 py-2.5">
+                <Avatar src={m.avatar_url} name={displayName(m, locale)} size={36} gender={m.gender} />
+                <span className="min-w-0 flex-1">
+                  <Link href={`/${locale}/app/members/${m.id}`} className="-my-2.5 block truncate py-2.5 font-bold hover:underline" dir="auto">{displayName(m, locale)}</Link>
+                  <span className="block truncate text-xs text-ink-2" dir="auto">{[m.headline, m.company, fieldLabel(dropdowns, m, locale), m.years_experience != null ? `${m.years_experience}y` : null].filter(Boolean).join(" · ")}</span>
+                </span>
+                <form action={adminUpdateMember}>{hidden(m.id)}<input type="hidden" name="mentor" value="approve" /><SubmitButton className="btn btn-secondary btn-sm max-lg:h-11">{MN.approve}</SubmitButton></form>
+                <form action={adminUpdateMember}>{hidden(m.id)}<input type="hidden" name="mentor" value="decline" /><SubmitButton className="btn btn-outline btn-sm max-lg:h-11">{MN.decline}</SubmitButton></form>
+              </li>
+            ))}
+          </ul>
+        ) : <p className="mt-2 text-sm text-ink-2">{MN.none}</p>}
+      </details>
+      {/* Looking for a mentor (PLAN D108, Mostafa 2 Dec 2026): who asked, so the team knows; nothing to approve */}
+      <details id="mentee-requests" className="card group mb-5 scroll-mt-20 p-4" data-testid="mentee-requests">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
+          <h2 className="min-w-0 flex-1 font-bold text-navy-ink">{ME.adminTitle} <span className="text-ink-2" dir="ltr">({seekers.length})</span></h2>
+          <ChevronDown className="h-5 w-5 shrink-0 text-ink-2 transition-transform group-open:rotate-180" aria-hidden />
+        </summary>
+        <p className="mt-0.5 text-[14px] leading-6 text-ink-2">{ME.adminSub}</p>
+        {seekers.length ? (
+          <>
+            <ul className="mt-3 divide-y divide-line">{seekers.slice(0, SEEKERS_SHOWN).map(seeker)}</ul>
+            {seekers.length > SEEKERS_SHOWN && (
+              <details className="mt-1" data-testid="mentee-more">
+                <summary className="inline-flex min-h-11 cursor-pointer items-center text-[14px] font-bold text-navy">{ME.more.replace("{n}", String(seekers.length))}</summary>
+                <ul className="divide-y divide-line border-t border-line">{seekers.slice(SEEKERS_SHOWN).map(seeker)}</ul>
+              </details>
+            )}
+          </>
+        ) : <p className="mt-2 text-sm text-ink-2">{ME.none}</p>}
+      </details>
+
       <StackTable
         cols={[t.common.name, t.common.headline, t.admin.role, t.common.status, t.common.date, t.common.actions]}
         empty={<EmptyState title={A.members.empty} />}

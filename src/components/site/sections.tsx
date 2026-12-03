@@ -38,9 +38,9 @@ export function ProgramTile({ p, locale }: { p: Program; locale: Locale }) {
   const len = programLength(p, locale);
   return (
     <Link href={`/${locale}/our_programs/${p.slug}`} className="card-link group flex h-full flex-col rounded-[24px] border border-line bg-white p-5 hover:border-navy/30">
-      <span className="grid h-16 w-16 place-items-center overflow-hidden rounded-[18px] bg-sky p-2">
+      <span className="grid h-16 w-16 place-items-center overflow-hidden rounded-[20px] bg-sky p-2">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {p.icon_url ? <img src={p.icon_url} alt="" loading="lazy" className="max-h-full max-w-full object-contain" /> : <Sparkles className="h-7 w-7 text-mint" />}
+        {p.icon_url ? <img src={p.icon_url} alt="" loading="lazy" className="max-h-full max-w-full object-contain" /> : <Sparkles className="h-6 w-6 text-mint" />}
       </span>
       <h3 className="mt-4 text-[20px] font-bold text-navy-ink" dir="auto">{tr(p.title, locale)}</h3>
       <p className="mt-1.5 line-clamp-3 flex-1 text-[16px] leading-7 text-ink-2">{tr(p.summary, locale)}</p>
@@ -56,7 +56,7 @@ export function ProgramTile({ p, locale }: { p: Program; locale: Locale }) {
 export function ProgramsSection({ programs, locale, limit = 6 }: { programs: Program[]; locale: Locale; limit?: number }) {
   const t = siteDict[locale].programs;
   return (
-    <section data-landing-section="programs" className="bg-white py-16 md:py-24">
+    <section data-landing-section="programs" className="bg-white py-12 md:py-24">
       <div className="container-x">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionHead a={t.titleA} b={t.titleB} desc={t.body} center={false} />
@@ -75,7 +75,7 @@ export function ProgramsStrip({ programs, locale, limit = 3 }: { programs: Progr
   const t = siteDict[locale].programs;
   if (!programs.length) return null;
   return (
-    <section data-landing-section="programs" className="bg-white py-16 md:py-24">
+    <section data-landing-section="programs" className="bg-white py-12 md:py-24">
       <div className="container-x">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="max-w-3xl text-balance text-[28px] font-bold leading-[1.3] text-navy-ink md:text-[40px]">{[t.titleA, t.titleB].filter(Boolean).join(" ")}</h2>
@@ -85,7 +85,7 @@ export function ProgramsStrip({ programs, locale, limit = 3 }: { programs: Progr
           {programs.slice(0, limit).map((p) => (
             <li key={p.id} className="min-w-0">
               <Link href={`/${locale}/our_programs/${p.slug}`} className="card-link flex h-full gap-4 rounded-[20px] bg-white p-4 ring-1 ring-line hover:ring-navy/30 sm:p-5 md:flex-col md:gap-3">
-                <span className="grid h-[72px] w-[72px] shrink-0 place-items-center overflow-hidden rounded-[18px] bg-sky p-1.5">
+                <span className="grid h-[72px] w-[72px] shrink-0 place-items-center overflow-hidden rounded-[20px] bg-sky p-1.5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   {p.icon_url ? <img src={p.icon_url} alt="" loading="lazy" className="max-h-full max-w-full object-contain" /> : <Sparkles className="h-6 w-6 text-mint" />}
                 </span>
@@ -108,7 +108,7 @@ export function ProgramsStrip({ programs, locale, limit = 3 }: { programs: Progr
 export function ReviewsSection({ reviews, locale, limit = reviews.length }: { reviews: MemberReview[]; locale: Locale; limit?: number }) {
   const t = siteDict[locale].reviews;
   return (
-    <section data-landing-section="reviews" className="overflow-x-clip bg-sky py-16 md:py-24">
+    <section data-landing-section="reviews" className="overflow-x-clip bg-sky py-12 md:py-24">
       <div className="container-x">
         <SectionHead a={t.titleA} b={t.titleB} c={t.titleC} desc={t.body} center={false} />
         <ReviewsRail label={t.badge} prev={t.prev} next={t.next}>
@@ -138,7 +138,7 @@ export function ReviewsSection({ reviews, locale, limit = reviews.length }: { re
 export function FaqSection({ faqs, locale, limit, more, nested }: { faqs: FaqT[]; locale: Locale; limit?: number; more?: boolean; nested?: boolean }) {
   const t = siteDict[locale].faq;
   return (
-    <section data-landing-section={nested ? undefined : "faq"} className={nested ? "bg-white py-16 md:py-24" : "bg-sky py-16 md:py-24"}>
+    <section data-landing-section={nested ? undefined : "faq"} className={nested ? "bg-white py-12 md:py-24" : "bg-sky py-12 md:py-24"}>
       {nested ? (
         // Home (D101): the heading on one side and the questions on the other, on the same edges as every other
         // section; before, this was the only centred block of the page
@@ -196,13 +196,13 @@ export function ContactBlock({ s, locale, sent, error }: { s: SiteSettings; loca
       <aside className="min-w-0 space-y-3 lg:col-span-5">
         <h2 className="t-h2">{t.info}</h2>
         {rows.map((x) => (
-          <a key={x.label} href={x.href} target={x.href?.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="flex min-w-0 items-center gap-3 rounded-[18px] bg-white p-4 ring-1 ring-line">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[14px] bg-mint-soft text-navy" aria-hidden>{x.icon}</span>
+          <a key={x.label} href={x.href} target={x.href?.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="flex min-w-0 items-center gap-3 rounded-[20px] bg-white p-4 ring-1 ring-line">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-mint-soft text-navy" aria-hidden>{x.icon}</span>
             <span className="min-w-0"><span className="block text-[14px] text-ink-2">{x.label}</span><span className="block break-all font-bold text-ink" dir={x.ltr ? "ltr" : undefined}>{x.value}</span></span>
           </a>
         ))}
         {hours.length > 0 && (
-          <div className="rounded-[18px] bg-white p-4 ring-1 ring-line">
+          <div className="rounded-[20px] bg-white p-4 ring-1 ring-line">
             <p className="mb-2 flex items-center gap-2 font-bold text-ink"><CalendarDays className="h-4 w-4 text-green-deep" aria-hidden />{t.hours}</p>
             {hours.map((h, i) => (
               <p key={i} className="flex justify-between gap-3 py-1 text-[14px]"><span className="text-ink-2">{tr(h.title, locale)}</span><span className={clsx("font-bold", h.valueHexColor === "#FF6B6B" ? "text-danger" : "text-green-deep")}>{tr(h.value, locale)}</span></p>

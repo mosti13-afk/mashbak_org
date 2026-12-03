@@ -52,8 +52,8 @@ export default async function Activity({ params, searchParams }: { params: Promi
     <div className="mx-auto max-w-3xl">
       <PageTitle title={S.activity} />
       {justCon && (
-        <section className="mb-5 rounded-2xl bg-mint-soft p-4 sm:p-5" role="status" data-testid="accepted-next">
-          <h2 className="flex items-center gap-2 text-[18px] font-bold leading-7 text-navy"><Check className="h-5 w-5 shrink-0 text-forest" aria-hidden />{fmt(A.conTitle, { name: displayName(justCon.other, locale) })}</h2>
+        <section className="mb-5 rounded-[20px] bg-mint-soft p-4 sm:p-5" role="status" data-testid="accepted-next">
+          <h2 className="flex items-center gap-2 text-[20px] font-bold leading-7 text-navy"><Check className="h-5 w-5 shrink-0 text-forest" aria-hidden />{fmt(A.conTitle, { name: displayName(justCon.other, locale) })}</h2>
           <p className="mt-1 text-[16px] leading-7 text-ink-2">{justCon.phone ? A.conBody : fmt(A.conNoPhone, { name: displayName(justCon.other, locale) })}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {justCon.phone && (
@@ -66,8 +66,8 @@ export default async function Activity({ params, searchParams }: { params: Promi
         </section>
       )}
       {justRef && (
-        <section className="mb-5 rounded-2xl bg-mint-soft p-4 sm:p-5" role="status" data-testid="referred-next">
-          <h2 className="flex items-center gap-2 text-[18px] font-bold leading-7 text-navy"><Check className="h-5 w-5 shrink-0 text-forest" aria-hidden />{fmt(A.refTitle, { name: displayName(justRef.requester, locale) })}</h2>
+        <section className="mb-5 rounded-[20px] bg-mint-soft p-4 sm:p-5" role="status" data-testid="referred-next">
+          <h2 className="flex items-center gap-2 text-[20px] font-bold leading-7 text-navy"><Check className="h-5 w-5 shrink-0 text-forest" aria-hidden />{fmt(A.refTitle, { name: displayName(justRef.requester, locale) })}</h2>
           <p className="mt-1 text-[16px] leading-7 text-ink-2">{A.refBody}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             <Link href={`/${locale}/app/jobs/${justRef.job.id}`} className="btn btn-outline max-sm:w-full"><Briefcase className="h-4 w-4" aria-hidden /><span className="min-w-0 truncate" dir="auto">{justRef.job.title}</span></Link>
@@ -84,7 +84,7 @@ export default async function Activity({ params, searchParams }: { params: Promi
       ]} />
 
       {tab === "updates" ? (
-        notes.length === 0 ? <EmptyState title={M.requests.empty} /> : (
+        notes.length === 0 ? <EmptyState title={M.requests.emptyUpdates} text={M.requests.emptyUpdatesSub} face="rest" /> : (
           <>
             {unread > 0 && (
               <form action={markNotificationsRead} className="mb-3 flex justify-end"><input type="hidden" name="locale" value={locale} />

@@ -28,7 +28,7 @@ export default async function Programs({ params }: LocaleParams) {
             return (
               <article key={p.id} id={p.slug} data-testid="program" className="flex min-w-0 flex-col rounded-[24px] border border-line bg-white p-5">
                 <div className="flex items-center gap-3">
-                  <span className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-[16px] bg-sky p-2">
+                  <span className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-[20px] bg-sky p-2">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     {p.icon_url ? <img src={p.icon_url} alt="" className="max-h-full max-w-full object-contain" /> : null}
                   </span>

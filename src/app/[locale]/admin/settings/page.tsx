@@ -66,6 +66,20 @@ export default async function AdminSettings({ params, searchParams }: { params: 
     </form>
   );
 
+  // D116 (UI-31): an on/off setting is a switch, not a JSON "true" to type
+  const switchForm = (k: string, val: unknown) => (
+    <form action={saveSettingJson} className="flex flex-wrap items-end gap-3">
+      {hidden(k)}
+      <Field label={names[k] ?? k} className="w-48">
+        <select name="value" defaultValue={val === true ? "true" : "false"} className="select" data-testid={`setting-switch-${k}`}>
+          <option value="true">{O.switchOn}</option>
+          <option value="false">{O.switchOff}</option>
+        </select>
+      </Field>
+      <SubmitButton className="btn btn-primary btn-sm max-lg:h-11">{L.save}</SubmitButton>
+    </form>
+  );
+
   const card = (k: string, form: ReactNode) => {
     const val = settings[k] ?? defaults[k];
     const changed = k in settings && JSON.stringify(settings[k]) !== JSON.stringify(defaults[k]);
@@ -74,13 +88,14 @@ export default async function AdminSettings({ params, searchParams }: { params: 
         <summary className="row cursor-pointer list-none">
           <span className="min-w-0 flex-1">
             <span className="row-title block whitespace-normal">{names[k] ?? k}</span>
-            <span className="hint bidi block font-mono" dir="ltr">{k}</span>
+            {/* D116 (UI-31): the internal key only for a setting with no name in the page's language */}
+            {!names[k] && <span className="hint bidi block font-mono" dir="ltr">{k}</span>}
           </span>
           {changed && <span className="badge badge-mint">{L.custom}</span>}
         </summary>
         <div className="space-y-3 border-t border-line p-4">
           {errorFor(k)}
-          {form ?? (NUMBER_SETTING_KEYS.includes(k) ? numberForm(k, val) : jsonForm(k, val))}
+          {form ?? (NUMBER_SETTING_KEYS.includes(k) ? numberForm(k, val) : typeof val === "boolean" ? switchForm(k, val) : jsonForm(k, val))}
           {changed && Object.hasOwn(defaultSettings, k) && (
             <ConfirmButton action={resetSetting} fields={{ locale, key: k }} label={L.reset} title={`${L.reset}: ${names[k] ?? k}`} body={k} cancel={t.common.cancel}
               icon={<RotateCcw className="h-4 w-4" aria-hidden />} />

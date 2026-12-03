@@ -10,7 +10,7 @@ import { cache } from "react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import type { ReactNode } from "react";
-import { BackLink } from "@/components/shell/page";
+import { BackLink, DoneCard } from "@/components/shell/page";
 import { Avatar, Notice } from "@/components/ui";
 import { Dialog, SubmitButton } from "@/components/ui/client";
 import { KeptForm } from "@/components/ui/KeptForm";
@@ -24,7 +24,7 @@ import { num } from "@/lib/settings";
 import { requireMember } from "@/lib/session";
 import type { Connection } from "@/lib/types";
 import { MashbakniMark } from "@/components/app/MashbakniButton";
-import { requestConnection } from "@/server/actions/community";
+import { requestConnection, respondConnection } from "@/server/actions/community";
 import { localeOf } from "@/lib/member-titles";
 import { answerIn, listLabel, placeLabels } from "@/lib/member-labels";
 import { langOf } from "@/lib/text-lang";
@@ -125,7 +125,7 @@ export default async function MemberPage({ params, searchParams }: { params: Pro
   const lacksLabels = lacks.map((k) => (locale === "en" ? NX.completion.items[k].replace(/^\w/, (ch) => ch.toLowerCase()) : NX.completion.items[k]));
   const lacksList = locale === "ar" ? lacksLabels.join(" و") : lacksLabels.join(", ");
   const lacksNote = lacks.length > 0 && (
-    <div data-testid="chat-profile-hint" className="rounded-[16px] bg-mint-soft px-4 pt-3 text-start text-[14px] leading-6 text-ink-2">
+    <div data-testid="chat-profile-hint" className="rounded-[20px] bg-mint-soft px-4 pt-3 text-start text-[14px] leading-6 text-ink-2">
       <p>{fmt(NX.requestHint.text, { x: lacksList })}</p>
       <Link href={`${b}/profile/edit/${COMPLETION_SECTION[lacks[0]]}`} className="flex min-h-11 items-center font-bold text-navy underline-offset-2 hover:underline">{NX.requestHint.cta}</Link>
     </div>
@@ -171,7 +171,18 @@ export default async function MemberPage({ params, searchParams }: { params: Pro
       </div>
     );
   } else if (c?.status === "pending") {
-    primary = <Link href={`${b}/activity`} className="btn btn-primary btn-lg w-full sm:w-auto"><Inbox className="h-5 w-5" />{S.needsYou}</Link>;
+    // D116 (UI-12): the request is answered here, on the same card as on Home (before: a link to Activity only)
+    primary = (
+      <section className="w-full rounded-[20px] bg-navy p-4 text-start text-white sm:max-w-md" data-testid="chat-incoming" aria-label={S.needsYou}>
+        <p className="flex items-center gap-1.5 text-[12px] font-bold leading-5 text-mint"><Inbox className="h-4 w-4" aria-hidden />{S.needsYou} · {fmtDate(c.created_at, locale)}</p>
+        {c.message && <p className="bidi mt-2 line-clamp-4 text-[14px] leading-6" dir="auto">{c.message}</p>}
+        <form action={respondConnection} className="mt-4 flex gap-3">
+          <input type="hidden" name="locale" value={locale} /><input type="hidden" name="back" value={`${b}/members/${m.id}`} /><input type="hidden" name="id" value={c.id} />
+          <button name="accept" value="1" className="h-12 flex-1 rounded-xl bg-white text-[16px] font-bold text-navy hover:bg-mint-soft" data-testid="chat-incoming-accept">{M.requests.accept}</button>
+          <button name="accept" value="0" className="h-12 flex-1 rounded-xl border border-white/70 text-[16px] font-bold text-white hover:bg-white/10" data-testid="chat-incoming-decline">{M.requests.decline}</button>
+        </form>
+      </section>
+    );
   } else if (inCooldown) {
     note = state(<Clock className="mt-0.5 h-4 w-4 shrink-0 text-mist" />, fmt(O.chat.declined, { name, date: fmtDate(new Date(againAt).toISOString(), locale) }), "chat-cooldown");
   } else if (!open) {
@@ -201,7 +212,9 @@ export default async function MemberPage({ params, searchParams }: { params: Pro
           <Link href={`${b}/profile`} className="flex min-h-11 items-center text-[14px] font-bold text-navy underline underline-offset-4">{S.acc.editProfile}</Link>
         </div>
       )}
-      {sp(q.sent) && <Notice>{M.members.chatSent}</Notice>}
+      {/* D116 (UI-24): a done moment after the request, with the next step */}
+      {sp(q.sent) && <DoneCard title={M.members.chatSent} testid="chat-sent"
+        actions={<Link href={`${b}/members`} className="flex min-h-11 items-center text-[14px] font-bold text-navy hover:underline">{guidance[locale].hub.next.other}</Link>} />}
       {errText && <Notice tone="red">{errText}</Notice>}
       <header className="text-center sm:text-start">
         <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center">
@@ -211,13 +224,13 @@ export default async function MemberPage({ params, searchParams }: { params: Pro
             {m.headline && <p className="break-words text-[16px] text-ink-2" dir="auto" lang={langOf(m.headline)}>{m.headline}</p>}
             <p className="t-small mt-1 flex flex-wrap items-center justify-center gap-x-3 sm:justify-start">
               {company ? <Link href={`${b}/companies/${company.slug}`} className="tap-44 inline-flex min-w-0 items-center gap-1.5 text-navy hover:underline"><CompanyLogo c={company} size={20} className="rounded-[6px]" /><span className="truncate">{companyName(company, locale)}</span></Link>
-                : m.company && <span className="inline-flex min-w-0 items-center gap-1"><Building2 className="h-3.5 w-3.5 shrink-0" /><span className="truncate" dir="auto">{m.company}</span></span>}
-              {m.city && <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5" /><span dir="auto" lang={langOf(place.city)}>{place.city}</span></span>}
+                : m.company && <span className="inline-flex min-w-0 items-center gap-1"><Building2 className="h-4 w-4 shrink-0" /><span className="truncate" dir="auto">{m.company}</span></span>}
+              {m.city && <span className="inline-flex items-center gap-1"><MapPin className="h-4 w-4" /><span dir="auto" lang={langOf(place.city)}>{place.city}</span></span>}
               {m.years_experience != null && <span data-testid="member-experience">{fmt(extra[locale].experience, { x: count(locale, "year", m.years_experience) })}</span>}
             </p>
             {place.field && (
               <p className="t-small mt-1 flex flex-wrap items-center justify-center gap-x-3 sm:justify-start" data-testid="member-meta">
-                <span className="inline-flex min-w-0 items-center gap-1"><Briefcase className="h-3.5 w-3.5 shrink-0" /><span className="truncate" dir="auto" lang={langOf(place.field)}>{place.field}</span></span>
+                <span className="inline-flex min-w-0 items-center gap-1"><Briefcase className="h-4 w-4 shrink-0" /><span className="truncate" dir="auto" lang={langOf(place.field)}>{place.field}</span></span>
               </p>
             )}
           </div>
@@ -261,9 +274,9 @@ export default async function MemberPage({ params, searchParams }: { params: Pro
           <h2 className="list-label mt-0">{fmt(P.given.title, { name: first })}</h2>
           <dl className="grid gap-2" style={{ gridTemplateColumns: `repeat(${given.length}, minmax(0, 1fr))` }}>
             {given.map(([k, n]) => (
-              <div key={k} className="flex flex-col-reverse rounded-[16px] bg-white px-3 py-3 text-center ring-1 ring-line">
-                <dt className="text-[13px] leading-5 text-ink-2">{P.given[k]}</dt>
-                <dd className="text-[24px] font-bold leading-8 text-navy" dir="ltr">{n}</dd>
+              <div key={k} className="flex flex-col-reverse rounded-[20px] bg-white px-3 py-3 text-center ring-1 ring-line">
+                <dt className="text-[12px] leading-5 text-ink-2">{P.given[k]}</dt>
+                <dd className="text-[28px] font-bold leading-8 text-navy" dir="ltr">{n}</dd>
               </div>
             ))}
           </dl>

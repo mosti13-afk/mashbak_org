@@ -26,7 +26,7 @@ export default async function Terms({ params }: LocaleParams) {
       <aside className="rounded-[24px] bg-navy-deep p-6 text-white" data-testid="terms-contact">
         <h2 className="text-[20px] font-bold">{t.question}</h2>
         <div className="mt-4 flex flex-wrap gap-3">
-          <a href={`mailto:${email}`} className="inline-flex min-h-11 min-w-0 items-center gap-2 break-all rounded-[12px] bg-white/10 px-4 py-2" dir="ltr"><Mail className="h-4 w-4 shrink-0" aria-hidden />{email}</a>
+          <a href={`mailto:${email}`} className="inline-flex min-h-11 min-w-0 items-center gap-2 break-all rounded-xl bg-white/10 px-4 py-2" dir="ltr"><Mail className="h-4 w-4 shrink-0" aria-hidden />{email}</a>
         </div>
       </aside>
     </LegalPage>

@@ -73,7 +73,7 @@ export default async function Profile({ params, searchParams }: { params: Promis
             in "Name and work"). The picture and the line under the name both open that part at the photo. */}
         <Link href={`${b}/profile/edit/basics#photo`} className="relative shrink-0 rounded-full" aria-label={photoLabel} data-testid="profile-photo-link">
           <Avatar src={v.avatar_url} name={name} size={64} gender={v.gender} />
-          <span className="absolute -bottom-0.5 -end-0.5 grid h-7 w-7 place-items-center rounded-full bg-navy text-white ring-2 ring-white" aria-hidden><Camera className="h-3.5 w-3.5" /></span>
+          <span className="absolute -bottom-0.5 -end-0.5 grid h-7 w-7 place-items-center rounded-full bg-navy text-white ring-2 ring-white" aria-hidden><Camera className="h-4 w-4" /></span>
         </Link>
         <div className="min-w-0 flex-1">
           <h1 className="truncate text-[20px] font-bold leading-8 text-ink">{name}</h1>

@@ -1,7 +1,7 @@
 import { seatNote } from "@/i18n/count";
 import guidance from "@/i18n/messages/guidance.json";
 import clsx from "clsx";
-import { CalendarDays, Check, MapPin } from "lucide-react";
+import { CalendarDays, Check, MapPin, Users } from "lucide-react";
 import Link from "next/link";
 import { EventCover } from "@/components/EventCover";
 import { voteEventTopic } from "@/server/actions/community";
@@ -48,6 +48,7 @@ export default async function AppEvents({ params, searchParams }: { params: Prom
   const quiet = !past && f === "upcoming" && events.length === 0;
   const voted = quiet ? await repo.myEventTopicVotes(v.id).catch(() => []) : [];
   const last = quiet ? (await repo.listEvents({ when: "past", viewerId: v.id }).catch(() => [])).sort((a, z) => z.starts_at.localeCompare(a.starts_at))[0] ?? null : null;
+  const GOING_FROM = 5;
   const labels = { registered: past ? t.events.attended : t.events.registered, online: t.events.online, waitlist: t.events.waitlisted };
   return (
     <div className="mx-auto max-w-3xl">
@@ -71,10 +72,12 @@ export default async function AppEvents({ params, searchParams }: { params: Prom
               <span className="flex items-center gap-1.5"><CalendarDays className="h-4 w-4 shrink-0 text-mint" aria-hidden />{fmtDate(lead.starts_at, locale, { weekday: "long", day: "numeric", month: "long" })} · <bdi dir="ltr">{fmtTime(lead.starts_at, locale)}</bdi></span>
               <span className="flex items-center gap-1.5"><MapPin className="h-4 w-4 shrink-0 text-mint" aria-hidden />{lead.is_online ? t.events.online : tr(lead.location, locale)}</span>
             </span>
-            <span className="mt-2 block text-balance text-[20px] font-bold leading-8 lg:text-[24px] lg:leading-9">{tr(lead.title, locale)}</span>
+            <span className="mt-2 block text-balance text-[20px] font-bold leading-8 lg:text-[28px] lg:leading-9">{tr(lead.title, locale)}</span>
             <span className="mt-4 flex flex-wrap items-center gap-3">
               <span className="btn btn-mint">{leadSt === "waitlist" ? t.events.waitlisted : leadSt ? t.events.registered : seats === 0 ? t.events.joinWaitlist : t.events.register}</span>
               {!leadSt && !!seats && seatNote(locale, lead.capacity, lead.registered_count) && <span className="text-[14px] text-white/85">{seatNote(locale, lead.capacity, lead.registered_count)}</span>}
+              {/* D116 (UI-15): how many are coming, as a number only (who registered stays private, D50), from five up */}
+              {lead.registered_count >= GOING_FROM && <span className="flex items-center gap-1.5 text-[14px] text-white/85" data-testid="event-going"><Users className="h-4 w-4 text-mint" aria-hidden />{t.events.goingCount.replace("{n}", String(lead.registered_count))}</span>}
             </span>
           </span>
         </Link>

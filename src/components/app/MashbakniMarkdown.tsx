@@ -152,7 +152,7 @@ export function MashbakniMarkdown({ text }: { text: string }) {
       // A drafted message (the prompt wraps it in « ») stands apart from the explanation around it
       const quote = all.trimStart().startsWith("«");
       return (
-        <p key={bi} dir={dirOf(all)} className={quote ? "bidi my-3 rounded-2xl border-s-[3px] border-mint bg-white px-3.5 py-2.5 first:mt-0 last:mb-0" : "bidi my-3 first:mt-0 last:mb-0"}>
+        <p key={bi} dir={dirOf(all)} className={quote ? "bidi my-3 rounded-[20px] border-s-[3px] border-mint bg-white px-3.5 py-2.5 first:mt-0 last:mb-0" : "bidi my-3 first:mt-0 last:mb-0"}>
           {b.lines.map((l, li) => <span key={li}>{li > 0 && <br />}<Inlines parts={l} /></span>)}
         </p>
       );
@@ -166,7 +166,7 @@ export function MashbakniMarkdown({ text }: { text: string }) {
             ? <span aria-hidden className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-mint-soft text-[12px] font-bold text-navy" dir="ltr">{ii + 1}</span>
             : <span aria-hidden className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-mint" />;
           return lead ? (
-            <li key={ii} className="flex gap-2.5 rounded-2xl bg-white px-3.5 py-2.5 ring-1 ring-line">
+            <li key={ii} className="flex gap-2.5 rounded-[20px] bg-white px-3.5 py-2.5 ring-1 ring-line">
               {b.t === "ol" && mark}
               <span className="min-w-0 flex-1">
                 <span dir={dirOf(lead.title.v)} className="bidi block"><Inlines parts={[lead.title]} /></span>

@@ -39,7 +39,7 @@ function OtherRow({ label, field, name, max, placeholder, value, onValue }: { la
   const input = useRef<HTMLInputElement>(null);
   const open = value !== null;
   return (
-    <div className={`rounded-[14px] border transition-colors ${open ? "border-navy bg-mint-soft" : "border-line bg-white"}`}>
+    <div className={`rounded-xl border transition-colors ${open ? "border-navy bg-mint-soft" : "border-line bg-white"}`}>
       <button type="button" aria-pressed={open} aria-expanded={open} data-testid={`other-${name}`}
         onClick={() => { onValue(open ? null : ""); if (!open) setTimeout(() => input.current?.focus(), 0); }}
         className="flex min-h-[52px] w-full cursor-pointer items-center gap-3 px-4 py-2.5 text-start text-[16px] leading-6 text-ink">
@@ -76,6 +76,20 @@ export function OnboardingWizard({ locale, C, saved, name }: { locale: string; C
     return () => { document.body.style.overflow = prev; };
   }, []);
   useEffect(() => { heading.current?.focus(); }, [step]);
+  // D116 (UI-06): when the answers go on below the visible part of the sheet, a fade above the footer says so (the last
+  // answer of the first question was hidden there with nothing to show it). It goes once the list is scrolled to its end.
+  const scroller = useRef<HTMLDivElement>(null);
+  const [more, setMore] = useState(false);
+  const look = () => { const el = scroller.current; if (el) setMore(el.scrollHeight - el.scrollTop - el.clientHeight > 8); };
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    look();
+    const ro = new ResizeObserver(look);
+    ro.observe(el);
+    if (el.firstElementChild) ro.observe(el.firstElementChild);
+    return () => ro.disconnect();
+  }, [step]);
 
   const flip = (set: (f: (s: Set<string>) => Set<string>) => void) => (value: string, on: boolean) =>
     set((s) => { const n = new Set(s); if (on) n.add(value); else n.delete(value); return n; });
@@ -127,14 +141,15 @@ export function OnboardingWizard({ locale, C, saved, name }: { locale: string; C
         >
           <input type="hidden" name="locale" value={locale} />
           <input type="hidden" name="wizard" value="1" />
-          <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-5 pt-5 sm:px-7">
+          <div className="relative flex min-h-0 flex-1 flex-col">
+          <div ref={scroller} onScroll={look} className="min-h-0 flex-1 overflow-y-auto px-5 pb-5 pt-5 sm:px-7" data-testid="onboarding-scroll"><div>
             {failed && step === 0 && <p role="alert" className="mb-4 rounded-xl bg-danger-soft px-4 py-3 text-[14px] text-danger-deep" data-testid="onboarding-failed">{failed}</p>}
             {/* D102: each question arrives (a short rise), and from the second one Mashbakni stays beside it and reacts
                 once an answer is in */}
             <div key={step} className="step-in flex items-start gap-3">
               {step > 0 && <MashbakniButton size={40} state={ready[step] ? "answered" : "listening"} label={C.title} className="mt-0.5 shrink-0" />}
               <div className="min-w-0">
-                <h2 id="onb-title" ref={heading} tabIndex={-1} className="text-[22px] font-bold leading-8 text-navy-ink outline-none">{titles[step]}</h2>
+                <h2 id="onb-title" ref={heading} tabIndex={-1} className="text-[20px] font-bold leading-8 text-navy-ink outline-none">{titles[step]}</h2>
                 <p className="mt-1 text-[14px] leading-6 text-ink-2">{step === 1 ? C.fit : C.pick}</p>
               </div>
             </div>
@@ -153,6 +168,8 @@ export function OnboardingWizard({ locale, C, saved, name }: { locale: string; C
             </div>
             <p className="mt-4 flex items-center gap-1.5 text-[14px] leading-6 text-ink-2" data-testid="onboarding-who"><Who className="h-4 w-4 shrink-0" aria-hidden />{seen[step] ? C.seen : C.unseen}</p>
             {nudge && !ready[step] && <p role="alert" className="mt-3 text-[14px] font-bold text-danger-deep" data-testid="onboarding-need">{C.wizard.needChoice}</p>}
+          </div></div>
+          {more && <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-white to-white/0" data-testid="onboarding-more" />}
           </div>
           <footer className="flex items-center justify-between gap-3 border-t border-line bg-white px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 sm:px-7">
             {step > 0 ? <button type="button" onClick={() => go(step - 1)} className="btn btn-ghost btn-lg">{C.wizard.back}</button> : <span />}

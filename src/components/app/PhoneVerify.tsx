@@ -46,7 +46,7 @@ function StartStep({ locale, C, P, phone, verified, reverify, channels, nonce }:
           <span className="block text-[14px] leading-5 text-ink-2">{P.phoneSub}</span>
         </span>
         <span className={clsx("badge shrink-0", verified ? "badge-mint" : "badge-gray")} data-testid="phone-badge">
-          {verified && <BadgeCheck className="h-3.5 w-3.5" aria-hidden />}{verified ? P.verified : P.notVerified}
+          {verified && <BadgeCheck className="h-4 w-4" aria-hidden />}{verified ? P.verified : P.notVerified}
         </span>
       </div>
       {reverify && <p className="mt-3 text-[14px] leading-5 text-ink-2" data-testid="reverify-hint">{P.smsNeeds}</p>}
@@ -81,7 +81,7 @@ function StartForm({ locale, C, P, action, state, phone, channels, nonce }: {
         <legend className="label">{C.via}</legend>
         <div className="flex w-full gap-1 rounded-xl bg-haze p-1">
           {channels.map((val) => (
-            <label key={val} className="flex h-11 flex-1 cursor-pointer items-center justify-center rounded-[10px] px-3 text-[16px] text-ink-2 has-[:checked]:bg-white has-[:checked]:font-bold has-[:checked]:text-navy has-[:checked]:shadow-[0_1px_2px_rgb(6_42_64/0.08)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-navy">
+            <label key={val} className="flex h-11 flex-1 cursor-pointer items-center justify-center rounded-xl px-3 text-[16px] text-ink-2 has-[:checked]:bg-white has-[:checked]:font-bold has-[:checked]:text-navy has-[:checked]:shadow-[0_1px_2px_rgb(6_42_64/0.08)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-navy">
               <input type="radio" name="channel" value={val} defaultChecked={val === channel} className="sr-only" />
               {val === "whatsapp" ? P.wa : P.sms}
             </label>
@@ -110,7 +110,7 @@ function CodeStep({ locale, C, pending }: Props & { pending: NonNullable<Props["
           <label className="block">
             <span className="label">{C.code}</span>
             <input name="code" required inputMode="numeric" autoComplete="one-time-code" pattern="[0-9٠-٩۰-۹ ]{6,12}" maxLength={12}
-              defaultValue={state.code ?? ""} dir="ltr" className="input h-14 text-center text-[22px] tracking-[0.4em]" aria-invalid={!!state.error || undefined} />
+              defaultValue={state.code ?? ""} dir="ltr" className="input h-14 text-center text-[20px] tracking-[0.4em]" aria-invalid={!!state.error || undefined} />
           </label>
           <SubmitButton className="btn btn-primary w-full sm:w-auto">{C.confirm}</SubmitButton>
         </form>
