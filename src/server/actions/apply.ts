@@ -70,8 +70,9 @@ export async function submitApplication(f: FormData) {
     console.error(JSON.stringify({ severity: "ERROR", message: "createApplication failed", code: err?.code ?? null, constraint: err?.constraint ?? null }));
     redirect(`${page}?error=1`);
   }
-  // Decision 9 counts an existing profile as a duplicate too: an active member is pointed to sign-in, while a pending
-  // application (or a pending or suspended profile) keeps the "under review" message, also when the lookup fails.
+  // Decision 9 counts an existing profile as a duplicate too: an active member, and since D115 an accepted applicant who
+  // has not signed in yet, is pointed to sign-in, while a pending application (or a pending or suspended profile) keeps
+  // the "under review" message, also when the lookup fails.
   if (created === "duplicate") redirect(`${page}?error=${(await canSignInAsMember(a.email).catch(() => false)) ? "member" : "dup"}`);
 
   const known = new Set(lists.map((d) => `${d.type}:${d.key}`));

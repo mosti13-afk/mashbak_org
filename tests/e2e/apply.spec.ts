@@ -144,6 +144,19 @@ test("a full application is stored, confirmed and notified; a second one with th
   expect(await sql("select 1 from applications where email = $1", [email])).toHaveLength(1);
 });
 
+test("an accepted applicant who applies again is pointed to sign-in, and no second application is stored (D115)", async ({ page }) => {
+  const email = emailFor(test.info(), "accepted");
+  await sql(
+    `insert into applications (full_name, email, phone, headline, years_experience, motivation, age_confirmed, status, reviewed_at)
+     values ('Accepted Already', $1, '+972501150119', 'Engineer', 5, '', true, 'approved', now())`,
+    [email],
+  );
+  await apply(page, email);
+  await expect(page).toHaveURL(/\/en\/application\?error=member$/);
+  await expect(alert(page, A.errors.member)).toBeVisible();
+  expect(await sql("select 1 from applications where email = $1", [email])).toHaveLength(1);
+});
+
 test("a filled honeypot shows success and stores nothing", async ({ page }) => {
   const email = emailFor(test.info(), "bot");
   await apply(page, email, { before: () => page.locator('input[name="website"]').evaluate((i: HTMLInputElement) => { i.value = "spam"; }) });

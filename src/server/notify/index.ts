@@ -49,6 +49,10 @@ const logError = (message: string, e: unknown, extra: Record<string, unknown> = 
  */
 export const ALWAYS_EMAIL: readonly TemplateKey[] = ["account_deletion_requested", "account_opened_by_phone"];
 
+/** Messages with no item in the app's notifications: the notice of a first sign-in by phone speaks to the owner of the
+ *  email ("if it was not you, reply"), not to the person who has just signed in and would find it under the bell (D115). */
+export const NO_IN_APP: readonly TemplateKey[] = ["account_opened_by_phone"];
+
 /** A rendered notification ready to be written: message_log rows and the in-app item (members only). */
 export interface PreparedNotification {
   key: TemplateKey; memberId: string | null; rows: OutboxRow[]; inApp: { title: L10n; body: L10n; link: string | null } | null;
@@ -111,7 +115,7 @@ export function prepareNotification(
 
   // In-app item for members, title and body in all three languages, without the email's greeting (MSG-06).
   let inApp: PreparedNotification["inApp"] = null;
-  if (to.memberId) {
+  if (to.memberId && !NO_IN_APP.includes(key)) {
     const per = Object.fromEntries(locales.map((l) => [l, renderTemplate(key, l, all, { site: site(), override: ov, ctaPath, digest: opts.digest })])) as Record<Locale, ReturnType<typeof renderTemplate>>;
     inApp = {
       title: Object.fromEntries(locales.map((l) => [l, per[l].subject])),

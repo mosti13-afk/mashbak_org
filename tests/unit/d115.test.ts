@@ -36,6 +36,8 @@ describe("the notice that an account was first opened by phone (D115)", () => {
       expect(rows.map((r) => r.channel), String(notify_email)).toEqual(["email"]);
       expect(rows[0].body).toContain("0115");
       expect(rows[0].body).not.toContain("+972500000115");
+      // No item under the bell: it would speak to the person who has just signed in ("if it was not you, reply")
+      expect(prepareNotification("account_opened_by_phone", recipientFromRow({ ...base, notify_email }), { digits: "0115" }, new Map())?.inApp).toBeNull();
     }
   });
 });

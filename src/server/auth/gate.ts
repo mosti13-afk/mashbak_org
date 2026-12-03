@@ -20,12 +20,20 @@ export async function canSignIn(email: string): Promise<GateResult> {
 }
 
 /**
- * True when an active profile holds this email: a member who is already in. The application form uses it to tell a
- * member who applies again from an applicant under review (a pending or suspended profile keeps that message).
+ * True when this email is a member's: an active profile, or (PLAN D115) an accepted application whose person has not
+ * signed in yet, so has no profile. The application form uses it to tell someone who is already in ("sign in") from
+ * an applicant under review (a pending application, or a pending or suspended profile, keeps that message). Since
+ * D115 a second application for an accepted email is refused; without the second case the accepted person who lost
+ * the welcome message and tried the form again was told to wait for a review that is over.
  */
 export async function canSignInAsMember(email: string): Promise<boolean> {
   return withService(async (c) => {
-    const profile = await c.query("select 1 from profiles where lower(email) = lower($1) and status = 'active' limit 1", [email]);
-    return profile.rows.length > 0;
+    const member = await c.query(
+      `select 1 where exists (select 1 from profiles where lower(email) = lower($1) and status = 'active')
+          or (not exists (select 1 from profiles where lower(email) = lower($1))
+              and exists (select 1 from applications where lower(email) = lower($1) and status = 'approved'))`,
+      [email],
+    );
+    return member.rows.length > 0;
   });
 }

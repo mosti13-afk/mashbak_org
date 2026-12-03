@@ -1,7 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, describe, expect, it } from "vitest";
 import { repo } from "@/lib/data";
-import { memberDetail } from "@/server/admin/member-detail";
+import { editMember, memberDetail } from "@/server/admin/member-detail";
+import { canSignInAsMember } from "@/server/auth/gate";
 import { linkIdentity } from "@/server/auth/identity";
 import { closePools, withService } from "@/server/db";
 import { makeMember, service } from "./helpers";
@@ -45,6 +46,29 @@ describe("a second application for an email that is already with us (D115)", () 
   });
 });
 
+describe("what the join form tells someone whose email is already with us (D115)", () => {
+  it("an accepted applicant who has not signed in yet is a member (\"sign in\"); under review, rejected or a pending profile is not", async () => {
+    const accepted = mail();
+    await repo.createApplication(form(accepted));
+    expect(await canSignInAsMember(accepted)).toBe(false); // under review
+    await setStatus(accepted, "approved");
+    expect(await canSignInAsMember(accepted)).toBe(true);
+    expect(await canSignInAsMember(accepted.toUpperCase())).toBe(true);
+    await setStatus(accepted, "rejected");
+    expect(await canSignInAsMember(accepted)).toBe(false);
+
+    const active = mail();
+    await makeMember({ email: active });
+    expect(await canSignInAsMember(active)).toBe(true);
+    // A profile that is not active keeps "under review", also next to an accepted application
+    const waiting = mail();
+    await makeMember({ email: waiting, status: "pending" });
+    await service("insert into applications (full_name, email, phone, headline, years_experience, motivation, age_confirmed, status, reviewed_at) values ('X', $1, '+972501150118', 'E', 5, '', true, 'approved', now())", [waiting]);
+    expect(await canSignInAsMember(waiting)).toBe(false);
+    expect(await canSignInAsMember(mail())).toBe(false);
+  });
+});
+
 describe("the admin member page says whether the sign-in email was proven (D115)", () => {
   it("not proven for an account nobody signed in to by email or provider; proven after a code or a provider", async () => {
     const admin = await makeMember({ role: "admin" });
@@ -53,5 +77,9 @@ describe("the admin member page says whether the sign-in email was proven (D115)
     expect((await memberDetail(admin, id))?.email_verified).toBe(false);
     await withService((c) => linkIdentity(c, email, "email", email));
     expect((await memberDetail(admin, id))?.email_verified).toBe(true);
+    // An address the admin typed is one nobody proved yet
+    const next = mail();
+    expect((await editMember(admin, id, { full_name_ar: "عضو", full_name_en: "Member", email: next, phone: null })).result).toBe("ok");
+    expect((await memberDetail(admin, id))?.email_verified).toBe(false);
   });
 });

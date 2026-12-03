@@ -94,7 +94,8 @@ export async function onAccountOpenedByPhone(memberId: string, e164: string): Pr
   try {
     const to = await memberRecipient(memberId);
     if (!to) return;
-    await notify("account_opened_by_phone", to, { digits: e164.slice(-4) }, { once: `openphone:${memberId}` });
+    // Queued, not sent inline: the sign-in does not wait for the mail provider (the outbox job sends it within minutes)
+    await notify("account_opened_by_phone", to, { digits: e164.slice(-4) }, { once: `openphone:${memberId}`, defer: true });
   } catch (e) {
     logHookError("onAccountOpenedByPhone", e);
   }

@@ -62,7 +62,8 @@ export async function editMember(adminId: string, id: string, next: { full_name_
       const taken = (await c.query("select 1 from users where email = $1 and id <> $2", [next.email, id])).rowCount
         || (await c.query("select 1 from applications where lower(email) = lower($1) and lower(email) <> lower($2) and status in ('approved', 'pending')", [next.email, cur.email])).rowCount;
       if (taken) return { result: "email_taken" as const, fields: [] };
-      await c.query("update users set email = $2, session_version = session_version + 1 where id = $1", [id, next.email]); // signed out everywhere
+      // Signed out everywhere. The new address is one nobody proved yet (PLAN D115): the next code or provider sign-in confirms it
+      await c.query("update users set email = $2, email_verified_at = null, session_version = session_version + 1 where id = $1", [id, next.email]);
       // A leftover email identity for this address on another row (no users row holds the address, checked above)
       await c.query("delete from user_identities where provider = 'email' and subject = lower($2) and user_id <> $1", [id, next.email]);
       await c.query("update user_identities set subject = lower($2) where user_id = $1 and provider = 'email'", [id, next.email]);
