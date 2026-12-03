@@ -164,7 +164,7 @@ export default async function Applications({ params, searchParams }: { params: P
               </div>
                 {/* D116 (UI-05): on a phone accept and reject stay at the bottom of the screen while the application is read
                     (a direct child of the form, which holds the whole card: a sticky element cannot leave its parent) */}
-                <div className="mt-3 flex gap-2 max-lg:sticky max-lg:bottom-0 max-lg:z-10 max-lg:-mx-5 max-lg:border-t max-lg:border-line max-lg:bg-white max-lg:px-5 max-lg:py-3 max-lg:pb-[max(0.75rem,env(safe-area-inset-bottom))] max-lg:[&>*]:flex-1 sm:flex-wrap" data-testid="review-actions">
+                <div className="mt-3 flex gap-2 max-lg:sticky max-lg:bottom-0 max-lg:z-10 max-lg:-mx-5 max-lg:border-t max-lg:border-line max-lg:bg-white max-lg:px-5 sm:max-lg:-mx-6 sm:max-lg:px-6 max-lg:py-3 max-lg:pb-[max(0.75rem,env(safe-area-inset-bottom))] max-lg:[&>*]:flex-1 sm:flex-wrap" data-testid="review-actions">
                   {/* Accepting sends the welcome at once and cannot be recalled either, so it asks first too (PLAN D97;
                       audit 22 Nov 2026, AD2: one click made a member and sent the welcome). Inside this form, like the
                       rejection dialog, so the note and the "don't notify" choice above go with it. */}

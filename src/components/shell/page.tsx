@@ -122,7 +122,7 @@ export function SearchBox({ name = "q", defaultValue, placeholder, hidden, actio
 export function DoneCard({ title, text, actions, testid = "done-card" }: { title: string; text?: string; actions?: ReactNode; testid?: string }) {
   return (
     <section role="status" className="toast-in mb-4 flex items-start gap-3 rounded-[20px] border border-line bg-mint-soft p-4" data-testid={testid}>
-      <MashbakniButton state="answered" size={48} still label={title} className="shrink-0" />
+      <span aria-hidden className="shrink-0"><MashbakniButton state="answered" size={48} still label={title} /></span>
       <div className="min-w-0 flex-1">
         <p className="text-[16px] font-bold leading-6 text-ink">{title}</p>
         {text && <p className="mt-0.5 text-[14px] leading-6 text-ink-2">{text}</p>}
@@ -138,7 +138,7 @@ export function EmptyState({ title, text, action, face }: { title: string; text?
   return (
     <div className="flex flex-col items-center rounded-[20px] border border-dashed border-line bg-white px-6 py-12 text-center">
       {face
-        ? <MashbakniButton state={face} size={56} still label={title} />
+        ? <span aria-hidden><MashbakniButton state={face} size={56} still label={title} /></span>
         : <span className="grid h-14 w-14 place-items-center rounded-[20px] bg-mint-soft text-navy"><MessageCircle className="h-6 w-6" strokeWidth={1.7} /></span>}
       <p className="mt-4 text-[16px] font-bold text-ink">{title}</p>
       {text && <p className="mt-1 max-w-sm text-[14px] leading-6 text-ink-2">{text}</p>}

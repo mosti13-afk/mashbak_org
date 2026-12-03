@@ -25,6 +25,7 @@ export function Combobox({ name, options, placeholder, required, allowAdd, defau
   const [active, setActive] = useState(0);
   const box = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const proxy = useRef<HTMLInputElement>(null);
   useEffect(() => {
     const close = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
     document.addEventListener("pointerdown", close);
@@ -41,6 +42,9 @@ export function Combobox({ name, options, placeholder, required, allowAdd, defau
     setOpen(false);
     setQ("");
     onPick?.(v);
+    // D116: tell the form the required field changed (React sets the proxy's value, which fires no event of its own),
+    // so a message under it goes away once a value is picked
+    requestAnimationFrame(() => proxy.current?.dispatchEvent(new Event("input", { bubbles: true })));
     trigger.current?.focus();
   };
   const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -53,9 +57,10 @@ export function Combobox({ name, options, placeholder, required, allowAdd, defau
   };
   const optId = (i: number) => `${id}-opt-${i}`;
   return (
-    <div ref={box} className="relative">
+    // data-field (D116): a form that shows its own field messages puts this field's message under the whole box
+    <div ref={box} className="relative" data-field>
       <input type="hidden" name={name} value={val} />
-      {required && <input tabIndex={-1} aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-12 w-full opacity-0" required value={val} onChange={() => {}} onFocus={() => trigger.current?.focus()} />}
+      {required && <input ref={proxy} tabIndex={-1} aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-12 w-full opacity-0" required value={val} onChange={() => {}} onFocus={() => trigger.current?.focus()} />}
       <button ref={trigger} type="button" onClick={() => { setOpen((o) => !o); setActive(0); }} aria-haspopup="listbox" aria-expanded={open} aria-labelledby={labelledBy ? `${labelledBy} ${id}-value` : undefined}
         onKeyDown={(e) => { if (e.key === "ArrowDown" && !open) { e.preventDefault(); setOpen(true); setActive(0); } }}
         className="input flex h-12 items-center justify-between gap-2 text-start">
@@ -99,7 +104,7 @@ export function PhoneInput({ id, name, placeholder, required, defaultValue, code
   const [num, setNum] = useState(defaultValue ?? "");
   const full = num ? `+${code}${num.replace(/\D/g, "").replace(/^0/, "")}` : "";
   return (
-    <div className="flex gap-2" dir="ltr">
+    <div className="flex gap-2" dir="ltr" data-field>
       <input type="hidden" name={name} value={full} />
       <select value={code} onChange={(e) => setCode(e.target.value)} className="select w-28 shrink-0" aria-label={codeLabel}>
         {[...PRIORITY, ...OTHERS].map(([c, n]) => <option key={c + n} value={c}>+{c} {n.split(" · ")[0]}</option>)}

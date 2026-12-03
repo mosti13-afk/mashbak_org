@@ -237,7 +237,7 @@ export function ComingEvent({ locale, className }: { locale: Locale; className?:
       </span>
       <div className="min-w-0 flex-1">
         <span className="badge badge-mint">{C.badge}</span>
-        <p className="mt-1 text-balance text-[20px] font-bold leading-7 text-navy-ink sm:text-[20px]">{C.title}</p>
+        <p className="mt-1 text-balance text-[20px] font-bold leading-7 text-navy-ink">{C.title}</p>
         <p className="sr-only">{C.month} <span dir="ltr">{C.year}</span></p>
         <p className="mt-0.5 text-[14px] leading-6 text-ink-2">{C.note}</p>
       </div>

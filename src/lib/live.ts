@@ -26,3 +26,7 @@ export function nextLive(seen: string | null | undefined, now: LivePayload): Liv
   const newest = at && (!seen || at > seen) ? at : seen ?? null;
   return { badge: Math.max(0, Math.trunc(now.badge) || 0), seen: newest, toast: fresh && now.latest ? { id: now.latest.id, title: now.latest.title } : null };
 }
+
+/** A member page with its own bar at the bottom (an event page): the tab bar has no fade there, and the live toast
+ *  shows under the top bar instead of over the event's buttons (review of D116). */
+export const OWN_BAR = /\/app\/events\/[^/]+$/;

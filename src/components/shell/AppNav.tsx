@@ -9,6 +9,7 @@ import { Avatar, Logo } from "@/components/ui";
 import { MashbakniButton, MashbakniMark } from "@/components/app/MashbakniButton";
 import type { ShellDict } from "@/i18n/shell";
 import { useLiveBadge } from "./Live";
+import { OWN_BAR } from "@/lib/live";
 
 /* Member-app navigation. Since the member experience review of 13 Nov 2026 people and events have their own tabs and
    jobs are called "Jobs": Home, Members (people, asks and offers, groups), Events, Jobs (jobs, companies). The account
@@ -109,7 +110,6 @@ export function TopBar({ base, S, badge: fromServer, me }: { base: string; S: Sh
 const EDITING = /\/app\/(profile\/edit\/|account\/notifications)/;
 
 /** An event's page has its own action bar resting on the tab bar: no fade over it (code review, D102). */
-const OWN_BAR = /\/app\/events\/[^/]+$/;
 
 /** D116 (UI-29): from 23:00 to 06:00 in Israel the Mashbakni tab shows its resting face (read after the page loads, so
  *  the server's clock never decides it). */

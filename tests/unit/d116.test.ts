@@ -101,8 +101,12 @@ describe("motion and loading (UI-01, UI-26)", () => {
     // the toast moves only (no fade that pales the text for a moment)
     expect(css).toContain("@keyframes toast-in { from { transform: translateY(8px); } to { transform: none; } }");
   });
-  it("every tab of the member area has a loading outline", () => {
-    expect(existsSync("src/app/[locale]/app/loading.tsx")).toBe(true);
-    expect(readFileSync("src/app/[locale]/app/loading.tsx", "utf8")).toContain('role="status"');
+  it("every tab of the member area has a loading outline, and no detail page sits under one (a real 404 stays a 404)", () => {
+    const A = "src/app/[locale]/app";
+    for (const d of ["(home)", "members/(list)", "events/(list)", "jobs/(list)", "activity"]) {
+      expect(readFileSync(`${A}/${d}/loading.tsx`, "utf8")).toContain("@/components/shell/PageLoading");
+    }
+    for (const d of ["", "members", "events", "jobs", "groups", "companies"]) expect(existsSync(`${A}/${d ? `${d}/` : ""}loading.tsx`)).toBe(false);
+    expect(readFileSync("src/components/shell/PageLoading.tsx", "utf8")).toContain('role="status"');
   });
 });

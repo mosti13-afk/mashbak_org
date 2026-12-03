@@ -47,6 +47,12 @@ test("UI-03: a field left empty on the join form says so under the field, in Ara
   // below the sticky header, inside the screen
   expect(r!.y).toBeGreaterThan(70);
   expect(r!.y + r!.height).toBeLessThan(page.viewportSize()!.height);
+  // a list field (combobox): its message sits under the whole box and goes once a value is picked (review of D116)
+  const list = page.locator("[data-field]:has(> button[aria-haspopup=listbox])").filter({ has: page.locator("xpath=following-sibling::*[1][@data-field-error]") }).first();
+  await expect(list).toBeVisible();
+  await list.locator("> button[aria-haspopup=listbox]").click();
+  await list.getByRole("option").first().click();
+  await expect(list.locator("xpath=following-sibling::*[1][@data-field-error]")).toHaveCount(0);
 });
 
 test("UI-07: the tour opens on Home only and once, even when the member leaves without touching it", async ({ browser }, info) => {

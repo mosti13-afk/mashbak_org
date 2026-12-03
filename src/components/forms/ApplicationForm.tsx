@@ -93,7 +93,14 @@ export function ApplicationForm({ t, locale, lists, maxDob, error }: { t: T; loc
     if (!f) return;
     let first: HTMLElement | null = null;
     const box = (el: HTMLElement) => (el.closest("[role=radiogroup], label, [data-field]") as HTMLElement | null) ?? el;
-    const drop = (el: HTMLElement) => { const b = box(el); if (b.nextElementSibling?.hasAttribute("data-field-error")) b.nextElementSibling.remove(); el.removeAttribute("aria-invalid"); };
+    const drop = (el: HTMLElement) => {
+      const b = box(el);
+      if (b.nextElementSibling?.hasAttribute("data-field-error")) b.nextElementSibling.remove();
+      el.removeAttribute("aria-invalid");
+      // a radio group is one field: all its radios lose the mark together
+      const n = (el as HTMLInputElement).type === "radio" ? (el as HTMLInputElement).name : "";
+      if (n) for (const r of f.querySelectorAll(`input[type=radio][name="${CSS.escape(n)}"]`)) r.removeAttribute("aria-invalid");
+    };
     const onInvalid = (e: Event) => {
       const el = e.target as HTMLInputElement;
       e.preventDefault();
@@ -106,6 +113,7 @@ export function ApplicationForm({ t, locale, lists, maxDob, error }: { t: T; loc
       el.setAttribute("aria-invalid", "true");
       if (!first) {
         first = el;
+        p.setAttribute("role", "alert"); // the browser's bubble is gone, so the first message is announced
         buzz("error");
         requestAnimationFrame(() => {
           const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;

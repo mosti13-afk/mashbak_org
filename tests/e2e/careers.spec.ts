@@ -33,7 +33,9 @@ test("admin adds a careers company, Sync now imports the Israeli jobs, members s
 
   await demoAdmin(page);
   await page.goto("/ar/admin/companies");
-  await expect(page.locator("main")).toContainText(A.intro);
+  // D116 (UI-35): the first sentence of the intro is shown, the rest folds under "how sync works"
+  await expect(page.getByTestId("companies-intro")).toContainText(A.intro.split(/(?<=\.)\s+/)[0]);
+  await expect(page.getByTestId("companies-intro").locator("summary")).toHaveText(A.howItWorks);
   const add = page.locator("details", { hasText: A.add }).first();
   if (!(await add.getAttribute("open"))) await add.locator("summary").click();
   await add.locator('input[name="name"]').fill(name);

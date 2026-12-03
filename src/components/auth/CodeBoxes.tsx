@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 
 /* D116 (UI-02): the six-digit sign-in code drawn as six boxes. There is still ONE real input over the boxes (transparent),
    so a pasted code fills all six, the phone's code suggestion (autocomplete one-time-code) works, and a screen reader
@@ -35,7 +35,7 @@ export function CodeBoxes({ label }: { label: string }) {
 
 /* D116 (UI-02): "send a new code" waits 45 seconds after a code was sent, with the time left on the button. The server's
    own limits stay as they are; this only stops a second tap before the first code had a chance to arrive. */
-export function ResendAfter({ label, waiting, children }: { label: string; waiting: string; children?: ReactNode }) {
+export function ResendAfter({ label, waiting }: { label: string; waiting: string }) {
   const [left, setLeft] = useState(45);
   useEffect(() => {
     if (left <= 0) return;
@@ -45,9 +45,8 @@ export function ResendAfter({ label, waiting, children }: { label: string; waiti
   const t = `0:${String(Math.max(left, 0)).padStart(2, "0")}`;
   return (
     <>
-      {children}
       <button disabled={left > 0} className="h-11 font-bold text-navy disabled:font-normal disabled:text-ink-2" data-testid="login-resend">
-        {left > 0 ? <span>{waiting.replace("{t}", "")}<span dir="ltr">{t}</span></span> : label}
+        {left > 0 ? <span>{waiting.split("{t}")[0]}<span dir="ltr">{t}</span>{waiting.split("{t}")[1] ?? ""}</span> : label}
       </button>
     </>
   );

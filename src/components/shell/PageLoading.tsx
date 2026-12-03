@@ -4,10 +4,10 @@ import { useParams } from "next/navigation";
 import { isLocale, defaultLocale } from "@/i18n/config";
 import { shellDict } from "@/i18n/shell";
 
-// D116 (UI-01): a tab press used to show nothing until the next page arrived (160 to 500 ms locally, longer on a
+// D116 (UI-01), shared by the loading.tsx of each member tab: a tab press used to show nothing until the next page arrived (160 to 500 ms locally, longer on a
 // phone network). This outline of a page shows at once inside the shell (top bar, side bar and bottom bar stay) and is
 // replaced by the page when it is ready. Grey shapes only, no text that could be read as content.
-export default function Loading() {
+export default function PageLoading() {
   const p = useParams<{ locale?: string }>();
   const locale = p?.locale && isLocale(p.locale) ? p.locale : defaultLocale;
   return (
@@ -27,3 +27,6 @@ export default function Loading() {
     </div>
   );
 }
+// Only the tab pages have a loading.tsx (Home, Members, Events, Jobs, Activity), each in a route group of its own, so
+// the detail pages that can answer "not found" (a member, a job, an event, a group) still answer with a real 404: a
+// loading boundary above them would start the response with 200 (review of D116).

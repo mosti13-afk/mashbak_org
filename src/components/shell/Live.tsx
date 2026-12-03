@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Locale } from "@/i18n/config";
-import { LIVE_EVERY_MS, LIVE_TOAST_MS, nextLive, type LivePayload } from "@/lib/live";
+import { LIVE_EVERY_MS, LIVE_TOAST_MS, OWN_BAR, nextLive, type LivePayload } from "@/lib/live";
 
 /* Live notifications (PLAN D112, Mostafa 2 Dec 2026: "Live notifications go"). Before: the number on the bell was the
    one the server rendered with the page, so a member with Mashbak open learned about a new request only after a reload.
@@ -79,7 +79,7 @@ export function LiveProvider({ initial, stamp, locale, href, copy, off, children
     <Badge.Provider value={state.badge}>
       {children}
       {/* The region is always there, so a screen reader announces the text when it appears */}
-      <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-4 bottom-[calc(100px+env(safe-area-inset-bottom))] z-40 mx-auto max-w-sm lg:inset-x-auto lg:bottom-auto lg:end-6 lg:top-6 lg:mx-0 lg:w-[360px]">
+      <div role="status" aria-live="polite" className={`pointer-events-none fixed inset-x-4 z-40 mx-auto max-w-sm lg:inset-x-auto lg:bottom-auto lg:end-6 lg:top-6 lg:mx-0 lg:w-[360px] ${OWN_BAR.test(path) ? "top-[68px]" : "bottom-[calc(100px+env(safe-area-inset-bottom))]"}`}>
         {toast && (
           <div className="toast-in pointer-events-auto flex items-center gap-3 rounded-[20px] border border-line bg-white p-3 ps-4 shadow-[0_10px_30px_rgb(10_71_109/0.18)]" data-testid="live-toast">
             <Bell className="h-5 w-5 shrink-0 text-green-deep" aria-hidden />
