@@ -27,6 +27,8 @@ export function CodeBoxes({ label }: { label: string }) {
           value={v} onChange={(e) => setV(e.target.value.replace(/[^0-9٠-٩۰-۹]/g, "").slice(0, 6))}
           onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}
           data-testid="login-code"
+          // the focus shows on the box being typed into (the page-wide focus outline would frame all six at once)
+          style={{ outline: "none" }}
           className="absolute inset-0 h-full w-full cursor-text rounded-xl bg-transparent text-transparent caret-transparent outline-none selection:bg-transparent" />
       </span>
     </label>

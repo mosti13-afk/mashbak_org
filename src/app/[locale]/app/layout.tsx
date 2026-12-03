@@ -3,6 +3,7 @@ import { AppTour } from "@/components/app/AppTour";
 import { OnboardingWizard } from "@/components/app/OnboardingWizard";
 import { BottomBar, Sidebar, TopBar } from "@/components/shell/AppNav";
 import { LiveProvider } from "@/components/shell/Live";
+import { PendingMain } from "@/components/shell/PendingMain";
 import { renderStamp } from "@/lib/live";
 import onboarding from "@/i18n/messages/onboarding.json";
 import tour from "@/i18n/messages/tour.json";
@@ -56,7 +57,7 @@ export default async function AppLayout({ children, params }: { children: ReactN
       <Sidebar base={base} S={S} badge={badge} me={me} />
       <div className="min-w-0 flex-1">
         <TopBar base={base} S={S} badge={badge} me={me} />
-        <main id="main-content" tabIndex={-1} className="mx-auto w-full outline-none max-w-[1080px] px-4 pb-32 pt-5 sm:px-6 lg:px-10 lg:pb-16 lg:pt-10">{children}</main>
+        <main id="main-content" tabIndex={-1} className="mx-auto w-full outline-none max-w-[1080px] px-4 pb-32 pt-5 sm:px-6 lg:px-10 lg:pb-16 lg:pt-10"><PendingMain>{children}</PendingMain></main>
         <BottomBar base={base} S={S} />
       </div>
       </LiveProvider>

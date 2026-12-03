@@ -1,10 +1,11 @@
-import { existsSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ProfileCompletion } from "@/components/app/ProfileCompletion";
 import { CodeBoxes } from "@/components/auth/CodeBoxes";
 import { DoneCard, EmptyState } from "@/components/shell/page";
+import { PendingMain } from "@/components/shell/PendingMain";
 import guidance from "@/i18n/messages/guidance.json";
 import member from "@/i18n/messages/member-area.json";
 import site from "@/i18n/messages/public-site.json";
@@ -101,12 +102,15 @@ describe("motion and loading (UI-01, UI-26)", () => {
     // the toast moves only (no fade that pales the text for a moment)
     expect(css).toContain("@keyframes toast-in { from { transform: translateY(8px); } to { transform: none; } }");
   });
-  it("every tab of the member area has a loading outline, and no detail page sits under one (a real 404 stays a 404)", () => {
-    const A = "src/app/[locale]/app";
-    for (const d of ["(home)", "members/(list)", "events/(list)", "jobs/(list)", "activity"]) {
-      expect(readFileSync(`${A}/${d}/loading.tsx`, "utf8")).toContain("@/components/shell/PageLoading");
-    }
-    for (const d of ["", "members", "events", "jobs", "groups", "companies"]) expect(existsSync(`${A}/${d ? `${d}/` : ""}loading.tsx`)).toBe(false);
+  it("the page outline comes from the client on a link press, with no loading.tsx (a real 404 stays a 404, a live search keeps its field)", () => {
+    const files = readdirSync("src/app", { recursive: true }).map(String);
+    expect(files.filter((f) => f.endsWith("loading.tsx"))).toEqual([]);
+    expect(readFileSync("src/app/[locale]/app/layout.tsx", "utf8")).toContain("<PendingMain>{children}</PendingMain>");
     expect(readFileSync("src/components/shell/PageLoading.tsx", "utf8")).toContain('role="status"');
+  });
+  it("PendingMain shows the page as it is until a link is pressed", () => {
+    const html = renderToStaticMarkup(createElement(PendingMain, null, createElement("p", null, "الصفحة")));
+    expect(html).toContain("الصفحة");
+    expect(html).not.toContain("page-loading");
   });
 });

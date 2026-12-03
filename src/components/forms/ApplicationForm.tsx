@@ -104,6 +104,8 @@ export function ApplicationForm({ t, locale, lists, maxDob, error }: { t: T; loc
     const onInvalid = (e: Event) => {
       const el = e.target as HTMLInputElement;
       e.preventDefault();
+      // each radio of a group fires its own event: the group keeps the one message (and its role) the first radio set
+      if (el.type === "radio" && box(el).nextElementSibling?.hasAttribute("data-field-error")) { el.setAttribute("aria-invalid", "true"); return; }
       drop(el);
       const p = document.createElement("p");
       p.setAttribute("data-field-error", "");

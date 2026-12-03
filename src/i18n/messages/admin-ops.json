@@ -65,7 +65,7 @@
       },
       "labels": {
         "HERO_FACTS": "أرقام الصفحة الرئيسية",
-        "COMING_EVENT": "بطاقة «قريبًا» للمؤتمر السنوي في صفحات الفعاليات (true للإظهار، false للإخفاء)",
+        "COMING_EVENT": "بطاقة «قريبًا» للمؤتمر السنوي في صفحات الفعاليات",
         "HERO_SECTION": "نص الواجهة في الصفحة الرئيسية",
         "ABOUT_PLATFORM_SECTION": "عن المنصة",
         "VISION_MISSION_SECTION": "الرؤية والرسالة",
@@ -181,7 +181,7 @@
       },
       "labels": {
         "HERO_FACTS": "Home page numbers",
-        "COMING_EVENT": "The \"coming soon\" card for the annual conference on the Events pages (true shows it, false hides it)",
+        "COMING_EVENT": "The \"coming soon\" card for the annual conference on the Events pages",
         "HERO_SECTION": "Home page hero text",
         "ABOUT_PLATFORM_SECTION": "About the platform",
         "VISION_MISSION_SECTION": "Vision and mission",
@@ -297,7 +297,7 @@
       },
       "labels": {
         "HERO_FACTS": "מספרים בעמוד הבית",
-        "COMING_EVENT": "כרטיס «בקרוב» לכנס השנתי בעמודי האירועים (true מציג, false מסתיר)",
+        "COMING_EVENT": "כרטיס «בקרוב» לכנס השנתי בעמודי האירועים",
         "HERO_SECTION": "טקסט הפתיחה בעמוד הבית",
         "ABOUT_PLATFORM_SECTION": "על הפלטפורמה",
         "VISION_MISSION_SECTION": "חזון ושליחות",

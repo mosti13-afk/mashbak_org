@@ -3221,3 +3221,4 @@ No other new string in D102 (the hero, the closing band, the fade above the tab 
 | app-dictionary | events.goingCount | new (Events, the next event, from five registrations) | سجّل {n} من الأعضاء | {n} members registered | {n} חברים וחברות נרשמו |
 | admin-ops | settings.switchOn, switchOff | new (admin Settings, an on/off setting) | مفعّل / متوقف | On / Off | פעיל / כבוי |
 | admin | companies.howItWorks | new (admin Companies, opens the rest of the intro) | كيف تعمل المزامنة | How sync works | איך הסנכרון עובד |
+| admin-ops | settings.labels.COMING_EVENT | changed (the true/false hint dropped: the setting is a switch now) | بطاقة «قريبًا» للمؤتمر السنوي في صفحات الفعاليات | The "coming soon" card for the annual conference on the Events pages | כרטיס «בקרוב» לכנס השנתי בעמודי האירועים |
