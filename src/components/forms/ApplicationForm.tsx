@@ -146,6 +146,7 @@ export function ApplicationForm({ t, locale, lists, maxDob, error }: { t: T; loc
       const inputs = [...(step1.current?.querySelectorAll("input,select,textarea") ?? [])] as HTMLInputElement[];
       // D116: every field of the step that is not right gets its message (checkValidity fires "invalid" on each, and the
       // handler above writes the message and focuses the first), as the browser does for the last step on submit
+      for (const m of step1.current?.querySelectorAll("[data-field-error]") ?? []) m.remove(); // judged afresh each press
       const bad = inputs.filter((i) => !i.checkValidity());
       if (bad.length) return;
       beacon("application_step2");

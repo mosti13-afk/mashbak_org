@@ -17,7 +17,7 @@ export function CodeBoxes({ label }: { label: string }) {
           {Array.from({ length: 6 }, (_, k) => {
             const on = focus && (k === Math.min(digits.length, 5));
             return (
-              <span key={k} className={`grid h-14 place-items-center rounded-xl border bg-white text-[28px] font-bold text-ink transition-colors ${on ? "border-navy ring-4 ring-mint/25" : "border-line"}`}>
+              <span key={k} className={`grid h-14 place-items-center rounded-xl border bg-white text-[28px] font-bold text-ink transition-colors ${on ? "border-navy ring-4 ring-mint/25 forced-colors:outline forced-colors:outline-2" : "border-line"}`}>
                 {digits[k] ?? ""}
               </span>
             );
