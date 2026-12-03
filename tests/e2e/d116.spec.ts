@@ -48,7 +48,7 @@ test("UI-03: a field left empty on the join form says so under the field, in Ara
   expect(r!.y).toBeGreaterThan(70);
   expect(r!.y + r!.height).toBeLessThan(page.viewportSize()!.height);
   // a list field (combobox): its message sits under the whole box and goes once a value is picked (review of D116)
-  const list = page.locator("[data-field]:has(> button[aria-haspopup=listbox]):has(+ [data-field-error])").first();
+  const list = page.locator('[data-field]:has(> input[name="years"])');
   await expect(list).toBeVisible();
   const flagged = () => list.evaluate((el) => !!el.nextElementSibling?.hasAttribute("data-field-error"));
   expect(await flagged()).toBe(true);

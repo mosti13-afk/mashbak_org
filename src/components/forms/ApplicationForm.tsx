@@ -125,7 +125,8 @@ export function ApplicationForm({ t, locale, lists, maxDob, error }: { t: T; loc
         });
       }
     };
-    const onEdit = (e: Event) => { const el = e.target as HTMLElement; if (el.getAttribute("aria-invalid")) drop(el); };
+    // the message goes once the field changes (judged by the message under its box, not by a mark React may redraw)
+    const onEdit = (e: Event) => { const el = e.target as HTMLElement; if (el.getAttribute("aria-invalid") || box(el).nextElementSibling?.hasAttribute("data-field-error")) drop(el); };
     f.addEventListener("invalid", onInvalid, true);
     f.addEventListener("input", onEdit, true);
     f.addEventListener("change", onEdit, true);
@@ -143,8 +144,10 @@ export function ApplicationForm({ t, locale, lists, maxDob, error }: { t: T; loc
   const go = (n: number) => {
     if (n > step) {
       const inputs = [...(step1.current?.querySelectorAll("input,select,textarea") ?? [])] as HTMLInputElement[];
-      const bad = inputs.find((i) => !i.checkValidity());
-      if (bad) { bad.reportValidity(); return; } // the message shows under the field (D116)
+      // D116: every field of the step that is not right gets its message (checkValidity fires "invalid" on each, and the
+      // handler above writes the message and focuses the first), as the browser does for the last step on submit
+      const bad = inputs.filter((i) => !i.checkValidity());
+      if (bad.length) return;
       beacon("application_step2");
     }
     setStep(n);
