@@ -43,6 +43,13 @@ describe("privacy policy 2.1", () => {
     // Co-Impact's sentence "we do not knowingly transfer personal data outside Israel" is not true for this platform
     expect(text("he")).not.toContain("איננו מעבירים מידע אישי אל מחוץ לישראל");
   });
+  it("repeats no bullet inside a section, and lists the same number of bullets in every language", () => {
+    for (const l of L) for (const x of pages[l].policy.sections) if ("li" in x && x.li) expect(new Set(x.li).size).toBe(x.li.length);
+    const counts = (l: (typeof L)[number]) => pages[l].policy.sections.map((x) => ("li" in x && x.li ? x.li.length : 0));
+    expect(counts("ar")).toEqual(counts("he"));
+    expect(counts("en")).toEqual(counts("he"));
+    expect(pages.he.policy.sections[3].li).toHaveLength(8);
+  });
   it("has no long dashes", () => {
     for (const l of L) expect(text(l)).not.toMatch(/[–—]/);
   });
