@@ -3222,3 +3222,12 @@ No other new string in D102 (the hero, the closing band, the fade above the tab 
 | admin-ops | settings.switchOn, switchOff | new (admin Settings, an on/off setting) | مفعّل / متوقف | On / Off | פעיל / כבוי |
 | admin | companies.howItWorks | new (admin Companies, opens the rest of the intro) | كيف تعمل المزامنة | How sync works | איך הסנכרון עובד |
 | admin-ops | settings.labels.COMING_EVENT | changed (the true/false hint dropped: the setting is a switch now) | بطاقة «قريبًا» للمؤتمر السنوي في صفحات الفعاليات | The "coming soon" card for the annual conference on the Events pages | כרטיס «בקרוב» לכנס השנתי בעמודי האירועים |
+
+### D117: privacy policy version 2.1 (7 Dec 2026)
+
+| File | Key | Change |
+|---|---|---|
+| site-pages | policy.sections (ar, en, he) | rewritten to 15 sections after Co-Impact's policy 2.1 for Amendment 13: new "Who we are and who controls the database", "Giving information is voluntary", "Where the information is stored", "Contact us"; changed collect, use, sharing, providers (Dualhook), retention (three years), security, rights (30 days), changes. Full text in the file; for Mostafa and the data protection colleagues |
+| site-pages | policy.version (ar, en, he) | new line under the date: الإصدار 2.1 · محدّثة وفق التعديل 13 لقانون حماية الخصوصية / Version 2.1 · updated for Amendment 13 to the Protection of Privacy Law / גרסה 2.1 · מעודכנת לתיקון 13 לחוק הגנת הפרטיות |
+| site-pages | policy.lastUpdated | 2026-12-07 |
+

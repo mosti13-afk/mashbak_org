@@ -8,7 +8,8 @@ import { staticPageMetadata } from "@/lib/seo";
 import { contact } from "@/lib/settings";
 
 // P9, Q30: the reference policy (H/06-source-code/src/app/[locale]/(site)/policy/page.tsx) moved to site-pages.json
-// and updated for V2 processors, Mashbakni, CV and photo visibility, phone sharing, retention and cookies. Needs Mostafa's approval.
+// and updated for V2 processors, Mashbakni, CV and photo visibility, phone sharing, retention and cookies. Version 2.1 (7 Dec
+// 2026) follows Co-Impact's policy for Amendment 13 (controller, voluntary giving, retention, location, rights).
 
 export async function generateMetadata({ params }: LocaleParams) {
   const { locale } = await pageLocale(params);
@@ -22,7 +23,7 @@ export default async function Policy({ params }: LocaleParams) {
   const c = contact(await repo.getSettings());
   const email = c.email || "info@mashbak.org";
   return (
-    <LegalPage locale={locale} title={t.title} sub={t.sub} updated={P.lastUpdated} sections={P.sections}>
+    <LegalPage locale={locale} title={t.title} sub={t.sub} updated={P.lastUpdated} note={P.version} sections={P.sections}>
       <aside className="rounded-[24px] bg-navy-deep p-6 text-white">
         <h2 className="text-[20px] font-bold">{t.question}</h2>
         <p className="mt-1 text-white/75">{t.questionSub}</p>

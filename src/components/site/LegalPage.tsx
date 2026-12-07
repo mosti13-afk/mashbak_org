@@ -7,12 +7,13 @@ import { PageHero } from "./sections";
 export type LegalSection = { h: string; p?: string; li?: string[] };
 
 /** Policy-style page (P9, P10): hero with "last updated", contents list on desktop, numbered sections, a closing box. */
-export function LegalPage({ locale, title, sub, updated, sections, children }: { locale: Locale; title: string; sub: string; updated: string; sections: LegalSection[]; children?: ReactNode }) {
+// note: an optional line under the date (the privacy policy's version and the law it follows, 7 Dec 2026)
+export function LegalPage({ locale, title, sub, updated, sections, note, children }: { locale: Locale; title: string; sub: string; updated: string; sections: LegalSection[]; note?: string; children?: ReactNode }) {
   const t = siteDict[locale].policy;
   return (
     <>
       <PageHero a={title} sub={sub}>
-        <p className="text-[14px] text-ink-2">{t.updated}: <time dateTime={updated}>{fmtDate(`${updated}T12:00:00Z`, locale)}</time></p>
+        <p className="text-[14px] text-ink-2">{t.updated}: <time dateTime={updated}>{fmtDate(`${updated}T12:00:00Z`, locale)}</time>{note && <> · <span data-testid="legal-note">{note}</span></>}</p>
       </PageHero>
       <section className="container-x grid gap-8 pb-16 lg:grid-cols-[260px_1fr]">
         <nav aria-label={t.toc} className="hidden h-fit rounded-[24px] bg-sky p-5 lg:sticky lg:top-24 lg:block">

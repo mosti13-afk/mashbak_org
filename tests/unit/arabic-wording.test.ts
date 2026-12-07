@@ -39,8 +39,8 @@ describe("Arabic wording", () => {
   it("the talk between two members is تشبيك, never a meeting (لقاء تشبيك)", () => {
     // Mustafa 18 Nov 2026: networking is «تشبيك», not a meeting. The onboarding answer «لقاء تشبيك عن مجالي» is a
     // saved answer value (migration 0036 recognises it), so it changes only together with a data migration. Event
-    // titles (programSeo: an event is a meeting) and the privacy policy (changes with Mustafa's review) are not checked.
-    const keep = new Set(["onboarding.json:help.options.1", "site-pages.json:policy.sections.2.p"]);
+    // titles (programSeo: an event is a meeting) are not checked; the privacy policy is, since version 2.1 (7 Dec 2026).
+    const keep = new Set(["onboarding.json:help.options.1"]);
     expect(arabic().filter((x) => /لقاء(?:ات)? (?:ال)?تشبيك/.test(x.text) && !keep.has(x.where) && !x.where.startsWith("site-pages.json:programSeo.")).map((x) => `${x.where}: ${x.text.slice(0, 60)}`)).toEqual([]);
   });
   it("the member's answer to a request is a noun, and the event button is not a command", () => {

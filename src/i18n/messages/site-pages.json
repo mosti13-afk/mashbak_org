@@ -32,20 +32,118 @@
     "a11y": { "skip": "الانتقال إلى المحتوى الرئيسي" },
     "contact": { "rateLimited": "وصلتنا رسائل كثيرة منك خلال وقت قصير. يمكن المحاولة مرة أخرى بعد ساعة." },
     "policy": {
-      "lastUpdated": "2026-12-02",
+      "lastUpdated": "2026-12-07",
       "sections": [
-        { "h": "المعلومات التي نجمعها", "p": "نجمع المعلومات اللازمة لعضويتك في مشبك ولاستخدامه:", "li": ["الاسم الكامل", "البريد الإلكتروني", "رقم الهاتف", "السيرة الذاتية (إن رفعتها)", "الصورة الشخصية (إن رفعتها)", "الجنس وتاريخ الميلاد (من طلب الانضمام)", "إجاباتك عن أسئلة الترحيب واختياراتك في الملف الشخصي (هدفك الحالي، مجالات العمل والأدوار التي تبحث عنها، تحدّياتك، وكيف يمكنك المساعدة)", "المعلومات المهنية والخبرات", "بيانات الاستخدام داخل المنصة"] },
-        { "h": "كيف نستخدم المعلومات", "li": ["مراجعة طلب العضوية والتواصل معك بشأنه", "تخصيص تجربتك واقتراح أعضاء وفعاليات وبرامج ملائمة، استنادًا أيضًا إلى إجاباتك عن أسئلة الترحيب", "إبلاغك بالفعاليات واللقاءات والبرامج الجديدة", "تسهيل التواصل بين الأعضاء: يمكن لكل عضو أن يتلقى طلبات تشبيك من أعضاء آخرين، ويمكن الموافقة على كل طلب أو الاعتذار عنه", "الحفاظ على سلامة المنصة وأمانها"] },
-        { "h": "مشاركة المعلومات", "p": "يرى الأعضاء المعتمدون ملفك: الاسم والصورة، المسمّى الوظيفي، الشركة، المدينة، مجال العمل، سنوات الخبرة، ورابط LinkedIn، وما يُضاف إلى الملف اختياريًا: النبذة، مجالات الخبرة وما يمكنك المساعدة فيه. ويرون أيضًا الأسئلة التي تنشرها للمجتمع، وعدد لقاءات التشبيك والتوصيات والردود التي ساعدت بها أعضاء آخرين. أهدافك المهنية، واهتماماتك، وتحدّياتك، ومجالات العمل والأدوار التي تبحث عنها، وجوابك عن عروض العمل لا تظهر للأعضاء. نستعملها لنقترح عليك أشخاصًا وفعاليات ووظائف، وقد يذكر الاقتراح أن بين عضوين اهتمامات مشتركة دون تسميتها. وقد نقترحك على عضو تفيدك خبرته في ما تبحث عنه، دون ذكر هدفك، ونستثني من ذلك الأعضاء المسجّلين في الشركة نفسها. البحث عن وظيفة جديدة لا يُستعمل في هذا الاقتراح أبدًا. كل عضو يعمل في شركة يظهر في وظائفها ضمن من يمكن طلب توصية منهم. بريدك الإلكتروني وتاريخ ميلادك لا يظهران للأعضاء. لا يظهر رقم هاتفك إلا للأعضاء الذين بينك وبينهم طلب تشبيك تمت الموافقة عليه، منك أو منهم، وهذا يسري على كل الأعضاء. يمكن حذف الرقم من الملف في أي وقت. لا يرى سيرتك الذاتية إلا الأعضاء الذين تطلب منهم توصية، وفريق مشبك. في حال عدم رفع صورة شخصية، يرى الأعضاء صورة افتراضية تطابق الجنس المذكور في طلب الانضمام. لا نبيع بياناتك ولا نشاركها لأغراض تسويقية، ولا نكشفها إلا بطلب قانوني. بعد كل فعالية، يرى الحاضرون قائمة الأعضاء الآخرين الذين حضروا لمدة 14 يومًا." },
-        { "h": "مزوّدو الخدمة", "p": "نستعين بمزوّدي خدمة موثوقين لتشغيل المنصة فقط، ولا يستخدمون بياناتك لأي غرض آخر:", "li": ["Google Cloud في منطقة europe-west1 (بلجيكا): استضافة المنصة وقاعدة البيانات والملفات", "Anthropic (نموذج Claude): تشغيل مشبكني", "Microsoft 365: إرسال رسائل البريد الإلكتروني", "Meta (WhatsApp Cloud API): إرسال رسائل الواتساب. الموافقة على رسائل البريد الإلكتروني والواتساب تتم عند تقديم الطلب. يمكن إيقاف رسائل البريد من إعدادات الإشعارات. الواتساب يحمل الرسائل المهمة ولا يُوقف من داخل التطبيق؛ لإيقاف رسائل الواتساب يكفي الرد على أي رسالة منها بكلمة STOP", "Twilio: الرسائل النصية القصيرة والتحقق من رقم الهاتف", "Google Workspace (حساب كو-إمباكت): دعوات التقويم للفعاليات عند التسجيل فيها، وتصل إلى Google عناوين البريد الإلكتروني للمسجّلين وتفاصيل الفعالية"] },
-        { "h": "مشبكني، المساعد الذكي", "p": "مشبكني يساعدك في البحث داخل المجتمع وكتابة الرسائل. لا نحفظ محادثاتك معه. نعدّ فقط الموضوع العام لكل سؤال (مثل السيرة الذاتية أو مقابلات العمل)، دون نصّه ودون ربطه بك، لنعرف ما يحتاجه الأعضاء. مشبكني لا يرسل أي شيء باسمك، ولا يقرر في قبول الطلبات أو التوصيات. عند ذكر العمل المطلوب لمشبكني (المنطقة، نمط العمل، نوع التوظيف، إدارة أشخاص) يُحفظ ذلك في الجزء الخاص من ملفك، مع ملاحظة في المحادثة، ويمكن تعديله أو مسحه من \"ما أبحث عنه\". النبذة التي يقترحها مشبكني لا تُحفظ في ملفك إلا عند الضغط على \"حفظ في ملفي\". لمنع مشبكني من اقتراحك على أعضاء آخرين، يمكنك تفعيل خيار \"لا تقترحني في مشبكني\" في ملفك الشخصي. للإجابة، يرسل مشبكني إلى Anthropic سؤالك وملفك الشخصي (ومعه ما تبحث عنه وتحدّياتك) وتسجيلاتك في الفعاليات، ومقتطفًا قصيرًا من سيرتك الذاتية عند رفعها، والملفات الظاهرة للأعضاء الذين قد يناسبون السؤال، دون أرقام هواتف أو عناوين بريد إلكتروني." },
-        { "h": "مدة الاحتفاظ بالمعلومات", "li": ["نحتفظ بطلبات الانضمام المرفوضة لنتمكن من مراجعة طلب لاحق، ويمكن طلب حذف الطلب في أي وقت عبر صفحة التواصل", "عند طلب حذف الحساب نحذفه خلال 30 يومًا، وتبقى منشوراتك في المجتمع دون اسمك", "نحتفظ بسجل إرسال الرسائل والإشعارات دون مدة محددة للتأكد من وصولها، ويُحذف ما يخص العضو مع حذف حسابه", "قد نحتفظ ببيانات مجهّلة الهوية لأغراض إحصائية", "رسائل الواتساب المرسلة إلى رقم مشبك يقرأها فريق مشبك للرد عليها، وتُحفظ حاليًا دون مدة محددة، وتُحذف رسائل العضو مع حذف حسابه"] },
-        { "h": "أمن المعلومات", "p": "نستخدم تشفيرًا وصلاحيات وصول دقيقة لحماية بياناتك. ومع ذلك لا يمكن ضمان حماية مطلقة لأي نظام." },
-        { "h": "حقوقك", "p": "لممارسة هذه الحقوق، يمكنك مراسلتنا على info@mashbak.org.", "li": ["الاطلاع على المعلومات المحفوظة عنك", "طلب تصحيح المعلومات غير الدقيقة", "طلب حذف حسابك ومعلوماتك", "إيقاف رسائل البريد من إعدادات الحساب، وإيقاف رسائل الواتساب بالرد عليها بكلمة STOP"] },
-        { "h": "رسائل البريد التي نرسلها", "p": "رسائل البريد التي يرسلها مشبك إلى الأعضاء تتضمن صورة صغيرة وروابط، تسجّل ما إذا فُتحت الرسالة وما إذا ضُغط زرّها أو أحد روابطها. لا ننظر إلا إلى الأرقام الإجمالية، لنعرف أي الرسائل مفيدة للأعضاء. رموز تسجيل الدخول والردود على طلبات الانضمام لا تُقاس." },
-        { "h": "ملفات تعريف الارتباط (Cookies)", "p": "نستخدم فقط ملفات تعريف الارتباط الضرورية: جلسة تسجيل الدخول، واللغة، وخطوة تسجيل الدخول. إحصاءات الزيارات عندنا لا تستخدم ملفات تعريف الارتباط ولا تحفظ عنوان IP. يمكنك تعطيل ملفات تعريف الارتباط من إعدادات المتصفح، لكن ذلك قد يمنع تسجيل الدخول. صفحة الدخول تعرض زر الدخول من Google، وتقدّمه Google وفق سياستها." },
-        { "h": "تحديثات السياسة", "p": "قد نحدّث هذه السياسة من وقت لآخر. عند إجراء تغييرات جوهرية نبلغك عبر البريد أو داخل المنصة." }
-      ]
+        {
+          "h": "من نحن والجهة المسؤولة عن قاعدة البيانات",
+          "p": "مشبك مجتمع كو-إمباكت. تدير منصة mashbak.org وتشغّلها كو-إمباكت (⁦Collective Impact⁩)، الشراكة لتعزيز العمل في المجتمع العربي، شركة لمنفعة الجمهور، رقم الشركة ⁦515909224⁩، وهي الجهة المسؤولة عن قاعدة البيانات (صاحبة السيطرة عليها). المصطلحات \"معلومات شخصية\" و\"معالجة\" و\"صاحب السيطرة على قاعدة البيانات\" و\"حائز\" و\"معلومات ذات حساسية خاصة\" تحمل في هذه السياسة معناها في قانون حماية الخصوصية لسنة 1981، كما عُدّل في التعديل رقم 13. لاستفسارات الخصوصية: info@mashbak.org أو info@co-impact.org.il، هاتف ⁦04-8888974⁩."
+        },
+        {
+          "h": "المعلومات التي نجمعها",
+          "p": "نجمع المعلومات اللازمة لعضويتك في مشبك ولاستخدام المنصة. لا نطلب معلومات ذات حساسية خاصة كما يعرّفها القانون. إذا اخترت تزويدنا بمعلومات كهذه بمبادرتك، مثل احتياجات الإتاحة في فعالية، فلا تُستعمل إلا للغرض الذي قُدّمت من أجله، ولا يطّلع عليها إلا عدد محدود من أصحاب الصلاحية:",
+          "li": [
+            "الاسم الكامل",
+            "البريد الإلكتروني",
+            "رقم الهاتف",
+            "السيرة الذاتية (إن رفعتها)",
+            "الصورة الشخصية (إن رفعتها)",
+            "الجنس وتاريخ الميلاد (من طلب الانضمام)",
+            "إجاباتك عن أسئلة الترحيب واختياراتك في الملف الشخصي (هدفك الحالي، مجالات العمل والأدوار التي تبحث عنها، تحدّياتك، وكيف يمكنك المساعدة)",
+            "المعلومات المهنية والخبرات",
+            "بيانات الاستخدام داخل المنصة، وعنوان IP وتفاصيل تقنية في سجلات الخادم لأغراض الأمان"
+          ]
+        },
+        {
+          "h": "تقديم المعلومات طوعًا",
+          "li": [
+            "لا يُلزمك القانون بتزويدنا بأي معلومات. تقدّم المعلومات بإرادتك وموافقتك.",
+            "المعلومات الأساسية: الاسم الكامل، البريد الإلكتروني، الهاتف، الجنس، تاريخ الميلاد، المدينة، المسمّى الوظيفي، الشركة، مجال العمل، سنوات الخبرة، اللقب الأكاديمي، رابط LinkedIn، والموافقة على هذه السياسة. لا يمكننا مراجعة طلب الانضمام بدونها.",
+            "المعلومات الإضافية: السيرة الذاتية، الصورة، إجابات أسئلة الترحيب وبقية أجزاء الملف. عدم تقديمها لا يمنعك من العضوية، لكنه يقلّل دقة اقتراحات الأشخاص والفعاليات والوظائف.",
+            "إذا لم توافق على هذه السياسة فلا يمكننا قبولك عضوًا. ويبقى بإمكانك التواصل معنا في أي سؤال.",
+            "يمكنك سحب موافقتك في أي وقت: بحذف حسابك، أو بمراسلتنا على info@mashbak.org. عندها نتوقف عن استعمال المعلومات وتنتهي العضوية. ما سبق أن وصل إلى عضو آخر بطلبك، مثل السيرة الذاتية في طلب توصية، يصبح من تلك اللحظة تحت مسؤوليته."
+          ]
+        },
+        {
+          "h": "كيف نستخدم المعلومات",
+          "li": [
+            "مراجعة طلب العضوية والتواصل معك بشأنه",
+            "تخصيص تجربتك واقتراح أعضاء وفعاليات وبرامج ملائمة، استنادًا أيضًا إلى إجاباتك عن أسئلة الترحيب",
+            "إبلاغك بالفعاليات واللقاءات والبرامج الجديدة",
+            "تسهيل التواصل بين الأعضاء: يمكن لكل عضو أن يتلقى طلبات تشبيك من أعضاء آخرين، ويمكن الموافقة على كل طلب أو الاعتذار عنه",
+            "الحفاظ على سلامة المنصة وأمانها",
+            "تحسين المنصة، وتطوير خدمات جديدة، وتغيير الخدمات القائمة أو إيقافها",
+            "قياس أثر نشاطنا ورفع التقارير إلى الجهات المموّلة، بأرقام إجمالية فقط لا تكشف هويتك",
+            "إرسال أخبار عن الوظائف والفعاليات والأنشطة حسب اختيارك في إعدادات الإشعارات، مع إمكانية الإيقاف في أي وقت"
+          ]
+        },
+        {
+          "h": "مشاركة المعلومات",
+          "p": "يرى الأعضاء المعتمدون ملفك: الاسم والصورة، المسمّى الوظيفي، الشركة، المدينة، مجال العمل، سنوات الخبرة، ورابط LinkedIn، وما يُضاف إلى الملف اختياريًا: النبذة، مجالات الخبرة وما يمكنك المساعدة فيه. ويرون أيضًا الأسئلة التي تنشرها للمجتمع، وعدد مرّات التشبيك والتوصيات والردود التي ساعدت بها أعضاء آخرين. أهدافك المهنية، واهتماماتك، وتحدّياتك، ومجالات العمل والأدوار التي تبحث عنها، وجوابك عن عروض العمل لا تظهر للأعضاء. نستعملها لنقترح عليك أشخاصًا وفعاليات ووظائف، وقد يذكر الاقتراح أن بين عضوين اهتمامات مشتركة دون تسميتها. وقد نقترحك على عضو تفيدك خبرته في ما تبحث عنه، دون ذكر هدفك، ونستثني من ذلك الأعضاء المسجّلين في الشركة نفسها. البحث عن وظيفة جديدة لا يُستعمل في هذا الاقتراح أبدًا. كل عضو يعمل في شركة يظهر في وظائفها ضمن من يمكن طلب توصية منهم. بريدك الإلكتروني وتاريخ ميلادك لا يظهران للأعضاء. لا يظهر رقم هاتفك إلا للأعضاء الذين بينك وبينهم طلب تشبيك تمت الموافقة عليه، منك أو منهم، وهذا يسري على كل الأعضاء. يمكن حذف الرقم من الملف في أي وقت. لا يرى سيرتك الذاتية إلا الأعضاء الذين تطلب منهم توصية، وفريق مشبك. في حال عدم رفع صورة شخصية، يرى الأعضاء صورة افتراضية تطابق الجنس المذكور في طلب الانضمام. عند طلب توصية، يمكن للعضو الذي توجّهت إليه أن ينقل سيرتك الذاتية إلى فريق التوظيف في شركته من أجل الوظيفة التي طلبت التوصية لها؛ ومن تلك اللحظة يخضع استعمالها لسياسة تلك الشركة. لا نبيع بياناتك ولا نشاركها لأغراض تسويقية. وفيما عدا ما تذكره هذه السياسة، لا نسلّم معلوماتك لطرف ثالث إلا بموافقتك، أو إذا قمت عبر المنصة بعمل مخالف للقانون، أو بأمر قضائي، أو إذا لزم ذلك لمنع ضرر جسيم بجسد أو ممتلكات، أو إذا كانت معلومات إحصائية لا تكشف الهوية، أو في حال دمج النشاط أو نقله، بالقدر اللازم لذلك. بعد كل فعالية، يرى الحاضرون قائمة الأعضاء الآخرين الذين حضروا لمدة 14 يومًا."
+        },
+        {
+          "h": "مزوّدو الخدمة",
+          "p": "نستعين بمزوّدي خدمة لتشغيل المنصة. قد يحوزون المعلومات نيابةً عنا بصفة \"حائزين\" كما يعرّفهم القانون، ويلتزمون بعقد بالحفاظ على سرّيتها، ولا يعالجونها إلا وفق تعليماتنا وبالقدر اللازم لتقديم الخدمة:",
+          "li": [
+            "Google Cloud في منطقة europe-west1 (بلجيكا): استضافة المنصة وقاعدة البيانات والملفات والنسخ الاحتياطية",
+            "Anthropic (نموذج Claude): تشغيل مشبكني",
+            "Microsoft 365: إرسال رسائل البريد الإلكتروني من info@mashbak.org",
+            "Meta (WhatsApp Business Platform)، عبر المزوّد Dualhook: رسائل الواتساب من رقم مشبك. الموافقة على رسائل البريد الإلكتروني والواتساب تتم عند تقديم الطلب. يمكن إيقاف رسائل البريد من إعدادات الإشعارات. الواتساب يحمل الرسائل المهمة ولا يُوقف من داخل التطبيق؛ لإيقاف رسائل الواتساب يكفي الرد على أي رسالة منها بكلمة STOP",
+            "Twilio: الرسائل النصية القصيرة والتحقق من رقم الهاتف",
+            "Google Workspace (حساب كو-إمباكت): دعوات التقويم للفعاليات عند التسجيل فيها، وتصل إلى Google عناوين البريد الإلكتروني للمسجّلين وتفاصيل الفعالية"
+          ]
+        },
+        {
+          "h": "مشبكني، المساعد الذكي",
+          "p": "مشبكني يساعدك في البحث داخل المجتمع وكتابة الرسائل. لا نحفظ محادثاتك معه. نعدّ فقط الموضوع العام لكل سؤال (مثل السيرة الذاتية أو مقابلات العمل)، دون نصّه ودون ربطه بك، لنعرف ما يحتاجه الأعضاء. مشبكني لا يرسل أي شيء باسمك، ولا يقرر في قبول الطلبات أو التوصيات. عند ذكر العمل المطلوب لمشبكني (المنطقة، نمط العمل، نوع التوظيف، إدارة أشخاص) يُحفظ ذلك في الجزء الخاص من ملفك، مع ملاحظة في المحادثة، ويمكن تعديله أو مسحه من \"ما أبحث عنه\". النبذة التي يقترحها مشبكني لا تُحفظ في ملفك إلا عند الضغط على \"حفظ في ملفي\". لمنع مشبكني من اقتراحك على أعضاء آخرين، يمكنك تفعيل خيار \"لا تقترحني في مشبكني\" في ملفك الشخصي. للإجابة، يرسل مشبكني إلى Anthropic سؤالك وملفك الشخصي (ومعه ما تبحث عنه وتحدّياتك) وتسجيلاتك في الفعاليات، ومقتطفًا قصيرًا من سيرتك الذاتية عند رفعها، والملفات الظاهرة للأعضاء الذين قد يناسبون السؤال، دون أرقام هواتف أو عناوين بريد إلكتروني."
+        },
+        {
+          "h": "مدة الاحتفاظ بالمعلومات",
+          "li": [
+            "نحتفظ بمعلومات العضو ما دام حسابه فعّالًا. عند طلب حذف الحساب نحذفه خلال 30 يومًا، وتبقى منشوراتك في المجتمع دون اسمك",
+            "نحتفظ بطلبات الانضمام المرفوضة، وسجل إرسال الرسائل والإشعارات، ورسائل الواتساب المرسلة إلى رقم مشبك، مدة ثلاث سنوات من آخر تواصل معك، لمراجعة طلب لاحق، والتأكد من وصول الرسائل، والوفاء بواجبات التوثيق والتقارير. رسائل الواتساب يقرأها فريق مشبك للرد عليها",
+            "الحساب الذي لم يُدخل إليه منذ ثلاث سنوات: نتواصل معك، وإن لم تطلب الإبقاء عليه تُحذف المعلومات أو تُجهَّل",
+            "بانتهاء المدة تُحذف المعلومات أو تُجهَّل، إلا إذا ألزمنا القانون بالاحتفاظ بها مدة أطول أو طلبت تمديد حفظها",
+            "يمكنك طلب الحذف في أي وقت قبل انتهاء المدة، على info@mashbak.org",
+            "سجلات الخادم، ومنها عناوين IP، تُحفظ 30 يومًا",
+            "قد نحتفظ ببيانات مجهّلة لا تكشف هويتك لأغراض التحليل والإحصاء دون حدّ زمني"
+          ]
+        },
+        {
+          "h": "مكان حفظ المعلومات",
+          "p": "تُحفظ المعلومات في سحابة Google في منطقة europe-west1 في بلجيكا، داخل الاتحاد الأوروبي. بعض مزوّدي الخدمة في القائمة، ومنهم Anthropic وMeta وDualhook وTwilio وMicrosoft، قد يعالجون معلومات أيضًا على خوادم في الولايات المتحدة أو في دول أخرى خارج البلاد، لتقديم الخدمة. نتعامل فقط مع مزوّدين يلتزمون بعقد بحماية المعلومات."
+        },
+        {
+          "h": "أمن المعلومات",
+          "p": "نستخدم وسائل وإجراءات لأمن المعلومات، منها التشفير أثناء النقل والحفظ، وصلاحيات وصول حسب الدور، وحفظ السير الذاتية والصور في تخزين خاص لا يُفتح إلا برابط محدود المدة، ونسخًا احتياطية يومية مع إمكانية الاسترجاع، وتنبيهات عند الأعطال، وإجراءً للتعامل مع حوادث أمن المعلومات. ومع ذلك لا يمكن ضمان حماية مطلقة لأي نظام، ولن نكون مسؤولين عن ضرر ينتج عن اختراق المعلومات، ما دمنا اتخذنا الوسائل المعقولة التي يتطلبها القانون."
+        },
+        {
+          "h": "حقوقك",
+          "p": "لممارسة هذه الحقوق، راسلنا على info@mashbak.org، أو بالبريد المسجّل إلى عنوان كو-إمباكت. نرد خلال 30 يومًا من تاريخ وصول الطلب؛ وإذا رفضنا طلبًا نبلغك بذلك كتابيًا مع ذكر السبب.",
+          "li": [
+            "الاطلاع على المعلومات المحفوظة عنك، بالقدر وبالطريقة التي يحددها القانون وأنظمة حماية الخصوصية (شروط الاطلاع على المعلومات وإجراءات الاستئناف على رفض طلب الاطلاع) لسنة 1981",
+            "طلب تصحيح المعلومات غير الصحيحة أو غير الكاملة أو غير الواضحة أو غير المحدّثة، أو حذفها",
+            "طلب حذف حسابك ومعلوماتك، وسحب موافقتك كما في بند \"تقديم المعلومات طوعًا\"",
+            "إيقاف رسائل البريد من إعدادات الحساب، والملخّص والتذكيرات أيضًا من رابط إلغاء الاشتراك أسفل الرسالة، وإيقاف رسائل الواتساب بالرد عليها بكلمة STOP"
+          ]
+        },
+        {
+          "h": "رسائل البريد التي نرسلها",
+          "p": "رسائل البريد التي يرسلها مشبك إلى الأعضاء تتضمن صورة صغيرة وروابط، تسجّل ما إذا فُتحت الرسالة وما إذا ضُغط زرّها أو أحد روابطها. لا ننظر إلا إلى الأرقام الإجمالية، لنعرف أي الرسائل مفيدة للأعضاء. رموز تسجيل الدخول والردود على طلبات الانضمام لا تُقاس."
+        },
+        {
+          "h": "ملفات تعريف الارتباط (Cookies)",
+          "p": "نستخدم فقط ملفات تعريف الارتباط الضرورية: جلسة تسجيل الدخول، واللغة، وخطوة تسجيل الدخول. إحصاءات الزيارات عندنا لا تستخدم ملفات تعريف الارتباط ولا تحفظ عنوان IP. يمكنك تعطيل ملفات تعريف الارتباط من إعدادات المتصفح، لكن ذلك قد يمنع تسجيل الدخول. صفحة الدخول تعرض زر الدخول من Google، وتقدّمه Google وفق سياستها."
+        },
+        {
+          "h": "تغييرات السياسة",
+          "p": "يحق لنا تغيير هذه السياسة من وقت لآخر، وفق القانون. عند تغيير جوهري في استعمال المعلومات نبلغك داخل المنصة وبالبريد الإلكتروني. رقم الإصدار وتاريخ التحديث في أعلى الصفحة."
+        },
+        {
+          "h": "التواصل معنا",
+          "p": "للأسئلة عن هذه السياسة ولطلبات الاطلاع أو التصحيح أو الحذف: info@mashbak.org، أو كو-إمباكت: info@co-impact.org.il، هاتف ⁦04-8888974⁩، كامبوس هراكيفت، شارع ترشيش 23، المنطقة التجارية الشمالية، قيسارية، مبنى A، الطابق 1، مكتب 111."
+        }
+      ],
+      "version": "الإصدار 2.1 · محدّثة وفق التعديل 13 لقانون حماية الخصوصية"
     },
     "accessibility": {
       "title": "بيان إمكانية الوصول",
@@ -181,20 +279,118 @@
     "a11y": { "skip": "Skip to main content" },
     "contact": { "rateLimited": "We received several messages from you in a short time. Please try again in an hour." },
     "policy": {
-      "lastUpdated": "2026-12-02",
+      "lastUpdated": "2026-12-07",
       "sections": [
-        { "h": "Information we collect", "p": "We collect what we need to give you a complete professional experience at Mashbak:", "li": ["Full name", "Email", "Phone number", "CV (if you upload one)", "Profile photo (if you upload one)", "Gender and date of birth (from your application)", "Your answers to the welcome questions and your choices on your profile (what you are looking for, the fields and roles you want to work in, your challenges, how you can help)", "Professional information and experience", "Usage data inside the platform"] },
-        { "h": "How we use it", "li": ["Reviewing your membership application and contacting you about it", "Personalizing your experience and suggesting relevant members, events and programs, also from your answers to the welcome questions", "Letting you know about new events, meetups and programs", "Helping members connect: every member can receive chat requests from other members, and each request can be accepted or declined", "Keeping the platform safe and secure"] },
-        { "h": "Sharing", "p": "Approved members see your profile: your name and photo, job title, company, city, field, years of experience, your LinkedIn link, and what you add yourself: your introduction, your areas of expertise and what you can help with. They also see the questions you post to the community, and how many chats, referrals and replies you helped other members with. Your career goals, your interests, your challenges, the fields and roles you are looking for and your answer about job offers are not shown to members. We use them to suggest people, events and jobs to you, and a suggestion may say that two members share interests without naming them. We may also suggest you to a member whose experience can help with what you are looking for, without saying your goal; members listed at the same company as you are left out, and the goal of finding a new job is never used for this. Every member who works at a company is shown on its jobs as someone who can be asked for a referral. Your email address and date of birth are not shown to members. Your phone number is shown only to members you share an accepted chat request with, whichever of you sent it; this applies to every member. You can remove the number from your profile at any time. Your CV is visible only to the insiders you ask for a referral and to the Mashbak admin team. If you have not uploaded a profile photo, members see a default picture that matches the gender you gave in your application. We never sell your data or share it for marketing, and we disclose it only when required by law. After an event, members who attended see the other attendees for 14 days." },
-        { "h": "Service providers", "p": "We use trusted service providers only to run the platform; they do not use your data for anything else:", "li": ["Google Cloud in europe-west1 (Belgium): hosting, database and files", "Anthropic (Claude model): running Mashbakni", "Microsoft 365: sending email", "Meta (WhatsApp Cloud API): WhatsApp messages. You agree to email and WhatsApp messages when you apply. Email can be turned off in your notification settings. WhatsApp carries the important messages and has no off switch in the app; to stop WhatsApp messages, reply STOP to any of them", "Twilio: SMS and phone number verification", "Google Workspace (Co-Impact's account): calendar invitations to the events you register for. Google receives your email address and the event details"] },
-        { "h": "Mashbakni, the AI assistant", "p": "Mashbakni helps you search the community and write messages. We do not store your conversations with it. We only count the general topic of each question (for example CV or job interviews), without its text and without linking it to you, to learn what members need. Mashbakni never sends anything on your behalf, and it never decides on applications or referrals. When you tell Mashbakni what work you want (region, work mode, employment type, managing people), it saves that to the private part of your profile, shows a note in the chat, and you can change or clear it under \"What I'm looking for\". An About me that Mashbakni suggests is saved to your profile only when you press \"Save to my profile\". If you prefer not to be suggested to other members by Mashbakni, turn on \"Don't suggest me in Mashbakni\" in your profile. To answer, Mashbakni sends Anthropic your question, your profile (with what you are looking for and your challenges) and the events you registered for, a short excerpt of your CV if you uploaded one, and the profiles members can see of people who may fit; never phone numbers or email addresses." },
-        { "h": "Retention", "li": ["We keep rejected applications so we can look at a later application again; you can ask us to delete yours at any time through the contact page", "When you ask us to delete your account, we delete it within 30 days; your community posts stay without your name", "Message and notification delivery logs are kept with no fixed end date, to check that messages arrived; a member's entries are deleted with their account", "Anonymized data may be kept for statistics", "Messages sent to Mashbak's WhatsApp number are read by the Mashbak team to answer them. For now they are kept with no fixed end date; a member's messages are deleted with their account"] },
-        { "h": "Security", "p": "We use encryption and strict access controls to protect your data. No system can be guaranteed to be completely secure." },
-        { "h": "Your rights", "p": "To use these rights, write to us at info@mashbak.org.", "li": ["See the information we hold about you", "Ask us to correct inaccurate information", "Ask us to delete your account and data", "Turn off email messages in your account settings, and stop WhatsApp messages by replying STOP"] },
-        { "h": "Emails we send", "p": "The emails Mashbak sends to members include a small image and links that record whether the email was opened and whether its button or one of its links was tapped. We look at this as totals only, to learn which emails are useful to members. Sign-in codes and answers to applications are not measured." },
-        { "h": "Cookies", "p": "We use essential cookies only: your sign-in session, your language and the sign-in step. Our visit statistics use no cookies and store no IP address. You can disable cookies in your browser, but you may then be unable to sign in. The sign-in page loads Google's sign-in button, which Google provides under its own policy." },
-        { "h": "Updates", "p": "We may update this policy from time to time. We'll let you know by email or in the platform about significant changes." }
-      ]
+        {
+          "h": "Who we are and who controls the database",
+          "p": "Mashbak is a Co-Impact community. The mashbak.org platform is run by Collective Impact, The Partnership for a Breakthrough in Arab Employment (public benefit company), company no. 515909224, which is the controller of the database. The terms \"personal information\", \"processing\", \"database controller\", \"holder\" and \"information of special sensitivity\" have the meaning given to them in the Protection of Privacy Law, 5741-1981, as amended by Amendment No. 13. Privacy questions: info@mashbak.org or info@co-impact.org.il, phone 04-8888974."
+        },
+        {
+          "h": "Information we collect",
+          "p": "We collect what we need for your Mashbak membership and for using the platform. We do not ask for information of special sensitivity as the law defines it. If you choose to give us such information, for example for accessibility needs at an event, it is used only for the purpose you gave it for and seen only by a small number of authorised people:",
+          "li": [
+            "Full name",
+            "Email",
+            "Phone number",
+            "CV (if you upload one)",
+            "Profile photo (if you upload one)",
+            "Gender and date of birth (from your application)",
+            "Your answers to the welcome questions and your choices on your profile (what you are looking for, the fields and roles you want to work in, your challenges, how you can help)",
+            "Professional information and experience",
+            "Usage data inside the platform, and your IP address and technical details in server logs, for security"
+          ]
+        },
+        {
+          "h": "Giving information is voluntary",
+          "li": [
+            "No law requires you to give us any information. You give it of your own free will and with your consent.",
+            "Essential: full name, email, phone, gender, date of birth, city, job title, company, field, years of experience, academic degree, LinkedIn link, and your agreement to this policy. Without them we cannot review your application.",
+            "Additional: CV, photo, your answers to the welcome questions and the other parts of your profile. Leaving them out does not stop you from being a member; it only makes our suggestions of people, events and jobs less precise.",
+            "If you do not agree to this policy, we cannot accept you as a member. You can still contact us with any question.",
+            "You can withdraw your consent at any time: delete your account, or write to info@mashbak.org. We then stop using the information and your membership ends. Anything already given to another member at your request, such as your CV in a referral request, is from then on their responsibility."
+          ]
+        },
+        {
+          "h": "How we use it",
+          "li": [
+            "Reviewing your membership application and contacting you about it",
+            "Personalizing your experience and suggesting relevant members, events and programs, also from your answers to the welcome questions",
+            "Letting you know about new events, meetups and programs",
+            "Helping members connect: every member can receive chat requests from other members, and each request can be accepted or declined",
+            "Keeping the platform safe and secure",
+            "Improving the platform, developing new services, and changing or ending existing ones",
+            "Measuring the impact of our work and reporting to funders, in totals only that do not identify you",
+            "Sending updates about jobs, events and activities as you choose in your notification settings, which you can stop at any time"
+          ]
+        },
+        {
+          "h": "Sharing",
+          "p": "Approved members see your profile: your name and photo, job title, company, city, field, years of experience, your LinkedIn link, and what you add yourself: your introduction, your areas of expertise and what you can help with. They also see the questions you post to the community, and how many chats, referrals and replies you helped other members with. Your career goals, your interests, your challenges, the fields and roles you are looking for and your answer about job offers are not shown to members. We use them to suggest people, events and jobs to you, and a suggestion may say that two members share interests without naming them. We may also suggest you to a member whose experience can help with what you are looking for, without saying your goal; members listed at the same company as you are left out, and the goal of finding a new job is never used for this. Every member who works at a company is shown on its jobs as someone who can be asked for a referral. Your email address and date of birth are not shown to members. Your phone number is shown only to members you share an accepted chat request with, whichever of you sent it; this applies to every member. You can remove the number from your profile at any time. Your CV is visible only to the insiders you ask for a referral and to the Mashbak admin team. If you have not uploaded a profile photo, members see a default picture that matches the gender you gave in your application. When you ask for a referral, the member you asked may pass your CV to their company's hiring team for the job you asked about; from then on the company's own policy applies. We never sell your data or share it for marketing. Beyond what this policy describes, we give your information to a third party only with your consent, or if you used the platform to break the law, under a court order, to prevent serious harm to a person or property, as statistics that do not identify you, or in a merger or transfer of the activity, as far as that requires. After an event, members who attended see the other attendees for 14 days."
+        },
+        {
+          "h": "Service providers",
+          "p": "We use service providers to run the platform. They may hold information for us as \"holders\" as the law defines them, are bound by contract to keep it confidential, and process it only on our instructions and as far as the service needs:",
+          "li": [
+            "Google Cloud in europe-west1 (Belgium): hosting, database, files and backups",
+            "Anthropic (Claude model): running Mashbakni",
+            "Microsoft 365: sending email from info@mashbak.org",
+            "Meta (WhatsApp Business Platform), through the provider Dualhook: WhatsApp messages from Mashbak's number. You agree to email and WhatsApp messages when you apply. Email can be turned off in your notification settings. WhatsApp carries the important messages and has no off switch in the app; to stop WhatsApp messages, reply STOP to any of them",
+            "Twilio: SMS and phone number verification",
+            "Google Workspace (Co-Impact's account): calendar invitations to the events you register for. Google receives your email address and the event details"
+          ]
+        },
+        {
+          "h": "Mashbakni, the AI assistant",
+          "p": "Mashbakni helps you search the community and write messages. We do not store your conversations with it. We only count the general topic of each question (for example CV or job interviews), without its text and without linking it to you, to learn what members need. Mashbakni never sends anything on your behalf, and it never decides on applications or referrals. When you tell Mashbakni what work you want (region, work mode, employment type, managing people), it saves that to the private part of your profile, shows a note in the chat, and you can change or clear it under \"What I'm looking for\". An About me that Mashbakni suggests is saved to your profile only when you press \"Save to my profile\". If you prefer not to be suggested to other members by Mashbakni, turn on \"Don't suggest me in Mashbakni\" in your profile. To answer, Mashbakni sends Anthropic your question, your profile (with what you are looking for and your challenges) and the events you registered for, a short excerpt of your CV if you uploaded one, and the profiles members can see of people who may fit; never phone numbers or email addresses."
+        },
+        {
+          "h": "Retention",
+          "li": [
+            "A member's information is kept while the account is active. When you ask us to delete your account, we delete it within 30 days; your community posts stay without your name",
+            "Rejected applications, the message and notification delivery log, and WhatsApp messages sent to Mashbak's number are kept for three years from our last contact with you, to review a later application, check that messages arrived and meet our record-keeping and reporting duties. The WhatsApp messages are read by the Mashbak team to answer them",
+            "An account nobody has signed in to for three years: we contact you, and unless you ask us to keep it, the information is deleted or anonymised",
+            "At the end of the period the information is deleted or anonymised, unless the law requires us to keep it longer or you asked us to keep it",
+            "You can ask for deletion at any time before then, at info@mashbak.org",
+            "Server logs, including IP addresses, are kept for 30 days",
+            "Anonymised information that cannot identify you may be kept for analysis and statistics with no time limit"
+          ]
+        },
+        {
+          "h": "Where the information is stored",
+          "p": "The information is stored in Google's cloud in the europe-west1 region in Belgium, in the European Union. Some of the providers listed, including Anthropic, Meta, Dualhook, Twilio and Microsoft, may also process information on servers in the United States or other countries outside Israel to provide their service. We work only with providers that commit by contract to protect the information."
+        },
+        {
+          "h": "Security",
+          "p": "We use security measures and procedures, including encryption in transit and at rest, access permissions by role, CVs and photos in private storage opened only through time-limited links, daily backups with restore, alerts on failures, and a procedure for handling security incidents. Still, no system can be guaranteed to be completely secure, and we are not liable for damage caused by a breach, provided we took the reasonable measures the law requires."
+        },
+        {
+          "h": "Your rights",
+          "p": "To use these rights, write to us at info@mashbak.org, or by registered mail to Co-Impact's address. We answer within 30 days of receiving your request; if we refuse a request, we tell you in writing and explain why.",
+          "li": [
+            "See the information we hold about you, to the extent and in the way set by the law and the Protection of Privacy Regulations (Conditions for Inspecting Information and Procedures for Appealing a Refusal), 5741-1981",
+            "Ask us to correct information that is not accurate, complete, clear or up to date, or to delete it",
+            "Ask us to delete your account and data, and withdraw your consent as described under \"Giving information is voluntary\"",
+            "Turn off email messages in your account settings (the summary and reminders also through the unsubscribe link at the bottom of the email), and stop WhatsApp messages by replying STOP"
+          ]
+        },
+        {
+          "h": "Emails we send",
+          "p": "The emails Mashbak sends to members include a small image and links that record whether the email was opened and whether its button or one of its links was tapped. We look at this as totals only, to learn which emails are useful to members. Sign-in codes and answers to applications are not measured."
+        },
+        {
+          "h": "Cookies",
+          "p": "We use essential cookies only: your sign-in session, your language and the sign-in step. Our visit statistics use no cookies and store no IP address. You can disable cookies in your browser, but you may then be unable to sign in. The sign-in page loads Google's sign-in button, which Google provides under its own policy."
+        },
+        {
+          "h": "Changes to this policy",
+          "p": "We may change this policy from time to time, subject to the law. We'll tell you in the platform and by email about a significant change in how we use your information. The version number and the date of the update are at the top of this page."
+        },
+        {
+          "h": "Contact us",
+          "p": "For questions about this policy and requests to see, correct or delete information: info@mashbak.org, or Co-Impact: info@co-impact.org.il, phone 04-8888974, Rakevet Campus, 23 Tarshish St., Northern Business Park, Caesarea, Building A, Floor 1, Office 111."
+        }
+      ],
+      "version": "Version 2.1 · updated for Amendment 13 to the Protection of Privacy Law"
     },
     "accessibility": {
       "title": "Accessibility statement",
@@ -330,20 +526,118 @@
     "a11y": { "skip": "דילוג לתוכן הראשי" },
     "contact": { "rateLimited": "קיבלנו מכם הודעות רבות בזמן קצר. נסו שוב בעוד שעה." },
     "policy": {
-      "lastUpdated": "2026-12-02",
+      "lastUpdated": "2026-12-07",
       "sections": [
-        { "h": "המידע שאנחנו אוספים", "p": "אנחנו אוספים את מה שנדרש כדי לתת לכם חוויה מקצועית מלאה במשבק:", "li": ["שם מלא", "אימייל", "מספר טלפון", "קורות חיים (אם העליתם)", "תמונת פרופיל (אם העליתם)", "מגדר ותאריך לידה (מתוך בקשת ההצטרפות)", "התשובות שלכם לשאלות הפתיחה והבחירות שלכם בפרופיל (מה אתם מחפשים, התחומים והתפקידים שבהם תרצו לעבוד, האתגרים שלכם ואיך אתם יכולים לעזור)", "מידע מקצועי וניסיון", "נתוני שימוש בפלטפורמה"] },
-        { "h": "איך אנחנו משתמשים במידע", "li": ["בדיקת בקשת החברות ויצירת קשר בנושא", "התאמה אישית והמלצה על חברים, אירועים ותוכניות, גם לפי התשובות שלכם לשאלות הפתיחה", "עדכונים על אירועים, מפגשים ותוכניות חדשות", "חיבור בין חברים: כל חבר וחברה יכולים לקבל בקשות שיחה מחברים אחרים, ואפשר לאשר כל בקשה או לסרב לה", "שמירה על בטיחות ואבטחת הפלטפורמה"] },
-        { "h": "שיתוף מידע", "p": "חברים מאושרים רואים את הפרופיל שלכם: שם ותמונה, תפקיד, חברה, עיר, תחום, שנות ניסיון, קישור ללינקדאין, ומה שהוספתם בעצמכם: היכרות קצרה, תחומי מומחיות ובמה אפשר לקבל מכם עזרה. הם רואים גם את השאלות שפרסמתם לקהילה, ואת מספר השיחות, ההמלצות והתגובות שבהן עזרתם לחברות ולחברים אחרים. המטרות המקצועיות, תחומי העניין, האתגרים שלכם, התחומים והתפקידים שאתם מחפשים והתשובה שלכם לגבי הצעות עבודה אינם מוצגים לחברים. אנחנו משתמשים בהם כדי להציע לכם אנשים, אירועים ומשרות, והצעה עשויה לציין שיש לשני חברים תחומי עניין משותפים בלי לפרט אותם. ייתכן גם שנציע אתכם למי שהניסיון שלהם יכול לעזור במה שאתם מחפשים, בלי לציין את המטרה שלכם, ולא למי שרשומים באותה חברה כמוכם. חיפוש עבודה חדשה לעולם אינו משמש להצעה כזו. מי שעובדים בחברה מופיעים במשרות שלה כמי שאפשר לבקש מהם המלצה. כתובת האימייל ותאריך הלידה אינם מוצגים לחברים. מספר הטלפון מוצג רק למי שיש ביניכם בקשת שיחה שאושרה, שלכם או שלהם, וכך אצל כל החברות והחברים. אפשר למחוק את המספר מהפרופיל בכל עת. קורות החיים גלויים רק לחברים מתוך החברות שמהם ביקשתם המלצה ולצוות הניהול של משבק. אם לא העליתם תמונת פרופיל, החברים רואים תמונת ברירת מחדל התואמת את המגדר שציינתם בבקשת ההצטרפות. איננו מוכרים מידע ואיננו משתפים אותו לשיווק, ואנחנו מוסרים אותו רק לפי דרישת חוק. אחרי אירוע, מי שהגיעו אליו רואים במשך 14 יום מי עוד הגיע." },
-        { "h": "ספקי שירות", "p": "אנחנו נעזרים בספקי שירות מהימנים רק כדי להפעיל את הפלטפורמה, והם אינם משתמשים במידע לשום מטרה אחרת:", "li": ["Google Cloud באזור europe-west1 (בלגיה): אירוח, מסד נתונים וקבצים", "Anthropic (מודל Claude): הפעלת משבקני", "Microsoft 365: שליחת אימיילים", "Meta (WhatsApp Cloud API): הודעות וואטסאפ. בהגשת הבקשה אתם מסכימים לקבל הודעות באימייל ובוואטסאפ. את האימייל אפשר לכבות בהגדרות ההתראות. וואטסאפ נושא את ההודעות החשובות ואין לו מתג כיבוי באפליקציה; כדי להפסיק הודעות וואטסאפ, אפשר להשיב STOP לכל אחת מהן", "Twilio: הודעות SMS ואימות מספר טלפון", "Google Workspace (החשבון של קו-אימפקט): הזמנות ליומן לאירועים שנרשמתם אליהם. Google מקבלת את כתובת האימייל ואת פרטי האירוע"] },
-        { "h": "משבקני, העוזר החכם", "p": "משבקני עוזר לחפש בקהילה ולנסח הודעות. איננו שומרים את השיחות שלכם איתו. אנחנו סופרים רק את הנושא הכללי של כל שאלה (למשל קורות חיים או ראיונות עבודה), בלי הטקסט ובלי לקשר אותו אליכם, כדי לדעת מה החברות והחברים צריכים. משבקני אף פעם לא שולח דבר בשמכם ואינו מחליט על בקשות או המלצות. כשמספרים למשבקני איזו עבודה מחפשים (אזור, אופן עבודה, סוג העסקה, ניהול אנשים), הדבר נשמר בחלק הפרטי של הפרופיל, מופיעה על כך הערה בשיחה, ואפשר לשנות או למחוק זאת תחת \"מה חשוב לי למצוא\". תיאור שמשבקני מציע נשמר בפרופיל רק בלחיצה על \"שמירה בפרופיל שלי\". אם אינכם רוצים שמשבקני יציע אתכם לחברים אחרים, הפעילו את האפשרות \"אל תציעו אותי במשבקני\" בפרופיל. כדי לענות, משבקני שולח ל-Anthropic את השאלה, את הפרופיל שלכם (כולל מה שאתם מחפשים והאתגרים שלכם) ואת האירועים שנרשמתם אליהם, קטע קצר מקורות החיים אם העליתם, ואת הפרופילים הגלויים של חברות וחברים שעשויים להתאים, בלי מספרי טלפון וכתובות אימייל." },
-        { "h": "שמירת מידע", "li": ["בקשות הצטרפות שנדחו נשמרות כדי שנוכל לעיין שוב בבקשה נוספת, ואפשר לבקש את מחיקתן בכל עת דרך עמוד יצירת הקשר", "כשמבקשים למחוק חשבון, אנחנו מוחקים אותו תוך 30 יום; הפוסטים בקהילה נשארים בלי השם שלכם", "יומן שליחת ההודעות וההתראות נשמר בלי מועד מחיקה קבוע, כדי לבדוק שההודעות הגיעו, והרשומות של חברה או חבר נמחקות יחד עם החשבון", "מידע אנונימי עשוי להישמר לצרכים סטטיסטיים", "הודעות וואטסאפ שנשלחות למספר של משבק נקראות על ידי צוות משבק כדי לענות עליהן. כרגע הן נשמרות בלי מועד מחיקה קבוע, והודעות של חברה או חבר נמחקות יחד עם החשבון"] },
-        { "h": "אבטחת מידע", "p": "אנחנו משתמשים בהצפנה ובהרשאות גישה מוקפדות. אין מערכת שאבטחתה מובטחת לחלוטין." },
-        { "h": "הזכויות שלכם", "p": "כדי לממש את הזכויות האלה כתבו לנו ל-info@mashbak.org.", "li": ["לעיין במידע השמור עליכם", "לבקש תיקון של מידע שגוי", "לבקש מחיקת החשבון והמידע", "לכבות הודעות אימייל בהגדרות החשבון, ולהפסיק הודעות וואטסאפ בתשובה STOP"] },
-        { "h": "הודעות האימייל שאנחנו שולחים", "p": "הודעות האימייל שמשבק שולחת לחברות ולחברים כוללות תמונה קטנה וקישורים, שרושמים אם ההודעה נפתחה ואם לחצו על הכפתור או על אחד הקישורים שבה. אנחנו מסתכלים על זה כמספרים כוללים בלבד, כדי לדעת אילו הודעות מועילות. קודי כניסה ותשובות לבקשות הצטרפות אינם נמדדים." },
-        { "h": "עוגיות (Cookies)", "p": "אנחנו משתמשים רק בעוגיות חיוניות: סשן הכניסה, השפה ושלב הכניסה. סטטיסטיקת הביקורים שלנו אינה משתמשת בעוגיות ואינה שומרת כתובת IP. אפשר לכבות עוגיות בדפדפן, אך אז ייתכן שלא תוכלו להיכנס. עמוד הכניסה טוען את כפתור הכניסה של Google, ש-Google מספקת לפי המדיניות שלה." },
-        { "h": "עדכונים", "p": "ייתכן שנעדכן את המדיניות מעת לעת. על שינויים מהותיים נעדכן במייל או בפלטפורמה." }
-      ]
+        {
+          "h": "מי אנחנו ובעל השליטה במאגר",
+          "p": "משבק היא קהילה של קו-אימפקט. את הפלטפורמה mashbak.org מנהל ומפעיל מיזם קולקטיב אימפקט, השותפות לקידום תעסוקה בחברה הערבית (חל\"צ), ח.פ ⁦515909224⁩, והוא בעל השליטה במאגר המידע. המונחים \"מידע אישי\", \"עיבוד\", \"בעל שליטה במאגר\", \"מחזיק\" ו\"מידע בעל רגישות מיוחדת\" במדיניות זו הם כמשמעותם בחוק הגנת הפרטיות, התשמ\"א-1981, כפי שתוקן בתיקון מס' 13. לפניות בנושאי פרטיות: info@mashbak.org או info@co-impact.org.il, טלפון ⁦04-8888974⁩."
+        },
+        {
+          "h": "המידע שאנחנו אוספים",
+          "p": "אנחנו אוספים את מה שנדרש לחברות שלכם במשבק ולשימוש בפלטפורמה. איננו מבקשים מידע בעל רגישות מיוחדת כהגדרתו בחוק. אם תבחרו למסור מידע כזה מיוזמתכם, למשל לצורך התאמות נגישות באירוע, הוא ישמש רק למטרה שלשמה נמסר וייחשף למספר מצומצם של בעלי הרשאה:",
+          "li": [
+            "שם מלא",
+            "אימייל",
+            "מספר טלפון",
+            "קורות חיים (אם העליתם)",
+            "תמונת פרופיל (אם העליתם)",
+            "מגדר ותאריך לידה (מתוך בקשת ההצטרפות)",
+            "התשובות שלכם לשאלות הפתיחה והבחירות שלכם בפרופיל (מה אתם מחפשים, התחומים והתפקידים שבהם תרצו לעבוד, האתגרים שלכם ואיך אתם יכולים לעזור)",
+            "מידע מקצועי וניסיון",
+            "נתוני שימוש בפלטפורמה, וכתובת IP ופרטים טכניים ביומני השרת לצורכי אבטחה"
+          ]
+        },
+        {
+          "h": "מסירת המידע מרצון",
+          "li": [
+            "אין חובה חוקית למסור לנו מידע. המידע נמסר מרצונכם ובהסכמתכם.",
+            "מידע חיוני: שם מלא, אימייל, טלפון, מגדר, תאריך לידה, עיר, תפקיד, חברה, תחום, שנות ניסיון, תואר אקדמי וקישור ללינקדאין, וההסכמה למדיניות זו. בלעדיהם לא נוכל לבדוק את בקשת ההצטרפות.",
+            "מידע משלים: קורות חיים, תמונה, התשובות לשאלות הפתיחה ויתר חלקי הפרופיל. אי-מסירתו לא תמנע מכם להיות חברים, אלא רק תצמצם את דיוק ההצעות לאנשים, לאירועים ולמשרות.",
+            "אם אינכם מסכימים למדיניות זו, לא נוכל לקבל אתכם כחברים. עדיין אפשר לפנות אלינו בכל שאלה.",
+            "אפשר לחזור מההסכמה בכל עת: למחוק את החשבון, או לכתוב ל-info@mashbak.org. מרגע זה נפסיק להשתמש במידע והחברות תסתיים. מידע שכבר נמסר לחבר או לחברה לבקשתכם, כמו קורות חיים בבקשת המלצה, כפוף מאותו רגע לאחריותם."
+          ]
+        },
+        {
+          "h": "איך אנחנו משתמשים במידע",
+          "li": [
+            "בדיקת בקשת החברות ויצירת קשר בנושא",
+            "התאמה אישית והמלצה על חברים, אירועים ותוכניות, גם לפי התשובות שלכם לשאלות הפתיחה",
+            "עדכונים על אירועים, מפגשים ותוכניות חדשות",
+            "חיבור בין חברים: כל חבר וחברה יכולים לקבל בקשות שיחה מחברים אחרים, ואפשר לאשר כל בקשה או לסרב לה",
+            "שמירה על בטיחות ואבטחת הפלטפורמה",
+            "שיפור הפלטפורמה, פיתוח שירותים חדשים ושינוי או ביטול שירותים קיימים",
+            "מדידת השפעת הפעילות ודיווח לגורמים מממנים, במספרים מצטברים בלבד שאינם מזהים אתכם",
+            "משלוח עדכונים על משרות, אירועים ופעילויות, לפי בחירתכם בהגדרות ההתראות, עם אפשרות להפסיק בכל עת"
+          ]
+        },
+        {
+          "h": "שיתוף מידע",
+          "p": "חברים מאושרים רואים את הפרופיל שלכם: שם ותמונה, תפקיד, חברה, עיר, תחום, שנות ניסיון, קישור ללינקדאין, ומה שהוספתם בעצמכם: היכרות קצרה, תחומי מומחיות ובמה אפשר לקבל מכם עזרה. הם רואים גם את השאלות שפרסמתם לקהילה, ואת מספר השיחות, ההמלצות והתגובות שבהן עזרתם לחברות ולחברים אחרים. המטרות המקצועיות, תחומי העניין, האתגרים שלכם, התחומים והתפקידים שאתם מחפשים והתשובה שלכם לגבי הצעות עבודה אינם מוצגים לחברים. אנחנו משתמשים בהם כדי להציע לכם אנשים, אירועים ומשרות, והצעה עשויה לציין שיש לשני חברים תחומי עניין משותפים בלי לפרט אותם. ייתכן גם שנציע אתכם למי שהניסיון שלהם יכול לעזור במה שאתם מחפשים, בלי לציין את המטרה שלכם, ולא למי שרשומים באותה חברה כמוכם. חיפוש עבודה חדשה לעולם אינו משמש להצעה כזו. מי שעובדים בחברה מופיעים במשרות שלה כמי שאפשר לבקש מהם המלצה. כתובת האימייל ותאריך הלידה אינם מוצגים לחברים. מספר הטלפון מוצג רק למי שיש ביניכם בקשת שיחה שאושרה, שלכם או שלהם, וכך אצל כל החברות והחברים. אפשר למחוק את המספר מהפרופיל בכל עת. קורות החיים גלויים רק לחברים מתוך החברות שמהם ביקשתם המלצה ולצוות הניהול של משבק. אם לא העליתם תמונת פרופיל, החברים רואים תמונת ברירת מחדל התואמת את המגדר שציינתם בבקשת ההצטרפות. כשאתם מבקשים המלצה, החבר או החברה שפניתם אליהם רשאים להעביר את קורות החיים לצוות הגיוס בחברה שלהם לצורך המשרה שעליה ביקשתם; מרגע זה השימוש במידע כפוף למדיניות של אותה חברה. איננו מוכרים מידע ואיננו משתפים אותו לשיווק. מעבר לאמור במדיניות זו, נמסור מידע לצד שלישי רק בהסכמתכם, או אם ביצעתם בפלטפורמה פעולה בניגוד לדין, אם יתקבל צו שיפוטי, אם הדבר נחוץ כדי למנוע נזק חמור לגוף או לרכוש, אם מדובר במידע סטטיסטי שאינו מזהה, או במקרה של מיזוג או העברת פעילות, ככל שהדבר דרוש לכך. אחרי אירוע, מי שהגיעו אליו רואים במשך 14 יום מי עוד הגיע."
+        },
+        {
+          "h": "ספקי שירות",
+          "p": "אנחנו נעזרים בספקי שירות כדי להפעיל את הפלטפורמה. הם עשויים להחזיק במידע עבורנו כ\"מחזיקים\" כהגדרתם בחוק, מחויבים בהסכם לשמור על סודיותו, ומעבדים אותו רק לפי הנחיותינו ובהיקף הנדרש למתן השירות:",
+          "li": [
+            "Google Cloud באזור europe-west1 (בלגיה): אירוח, מסד נתונים, קבצים וגיבויים",
+            "Anthropic (מודל Claude): הפעלת משבקני",
+            "Microsoft 365: שליחת אימיילים מ-info@mashbak.org",
+            "Meta (WhatsApp Business Platform), דרך הספק Dualhook: הודעות וואטסאפ מהמספר של משבק. בהגשת הבקשה אתם מסכימים לקבל הודעות באימייל ובוואטסאפ. את האימייל אפשר לכבות בהגדרות ההתראות. וואטסאפ נושא את ההודעות החשובות ואין לו מתג כיבוי באפליקציה; כדי להפסיק הודעות וואטסאפ, אפשר להשיב STOP לכל אחת מהן",
+            "Twilio: הודעות SMS ואימות מספר טלפון",
+            "Google Workspace (החשבון של קו-אימפקט): הזמנות ליומן לאירועים שנרשמתם אליהם. Google מקבלת את כתובת האימייל ואת פרטי האירוע"
+          ]
+        },
+        {
+          "h": "משבקני, העוזר החכם",
+          "p": "משבקני עוזר לחפש בקהילה ולנסח הודעות. איננו שומרים את השיחות שלכם איתו. אנחנו סופרים רק את הנושא הכללי של כל שאלה (למשל קורות חיים או ראיונות עבודה), בלי הטקסט ובלי לקשר אותו אליכם, כדי לדעת מה החברות והחברים צריכים. משבקני אף פעם לא שולח דבר בשמכם ואינו מחליט על בקשות או המלצות. כשמספרים למשבקני איזו עבודה מחפשים (אזור, אופן עבודה, סוג העסקה, ניהול אנשים), הדבר נשמר בחלק הפרטי של הפרופיל, מופיעה על כך הערה בשיחה, ואפשר לשנות או למחוק זאת תחת \"מה חשוב לי למצוא\". תיאור שמשבקני מציע נשמר בפרופיל רק בלחיצה על \"שמירה בפרופיל שלי\". אם אינכם רוצים שמשבקני יציע אתכם לחברים אחרים, הפעילו את האפשרות \"אל תציעו אותי במשבקני\" בפרופיל. כדי לענות, משבקני שולח ל-Anthropic את השאלה, את הפרופיל שלכם (כולל מה שאתם מחפשים והאתגרים שלכם) ואת האירועים שנרשמתם אליהם, קטע קצר מקורות החיים אם העליתם, ואת הפרופילים הגלויים של חברות וחברים שעשויים להתאים, בלי מספרי טלפון וכתובות אימייל."
+        },
+        {
+          "h": "שמירת מידע",
+          "li": [
+            "מידע של חברה או חבר נשמר כל עוד החשבון פעיל. כשמבקשים למחוק חשבון, אנחנו מוחקים אותו תוך 30 יום; הפוסטים בקהילה נשארים בלי השם שלכם",
+            "בקשות הצטרפות שנדחו, יומן שליחת ההודעות וההתראות והודעות וואטסאפ שנשלחות למספר של משבק נשמרים שלוש שנים ממועד המגע האחרון עמכם, לצורך בדיקה של בקשה נוספת, וידוא שההודעות הגיעו ועמידה בחובות תיעוד ודיווח. הודעות הוואטסאפ נקראות על ידי צוות משבק כדי לענות עליהן",
+            "חשבון שלא נכנסו אליו שלוש שנים: ניצור קשר, ואם לא תבקשו לשמור אותו, המידע יימחק או יהפוך לאנונימי",
+            "בתום התקופה המידע יימחק או יהפוך לאנונימי, אלא אם חלה עלינו חובה שבדין לשמור אותו זמן רב יותר או שביקשתם להאריך את שמירתו",
+            "אפשר לבקש מחיקה בכל עת, לפני תום התקופה, ב-info@mashbak.org",
+            "יומני השרת, ובהם כתובות IP, נשמרים 30 יום",
+            "מידע אנונימי שאינו מאפשר את זיהויכם עשוי להישמר לצורכי ניתוח וסטטיסטיקה ללא הגבלת זמן"
+          ]
+        },
+        {
+          "h": "אחסון המידע ומיקומו",
+          "p": "המידע נשמר בענן של Google באזור europe-west1 בבלגיה, באיחוד האירופי. חלק מספקי השירות שברשימה, ובהם Anthropic, Meta, Dualhook, Twilio ו-Microsoft, עשויים לעבד מידע גם בשרתים בארצות הברית או במדינות אחרות מחוץ לישראל, כדי לתת את השירות. אנחנו עובדים רק עם ספקים שמתחייבים בהסכם להגן על המידע."
+        },
+        {
+          "h": "אבטחת מידע",
+          "p": "אנחנו משתמשים באמצעים ובנהלים לאבטחת מידע, ובהם הצפנה בהעברה ובאחסון, הרשאות גישה לפי תפקיד, קורות חיים ותמונות באחסון פרטי שנפתח רק בקישור מוגבל בזמן, גיבוי יומי עם אפשרות שחזור, התראות על תקלות, ונוהל לטיפול באירועי אבטחת מידע. עם זאת, אין מערכת שאבטחתה מובטחת לחלוטין, ולא נהיה אחראים לנזק שייגרם עקב חדירה למידע, ובלבד שנקטנו את האמצעים הסבירים הנדרשים לפי הדין."
+        },
+        {
+          "h": "הזכויות שלכם",
+          "p": "כדי לממש את הזכויות האלה כתבו לנו ל-info@mashbak.org, או בדואר רשום לכתובת המיזם. נשיב תוך 30 יום ממועד קבלת הפנייה; אם נדחה בקשה, נודיע על כך בכתב ובנימוק.",
+          "li": [
+            "לעיין במידע השמור עליכם, בהיקף ובאופן הנדרשים לפי החוק ותקנות הגנת הפרטיות (תנאים לעיון במידע וסדרי הדין בערעור על סירוב לבקשת עיון), התשמ\"א-1981",
+            "לבקש תיקון של מידע שאינו נכון, שלם, ברור או מעודכן, או את מחיקתו",
+            "לבקש מחיקת החשבון והמידע, ולחזור מההסכמה כמפורט בסעיף \"מסירת המידע מרצון\"",
+            "לכבות הודעות אימייל בהגדרות החשבון, ואת הסיכום והתזכורות גם בקישור ההסרה שבתחתית ההודעה, ולהפסיק הודעות וואטסאפ בתשובה STOP"
+          ]
+        },
+        {
+          "h": "הודעות האימייל שאנחנו שולחים",
+          "p": "הודעות האימייל שמשבק שולחת לחברות ולחברים כוללות תמונה קטנה וקישורים, שרושמים אם ההודעה נפתחה ואם לחצו על הכפתור או על אחד הקישורים שבה. אנחנו מסתכלים על זה כמספרים כוללים בלבד, כדי לדעת אילו הודעות מועילות. קודי כניסה ותשובות לבקשות הצטרפות אינם נמדדים."
+        },
+        {
+          "h": "עוגיות (Cookies)",
+          "p": "אנחנו משתמשים רק בעוגיות חיוניות: סשן הכניסה, השפה ושלב הכניסה. סטטיסטיקת הביקורים שלנו אינה משתמשת בעוגיות ואינה שומרת כתובת IP. אפשר לכבות עוגיות בדפדפן, אך אז ייתכן שלא תוכלו להיכנס. עמוד הכניסה טוען את כפתור הכניסה של Google, ש-Google מספקת לפי המדיניות שלה."
+        },
+        {
+          "h": "שינויים במדיניות",
+          "p": "אנחנו רשאים לשנות מדיניות זו מעת לעת, בכפוף לכל דין. על שינוי מהותי בשימוש במידע נודיע בפלטפורמה ובאימייל. מספר הגרסה ומועד העדכון מופיעים בראש העמוד."
+        },
+        {
+          "h": "יצירת קשר",
+          "p": "לשאלות על מדיניות זו ולבקשות עיון, תיקון או מחיקה: info@mashbak.org, או מיזם קולקטיב אימפקט: info@co-impact.org.il, טלפון ⁦04-8888974⁩, קמפוס הרכבת, רחוב תרשיש 23, פארק העסקים הצפוני, קיסריה, בניין A, קומה 1, משרד 111."
+        }
+      ],
+      "version": "גרסה 2.1 · מעודכנת לתיקון 13 לחוק הגנת הפרטיות"
     },
     "accessibility": {
       "title": "הצהרת נגישות",

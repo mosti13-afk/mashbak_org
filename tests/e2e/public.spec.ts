@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import dict from "../../src/i18n/messages/app-dictionary.json";
+import pages from "../../src/i18n/messages/site-pages.json";
 import site from "../../src/i18n/messages/public-site.json";
 import { clearRateLimits, sql } from "./db";
 
@@ -130,6 +131,9 @@ test.describe("policy and accessibility (P9, P10, Q30)", () => {
     await page.goto("/ar/policy");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(site.ar.policy.title);
     await expect(page.getByText("info@mashbak.org").first()).toBeVisible();
+    // version 2.1 (7 Dec 2026): the version line and the controller's company number
+    await expect(page.getByTestId("legal-note")).toHaveText(pages.ar.policy.version);
+    await expect(page.locator("main")).toContainText("515909224");
     await page.goto("/ar/accessibility");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(page.getByTestId("a11y-contact")).toContainText("m.bakri@co-impact.org.il");
