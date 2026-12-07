@@ -43,9 +43,10 @@ Once a year, and after a big change to the platform, walk through one made-up in
 
 ## Passing a CV to a partner company or an employer
 
-The privacy policy (section "Sharing") promises that a member is told and asked before each transfer, for one job and one employer. Until the platform has a feature for it, the team does it this way:
+The privacy policy (section "Sharing") promises that a CV goes to a partner company or an employer only with the member's consent, for one job and one employer. The member gives or refuses that consent once in the app (PLAN D118): Home asks a member who has a CV, and the private "CV and phone" part of the profile has a switch to change it at any time. The answer and its time are on the profile (`cv_share`, `cv_share_at`). The team does it this way:
 
-1. A team member who wants to pass a member's CV writes to the member on WhatsApp (the Admin inbox) or by email from info@mashbak.org, naming the job, the company and what will be sent (CV, name, phone, email).
-2. The CV and contact details go only after the member answers yes in writing in that thread. No answer is a no. A no does not change anything else for the member.
-3. The CV is sent to the company's named contact for that job only, never as a list or a file of several members.
-4. The team notes the transfer (date, member, job, company, who sent it, where the yes is) in the team's tracker on Co-Impact's drive or monday. The WhatsApp or email thread with the yes is kept with it for three years.
+1. Before passing a member's CV, open the member in Admin > Members. The "CV" card shows the consent and since when. Pass the CV only when it says "Agreed". "Not agreed" or "Not answered yet" means no; for a member who has not answered, the team may ask once in writing (WhatsApp in the Admin inbox, or email from info@mashbak.org) and keeps that yes the same way.
+2. Open the CV from the same card, so the copy sent is the current one.
+3. Send it to the company's named contact for that job only, never as a list or a file of several members.
+4. Note the transfer (date, member, job, company, who sent it) in the team's tracker on Co-Impact's drive or monday, and keep the note three years. A member may ask which employers received their CV: the answer comes from this tracker.
+5. A member who switches the consent off is not passed on again; transfers already made stay with the employer under its own policy, as the privacy policy says.

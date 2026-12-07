@@ -11,6 +11,7 @@ import { LocaleSchema, PrefsSchema } from "@/lib/schemas/community";
 import { formInput } from "@/lib/schemas/shared";
 import { PROFILE_BAR_COOKIE } from "@/lib/hints";
 import { toE164 } from "@/lib/phone";
+import { cvShareAnswer } from "@/lib/cv-share";
 import { requireMember } from "@/lib/session";
 import { withService } from "@/server/db";
 import { smsAllowed } from "@/server/notify";
@@ -73,6 +74,20 @@ export async function answerNewsWhatsApp(f: FormData): Promise<void> {
   ));
   revalidatePath("/", "layout");
   redirect(`/${locale}/app?newsWa=${yes && canWa ? "yes" : "no"}`);
+}
+
+/** Home's one-time question about the CV (PLAN D118, Mostafa 7 Dec 2026: "ask them once"): may the Mashbak team pass
+ *  the CV to a partner company or an employer, for a specific job. Recorded once with its time; a later change is made
+ *  on the profile's CV part, never here (an old card sent again does not overwrite it). */
+export async function answerCvShare(f: FormData): Promise<void> {
+  const locale = loc(f);
+  const v = await requireMember(locale);
+  const yes = cvShareAnswer(f.get("answer"));
+  if (yes === null) redirect(`/${locale}/app`);
+  const r = await withService((c) => c.query("update profiles set cv_share = $2, cv_share_at = now() where id = $1 and cv_share is null", [v.id, yes]));
+  revalidatePath("/", "layout");
+  // Already answered (the card sent again from an old tab): nothing changed, so no "Done" notice either
+  redirect(r.rowCount ? `/${locale}/app?cvShare=${yes ? "yes" : "no"}` : `/${locale}/app`);
 }
 
 /** Home's profile bar put away for two weeks (PLAN D111, Mostafa 2 Dec 2026: a slimmer home page). A cookie on this

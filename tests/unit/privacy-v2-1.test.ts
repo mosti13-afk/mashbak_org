@@ -51,11 +51,12 @@ describe("privacy policy 2.1", () => {
     expect(counts("en")).toEqual(counts("he"));
     expect(pages.he.policy.sections[3].li).toHaveLength(9); // 9 since the CV purpose (7 Dec)
   });
-  it("keeps Co-Impact's CV clause: with consent, for one job and one employer, asked before each transfer (Mostafa 7 Dec)", () => {
+  it("keeps Co-Impact's CV clause: with consent given once in the app, for one job and one employer (Mostafa 7 Dec, D118)", () => {
     expect(text("he")).toContain("להעביר את קורות החיים ופרטי ההתקשרות שלכם לחברה שותפה או למעסיק");
-    expect(text("he")).toContain("תיודעו ותישאלו לפני כל העברה");
-    expect(text("en")).toContain("we tell you and ask you before every transfer");
-    expect(text("ar")).toContain("ونبلغك ونسألك قبل كل نقل");
+    expect(text("he")).toContain("את ההסכמה נותנים או מסרבים לה פעם אחת באפליקציה");
+    expect(text("en")).toContain("you give or refuse this consent once in the app");
+    expect(text("ar")).toContain("وتُعطى هذه الموافقة أو تُرفض مرة واحدة في التطبيق");
+    for (const l of ["he", "en", "ar"] as const) expect(text(l)).not.toMatch(/before every transfer|לפני כל העברה|قبل كل نقل/);
   });
   it("promises the written incident procedure that docs/SECURITY-INCIDENTS.md holds", () => {
     expect(text("he")).toContain("נוהל כתוב לטיפול באירועי אבטחת מידע");

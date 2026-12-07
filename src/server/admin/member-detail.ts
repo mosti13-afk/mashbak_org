@@ -12,6 +12,8 @@ export interface MemberDetail {
   phone_verified_at: string | null; /** The sign-in email was proven by a code or a provider (false after a first sign-in by phone, PLAN D115) */ email_verified: boolean; notify_email: boolean; notify_whatsapp: boolean; notify_sms: boolean; notify_prefs: NotifyPrefs | null;
   status: string; role: string; avatar_url: string | null; gender: string | null; created_at: string;
   headline: string | null; company: string | null;
+  /** PLAN D118: a CV on file, and the member's one-time consent to pass it on (null: not answered) with its time */
+  has_cv: boolean; cv_share: boolean | null; cv_share_at: string | null;
   groups: { id: string; title: Record<string, string> }[];
   events: { id: string; title: Record<string, string>; starts_at: string; status: string }[];
   messages: { id: string; channel: string; template: string | null; status: string; error: string | null; created_at: string }[];
@@ -23,7 +25,8 @@ export async function memberDetail(adminId: string, id: string): Promise<MemberD
   return withViewer(adminId, async (c) => {
     const p = (await c.query(
       `select id, email, full_name_ar, full_name_en, phone, phone_verified_at, notify_email, notify_whatsapp, notify_sms, notify_prefs,
-              status, role, avatar_url, gender, created_at, headline, company
+              status, role, avatar_url, gender, created_at, headline, company,
+              (cv_file is not null or cv_url is not null) as has_cv, cv_share, cv_share_at
          from profiles where id = $1`, [id])).rows[0];
     if (!p) return null;
     const groups = (await c.query(
@@ -36,7 +39,7 @@ export async function memberDetail(adminId: string, id: string): Promise<MemberD
     // users is not readable through the viewer's policies: one read as the owner, for this member only
     const email_verified = !!(await withService((s) => s.query("select 1 from users where id = $1 and email_verified_at is not null", [id]))).rowCount;
     return {
-      ...p, email_verified, phone_verified_at: iso(p.phone_verified_at), created_at: iso(p.created_at) ?? "",
+      ...p, email_verified, phone_verified_at: iso(p.phone_verified_at), cv_share_at: iso(p.cv_share_at), created_at: iso(p.created_at) ?? "",
       groups, events: events.map((e) => ({ ...e, starts_at: iso(e.starts_at) ?? "" })),
       messages: messages.map((m) => ({ ...m, created_at: iso(m.created_at) ?? "" })),
     } as MemberDetail;

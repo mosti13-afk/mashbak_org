@@ -3231,3 +3231,13 @@ No other new string in D102 (the hero, the closing band, the fade above the tab 
 | site-pages | policy.version (ar, en, he) | new line under the date: الإصدار 2.1 · محدّثة وفق التعديل 13 لقانون حماية الخصوصية / Version 2.1 · updated for Amendment 13 to the Protection of Privacy Law / גרסה 2.1 · מעודכנת לתיקון 13 לחוק הגנת הפרטיות |
 | site-pages | policy.lastUpdated | 2026-12-07 |
 | site-pages | policy.sections (ar, en, he), 7 Dec update | added: Co-Impact's clause on passing a CV and contact details to a partner company or employer (sharing, uses, withdrawal), and the written security incident procedure with reporting when the law requires (security) |
+
+### D118: CV consent asked once (7 Dec 2026)
+
+| File | Key | Change |
+|---|---|---|
+| guidance | hub.cvShare.title, body, yes, no, doneYes, doneNo (ar, en, he) | new Home card: نمرّر سيرتك الذاتية لوظائف تناسبك؟ / Pass your CV on for jobs that fit you? / להעביר את קורות החיים שלך למשרות שמתאימות לך? with its body, the two answers and the two notices after an answer |
+| member-area | profile.cvShare, profile.cvShareHint (ar, en, he) | new switch on the "CV and phone" part: يمكن لفريق مشبك تمرير سيرتي الذاتية لشركات شريكة / The Mashbak team may pass my CV to partner companies / צוות משבק רשאי להעביר את קורות החיים שלי לחברות שותפות, with the hint (one job, one employer at a time, never in lists, can be turned off) |
+| profile-edit | who.contact (ar, en, he) | adds that the CV also goes to partner companies for a specific job, if the member agrees |
+| admin-ops | members.page.cv, cvFile, cvOpen, cvNone, cvShare, cvShareYes, cvShareNo, cvShareNone, cvShareSince (ar, en, he) | new "CV" card on the admin member page: the CV link and the consent with its date |
+| site-pages | policy.sections sharing (ar, en, he) | "told and asked before every transfer" replaced by: the consent is given or refused once in the app (Home or the CV part of the profile), can be changed there at any time, and a member can ask which employers received the CV |

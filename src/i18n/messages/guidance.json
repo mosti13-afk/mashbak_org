@@ -320,6 +320,14 @@
         "doneYes": "تم. ستصل أخبار المجتمع على واتساب أيضًا. يمكن تغيير ذلك من إعدادات الإشعارات.",
         "doneNo": "تم. تبقى أخبار المجتمع بالبريد الإلكتروني فقط. يمكن تغيير ذلك من إعدادات الإشعارات."
       },
+      "cvShare": {
+        "title": "نمرّر سيرتك الذاتية لوظائف تناسبك؟",
+        "body": "أحيانًا تطلب منّا شركات شريكة مرشحين ومرشحات لوظيفة محدّدة. هل يمكن لفريق مشبك تمرير سيرتك الذاتية مع اسمك وبيانات التواصل معك إلى شركة شريكة أو جهة توظيف عندما تناسبك وظيفة؟ نسألك مرة واحدة فقط.",
+        "yes": "نعم، يمكن ذلك",
+        "no": "لا، شكرًا",
+        "doneYes": "تم. قد نمرّر سيرتك الذاتية لوظيفة محدّدة تناسبك. يمكن تغيير ذلك من قسم السيرة الذاتية في ملفك.",
+        "doneNo": "تم. لن نمرّر سيرتك الذاتية. يمكن تغيير ذلك من قسم السيرة الذاتية في ملفك."
+      },
       "firstDay": "يومك الأول في مشبك",
       "field": "بحث عن شخص أو شركة",
       "next": {
@@ -727,6 +735,14 @@
         "doneYes": "Done. Community news will also reach you on WhatsApp. You can change this in your notification settings.",
         "doneNo": "Done. Community news stays on email only. You can change this in your notification settings."
       },
+      "cvShare": {
+        "title": "Pass your CV on for jobs that fit you?",
+        "body": "Partner companies sometimes ask us for candidates for a specific job. May the Mashbak team pass your CV, with your name and contact details, to a partner company or an employer when a job fits you? We ask only once.",
+        "yes": "Yes, that's fine",
+        "no": "No, thanks",
+        "doneYes": "Done. We may pass your CV on for a specific job that fits you. You can change this in the CV part of your profile.",
+        "doneNo": "Done. We won't pass your CV on. You can change this in the CV part of your profile."
+      },
       "firstDay": "Your first day in Mashbak",
       "field": "Search for a person or a company",
       "next": {
@@ -1133,6 +1149,14 @@
         "no": "לא, אימייל מספיק",
         "doneYes": "בוצע. חדשות הקהילה יגיעו גם בוואטסאפ. אפשר לשנות את זה בהגדרות ההתראות.",
         "doneNo": "בוצע. חדשות הקהילה נשארות באימייל בלבד. אפשר לשנות את זה בהגדרות ההתראות."
+      },
+      "cvShare": {
+        "title": "להעביר את קורות החיים שלך למשרות שמתאימות לך?",
+        "body": "חברות שותפות מבקשות מאיתנו לפעמים מועמדים ומועמדות למשרה מסוימת. האם צוות משבק יכול להעביר את קורות החיים שלך, עם השם ופרטי ההתקשרות, לחברה שותפה או למעסיק כשמשרה מתאימה לך? נשאל רק פעם אחת.",
+        "yes": "כן, אפשר",
+        "no": "לא, תודה",
+        "doneYes": "בוצע. ייתכן שנעביר את קורות החיים שלך למשרה מסוימת שמתאימה לך. אפשר לשנות את זה בחלק קורות החיים בפרופיל.",
+        "doneNo": "בוצע. לא נעביר את קורות החיים שלך. אפשר לשנות את זה בחלק קורות החיים בפרופיל."
       },
       "firstDay": "היום הראשון שלך במשבק",
       "field": "חיפוש אדם או חברה",

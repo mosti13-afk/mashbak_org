@@ -1,4 +1,4 @@
-import { CalendarDays, HandHelping, Handshake, MessageCircle, Search } from "lucide-react";
+import { CalendarDays, FileText, HandHelping, Handshake, MessageCircle, Search } from "lucide-react";
 import { introOfDay } from "@/lib/intro";
 import { sharedField } from "@/lib/fields";
 import { cookies } from "next/headers";
@@ -36,7 +36,8 @@ import { memberTitle } from "@/lib/member-titles";
 import { wants } from "@/lib/notify/prefs";
 import { PROFILE_BAR_COOKIE } from "@/lib/hints";
 import { joinedWithin, NEW_MEMBERS_DAYS, NEWS_ASK_DAYS } from "@/lib/newcomer";
-import { answerNewsWhatsApp, hideProfileBar } from "@/server/actions/account";
+import { answerCvShare, answerNewsWhatsApp, hideProfileBar } from "@/server/actions/account";
+import { askCvShare } from "@/lib/cv-share";
 import { channelOffered } from "@/server/notify/providers/select";
 
 // Member Home. Rebuilt after the member experience review of 13 Nov 2026 (Mostafa: "when I enter the main page I feel
@@ -69,10 +70,14 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
   const query = await searchParams;
   const welcomed = sp(query.welcome);
   const newsWaDone = sp(query.newsWa);
+  const cvShareDone = sp(query.cvShare);
   // PLAN D90 (Mostafa, 17 Nov 2026: "ask once in the app"): community news goes by email unless the member chooses
   // WhatsApp too (D87). One light card in the side column asks once, only a member who could get it there.
   // PLAN D111: asked in the member's first week only; later the choice is in the notification settings
   const askNewsWa = joinedWithin(v.created_at, NEWS_ASK_DAYS) && !v.news_wa_asked_at && channelOffered("whatsapp") && !!v.phone && v.notify_whatsapp !== false && !wants(v.notify_prefs, "news", "whatsapp");
+  // PLAN D118 (Mostafa, 7 Dec 2026: "ask them once"): may the team pass the CV to a partner company for a specific
+  // job. One light card asks a member with a CV who has not answered; the news question goes first when both apply.
+  const askCv = askCvShare(v) && !askNewsWa;
   const followed = await repo.followedCompanyIds(v.id);
   // The visit before this one (UX review 13 Nov 2026, item 10), for "Since your last visit"
   const since = await repo.touchSeen().catch(() => null);
@@ -297,6 +302,7 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
 
       {welcomed && <div role="status" className="mb-4"><Notice>{W.saved}</Notice></div>}
       {(newsWaDone === "yes" || newsWaDone === "no") && <div className="mb-4" data-testid="news-wa-done"><Notice>{newsWaDone === "yes" ? H.newsWa.doneYes : H.newsWa.doneNo}</Notice></div>}
+      {(cvShareDone === "yes" || cvShareDone === "no") && <div className="mb-4" data-testid="cv-share-done"><Notice>{cvShareDone === "yes" ? H.cvShare.doneYes : H.cvShare.doneNo}</Notice></div>}
 
       <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr] [&>*]:min-w-0">
         <div className="flex flex-col gap-8 [&>*]:min-w-0">
@@ -455,6 +461,23 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
                 <input type="hidden" name="locale" value={locale} />
                 <button name="answer" value="yes" className="min-h-12 rounded-xl bg-navy px-2 text-[14px] font-bold leading-5 text-white hover:bg-navy/90 sm:text-[16px]" data-testid="news-wa-yes">{H.newsWa.yes}</button>
                 <button name="answer" value="no" className="min-h-12 rounded-xl border border-line bg-white px-2 text-[14px] font-bold leading-5 text-navy hover:border-navy sm:text-[16px]" data-testid="news-wa-no">{H.newsWa.no}</button>
+              </form>
+            </section>
+          )}
+
+          {askCv && (
+            <section className="rounded-[20px] border border-line bg-white p-4" data-testid="cv-share-ask" aria-labelledby="cv-share-title">
+              <div className="flex items-start gap-3">
+                <IconDisc tone="mint"><FileText className="h-5 w-5" aria-hidden /></IconDisc>
+                <div className="min-w-0">
+                  <h2 id="cv-share-title" className="text-[16px] font-bold leading-6 text-ink">{H.cvShare.title}</h2>
+                  <p className="mt-0.5 text-[14px] leading-6 text-ink-2">{H.cvShare.body}</p>
+                </div>
+              </div>
+              <form action={answerCvShare} className="mt-3 grid grid-cols-2 gap-2">
+                <input type="hidden" name="locale" value={locale} />
+                <button name="answer" value="yes" className="min-h-12 rounded-xl bg-navy px-2 text-[14px] font-bold leading-5 text-white hover:bg-navy/90 sm:text-[16px]" data-testid="cv-share-yes">{H.cvShare.yes}</button>
+                <button name="answer" value="no" className="min-h-12 rounded-xl border border-line bg-white px-2 text-[14px] font-bold leading-5 text-navy hover:border-navy sm:text-[16px]" data-testid="cv-share-no">{H.cvShare.no}</button>
               </form>
             </section>
           )}

@@ -9,6 +9,7 @@ import { KeptForm } from "@/components/ui/KeptForm";
 import { adminDict } from "@/i18n/admin";
 import { opsDict } from "@/i18n/admin-ops";
 import { isLocale, tr } from "@/i18n/config";
+import { fmt } from "@/i18n/member";
 import { adminPageTitle } from "@/lib/admin-meta";
 import { displayName, fmtDate, fmtRelative } from "@/lib/format";
 import { pageLocale, sp, type SearchParams } from "@/lib/page";
@@ -101,6 +102,24 @@ export default async function AdminMember({ params, searchParams }: Params & { s
               <dt>{P.sms}</dt><dd>{yesNo(!!m.notify_sms)}</dd>
               <dt>{P.phone}</dt>
               <dd>{m.phone ? <span className={`badge ${m.phone_verified_at ? "badge-mint" : "badge-amber"}`}>{m.phone_verified_at ? P.verified : P.unverified}</span> : <span className="text-ink-2">-</span>}</dd>
+            </dl>
+          </section>
+
+          {/* PLAN D118: the CV and the member's one-time consent to pass it to a partner company, checked before a transfer */}
+          <section className="card p-4" data-testid="member-cv">
+            <h2 className="mb-3 font-bold text-navy-ink">{P.cv}</h2>
+            <dl className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 text-[14px]">
+              <dt>{P.cvFile}</dt>
+              <dd className="text-end">{m.has_cv
+                ? <a href={`/api/cv/member/${m.id}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-bold text-navy hover:underline">{P.cvOpen}</a>
+                : <span className="text-ink-2">{P.cvNone}</span>}</dd>
+              <dt>{P.cvShare}</dt>
+              <dd className="text-end">
+                <span className={`badge ${m.cv_share ? "badge-mint" : m.cv_share === false ? "badge-gray" : "badge-amber"}`} data-testid="cv-share">
+                  {m.cv_share ? P.cvShareYes : m.cv_share === false ? P.cvShareNo : P.cvShareNone}
+                </span>
+                {m.cv_share_at && <span className="mt-1 block text-[12px] text-ink-2">{fmt(P.cvShareSince, { date: fmtDate(m.cv_share_at, locale, { day: "numeric", month: "short", year: "numeric" }) })}</span>}
+              </dd>
             </dl>
           </section>
 

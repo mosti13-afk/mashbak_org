@@ -83,6 +83,10 @@ export interface Profile {
   notify_prefs?: import("./notify/prefs").NotifyPrefs | null;
   /** When the member answered Home's one-time question about community news on WhatsApp (PLAN D90). */
   news_wa_asked_at?: string | null;
+  /** PLAN D118: one-time consent to pass the CV to a partner company or employer for a specific job (null: not asked). */
+  cv_share?: boolean | null;
+  /** When the current cv_share answer was given (the record of the consent). */
+  cv_share_at?: string | null;
   phone_verified_at?: string | null;
   phone_verified_via?: "twilio" | "simulated" | null; // M5 decision 9
 }

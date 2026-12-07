@@ -20,7 +20,7 @@
     "who": {
       "public": "يظهر في ملفك للأعضاء.",
       "private": "لا يظهر في ملفك. يراه فريق مشبك ويستعمله مشبكني.",
-      "contact": "رقمك لا يظهر في ملفك، ويصل إلى العضو أو العضوة فقط بعد الموافقة على التشبيك. السيرة الذاتية تصل فقط إلى الأعضاء الذين يُطلب منهم توصية، وإلى فريق مشبك."
+      "contact": "رقمك لا يظهر في ملفك، ويصل إلى العضو أو العضوة فقط بعد الموافقة على التشبيك. السيرة الذاتية تصل فقط إلى الأعضاء الذين يُطلب منهم توصية، وإلى فريق مشبك، وإلى شركات شريكة لوظيفة محدّدة إذا وافقت على ذلك."
     },
     "add": "إضافة",
     "cvOn": "ملف PDF مرفوع",
@@ -89,7 +89,7 @@
     "who": {
       "public": "Members see this on your profile.",
       "private": "Not shown on your profile. The Mashbak team sees it and Mashbakni uses it.",
-      "contact": "Your number is not on your profile. A member sees it only once a chat between you is accepted. Your CV goes only to the members you ask for a referral and to the Mashbak team."
+      "contact": "Your number is not on your profile. A member sees it only once a chat between you is accepted. Your CV goes only to the members you ask for a referral, to the Mashbak team, and, if you agree, to partner companies for a specific job."
     },
     "add": "Add",
     "cvOn": "PDF uploaded",
@@ -158,7 +158,7 @@
     "who": {
       "public": "מופיע בפרופיל שלך לחברות ולחברים.",
       "private": "לא מופיע בפרופיל שלך. צוות משבק רואה, ומשבקני משתמש בזה.",
-      "contact": "המספר שלך לא מופיע בפרופיל. הוא מוצג לחבר או לחברה רק אחרי ששיחה ביניכם התקבלה. קורות החיים מגיעים רק לחברי הקהילה שמבקשים מהם המלצה ולצוות משבק."
+      "contact": "המספר שלך לא מופיע בפרופיל. הוא מוצג לחבר או לחברה רק אחרי ששיחה ביניכם התקבלה. קורות החיים מגיעים רק לחברי הקהילה שמבקשים מהם המלצה, לצוות משבק, ואם הסכמת, לחברות שותפות למשרה מסוימת."
     },
     "add": "הוספה",
     "cvOn": "קובץ PDF הועלה",

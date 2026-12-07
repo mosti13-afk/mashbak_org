@@ -15,6 +15,8 @@ import { isJobField } from "@/lib/job-fields";
 import { decodePrefs, isJobMode, isJobRegion, isJobType, prefsChange, prefsOf } from "@/lib/job-prefs";
 import { chosen, ownWords } from "@/lib/profile-choices";
 import { completeOnboarding } from "@/server/onboarding";
+import { cvShareChange, cvShareFromShown } from "@/lib/cv-share";
+import { withService } from "@/server/db";
 import { JOB_SEARCH } from "@/lib/job-search";
 
 // Profile editor (workstream A1, task A1.3), ported from the reference saveProfile (H/06-source-code/src/app/actions.ts).
@@ -45,6 +47,8 @@ export async function saveProfile(f: FormData): Promise<void> {
   const pick = (name: string) => f.getAll(`${name}_opt`);
   let patch: Parameters<typeof repo.updateProfile>[1] = {};
   let challenges: string[] | null = null;
+  let cvShare: boolean | null = null;
+  let cvShareWas: boolean | null = null;
 
   if (section === "basics") {
     const r = SECTION_SCHEMAS.basics.safeParse(formInput(f));
@@ -96,12 +100,22 @@ export async function saveProfile(f: FormData): Promise<void> {
     const r = SECTION_SCHEMAS.contact.safeParse(formInput(f));
     if (!r.success) return back(String(r.error.issues[0]?.path[0] ?? "form"));
     patch = r.data;
+    // The CV consent (PLAN D118): only when the form showed the switch, and only a change is recorded, with its time
+    // Compared with what the form showed (cv_share_was), not with the database: a Yes given on Home in another tab
+    // after this form opened is not turned into a No by saving a phone number here
+    if (f.get("cv_share_shown") === "1") {
+      cvShareWas = cvShareFromShown(f.get("cv_share_was"));
+      cvShare = cvShareChange(cvShareWas, ["on", "true", "1"].includes(String(f.get("cv_share") ?? "")));
+    }
   }
 
   try {
     if (Object.keys(patch).length) await repo.updateProfile(v.id, patch);
     // Challenges are not in the member's own patch (protected like the onboarding answers): the service pool writes them
     if (challenges) await completeOnboarding(v.id, challenges);
+    // Server-only like the news answer: a member cannot set the time of their own consent
+    // ... and only while the database still holds what the form showed (a newer answer is never overwritten)
+    if (cvShare !== null) await withService((c) => c.query("update profiles set cv_share = $2, cv_share_at = now() where id = $1 and cv_share is not distinct from $3", [v.id, cvShare, cvShareWas]));
   } catch (e) {
     console.error(`[profile] ${section} not saved`, e);
     return back("form");

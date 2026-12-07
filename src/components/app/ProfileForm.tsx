@@ -6,6 +6,7 @@ import { Chevron } from "@/components/shell/page";
 import { SubmitButton } from "@/components/ui/client";
 import { KeptForm } from "@/components/ui/KeptForm";
 import { AvatarUpload } from "@/components/uploads/AvatarUpload";
+import { cvShareShown } from "@/lib/cv-share";
 import { CvUpload } from "@/components/uploads/CvUpload";
 import type { Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n";
@@ -278,6 +279,12 @@ export function ProfileSectionForm({ section, v, locale, t, M, O, companies, sec
       {section === "contact" && (
         <div className="space-y-4">
           <Card><CvUpload hasFile={!!v.cv_file} labels={cvLabels} /></Card>
+          {/* PLAN D118: the one-time CV consent, changed here at any time (Home asks it once) */}
+          <Card>
+            <input type="hidden" name="cv_share_shown" value="1" />
+            <input type="hidden" name="cv_share_was" value={cvShareShown(v.cv_share)} />
+            <div data-testid="cv-share-switch"><Toggle name="cv_share" label={M.profile.cvShare} hint={M.profile.cvShareHint} on={v.cv_share === true} /></div>
+          </Card>
           <Card>
             {/* Verification lives on the notifications page; a changed number clears phone_verified_at and phone_verified_via in the database */}
             <F label={t.common.phone} hint={P.phoneHint} error={err("phone", t.common.phone)}>
