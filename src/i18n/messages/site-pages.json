@@ -57,10 +57,10 @@
           "h": "تقديم المعلومات طوعًا",
           "li": [
             "لا يُلزمك القانون بتزويدنا بأي معلومات. تقدّم المعلومات بإرادتك وموافقتك.",
-            "المعلومات الأساسية: الاسم الكامل، البريد الإلكتروني، الهاتف، الجنس، تاريخ الميلاد، المدينة، المسمّى الوظيفي، الشركة، مجال العمل، سنوات الخبرة، اللقب الأكاديمي، رابط LinkedIn، والموافقة على هذه السياسة. لا يمكننا مراجعة طلب الانضمام بدونها.",
-            "المعلومات الإضافية: السيرة الذاتية، الصورة، إجابات أسئلة الترحيب وبقية أجزاء الملف. عدم تقديمها لا يمنعك من العضوية، لكنه يقلّل دقة اقتراحات الأشخاص والفعاليات والوظائف.",
+            "المعلومات الأساسية: الاسم الكامل، البريد الإلكتروني، الهاتف، الجنس، تاريخ الميلاد، المدينة، المسمّى الوظيفي، الشركة، مجال العمل، سنوات الخبرة، إن كان منصبك الحالي إداريًا، اللقب الأكاديمي، رابط LinkedIn، والموافقة على هذه السياسة وعلى تلقي الرسائل عبر البريد الإلكتروني والواتساب. لا يمكننا مراجعة طلب الانضمام بدونها. بعد قبولك تُفتح منطقة الأعضاء عند الإجابة عن أسئلة الترحيب الثلاثة، ويمكن اختيار «لا تحدٍّ محدد الآن» و«ليس بعد، أنا هنا لأتعلّم».",
+            "المعلومات الإضافية: السيرة الذاتية، الصورة وبقية أجزاء الملف. عدم تقديمها لا يمنعك من العضوية، لكنه يقلّل دقة اقتراحات الأشخاص والفعاليات والوظائف.",
             "إذا لم توافق على هذه السياسة فلا يمكننا قبولك عضوًا. ويبقى بإمكانك التواصل معنا في أي سؤال.",
-            "يمكنك سحب موافقتك في أي وقت: بحذف حسابك، أو بمراسلتنا على info@mashbak.org. عندها نتوقف عن استعمال المعلومات وتنتهي العضوية. ما سبق أن وصل إلى عضو آخر بطلبك، مثل السيرة الذاتية في طلب توصية، يصبح من تلك اللحظة تحت مسؤوليته."
+            "يمكنك سحب موافقتك في أي وقت: بطلب حذف حسابك من إعدادات الحساب، أو بمراسلتنا على info@mashbak.org. عندها نتوقف عن استعمال المعلومات وتنتهي العضوية. ما سبق أن وصل إلى عضو آخر بطلبك، مثل السيرة الذاتية في طلب توصية، يصبح من تلك اللحظة تحت مسؤوليته."
           ]
         },
         {
@@ -71,6 +71,9 @@
             "إبلاغك بالفعاليات واللقاءات والبرامج الجديدة",
             "تسهيل التواصل بين الأعضاء: يمكن لكل عضو أن يتلقى طلبات تشبيك من أعضاء آخرين، ويمكن الموافقة على كل طلب أو الاعتذار عنه",
             "الحفاظ على سلامة المنصة وأمانها",
+            "تحسين المنصة، وتطوير خدمات جديدة، وتغيير الخدمات القائمة أو إيقافها",
+            "قياس أثر نشاطنا ورفع التقارير إلى الجهات المموّلة، بأرقام إجمالية فقط لا تكشف هويتك",
+            "إرسال أخبار عن الوظائف والفعاليات والأنشطة حسب اختيارك في إعدادات الإشعارات، مع إمكانية الإيقاف في أي وقت",
             "تحسين المنصة، وتطوير خدمات جديدة، وتغيير الخدمات القائمة أو إيقافها",
             "قياس أثر نشاطنا ورفع التقارير إلى الجهات المموّلة، بأرقام إجمالية فقط لا تكشف هويتك",
             "إرسال أخبار عن الوظائف والفعاليات والأنشطة حسب اختيارك في إعدادات الإشعارات، مع إمكانية الإيقاف في أي وقت"
@@ -84,7 +87,7 @@
           "h": "مزوّدو الخدمة",
           "p": "نستعين بمزوّدي خدمة لتشغيل المنصة. قد يحوزون المعلومات نيابةً عنا بصفة \"حائزين\" كما يعرّفهم القانون، ويلتزمون بعقد بالحفاظ على سرّيتها، ولا يعالجونها إلا وفق تعليماتنا وبالقدر اللازم لتقديم الخدمة:",
           "li": [
-            "Google Cloud في منطقة europe-west1 (بلجيكا): استضافة المنصة وقاعدة البيانات والملفات والنسخ الاحتياطية",
+            "Google Cloud في منطقة europe-west1 (بلجيكا)، والنسخ الاحتياطية في الاتحاد الأوروبي: استضافة المنصة وقاعدة البيانات والملفات",
             "Anthropic (نموذج Claude): تشغيل مشبكني",
             "Microsoft 365: إرسال رسائل البريد الإلكتروني من info@mashbak.org",
             "Meta (WhatsApp Business Platform)، عبر المزوّد Dualhook: رسائل الواتساب من رقم مشبك. الموافقة على رسائل البريد الإلكتروني والواتساب تتم عند تقديم الطلب. يمكن إيقاف رسائل البريد من إعدادات الإشعارات. الواتساب يحمل الرسائل المهمة ولا يُوقف من داخل التطبيق؛ لإيقاف رسائل الواتساب يكفي الرد على أي رسالة منها بكلمة STOP",
@@ -104,17 +107,18 @@
             "الحساب الذي لم يُدخل إليه منذ ثلاث سنوات: نتواصل معك، وإن لم تطلب الإبقاء عليه تُحذف المعلومات أو تُجهَّل",
             "بانتهاء المدة تُحذف المعلومات أو تُجهَّل، إلا إذا ألزمنا القانون بالاحتفاظ بها مدة أطول أو طلبت تمديد حفظها",
             "يمكنك طلب الحذف في أي وقت قبل انتهاء المدة، على info@mashbak.org",
-            "سجلات الخادم، ومنها عناوين IP، تُحفظ 30 يومًا",
+            "سجلات الخادم، ومنها عناوين IP، تُحفظ مدة محدودة لأغراض الأمان، عادةً نحو شهر",
+            "رسائل نموذج التواصل تُحفظ ثلاث سنوات من تاريخ إرسالها، وسجل عمليات فريق الإدارة يُحفظ ما دام لازمًا للتدقيق والأمان",
             "قد نحتفظ ببيانات مجهّلة لا تكشف هويتك لأغراض التحليل والإحصاء دون حدّ زمني"
           ]
         },
         {
           "h": "مكان حفظ المعلومات",
-          "p": "تُحفظ المعلومات في سحابة Google في منطقة europe-west1 في بلجيكا، داخل الاتحاد الأوروبي. بعض مزوّدي الخدمة في القائمة، ومنهم Anthropic وMeta وDualhook وTwilio وMicrosoft، قد يعالجون معلومات أيضًا على خوادم في الولايات المتحدة أو في دول أخرى خارج البلاد، لتقديم الخدمة. نتعامل فقط مع مزوّدين يلتزمون بعقد بحماية المعلومات."
+          "p": "تُحفظ المعلومات في سحابة Google في منطقة europe-west1 في بلجيكا، والنسخ الاحتياطية داخل الاتحاد الأوروبي. بعض مزوّدي الخدمة في القائمة، ومنهم Anthropic وMeta وDualhook وTwilio وMicrosoft وGoogle (دعوات التقويم)، قد يعالجون معلومات أيضًا على خوادم في الولايات المتحدة أو في دول أخرى خارج البلاد، لتقديم الخدمة. نتعامل فقط مع مزوّدين يلتزمون بعقد بحماية المعلومات."
         },
         {
           "h": "أمن المعلومات",
-          "p": "نستخدم وسائل وإجراءات لأمن المعلومات، منها التشفير أثناء النقل والحفظ، وصلاحيات وصول حسب الدور، وحفظ السير الذاتية والصور في تخزين خاص لا يُفتح إلا برابط محدود المدة، ونسخًا احتياطية يومية مع إمكانية الاسترجاع، وتنبيهات عند الأعطال، وإجراءً للتعامل مع حوادث أمن المعلومات. ومع ذلك لا يمكن ضمان حماية مطلقة لأي نظام، ولن نكون مسؤولين عن ضرر ينتج عن اختراق المعلومات، ما دمنا اتخذنا الوسائل المعقولة التي يتطلبها القانون."
+          "p": "نستخدم وسائل وإجراءات لأمن المعلومات، منها التشفير أثناء النقل والحفظ، وصلاحيات وصول حسب الدور، وحفظ السير الذاتية والصور في تخزين خاص، فلا تُفتح السيرة الذاتية إلا برابط محدود المدة ولا تظهر الصور إلا للأعضاء بعد تسجيل الدخول، ونسخًا احتياطية يومية مع إمكانية الاسترجاع، وتنبيهات عند الأعطال. ومع ذلك لا يمكن ضمان حماية مطلقة لأي نظام، ولن نكون مسؤولين عن ضرر ينتج عن اختراق المعلومات، ما دمنا اتخذنا الوسائل المعقولة التي يتطلبها القانون."
         },
         {
           "h": "حقوقك",
@@ -123,7 +127,7 @@
             "الاطلاع على المعلومات المحفوظة عنك، بالقدر وبالطريقة التي يحددها القانون وأنظمة حماية الخصوصية (شروط الاطلاع على المعلومات وإجراءات الاستئناف على رفض طلب الاطلاع) لسنة 1981",
             "طلب تصحيح المعلومات غير الصحيحة أو غير الكاملة أو غير الواضحة أو غير المحدّثة، أو حذفها",
             "طلب حذف حسابك ومعلوماتك، وسحب موافقتك كما في بند \"تقديم المعلومات طوعًا\"",
-            "إيقاف رسائل البريد من إعدادات الحساب، والملخّص والتذكيرات أيضًا من رابط إلغاء الاشتراك أسفل الرسالة، وإيقاف رسائل الواتساب بالرد عليها بكلمة STOP"
+            "إيقاف رسائل البريد من إعدادات الحساب، والملخّص وتذكيرات الطلبات وأخبار المجتمع أيضًا من رابط إلغاء الاشتراك أسفل الرسالة، وإيقاف رسائل الواتساب بالرد عليها بكلمة STOP"
           ]
         },
         {
@@ -136,7 +140,7 @@
         },
         {
           "h": "تغييرات السياسة",
-          "p": "يحق لنا تغيير هذه السياسة من وقت لآخر، وفق القانون. عند تغيير جوهري في استعمال المعلومات نبلغك داخل المنصة وبالبريد الإلكتروني. رقم الإصدار وتاريخ التحديث في أعلى الصفحة."
+          "p": "يحق لنا تغيير هذه السياسة من وقت لآخر، وفق القانون. عند تغيير جوهري في استعمال المعلومات نبلغك داخل المنصة أو بالبريد الإلكتروني. رقم الإصدار وتاريخ التحديث في أعلى الصفحة."
         },
         {
           "h": "التواصل معنا",
@@ -304,10 +308,10 @@
           "h": "Giving information is voluntary",
           "li": [
             "No law requires you to give us any information. You give it of your own free will and with your consent.",
-            "Essential: full name, email, phone, gender, date of birth, city, job title, company, field, years of experience, academic degree, LinkedIn link, and your agreement to this policy. Without them we cannot review your application.",
-            "Additional: CV, photo, your answers to the welcome questions and the other parts of your profile. Leaving them out does not stop you from being a member; it only makes our suggestions of people, events and jobs less precise.",
+            "Essential: full name, email, phone, gender, date of birth, city, job title, company, field, years of experience, whether you hold a managerial position, academic degree, LinkedIn link, and your agreement to this policy and to messages by email and WhatsApp. Without them we cannot review your application. Once you are accepted, the member area opens after you answer the three welcome questions; \"Nothing specific right now\" and \"Not yet, I'm here to learn\" are answers.",
+            "Additional: CV, photo and the other parts of your profile. Leaving them out does not stop you from being a member; it only makes our suggestions of people, events and jobs less precise.",
             "If you do not agree to this policy, we cannot accept you as a member. You can still contact us with any question.",
-            "You can withdraw your consent at any time: delete your account, or write to info@mashbak.org. We then stop using the information and your membership ends. Anything already given to another member at your request, such as your CV in a referral request, is from then on their responsibility."
+            "You can withdraw your consent at any time: ask to delete your account in your account settings, or write to info@mashbak.org. We then stop using the information and your membership ends. Anything already given to another member at your request, such as your CV in a referral request, is from then on their responsibility."
           ]
         },
         {
@@ -318,6 +322,9 @@
             "Letting you know about new events, meetups and programs",
             "Helping members connect: every member can receive chat requests from other members, and each request can be accepted or declined",
             "Keeping the platform safe and secure",
+            "Improving the platform, developing new services, and changing or ending existing ones",
+            "Measuring the impact of our work and reporting to funders, in totals only that do not identify you",
+            "Sending updates about jobs, events and activities as you choose in your notification settings, which you can stop at any time",
             "Improving the platform, developing new services, and changing or ending existing ones",
             "Measuring the impact of our work and reporting to funders, in totals only that do not identify you",
             "Sending updates about jobs, events and activities as you choose in your notification settings, which you can stop at any time"
@@ -331,7 +338,7 @@
           "h": "Service providers",
           "p": "We use service providers to run the platform. They may hold information for us as \"holders\" as the law defines them, are bound by contract to keep it confidential, and process it only on our instructions and as far as the service needs:",
           "li": [
-            "Google Cloud in europe-west1 (Belgium): hosting, database, files and backups",
+            "Google Cloud in europe-west1 (Belgium), backups in the European Union: hosting, database and files",
             "Anthropic (Claude model): running Mashbakni",
             "Microsoft 365: sending email from info@mashbak.org",
             "Meta (WhatsApp Business Platform), through the provider Dualhook: WhatsApp messages from Mashbak's number. You agree to email and WhatsApp messages when you apply. Email can be turned off in your notification settings. WhatsApp carries the important messages and has no off switch in the app; to stop WhatsApp messages, reply STOP to any of them",
@@ -351,17 +358,18 @@
             "An account nobody has signed in to for three years: we contact you, and unless you ask us to keep it, the information is deleted or anonymised",
             "At the end of the period the information is deleted or anonymised, unless the law requires us to keep it longer or you asked us to keep it",
             "You can ask for deletion at any time before then, at info@mashbak.org",
-            "Server logs, including IP addresses, are kept for 30 days",
+            "Server logs, including IP addresses, are kept for a limited time for security, usually about a month",
+            "Messages sent through the contact form are kept for three years from when they were sent, and the admin team's action log is kept as long as needed for audit and security",
             "Anonymised information that cannot identify you may be kept for analysis and statistics with no time limit"
           ]
         },
         {
           "h": "Where the information is stored",
-          "p": "The information is stored in Google's cloud in the europe-west1 region in Belgium, in the European Union. Some of the providers listed, including Anthropic, Meta, Dualhook, Twilio and Microsoft, may also process information on servers in the United States or other countries outside Israel to provide their service. We work only with providers that commit by contract to protect the information."
+          "p": "The information is stored in Google's cloud in the europe-west1 region in Belgium, and the backups in the European Union. Some of the providers listed, including Anthropic, Meta, Dualhook, Twilio, Microsoft and Google (calendar invitations), may also process information on servers in the United States or other countries outside Israel to provide their service. We work only with providers that commit by contract to protect the information."
         },
         {
           "h": "Security",
-          "p": "We use security measures and procedures, including encryption in transit and at rest, access permissions by role, CVs and photos in private storage opened only through time-limited links, daily backups with restore, alerts on failures, and a procedure for handling security incidents. Still, no system can be guaranteed to be completely secure, and we are not liable for damage caused by a breach, provided we took the reasonable measures the law requires."
+          "p": "We use security measures and procedures, including encryption in transit and at rest, access permissions by role, CVs and photos in private storage, CVs opened only through time-limited links and photos only for signed-in members, daily backups with restore, and alerts on failures. Still, no system can be guaranteed to be completely secure, and we are not liable for damage caused by a breach, provided we took the reasonable measures the law requires."
         },
         {
           "h": "Your rights",
@@ -370,7 +378,7 @@
             "See the information we hold about you, to the extent and in the way set by the law and the Protection of Privacy Regulations (Conditions for Inspecting Information and Procedures for Appealing a Refusal), 5741-1981",
             "Ask us to correct information that is not accurate, complete, clear or up to date, or to delete it",
             "Ask us to delete your account and data, and withdraw your consent as described under \"Giving information is voluntary\"",
-            "Turn off email messages in your account settings (the summary and reminders also through the unsubscribe link at the bottom of the email), and stop WhatsApp messages by replying STOP"
+            "Turn off email messages in your account settings (the summary email, request reminders and community news also through the unsubscribe link at the bottom of the email), and stop WhatsApp messages by replying STOP"
           ]
         },
         {
@@ -383,7 +391,7 @@
         },
         {
           "h": "Changes to this policy",
-          "p": "We may change this policy from time to time, subject to the law. We'll tell you in the platform and by email about a significant change in how we use your information. The version number and the date of the update are at the top of this page."
+          "p": "We may change this policy from time to time, subject to the law. We'll tell you in the platform or by email about a significant change in how we use your information. The version number and the date of the update are at the top of this page."
         },
         {
           "h": "Contact us",
@@ -551,10 +559,10 @@
           "h": "מסירת המידע מרצון",
           "li": [
             "אין חובה חוקית למסור לנו מידע. המידע נמסר מרצונכם ובהסכמתכם.",
-            "מידע חיוני: שם מלא, אימייל, טלפון, מגדר, תאריך לידה, עיר, תפקיד, חברה, תחום, שנות ניסיון, תואר אקדמי וקישור ללינקדאין, וההסכמה למדיניות זו. בלעדיהם לא נוכל לבדוק את בקשת ההצטרפות.",
-            "מידע משלים: קורות חיים, תמונה, התשובות לשאלות הפתיחה ויתר חלקי הפרופיל. אי-מסירתו לא תמנע מכם להיות חברים, אלא רק תצמצם את דיוק ההצעות לאנשים, לאירועים ולמשרות.",
+            "מידע חיוני: שם מלא, אימייל, טלפון, מגדר, תאריך לידה, עיר, תפקיד, חברה, תחום, שנות ניסיון, האם התפקיד הנוכחי ניהולי, תואר אקדמי וקישור ללינקדאין, וההסכמה למדיניות זו ולקבלת הודעות באימייל ובוואטסאפ. בלעדיהם לא נוכל לבדוק את בקשת ההצטרפות. לאחר הקבלה, אזור החברים נפתח אחרי מענה על שלוש שאלות הפתיחה; «אין אתגר מסוים כרגע» ו«עדיין לא, באתי ללמוד» הן תשובות.",
+            "מידע משלים: קורות חיים, תמונה ויתר חלקי הפרופיל. אי-מסירתו לא תמנע מכם להיות חברים, אלא רק תצמצם את דיוק ההצעות לאנשים, לאירועים ולמשרות.",
             "אם אינכם מסכימים למדיניות זו, לא נוכל לקבל אתכם כחברים. עדיין אפשר לפנות אלינו בכל שאלה.",
-            "אפשר לחזור מההסכמה בכל עת: למחוק את החשבון, או לכתוב ל-info@mashbak.org. מרגע זה נפסיק להשתמש במידע והחברות תסתיים. מידע שכבר נמסר לחבר או לחברה לבקשתכם, כמו קורות חיים בבקשת המלצה, כפוף מאותו רגע לאחריותם."
+            "אפשר לחזור מההסכמה בכל עת: לבקש למחוק את החשבון בהגדרות החשבון, או לכתוב ל-info@mashbak.org. מרגע זה נפסיק להשתמש במידע והחברות תסתיים. מידע שכבר נמסר לחבר או לחברה לבקשתכם, כמו קורות חיים בבקשת המלצה, כפוף מאותו רגע לאחריותם."
           ]
         },
         {
@@ -565,6 +573,9 @@
             "עדכונים על אירועים, מפגשים ותוכניות חדשות",
             "חיבור בין חברים: כל חבר וחברה יכולים לקבל בקשות שיחה מחברים אחרים, ואפשר לאשר כל בקשה או לסרב לה",
             "שמירה על בטיחות ואבטחת הפלטפורמה",
+            "שיפור הפלטפורמה, פיתוח שירותים חדשים ושינוי או ביטול שירותים קיימים",
+            "מדידת השפעת הפעילות ודיווח לגורמים מממנים, במספרים מצטברים בלבד שאינם מזהים אתכם",
+            "משלוח עדכונים על משרות, אירועים ופעילויות, לפי בחירתכם בהגדרות ההתראות, עם אפשרות להפסיק בכל עת",
             "שיפור הפלטפורמה, פיתוח שירותים חדשים ושינוי או ביטול שירותים קיימים",
             "מדידת השפעת הפעילות ודיווח לגורמים מממנים, במספרים מצטברים בלבד שאינם מזהים אתכם",
             "משלוח עדכונים על משרות, אירועים ופעילויות, לפי בחירתכם בהגדרות ההתראות, עם אפשרות להפסיק בכל עת"
@@ -578,7 +589,7 @@
           "h": "ספקי שירות",
           "p": "אנחנו נעזרים בספקי שירות כדי להפעיל את הפלטפורמה. הם עשויים להחזיק במידע עבורנו כ\"מחזיקים\" כהגדרתם בחוק, מחויבים בהסכם לשמור על סודיותו, ומעבדים אותו רק לפי הנחיותינו ובהיקף הנדרש למתן השירות:",
           "li": [
-            "Google Cloud באזור europe-west1 (בלגיה): אירוח, מסד נתונים, קבצים וגיבויים",
+            "Google Cloud באזור europe-west1 (בלגיה), גיבויים באיחוד האירופי: אירוח, מסד נתונים וקבצים",
             "Anthropic (מודל Claude): הפעלת משבקני",
             "Microsoft 365: שליחת אימיילים מ-info@mashbak.org",
             "Meta (WhatsApp Business Platform), דרך הספק Dualhook: הודעות וואטסאפ מהמספר של משבק. בהגשת הבקשה אתם מסכימים לקבל הודעות באימייל ובוואטסאפ. את האימייל אפשר לכבות בהגדרות ההתראות. וואטסאפ נושא את ההודעות החשובות ואין לו מתג כיבוי באפליקציה; כדי להפסיק הודעות וואטסאפ, אפשר להשיב STOP לכל אחת מהן",
@@ -598,17 +609,18 @@
             "חשבון שלא נכנסו אליו שלוש שנים: ניצור קשר, ואם לא תבקשו לשמור אותו, המידע יימחק או יהפוך לאנונימי",
             "בתום התקופה המידע יימחק או יהפוך לאנונימי, אלא אם חלה עלינו חובה שבדין לשמור אותו זמן רב יותר או שביקשתם להאריך את שמירתו",
             "אפשר לבקש מחיקה בכל עת, לפני תום התקופה, ב-info@mashbak.org",
-            "יומני השרת, ובהם כתובות IP, נשמרים 30 יום",
+            "יומני השרת, ובהם כתובות IP, נשמרים לזמן מוגבל לצורכי אבטחה, בדרך כלל כחודש",
+            "פניות דרך טופס יצירת הקשר נשמרות שלוש שנים ממועד הפנייה, ויומן הפעולות של צוות הניהול נשמר כל עוד נדרש לביקורת ולאבטחה",
             "מידע אנונימי שאינו מאפשר את זיהויכם עשוי להישמר לצורכי ניתוח וסטטיסטיקה ללא הגבלת זמן"
           ]
         },
         {
           "h": "אחסון המידע ומיקומו",
-          "p": "המידע נשמר בענן של Google באזור europe-west1 בבלגיה, באיחוד האירופי. חלק מספקי השירות שברשימה, ובהם Anthropic, Meta, Dualhook, Twilio ו-Microsoft, עשויים לעבד מידע גם בשרתים בארצות הברית או במדינות אחרות מחוץ לישראל, כדי לתת את השירות. אנחנו עובדים רק עם ספקים שמתחייבים בהסכם להגן על המידע."
+          "p": "המידע נשמר בענן של Google באזור europe-west1 בבלגיה, והגיבויים באיחוד האירופי. חלק מספקי השירות שברשימה, ובהם Anthropic, Meta, Dualhook, Twilio, Microsoft ו-Google (הזמנות ליומן), עשויים לעבד מידע גם בשרתים בארצות הברית או במדינות אחרות מחוץ לישראל, כדי לתת את השירות. אנחנו עובדים רק עם ספקים שמתחייבים בהסכם להגן על המידע."
         },
         {
           "h": "אבטחת מידע",
-          "p": "אנחנו משתמשים באמצעים ובנהלים לאבטחת מידע, ובהם הצפנה בהעברה ובאחסון, הרשאות גישה לפי תפקיד, קורות חיים ותמונות באחסון פרטי שנפתח רק בקישור מוגבל בזמן, גיבוי יומי עם אפשרות שחזור, התראות על תקלות, ונוהל לטיפול באירועי אבטחת מידע. עם זאת, אין מערכת שאבטחתה מובטחת לחלוטין, ולא נהיה אחראים לנזק שייגרם עקב חדירה למידע, ובלבד שנקטנו את האמצעים הסבירים הנדרשים לפי הדין."
+          "p": "אנחנו משתמשים באמצעים ובנהלים לאבטחת מידע, ובהם הצפנה בהעברה ובאחסון, הרשאות גישה לפי תפקיד, קורות חיים ותמונות באחסון פרטי: קורות החיים נפתחים רק בקישור מוגבל בזמן, והתמונות מוצגות רק למי שנכנסו לפלטפורמה, גיבוי יומי עם אפשרות שחזור, והתראות על תקלות. עם זאת, אין מערכת שאבטחתה מובטחת לחלוטין, ולא נהיה אחראים לנזק שייגרם עקב חדירה למידע, ובלבד שנקטנו את האמצעים הסבירים הנדרשים לפי הדין."
         },
         {
           "h": "הזכויות שלכם",
@@ -617,7 +629,7 @@
             "לעיין במידע השמור עליכם, בהיקף ובאופן הנדרשים לפי החוק ותקנות הגנת הפרטיות (תנאים לעיון במידע וסדרי הדין בערעור על סירוב לבקשת עיון), התשמ\"א-1981",
             "לבקש תיקון של מידע שאינו נכון, שלם, ברור או מעודכן, או את מחיקתו",
             "לבקש מחיקת החשבון והמידע, ולחזור מההסכמה כמפורט בסעיף \"מסירת המידע מרצון\"",
-            "לכבות הודעות אימייל בהגדרות החשבון, ואת הסיכום והתזכורות גם בקישור ההסרה שבתחתית ההודעה, ולהפסיק הודעות וואטסאפ בתשובה STOP"
+            "לכבות הודעות אימייל בהגדרות החשבון, ואת הסיכום, תזכורות הבקשות וחדשות הקהילה גם בקישור ההסרה שבתחתית ההודעה, ולהפסיק הודעות וואטסאפ בתשובה STOP"
           ]
         },
         {
@@ -630,7 +642,7 @@
         },
         {
           "h": "שינויים במדיניות",
-          "p": "אנחנו רשאים לשנות מדיניות זו מעת לעת, בכפוף לכל דין. על שינוי מהותי בשימוש במידע נודיע בפלטפורמה ובאימייל. מספר הגרסה ומועד העדכון מופיעים בראש העמוד."
+          "p": "אנחנו רשאים לשנות מדיניות זו מעת לעת, בכפוף לכל דין. על שינוי מהותי בשימוש במידע נודיע בפלטפורמה או באימייל. מספר הגרסה ומועד העדכון מופיעים בראש העמוד."
         },
         {
           "h": "יצירת קשר",
