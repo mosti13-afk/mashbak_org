@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import pages from "@/i18n/messages/site-pages.json";
 
@@ -48,7 +49,19 @@ describe("privacy policy 2.1", () => {
     const counts = (l: (typeof L)[number]) => pages[l].policy.sections.map((x) => ("li" in x && x.li ? x.li.length : 0));
     expect(counts("ar")).toEqual(counts("he"));
     expect(counts("en")).toEqual(counts("he"));
-    expect(pages.he.policy.sections[3].li).toHaveLength(8);
+    expect(pages.he.policy.sections[3].li).toHaveLength(9); // 9 since the CV purpose (7 Dec)
+  });
+  it("keeps Co-Impact's CV clause: with consent, for one job and one employer, asked before each transfer (Mostafa 7 Dec)", () => {
+    expect(text("he")).toContain("להעביר את קורות החיים ופרטי ההתקשרות שלכם לחברה שותפה או למעסיק");
+    expect(text("he")).toContain("תיודעו ותישאלו לפני כל העברה");
+    expect(text("en")).toContain("we tell you and ask you before every transfer");
+    expect(text("ar")).toContain("ونبلغك ونسألك قبل كل نقل");
+  });
+  it("promises the written incident procedure that docs/SECURITY-INCIDENTS.md holds", () => {
+    expect(text("he")).toContain("נוהל כתוב לטיפול באירועי אבטחת מידע");
+    expect(text("en")).toContain("a written procedure for handling security incidents");
+    expect(text("ar")).toContain("إجراءً مكتوبًا للتعامل مع حوادث أمن المعلومات");
+    expect(readFileSync("docs/SECURITY-INCIDENTS.md", "utf8")).toContain("Privacy Protection Authority");
   });
   it("has no long dashes", () => {
     for (const l of L) expect(text(l)).not.toMatch(/[–—]/);

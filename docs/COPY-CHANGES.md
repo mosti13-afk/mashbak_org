@@ -3230,4 +3230,4 @@ No other new string in D102 (the hero, the closing band, the fade above the tab 
 | site-pages | policy.sections (ar, en, he) | rewritten to 15 sections after Co-Impact's policy 2.1 for Amendment 13: new "Who we are and who controls the database", "Giving information is voluntary", "Where the information is stored", "Contact us"; changed collect, use, sharing, providers (Dualhook), retention (three years), security, rights (30 days), changes. Full text in the file; for Mostafa and the data protection colleagues |
 | site-pages | policy.version (ar, en, he) | new line under the date: الإصدار 2.1 · محدّثة وفق التعديل 13 لقانون حماية الخصوصية / Version 2.1 · updated for Amendment 13 to the Protection of Privacy Law / גרסה 2.1 · מעודכנת לתיקון 13 לחוק הגנת הפרטיות |
 | site-pages | policy.lastUpdated | 2026-12-07 |
-
+| site-pages | policy.sections (ar, en, he), 7 Dec update | added: Co-Impact's clause on passing a CV and contact details to a partner company or employer (sharing, uses, withdrawal), and the written security incident procedure with reporting when the law requires (security) |

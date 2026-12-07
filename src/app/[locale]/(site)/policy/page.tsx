@@ -23,7 +23,7 @@ export default async function Policy({ params }: LocaleParams) {
   const c = contact(await repo.getSettings());
   const email = c.email || "info@mashbak.org";
   return (
-    <LegalPage locale={locale} title={t.title} sub={t.sub} updated={P.lastUpdated} note={P.version} sections={P.sections}>
+    <LegalPage locale={locale} title={t.title} sub={t.sub} updated={P.lastUpdated} note={P.version} sections={P.sections} small>
       <aside className="rounded-[24px] bg-navy-deep p-6 text-white">
         <h2 className="text-[20px] font-bold">{t.question}</h2>
         <p className="mt-1 text-white/75">{t.questionSub}</p>

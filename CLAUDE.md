@@ -29,6 +29,7 @@ This file stays short on purpose: it loads on every turn. Read the linked file w
 | Engineering specs | `docs/specs/01-architecture.md` to `09-testing-qa.md` |
 | Mostafa's answers Q1 to Q33 | `docs/OPEN-QUESTIONS.md` |
 | Every new or changed UI string, for Mostafa's reviewers | `docs/COPY-CHANGES.md` |
+| Security incident procedure (the privacy policy promises it) | `docs/SECURITY-INCIDENTS.md` |
 | Deploy runbook, rollback, one-time GCP setup, Scheduler jobs | `deploy/README.md` |
 | Mostafa's spec as text | `docs/reference/mashbak-v2-spec.txt` |
 | Handoff (`H/` = `handoff/Mashbak-V2-Developer-Handoff/`, READ-ONLY, not in git): screens `01-screens` (`manifest.json` maps file to route), brand `02-brand`, ALL copy `03-content`, media `04-media`, reference DB `05-database`, reference source `06-source-code` | `handoff/` |
