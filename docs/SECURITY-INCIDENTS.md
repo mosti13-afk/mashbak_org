@@ -16,7 +16,7 @@ Names and phone numbers are in the incident record template on Co-Impact's drive
 
 Any event that put members' or applicants' information at risk, or may have: someone reached data they should not have (an admin page, another member's CV, phone or private profile parts), a secret was exposed (a key in a log, a screenshot, a chat or a commit), an admin account or a mailbox was taken over, data was lost or changed and could not be restored, a provider (Google Cloud, Microsoft 365, Meta, Dualhook, Twilio, Anthropic, Google Workspace) reports an incident that touches our data, or a message went to the wrong people.
 
-Where it is noticed: the alert emails (5xx, error logs, uptime; to Mohammad and mashbak@co-impact.org.il), a member's or admin's report to info@mashbak.org, the admin audit log, the WhatsApp inbox, or a provider's notice.
+Where it is noticed: the alert emails (5xx, error logs, uptime; to the developer and mashbak@co-impact.org.il), a member's or admin's report to info@mashbak.org, the admin audit log, the WhatsApp inbox, or a provider's notice.
 
 ## Steps
 
