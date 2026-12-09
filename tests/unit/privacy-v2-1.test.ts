@@ -8,10 +8,10 @@ const L = ["ar", "en", "he"] as const;
 const text = (l: (typeof L)[number]) => JSON.stringify(pages[l].policy);
 
 describe("privacy policy 2.1", () => {
-  it("has the same fifteen sections in every language, dated 7 Dec 2026, with the version line", () => {
+  it("has the same fifteen sections in every language, dated 9 Dec 2026 (D119), with the version line", () => {
     for (const l of L) {
       expect(pages[l].policy.sections).toHaveLength(15);
-      expect(pages[l].policy.lastUpdated).toBe("2026-12-07");
+      expect(pages[l].policy.lastUpdated).toBe("2026-12-09");
       expect(pages[l].policy.version).toContain("2.1");
       expect(pages[l].policy.version).toContain("13");
     }

@@ -254,7 +254,9 @@ export function ApplicationForm({ t, locale, lists, maxDob, error }: { t: T; loc
               <span>{c.consent}</span>
             </label>
           </div>
-          <p className="mt-5 flex items-center gap-2 rounded-xl bg-mint-soft px-4 py-3 text-[14px] font-bold leading-6 text-green-deep" data-testid="review-note"><Clock className="h-4 w-4 shrink-0" aria-hidden />{t.reviewNote}</p>
+          {/* Section 11 notice (privacy review 9 Dec 2026): no legal duty, what happens without it, the purpose, who receives it */}
+          <p className="mt-5 text-[14px] leading-6 text-ink-2" data-testid="privacy-notice">{t.notice}</p>
+          <p className="mt-4 flex items-center gap-2 rounded-xl bg-mint-soft px-4 py-3 text-[14px] font-bold leading-6 text-green-deep" data-testid="review-note"><Clock className="h-4 w-4 shrink-0" aria-hidden />{t.reviewNote}</p>
           <div className={clsx(nav, "!mt-5")}>
             <button type="button" onClick={() => go(1)} className={clsx(navBtn, "btn-outline")}><ChevronRight className="h-4 w-4 ltr:rotate-180" />{t.prev}</button>
             <SubmitButton className={clsx(navBtn, "btn-primary")}>{t.submit}</SubmitButton>

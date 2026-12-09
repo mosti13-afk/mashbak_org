@@ -35,19 +35,37 @@ export function Faq({ items, firstOpen = true, level = 3 }: { items: { q: string
   );
 }
 
+/** A video's full text under it (accessibility review, 9 Dec 2026: Israeli standard 5568 asks for a transcript of
+    prerecorded speech; the burned-in captions are Arabic only). Closed by default so the card keeps its height. */
+export type VideoTranscript = { title: string; note: string; lines: readonly string[] };
+
 /** Plays only on click (decision 6): preload none, poster first. */
-export function VideoCard({ src, poster, label }: { src: string; poster: string; label: string }) {
+export function VideoCard({ src, poster, label, transcript }: { src: string; poster: string; label: string; transcript?: VideoTranscript }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   return (
-    <div className="relative overflow-hidden rounded-[20px] bg-navy shadow-[0_20px_25px_-5px_rgba(0,0,0,0.12)]">
-      <video ref={ref} src={src} poster={poster} controls={playing} playsInline preload="none" className={clsx("aspect-video w-full", playing ? "object-contain" : "object-cover")}
-        onPlay={() => setPlaying(true)} aria-label={label} />
-      {!playing && (
-        <button type="button" onClick={() => void ref.current?.play()} aria-label={label}
-          className="absolute inset-0 grid place-items-center bg-navy/10 transition hover:bg-navy/0">
-          <span className="grid h-16 w-16 place-items-center rounded-full bg-navy text-white shadow-[0_10px_30px_rgba(11,72,109,0.45)]"><Play className="ms-1 h-6 w-6" fill="currentColor" aria-hidden /></span>
-        </button>
+    <div>
+      <div className="relative overflow-hidden rounded-[20px] bg-navy shadow-[0_20px_25px_-5px_rgba(0,0,0,0.12)]">
+        <video ref={ref} src={src} poster={poster} controls={playing} playsInline preload="none" className={clsx("aspect-video w-full", playing ? "object-contain" : "object-cover")}
+          onPlay={() => setPlaying(true)} aria-label={label} />
+        {!playing && (
+          <button type="button" onClick={() => void ref.current?.play()} aria-label={label}
+            className="absolute inset-0 grid place-items-center bg-navy/10 transition hover:bg-navy/0">
+            <span className="grid h-16 w-16 place-items-center rounded-full bg-navy text-white shadow-[0_10px_30px_rgba(11,72,109,0.45)]"><Play className="ms-1 h-6 w-6" fill="currentColor" aria-hidden /></span>
+          </button>
+        )}
+      </div>
+      {transcript && (
+        <details className="group mt-3 rounded-2xl border border-line bg-white px-4" data-testid="video-transcript">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 text-[14px] font-bold text-navy [&::-webkit-details-marker]:hidden">
+            {transcript.title}
+            <ChevronDown className="h-4 w-4 shrink-0 transition group-open:rotate-180 motion-reduce:transition-none" aria-hidden />
+          </summary>
+          <div className="pb-4 text-[14px] leading-7 text-ink-2">
+            <p className="mb-2">{transcript.note}</p>
+            {transcript.lines.map((l, i) => <p key={i}>{l}</p>)}
+          </div>
+        </details>
       )}
     </div>
   );

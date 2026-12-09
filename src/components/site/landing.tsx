@@ -244,7 +244,8 @@ export function Community({ locale, facts, photo }: { locale: Locale; facts: Her
         {/* The community video (moved here from the About page, 11 Nov 2026); it loads only when played. Cover: a gathering photo */}
         {photo
           ? <Picture src="/media/home/meetup.jpg" sizes="(min-width: 1024px) 560px, 100vw" alt={C.alt1} width={900} height={600} loading="lazy" className="aspect-video w-full rounded-[20px] object-cover shadow-[0_20px_25px_-5px_rgba(0,0,0,0.12)]" />
-          : <VideoCard src="/videos/mashbek-intro.mp4" poster="/media/home/video-poster-960.webp" label={site[locale].about.video} />}
+          : <VideoCard src="/videos/mashbek-intro.mp4" poster="/media/home/video-poster-960.webp" label={site[locale].about.video}
+              transcript={{ title: site[locale].about.transcriptTitle, note: site[locale].about.transcriptNote, lines: site[locale].about.transcript }} />}
         <div>
           <h2 className="text-balance text-[28px] font-bold leading-[1.3] text-navy-ink md:text-[40px]">{C.title}</h2>
           <p className="mt-3 text-[16px] leading-8 text-ink-2 md:text-[20px]">{C.body}</p>

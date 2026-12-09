@@ -32,7 +32,7 @@
     "a11y": { "skip": "الانتقال إلى المحتوى الرئيسي" },
     "contact": { "rateLimited": "وصلتنا رسائل كثيرة منك خلال وقت قصير. يمكن المحاولة مرة أخرى بعد ساعة." },
     "policy": {
-      "lastUpdated": "2026-12-07",
+      "lastUpdated": "2026-12-09",
       "sections": [
         {
           "h": "من نحن والجهة المسؤولة عن قاعدة البيانات",
@@ -83,7 +83,7 @@
         },
         {
           "h": "مزوّدو الخدمة",
-          "p": "نستعين بمزوّدي خدمة لتشغيل المنصة. قد يحوزون المعلومات نيابةً عنا بصفة \"حائزين\" كما يعرّفهم القانون، ويلتزمون بعقد بالحفاظ على سرّيتها، ولا يعالجونها إلا وفق تعليماتنا وبالقدر اللازم لتقديم الخدمة:",
+          "p": "نستعين بمزوّدي خدمة لتشغيل المنصة. قد يحوزون المعلومات نيابةً عنا بصفة \"حائزين\" كما يعرّفهم القانون، ويلتزمون بعقد بالحفاظ على سرّيتها، ولا يعالجونها إلا وفق تعليماتنا وبالقدر اللازم لتقديم الخدمة. يعالج بعضهم المعلومات خارج إسرائيل، ومن ذلك في الاتحاد الأوروبي والولايات المتحدة:",
           "li": [
             "Google Cloud في منطقة europe-west1 (بلجيكا)، والنسخ الاحتياطية في الاتحاد الأوروبي: استضافة المنصة وقاعدة البيانات والملفات",
             "Anthropic (نموذج Claude): تشغيل مشبكني",
@@ -120,7 +120,7 @@
         },
         {
           "h": "حقوقك",
-          "p": "لممارسة هذه الحقوق، راسلنا على info@mashbak.org، أو بالبريد المسجّل إلى عنوان كو-إمباكت. نرد خلال 30 يومًا من تاريخ وصول الطلب؛ وإذا رفضنا طلبًا نبلغك بذلك كتابيًا مع ذكر السبب.",
+          "p": "لممارسة هذه الحقوق، راسلنا على info@mashbak.org، أو بالبريد المسجّل إلى عنوان كو-إمباكت. نرد خلال 30 يومًا من تاريخ وصول الطلب؛ وإذا رفضنا طلبًا نبلغك بذلك كتابيًا مع ذكر السبب. وإذا رأيت أننا لم نعالج طلبك كما يجب، يمكنك تقديم شكوى إلى سلطة حماية الخصوصية في وزارة العدل.",
           "li": [
             "الاطلاع على المعلومات المحفوظة عنك، بالقدر وبالطريقة التي يحددها القانون وأنظمة حماية الخصوصية (شروط الاطلاع على المعلومات وإجراءات الاستئناف على رفض طلب الاطلاع) لسنة 1981",
             "طلب تصحيح المعلومات غير الصحيحة أو غير الكاملة أو غير الواضحة أو غير المحدّثة، أو حذفها",
@@ -150,13 +150,13 @@
     "accessibility": {
       "title": "بيان إمكانية الوصول",
       "sub": "نريد أن يتمكن كل شخص من استخدام موقع مشبك ومنصته بسهولة.",
-      "lastUpdated": "2026-11-16",
+      "lastUpdated": "2026-12-09",
       "sections": [
         { "h": "التزامنا", "p": "يعمل مشبك على أن يكون الموقع ومنصة الأعضاء متاحين للأشخاص ذوي الإعاقة، على الهاتف وعلى الحاسوب، باللغات العربية والإنجليزية والعبرية." },
         { "h": "المعيار", "p": "يهدف الموقع إلى الالتزام بالمعيار الإسرائيلي IS 5568، المبني على إرشادات WCAG 2.1 بمستوى AA." },
-        { "h": "ما قمنا به", "li": ["التنقل الكامل باستخدام لوحة المفاتيح", "إطار تركيز واضح على العناصر التفاعلية", "تباين ألوان كافٍ بين النص والخلفية", "دعم كامل لاتجاه الكتابة من اليمين إلى اليسار في العربية والعبرية", "احترام إعداد تقليل الحركة في الجهاز", "نص بديل للصور ذات المعنى", "عنوان واضح لكل حقل في النماذج", "إمكانية تكبير الصفحة دون فقدان المحتوى"] },
-        { "h": "قيود معروفة", "li": ["فيديو التعريف في صفحة «عن مشبك» بلا ترجمة نصية بعد", "زر الدخول عبر Google ترسمه Google ولا يمكننا تعديل إمكانية الوصول فيه", "قد لا يكون كل محتوى يضيفه الأعضاء متاحًا بالكامل"] },
-        { "h": "للتواصل", "p": "لأي صعوبة في استخدام الموقع أو اقتراح للتحسين، يمكنك التواصل مع مسؤول إمكانية الوصول، وسنرد خلال أيام العمل. لطلب ترتيب يسهّل حضور فعالية، مثل الوصول بكرسي متحرك أو حضور مرافق، يمكن التواصل مع مسؤول إمكانية الوصول قبل الفعالية." }
+        { "h": "ما قمنا به", "li": ["التنقل الكامل باستخدام لوحة المفاتيح", "إطار تركيز واضح على العناصر التفاعلية", "تباين ألوان كافٍ بين النص والخلفية", "دعم كامل لاتجاه الكتابة من اليمين إلى اليسار في العربية والعبرية", "احترام إعداد تقليل الحركة في الجهاز", "نص بديل للصور ذات المعنى", "عنوان واضح لكل حقل في النماذج", "إمكانية تكبير الصفحة دون فقدان المحتوى"] }, { "h": "فحص إمكانية الوصول", "p": "آخر فحص أجريناه كان في 9 ديسمبر 2026: فحص آلي بأداة axe وفق WCAG 2.1 بمستوى AA للصفحات العامة ونموذج الانضمام والدخول ومنطقة الأعضاء، بالعربية والعبرية، على الهاتف والحاسوب، وفحص للتنقل بلوحة المفاتيح وحدها. نعيد الفحص بعد كل تغيير كبير في الموقع. هذا فحص داخلي، وليس مسحًا من مختص إمكانية وصول مرخّص." },
+        { "h": "قيود معروفة", "li": ["ترجمة فيديو التعريف المكتوبة على الشاشة بالعربية فقط، وتحت الفيديو نصه الكامل", "زر الدخول عبر Google ترسمه Google ولا يمكننا تعديل إمكانية الوصول فيه", "قد لا يكون كل محتوى يضيفه الأعضاء متاحًا بالكامل"] },
+        { "h": "للتواصل", "p": "لأي صعوبة في استخدام الموقع أو اقتراح للتحسين، يمكنك التواصل مع مسؤول إمكانية الوصول، وسنرد خلال 5 أيام عمل. لطلب ترتيب يسهّل حضور فعالية، مثل الوصول بكرسي متحرك أو حضور مرافق، يمكن التواصل مع مسؤول إمكانية الوصول قبل الفعالية." }
       ],
       "coordinatorTitle": "مسؤول إمكانية الوصول",
       "coordinatorName": "مصطفى بكري",
@@ -281,7 +281,7 @@
     "a11y": { "skip": "Skip to main content" },
     "contact": { "rateLimited": "We received several messages from you in a short time. Please try again in an hour." },
     "policy": {
-      "lastUpdated": "2026-12-07",
+      "lastUpdated": "2026-12-09",
       "sections": [
         {
           "h": "Who we are and who controls the database",
@@ -332,7 +332,7 @@
         },
         {
           "h": "Service providers",
-          "p": "We use service providers to run the platform. They may hold information for us as \"holders\" as the law defines them, are bound by contract to keep it confidential, and process it only on our instructions and as far as the service needs:",
+          "p": "We use service providers to run the platform. They may hold information for us as \"holders\" as the law defines them, are bound by contract to keep it confidential, and process it only on our instructions and as far as the service needs. Some of them process information outside Israel, including in the European Union and the United States:",
           "li": [
             "Google Cloud in europe-west1 (Belgium), backups in the European Union: hosting, database and files",
             "Anthropic (Claude model): running Mashbakni",
@@ -369,7 +369,7 @@
         },
         {
           "h": "Your rights",
-          "p": "To use these rights, write to us at info@mashbak.org, or by registered mail to Co-Impact's address. We answer within 30 days of receiving your request; if we refuse a request, we tell you in writing and explain why.",
+          "p": "To use these rights, write to us at info@mashbak.org, or by registered mail to Co-Impact's address. We answer within 30 days of receiving your request; if we refuse a request, we tell you in writing and explain why. If you think we did not handle your request properly, you can complain to the Privacy Protection Authority at the Ministry of Justice.",
           "li": [
             "See the information we hold about you, to the extent and in the way set by the law and the Protection of Privacy Regulations (Conditions for Inspecting Information and Procedures for Appealing a Refusal), 5741-1981",
             "Ask us to correct information that is not accurate, complete, clear or up to date, or to delete it",
@@ -399,13 +399,13 @@
     "accessibility": {
       "title": "Accessibility statement",
       "sub": "We want everyone to be able to use the Mashbak site and platform with ease.",
-      "lastUpdated": "2026-11-16",
+      "lastUpdated": "2026-12-09",
       "sections": [
         { "h": "Our commitment", "p": "Mashbak works to make its site and member platform accessible to people with disabilities, on phones and computers, in Arabic, English and Hebrew." },
         { "h": "Standard", "p": "The site aims to meet Israeli Standard IS 5568, which is based on WCAG 2.1 level AA." },
-        { "h": "What we did", "li": ["Full keyboard navigation", "A clear focus outline on interactive elements", "Sufficient color contrast between text and background", "Full right-to-left support for Arabic and Hebrew", "Respect for the device's reduced motion setting", "Text alternatives for meaningful images", "A clear label for every form field", "Zooming the page without losing content"] },
-        { "h": "Known limitations", "li": ["The introduction video on the About page has no captions yet", "The Google sign-in button is drawn by Google, and we cannot change its accessibility", "Some content added by members may not be fully accessible"] },
-        { "h": "Contact us", "p": "If something on the site is hard to use, or you have a suggestion, contact our accessibility coordinator and we will reply within a few working days. To ask for an arrangement that makes an event easier to attend, such as wheelchair access or a companion, contact the accessibility coordinator before the event." }
+        { "h": "What we did", "li": ["Full keyboard navigation", "A clear focus outline on interactive elements", "Sufficient color contrast between text and background", "Full right-to-left support for Arabic and Hebrew", "Respect for the device's reduced motion setting", "Text alternatives for meaningful images", "A clear label for every form field", "Zooming the page without losing content"] }, { "h": "Accessibility check", "p": "Our last check was on 9 December 2026: an automated check with the axe tool against WCAG 2.1 level AA of the public pages, the join form, sign-in and the member area, in Arabic and Hebrew, on a phone and a computer, and a keyboard-only navigation check. We repeat the check after every major change to the site. This is an internal check, not a survey by a licensed accessibility consultant." },
+        { "h": "Known limitations", "li": ["The introduction video's captions are in Arabic only; its full text is below the video", "The Google sign-in button is drawn by Google, and we cannot change its accessibility", "Some content added by members may not be fully accessible"] },
+        { "h": "Contact us", "p": "If something on the site is hard to use, or you have a suggestion, contact our accessibility coordinator and we will reply within 5 working days. To ask for an arrangement that makes an event easier to attend, such as wheelchair access or a companion, contact the accessibility coordinator before the event." }
       ],
       "coordinatorTitle": "Accessibility coordinator",
       "coordinatorName": "Mustafa Bakri",
@@ -530,7 +530,7 @@
     "a11y": { "skip": "דילוג לתוכן הראשי" },
     "contact": { "rateLimited": "קיבלנו מכם הודעות רבות בזמן קצר. נסו שוב בעוד שעה." },
     "policy": {
-      "lastUpdated": "2026-12-07",
+      "lastUpdated": "2026-12-09",
       "sections": [
         {
           "h": "מי אנחנו ובעל השליטה במאגר",
@@ -581,7 +581,7 @@
         },
         {
           "h": "ספקי שירות",
-          "p": "אנחנו נעזרים בספקי שירות כדי להפעיל את הפלטפורמה. הם עשויים להחזיק במידע עבורנו כ\"מחזיקים\" כהגדרתם בחוק, מחויבים בהסכם לשמור על סודיותו, ומעבדים אותו רק לפי הנחיותינו ובהיקף הנדרש למתן השירות:",
+          "p": "אנחנו נעזרים בספקי שירות כדי להפעיל את הפלטפורמה. הם עשויים להחזיק במידע עבורנו כ\"מחזיקים\" כהגדרתם בחוק, מחויבים בהסכם לשמור על סודיותו, ומעבדים אותו רק לפי הנחיותינו ובהיקף הנדרש למתן השירות. חלק מהם מעבדים מידע מחוץ לישראל, ובכלל זה באיחוד האירופי ובארצות הברית:",
           "li": [
             "Google Cloud באזור europe-west1 (בלגיה), גיבויים באיחוד האירופי: אירוח, מסד נתונים וקבצים",
             "Anthropic (מודל Claude): הפעלת משבקני",
@@ -618,7 +618,7 @@
         },
         {
           "h": "הזכויות שלכם",
-          "p": "כדי לממש את הזכויות האלה כתבו לנו ל-info@mashbak.org, או בדואר רשום לכתובת המיזם. נשיב תוך 30 יום ממועד קבלת הפנייה; אם נדחה בקשה, נודיע על כך בכתב ובנימוק.",
+          "p": "כדי לממש את הזכויות האלה כתבו לנו ל-info@mashbak.org, או בדואר רשום לכתובת המיזם. נשיב תוך 30 יום ממועד קבלת הפנייה; אם נדחה בקשה, נודיע על כך בכתב ובנימוק. אם לדעתכם לא טיפלנו בפנייה כנדרש, אפשר להגיש תלונה לרשות להגנת הפרטיות במשרד המשפטים.",
           "li": [
             "לעיין במידע השמור עליכם, בהיקף ובאופן הנדרשים לפי החוק ותקנות הגנת הפרטיות (תנאים לעיון במידע וסדרי הדין בערעור על סירוב לבקשת עיון), התשמ\"א-1981",
             "לבקש תיקון של מידע שאינו נכון, שלם, ברור או מעודכן, או את מחיקתו",
@@ -648,13 +648,13 @@
     "accessibility": {
       "title": "הצהרת נגישות",
       "sub": "אנחנו רוצים שכל אחת ואחד יוכלו להשתמש באתר ובפלטפורמה של משבק בקלות.",
-      "lastUpdated": "2026-11-16",
+      "lastUpdated": "2026-12-09",
       "sections": [
         { "h": "המחויבות שלנו", "p": "משבק פועלת כדי שהאתר ופלטפורמת החברים יהיו נגישים לאנשים עם מוגבלות, בטלפון ובמחשב, בערבית, באנגלית ובעברית." },
         { "h": "התקן", "p": "האתר שואף לעמוד בתקן הישראלי IS 5568, המבוסס על הנחיות WCAG 2.1 ברמה AA." },
-        { "h": "מה עשינו", "li": ["ניווט מלא באמצעות המקלדת", "מסגרת מיקוד ברורה על רכיבים אינטראקטיביים", "ניגודיות צבעים מספקת בין טקסט לרקע", "תמיכה מלאה בכתיבה מימין לשמאל בערבית ובעברית", "כיבוד הגדרת הפחתת התנועה במכשיר", "טקסט חלופי לתמונות בעלות משמעות", "תווית ברורה לכל שדה בטפסים", "הגדלת הדף בלי לאבד תוכן"] },
-        { "h": "מגבלות ידועות", "li": ["לסרטון ההיכרות בעמוד «על משבק» עדיין אין כתוביות", "כפתור הכניסה עם Google מוצג על ידי Google, ואיננו יכולים לשנות את הנגישות שלו", "ייתכן שחלק מהתוכן שחברים מוסיפים אינו נגיש במלואו"] },
-        { "h": "יצירת קשר", "p": "אם משהו באתר קשה לשימוש או שיש לכם הצעה לשיפור, פנו לרכז הנגישות ונחזור אליכם תוך כמה ימי עבודה. לבקשת התאמה שתקל על ההגעה לאירוע, למשל גישה בכיסא גלגלים או מלווה, אפשר לפנות לרכז הנגישות לפני האירוע." }
+        { "h": "מה עשינו", "li": ["ניווט מלא באמצעות המקלדת", "מסגרת מיקוד ברורה על רכיבים אינטראקטיביים", "ניגודיות צבעים מספקת בין טקסט לרקע", "תמיכה מלאה בכתיבה מימין לשמאל בערבית ובעברית", "כיבוד הגדרת הפחתת התנועה במכשיר", "טקסט חלופי לתמונות בעלות משמעות", "תווית ברורה לכל שדה בטפסים", "הגדלת הדף בלי לאבד תוכן"] }, { "h": "בדיקת הנגישות", "p": "הבדיקה האחרונה נעשתה ב-9 בדצמבר 2026: בדיקה אוטומטית בכלי axe מול WCAG 2.1 ברמה AA של העמודים הציבוריים, טופס ההצטרפות, ההתחברות ואזור החברים, בערבית ובעברית, בטלפון ובמחשב, ובדיקת ניווט במקלדת בלבד. אנחנו חוזרים על הבדיקה אחרי כל שינוי גדול באתר. זו בדיקה פנימית ולא סקר של מורשה נגישות." },
+        { "h": "מגבלות ידועות", "li": ["הכתוביות בסרטון ההיכרות הן בערבית בלבד, ומתחת לסרטון יש תמליל מלא", "כפתור הכניסה עם Google מוצג על ידי Google, ואיננו יכולים לשנות את הנגישות שלו", "ייתכן שחלק מהתוכן שחברים מוסיפים אינו נגיש במלואו"] },
+        { "h": "יצירת קשר", "p": "אם משהו באתר קשה לשימוש או שיש לכם הצעה לשיפור, פנו לרכז הנגישות ונחזור אליכם תוך 5 ימי עבודה. לבקשת התאמה שתקל על ההגעה לאירוע, למשל גישה בכיסא גלגלים או מלווה, אפשר לפנות לרכז הנגישות לפני האירוע." }
       ],
       "coordinatorTitle": "רכז הנגישות",
       "coordinatorName": "מוסטפא בכרי",

@@ -3241,3 +3241,13 @@ No other new string in D102 (the hero, the closing band, the fade above the tab 
 | profile-edit | who.contact (ar, en, he) | adds that the CV also goes to partner companies for a specific job, if the member agrees |
 | admin-ops | members.page.cv, cvFile, cvOpen, cvNone, cvShare, cvShareYes, cvShareNo, cvShareNone, cvShareSince (ar, en, he) | new "CV" card on the admin member page: the CV link and the consent with its date |
 | site-pages | policy.sections sharing (ar, en, he) | "told and asked before every transfer" replaced by: the consent is given or refused once in the app (Home or the CV part of the profile), can be changed there at any time, and a member can ask which employers received the CV |
+
+### D119: safe items from Fadi's review (9 Dec 2026)
+
+| File | Key | Change |
+|---|---|---|
+| public-site | about.transcriptTitle, about.transcriptNote, about.transcript (ar, en, he) | new: the intro video's full text under the video (نص الفيديو / Video transcript / תמליל הסרטון), 20 lines, Arabic as captioned, Hebrew and English translations |
+| public-site | application.notice (ar, en, he) | new paragraph above the join form's submit button: giving the information is voluntary, without it the application cannot be reviewed, Co-Impact as controller uses it to review the application, run the membership and suggest people, events and jobs, approved members see the profile without email and date of birth, providers hold it for us, details in the policy |
+| site-pages | accessibility.lastUpdated, a new section "فحص إمكانية الوصول / Accessibility check / בדיקת הנגישות", the video limitation, the contact reply time (ar, en, he) | dated 9 Dec 2026; the internal check described; video captions are Arabic only with the full text below; reply within 5 working days |
+| site-pages | policy.lastUpdated, policy sections "Service providers" and "Your rights" (ar, en, he) | 9 Dec 2026; some providers process information outside Israel, including in the EU and the US; the right to complain to the Privacy Protection Authority at the Ministry of Justice |
+| admin-ops | auditActions.cv.view (ar, en, he) | new audit label: فتح سيرة ذاتية لعضو / A member's CV opened / פתיחת קורות חיים מפרופיל בקהילה |

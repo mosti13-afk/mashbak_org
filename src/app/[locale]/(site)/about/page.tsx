@@ -36,7 +36,8 @@ export default async function About({ params }: LocaleParams) {
             <p className="mt-3 text-[16px] leading-8 text-ink-2">{t.about.body.replace("{companies}", facts.companies.replace(/\D/g, "") || "300")}</p>
           </div>
           {/* The community video is back in this card (Mostafa, 14 Nov 2026); it loads only when played */}
-          <VideoCard src="/videos/mashbek-intro.mp4" poster="/media/home/video-poster-960.webp" label={t.about.video} />
+          <VideoCard src="/videos/mashbek-intro.mp4" poster="/media/home/video-poster-960.webp" label={t.about.video}
+            transcript={{ title: t.about.transcriptTitle, note: t.about.transcriptNote, lines: t.about.transcript }} />
         </div>
       </section>
 
