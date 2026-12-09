@@ -480,7 +480,12 @@ export const AI_STALE_MIN = 15;
  *  11 Nov: rate_limits rows (keys carry emails and IP addresses) after 31 days, longer than the longest window (the
  *  30-day admin test-send nonce; keep windows at 30 days or less), and login_codes (with the IP) a day after expiry.
  *  Never throws. */
-export async function cleanupM5(): Promise<{ verifications: number; webhookEvents: number; staleAi: number; rateLimits: number; loginCodes: number; privateText: number }> {
+/** PLAN D120 (Mostafa, 9 Dec 2026, Fadi's review: "12 months, auto-delete"): rejected applications (from the decision),
+ *  finished send-log rows with their open and click data, and WhatsApp inbox messages are deleted after this many
+ *  months. The privacy policy states it; change both together. */
+export const RETENTION_MONTHS = 12;
+
+export async function cleanupM5(): Promise<{ verifications: number; webhookEvents: number; staleAi: number; rateLimits: number; loginCodes: number; privateText: number; rejected: number; sendLog: number; waInbox: number }> {
   try {
     return await withService(async (c) => ({
       verifications: (await c.query("delete from phone_verifications where expires_at < now() - interval '1 day'")).rowCount ?? 0,
@@ -499,9 +504,19 @@ export async function cleanupM5(): Promise<{ verifications: number; webhookEvent
           where template = any($1::text[]) and status <> 'pending' and body is not null and created_at < now() - interval '7 days'`,
         [PRIVATE_TEMPLATES],
       )).rowCount ?? 0,
+      // Retention (PLAN D120): a pending row is still owed a send, so only finished rows go
+      rejected: (await c.query(
+        "delete from applications where status = 'rejected' and coalesce(reviewed_at, created_at) < now() - make_interval(months => $1)",
+        [RETENTION_MONTHS],
+      )).rowCount ?? 0,
+      sendLog: (await c.query(
+        "delete from message_log where status <> 'pending' and created_at < now() - make_interval(months => $1)",
+        [RETENTION_MONTHS],
+      )).rowCount ?? 0,
+      waInbox: (await c.query("delete from wa_messages where created_at < now() - make_interval(months => $1)", [RETENTION_MONTHS])).rowCount ?? 0,
     }));
   } catch (e) {
     log("ERROR", "cleanupM5 failed", { error: errMsg(e) });
-    return { verifications: 0, webhookEvents: 0, staleAi: 0, rateLimits: 0, loginCodes: 0, privateText: 0 };
+    return { verifications: 0, webhookEvents: 0, staleAi: 0, rateLimits: 0, loginCodes: 0, privateText: 0, rejected: 0, sendLog: 0, waInbox: 0 };
   }
 }

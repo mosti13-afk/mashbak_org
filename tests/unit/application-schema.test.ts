@@ -86,9 +86,13 @@ describe("ApplicationSchema (CL-5)", () => {
     expect(parse({ linkedin_url: "https://lnkd.in/abc123" }).success).toBe(true);
   });
 
-  it("requires both consents", () => {
+  it("requires the policy consent; the news consent is optional (PLAN D120)", () => {
     expect(parse({ privacy: undefined }).success).toBe(false);
-    expect(parse({ channels_consent: undefined }).success).toBe(false);
+    const without = parse({ channels_consent: undefined });
+    expect(without.success).toBe(true);
+    expect(without.success && without.data.channels_consent).toBe(false);
+    const withIt = parse({});
+    expect(withIt.success && withIt.data.channels_consent).toBe(true);
   });
 
   it("keeps referral_source optional", () => {

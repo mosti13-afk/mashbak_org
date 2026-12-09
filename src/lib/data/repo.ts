@@ -23,6 +23,8 @@ export interface ApplicationInput {
   date_of_birth?: string | null; gender?: "male" | "female" | null; academic_title?: string | null;
   is_manager?: boolean | null; mentoring_participated?: boolean | null; locale?: string;
   whatsapp_opt_in?: boolean; sms_opt_in?: boolean;
+  /** PLAN D120: the optional consent to news, summaries and reminders. */
+  news_consent?: boolean;
 }
 export interface ContactInput { name: string; email: string; phone: string | null; subject: string | null; message: string; locale: Locale }
 export interface JobInput {

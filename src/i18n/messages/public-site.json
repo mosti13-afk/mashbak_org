@@ -259,7 +259,7 @@
         "waHint": "تحديثات الطلب، طلبات التوصية والتذكيرات.",
         "sms": "رسائل نصية",
         "smsHint": "تذكيرات قصيرة فقط، لمن لا يستخدم واتساب.",
-        "consent": "أوافق على تلقي رسائل من مشبك عبر البريد الإلكتروني وواتساب."
+        "consent": "أرغب في تلقي الأخبار والملخصات وتذكيرات الطلبات من مشبك بالبريد الإلكتروني والواتساب (اختياري). الرسائل عن طلبي وعن الطلبات والفعاليات وتذكيراتها تصل في كل الأحوال."
       },
       "confirmation": {
         "steps": [
@@ -590,7 +590,7 @@
         "waHint": "Application updates, referral requests and reminders.",
         "sms": "Text messages",
         "smsHint": "Short reminders only, if you don't use WhatsApp.",
-        "consent": "I agree to receive messages from Mashbak by email and WhatsApp."
+        "consent": "I'd like news, summaries and request reminders from Mashbak by email and WhatsApp (optional). Messages about my application, requests and events, with event reminders, come either way."
       },
       "confirmation": {
         "steps": [
@@ -921,7 +921,7 @@
         "waHint": "עדכונים על הבקשה, בקשות המלצה ותזכורות.",
         "sms": "מסרונים",
         "smsHint": "תזכורות קצרות בלבד, למי שלא משתמש בוואטסאפ.",
-        "consent": "הסכמה לקבלת הודעות ממשבק במייל ובוואטסאפ."
+        "consent": "אני רוצה לקבל ממשבק חדשות, סיכומים ותזכורות על בקשות במייל ובוואטסאפ (רשות). הודעות על הבקשה שלי, על בקשות ועל אירועים, כולל תזכורות לאירועים, יגיעו בכל מקרה."
       },
       "confirmation": {
         "steps": [

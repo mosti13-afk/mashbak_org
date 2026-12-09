@@ -3251,3 +3251,10 @@ No other new string in D102 (the hero, the closing band, the fade above the tab 
 | site-pages | accessibility.lastUpdated, a new section "فحص إمكانية الوصول / Accessibility check / בדיקת הנגישות", the video limitation, the contact reply time (ar, en, he) | dated 9 Dec 2026; the internal check described; video captions are Arabic only with the full text below; reply within 5 working days |
 | site-pages | policy.lastUpdated, policy sections "Service providers" and "Your rights" (ar, en, he) | 9 Dec 2026; some providers process information outside Israel, including in the EU and the US; the right to complain to the Privacy Protection Authority at the Ministry of Justice |
 | admin-ops | auditActions.cv.view (ar, en, he) | new audit label: فتح سيرة ذاتية لعضو / A member's CV opened / פתיחת קורות חיים מפרופיל בקהילה |
+
+### D120: news consent optional, retention 12 months (9 Dec 2026)
+
+| File | Key | Change |
+|---|---|---|
+| public-site | application.channels.consent (ar, en, he) | the join form's second box is optional and only about news: أرغب في تلقي الأخبار والملخصات وتذكيرات الطلبات من مشبك بالبريد الإلكتروني والواتساب (اختياري). الرسائل عن طلبي وعن الطلبات والفعاليات وتذكيراتها تصل في كل الأحوال. / I'd like news, summaries and request reminders from Mashbak by email and WhatsApp (optional). Messages about my application, requests and events, with event reminders, come either way. / אני רוצה לקבל ממשבק חדשות, סיכומים ותזכורות על בקשות במייל ובוואטסאפ (רשות). הודעות על הבקשה שלי, על בקשות ועל אירועים, כולל תזכורות לאירועים, יגיעו בכל מקרה. |
+| site-pages | policy sections "Giving information voluntarily", "Service providers" (Meta line), "Keeping information" (ar, en, he) | the consent to messages is no longer essential; the date of birth is used only to check 18+ and never shown; service messages go to every member, news, summaries and reminders only with the optional consent, whose time is kept; rejected applications, the send log (with open and click data) and WhatsApp messages are kept 12 months and then deleted automatically |

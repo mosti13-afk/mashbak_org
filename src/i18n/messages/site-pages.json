@@ -57,7 +57,7 @@
           "h": "تقديم المعلومات طوعًا",
           "li": [
             "لا يُلزمك القانون بتزويدنا بأي معلومات. تقدّم المعلومات بإرادتك وموافقتك.",
-            "المعلومات الأساسية: الاسم الكامل، البريد الإلكتروني، الهاتف، الجنس، تاريخ الميلاد، المدينة، المسمّى الوظيفي، الشركة، مجال العمل، سنوات الخبرة، إن كان منصبك الحالي إداريًا، اللقب الأكاديمي، رابط LinkedIn، والموافقة على هذه السياسة وعلى تلقي الرسائل عبر البريد الإلكتروني والواتساب. لا يمكننا مراجعة طلب الانضمام بدونها. بعد قبولك تُفتح منطقة الأعضاء عند الإجابة عن أسئلة الترحيب الثلاثة، ويمكن اختيار «لا تحدٍّ محدد الآن» و«ليس بعد، أنا هنا لأتعلّم».",
+            "المعلومات الأساسية: الاسم الكامل، البريد الإلكتروني، الهاتف، الجنس، تاريخ الميلاد، المدينة، المسمّى الوظيفي، الشركة، مجال العمل، سنوات الخبرة، إن كان منصبك الحالي إداريًا، اللقب الأكاديمي، رابط LinkedIn، والموافقة على هذه السياسة. لا يمكننا مراجعة طلب الانضمام بدونها. يُستخدم تاريخ الميلاد فقط للتأكد من أن عمرك 18 عامًا أو أكثر، ولا يظهر للأعضاء. الموافقة على تلقي الأخبار والملخصات وتذكيرات الطلبات اختيارية، ويمكن الاشتراك أو الإلغاء في أي وقت. بعد قبولك تُفتح منطقة الأعضاء عند الإجابة عن أسئلة الترحيب الثلاثة، ويمكن اختيار «لا تحدٍّ محدد الآن» و«ليس بعد، أنا هنا لأتعلّم».",
             "المعلومات الإضافية: السيرة الذاتية، الصورة وبقية أجزاء الملف. عدم تقديمها لا يمنعك من العضوية، لكنه يقلّل دقة اقتراحات الأشخاص والفعاليات والوظائف.",
             "إذا لم توافق على هذه السياسة فلا يمكننا قبولك عضوًا. ويبقى بإمكانك التواصل معنا في أي سؤال.",
             "يمكنك سحب موافقتك في أي وقت: بطلب حذف حسابك من إعدادات الحساب، أو بمراسلتنا على info@mashbak.org. عندها نتوقف عن استعمال المعلومات وتنتهي العضوية. ولإيقاف تمرير سيرتك الذاتية إلى جهات التوظيف فقط، يمكنك إيقافه في قسم السيرة الذاتية في ملفك. ما سبق أن وصل بطلبك أو بموافقتك إلى عضو آخر أو إلى شركة شريكة أو جهة توظيف، مثل السيرة الذاتية في طلب توصية أو لوظيفة محددة، يصبح من تلك اللحظة تحت مسؤولية من تسلّمه."
@@ -88,7 +88,7 @@
             "Google Cloud في منطقة europe-west1 (بلجيكا)، والنسخ الاحتياطية في الاتحاد الأوروبي: استضافة المنصة وقاعدة البيانات والملفات",
             "Anthropic (نموذج Claude): تشغيل مشبكني",
             "Microsoft 365: إرسال رسائل البريد الإلكتروني من info@mashbak.org",
-            "Meta (WhatsApp Business Platform)، عبر المزوّد Dualhook: رسائل الواتساب من رقم مشبك. الموافقة على رسائل البريد الإلكتروني والواتساب تتم عند تقديم الطلب. يمكن إيقاف رسائل البريد من إعدادات الإشعارات. الواتساب يحمل الرسائل المهمة ولا يُوقف من داخل التطبيق؛ لإيقاف رسائل الواتساب يكفي الرد على أي رسالة منها بكلمة STOP",
+            "Meta (WhatsApp Business Platform)، عبر المزوّد Dualhook: رسائل الواتساب من رقم مشبك. رسائل الخدمة (رموز الدخول، والرد على الطلب، والطلبات التي تصلك والردود على طلباتك، والفعاليات التي سجّلت فيها وتذكيراتها) تُرسل إلى كل الأعضاء بالبريد الإلكتروني والواتساب كجزء من الخدمة. أما الأخبار والملخصات وتذكيرات الطلبات فتُرسل فقط لمن وافق عليها في نموذج الانضمام أو فعّلها في إعدادات الإشعارات، ويُحفظ وقت الموافقة. يمكن إيقاف رسائل البريد من إعدادات الإشعارات. الواتساب يحمل الرسائل المهمة ولا يُوقف من داخل التطبيق؛ لإيقاف رسائل الواتساب يكفي الرد على أي رسالة منها بكلمة STOP",
             "Twilio: الرسائل النصية القصيرة والتحقق من رقم الهاتف",
             "Google Workspace (حساب كو-إمباكت): دعوات التقويم للفعاليات عند التسجيل فيها، وتصل إلى Google عناوين البريد الإلكتروني للمسجّلين وتفاصيل الفعالية"
           ]
@@ -101,7 +101,7 @@
           "h": "مدة الاحتفاظ بالمعلومات",
           "li": [
             "نحتفظ بمعلومات العضو ما دام حسابه فعّالًا. عند طلب حذف الحساب نحذفه خلال 30 يومًا، وتبقى منشوراتك في المجتمع دون اسمك",
-            "نحتفظ بطلبات الانضمام المرفوضة، وسجل إرسال الرسائل والإشعارات، ورسائل الواتساب المرسلة إلى رقم مشبك، مدة ثلاث سنوات من آخر تواصل معك، لمراجعة طلب لاحق، والتأكد من وصول الرسائل، والوفاء بواجبات التوثيق والتقارير. رسائل الواتساب يقرأها فريق مشبك للرد عليها",
+            "نحتفظ بطلبات الانضمام المرفوضة، وسجل إرسال الرسائل والإشعارات (بما فيه بيانات الفتح والنقر)، ورسائل الواتساب من رقم مشبك وإليه، مدة 12 شهرًا من تاريخ القرار أو الإرسال، لمراجعة طلب لاحق والتأكد من وصول الرسائل، ثم تُحذف تلقائيًا. رسائل الواتساب يقرأها فريق مشبك للرد عليها",
             "الحساب الذي لم يُدخل إليه منذ ثلاث سنوات: نتواصل معك، وإن لم تطلب الإبقاء عليه تُحذف المعلومات أو تُجهَّل",
             "بانتهاء المدة تُحذف المعلومات أو تُجهَّل، إلا إذا ألزمنا القانون بالاحتفاظ بها مدة أطول أو طلبت تمديد حفظها",
             "يمكنك طلب الحذف في أي وقت قبل انتهاء المدة، على info@mashbak.org",
@@ -306,7 +306,7 @@
           "h": "Giving information is voluntary",
           "li": [
             "No law requires you to give us any information. You give it of your own free will and with your consent.",
-            "Essential: full name, email, phone, gender, date of birth, city, job title, company, field, years of experience, whether you hold a managerial position, academic degree, LinkedIn link, and your agreement to this policy and to messages by email and WhatsApp. Without them we cannot review your application. Once you are accepted, the member area opens after you answer the three welcome questions; \"Nothing specific right now\" and \"Not yet, I'm here to learn\" are answers.",
+            "Essential: full name, email, phone, gender, date of birth, city, job title, company, field, years of experience, whether you hold a managerial position, academic degree, LinkedIn link, and your agreement to this policy. Without them we cannot review your application. Your date of birth is used only to check that you are 18 or older, and members never see it. Agreeing to news, summaries and request reminders is optional, and you can opt in or out at any time. Once you are accepted, the member area opens after you answer the three welcome questions; \"Nothing specific right now\" and \"Not yet, I'm here to learn\" are answers.",
             "Additional: CV, photo and the other parts of your profile. Leaving them out does not stop you from being a member; it only makes our suggestions of people, events and jobs less precise.",
             "If you do not agree to this policy, we cannot accept you as a member. You can still contact us with any question.",
             "You can withdraw your consent at any time: ask to delete your account in your account settings, or write to info@mashbak.org. We then stop using the information and your membership ends. To stop only the passing of your CV to employers, switch it off in the CV part of your profile. Anything already given at your request or with your consent to another member, a partner company or an employer, such as your CV in a referral request or for a specific job, is from then on their responsibility."
@@ -337,7 +337,7 @@
             "Google Cloud in europe-west1 (Belgium), backups in the European Union: hosting, database and files",
             "Anthropic (Claude model): running Mashbakni",
             "Microsoft 365: sending email from info@mashbak.org",
-            "Meta (WhatsApp Business Platform), through the provider Dualhook: WhatsApp messages from Mashbak's number. You agree to email and WhatsApp messages when you apply. Email can be turned off in your notification settings. WhatsApp carries the important messages and has no off switch in the app; to stop WhatsApp messages, reply STOP to any of them",
+            "Meta (WhatsApp Business Platform), through the provider Dualhook: WhatsApp messages from Mashbak's number. Service messages (sign-in codes, the answer to your application, requests sent to you and answers to yours, and events you registered for, with their reminders) go to every member by email and WhatsApp as part of the service. News, summaries and request reminders go only to those who ticked the consent on the join form or turned them on in their notification settings, and the time of that consent is kept. Email can be turned off in your notification settings. WhatsApp carries the important messages and has no off switch in the app; to stop WhatsApp messages, reply STOP to any of them",
             "Twilio: SMS and phone number verification",
             "Google Workspace (Co-Impact's account): calendar invitations to the events you register for. Google receives your email address and the event details"
           ]
@@ -350,7 +350,7 @@
           "h": "Retention",
           "li": [
             "A member's information is kept while the account is active. When you ask us to delete your account, we delete it within 30 days; your community posts stay without your name",
-            "Rejected applications, the message and notification delivery log, and WhatsApp messages sent to Mashbak's number are kept for three years from our last contact with you, to review a later application, check that messages arrived and meet our record-keeping and reporting duties. The WhatsApp messages are read by the Mashbak team to answer them",
+            "Rejected applications, the message and notification delivery log (including open and click data), and WhatsApp messages to and from Mashbak's number are kept for 12 months from the decision or the sending, to review a later application and check that messages arrived, and are then deleted automatically. The WhatsApp messages are read by the Mashbak team to answer them",
             "An account nobody has signed in to for three years: we contact you, and unless you ask us to keep it, the information is deleted or anonymised",
             "At the end of the period the information is deleted or anonymised, unless the law requires us to keep it longer or you asked us to keep it",
             "You can ask for deletion at any time before then, at info@mashbak.org",
@@ -555,7 +555,7 @@
           "h": "מסירת המידע מרצון",
           "li": [
             "אין חובה חוקית למסור לנו מידע. המידע נמסר מרצונכם ובהסכמתכם.",
-            "מידע חיוני: שם מלא, אימייל, טלפון, מגדר, תאריך לידה, עיר, תפקיד, חברה, תחום, שנות ניסיון, האם התפקיד הנוכחי ניהולי, תואר אקדמי וקישור ללינקדאין, וההסכמה למדיניות זו ולקבלת הודעות באימייל ובוואטסאפ. בלעדיהם לא נוכל לבדוק את בקשת ההצטרפות. לאחר הקבלה, אזור החברים נפתח אחרי מענה על שלוש שאלות הפתיחה; «אין אתגר מסוים כרגע» ו«עדיין לא, באתי ללמוד» הן תשובות.",
+            "מידע חיוני: שם מלא, אימייל, טלפון, מגדר, תאריך לידה, עיר, תפקיד, חברה, תחום, שנות ניסיון, האם התפקיד הנוכחי ניהולי, תואר אקדמי וקישור ללינקדאין, וההסכמה למדיניות זו. בלעדיהם לא נוכל לבדוק את בקשת ההצטרפות. תאריך הלידה משמש רק כדי לוודא שגילכם 18 ומעלה, ואינו מוצג לחברות ולחברים. ההסכמה לקבל חדשות, סיכומים ותזכורות על בקשות היא רשות, ואפשר להצטרף או לבטל בכל עת. לאחר הקבלה, אזור החברים נפתח אחרי מענה על שלוש שאלות הפתיחה; «אין אתגר מסוים כרגע» ו«עדיין לא, באתי ללמוד» הן תשובות.",
             "מידע משלים: קורות חיים, תמונה ויתר חלקי הפרופיל. אי-מסירתו לא תמנע מכם להיות חברים, אלא רק תצמצם את דיוק ההצעות לאנשים, לאירועים ולמשרות.",
             "אם אינכם מסכימים למדיניות זו, לא נוכל לקבל אתכם כחברים. עדיין אפשר לפנות אלינו בכל שאלה.",
             "אפשר לחזור מההסכמה בכל עת: לבקש למחוק את החשבון בהגדרות החשבון, או לכתוב ל-info@mashbak.org. מרגע זה נפסיק להשתמש במידע והחברות תסתיים. כדי להפסיק רק את העברת קורות החיים למעסיקים, אפשר לכבות אותה בחלק קורות החיים בפרופיל. מידע שכבר נמסר לבקשתכם או בהסכמתכם לחבר או לחברה, לחברה שותפה או למעסיק, כמו קורות חיים בבקשת המלצה או למשרה מסוימת, כפוף מאותו רגע לאחריותם."
@@ -586,7 +586,7 @@
             "Google Cloud באזור europe-west1 (בלגיה), גיבויים באיחוד האירופי: אירוח, מסד נתונים וקבצים",
             "Anthropic (מודל Claude): הפעלת משבקני",
             "Microsoft 365: שליחת אימיילים מ-info@mashbak.org",
-            "Meta (WhatsApp Business Platform), דרך הספק Dualhook: הודעות וואטסאפ מהמספר של משבק. בהגשת הבקשה אתם מסכימים לקבל הודעות באימייל ובוואטסאפ. את האימייל אפשר לכבות בהגדרות ההתראות. וואטסאפ נושא את ההודעות החשובות ואין לו מתג כיבוי באפליקציה; כדי להפסיק הודעות וואטסאפ, אפשר להשיב STOP לכל אחת מהן",
+            "Meta (WhatsApp Business Platform), דרך הספק Dualhook: הודעות וואטסאפ מהמספר של משבק. הודעות השירות (קודי כניסה, התשובה על הבקשה, בקשות שקיבלתם ותשובות לבקשות שלכם, ואירועים שנרשמתם אליהם, כולל תזכורות לאירועים) נשלחות לכל חברה וחבר באימייל ובוואטסאפ כחלק מהשירות. חדשות, סיכומים ותזכורות על בקשות נשלחים רק למי שסימנו את ההסכמה לכך בטופס ההצטרפות או הפעילו אותם בהגדרות ההתראות, ומועד ההסכמה נשמר. את האימייל אפשר לכבות בהגדרות ההתראות. וואטסאפ נושא את ההודעות החשובות ואין לו מתג כיבוי באפליקציה; כדי להפסיק הודעות וואטסאפ, אפשר להשיב STOP לכל אחת מהן",
             "Twilio: הודעות SMS ואימות מספר טלפון",
             "Google Workspace (החשבון של קו-אימפקט): הזמנות ליומן לאירועים שנרשמתם אליהם. Google מקבלת את כתובת האימייל ואת פרטי האירוע"
           ]
@@ -599,7 +599,7 @@
           "h": "שמירת מידע",
           "li": [
             "מידע של חברה או חבר נשמר כל עוד החשבון פעיל. כשמבקשים למחוק חשבון, אנחנו מוחקים אותו תוך 30 יום; הפוסטים בקהילה נשארים בלי השם שלכם",
-            "בקשות הצטרפות שנדחו, יומן שליחת ההודעות וההתראות והודעות וואטסאפ שנשלחות למספר של משבק נשמרים שלוש שנים ממועד המגע האחרון עמכם, לצורך בדיקה של בקשה נוספת, וידוא שההודעות הגיעו ועמידה בחובות תיעוד ודיווח. הודעות הוואטסאפ נקראות על ידי צוות משבק כדי לענות עליהן",
+            "בקשות הצטרפות שנדחו, יומן שליחת ההודעות וההתראות (כולל נתוני הפתיחה וההקלקה) והודעות וואטסאפ אל המספר של משבק וממנו נשמרים 12 חודשים ממועד ההחלטה או השליחה, לצורך בדיקה של בקשה נוספת ווידוא שההודעות הגיעו, ונמחקים אוטומטית בתום התקופה. הודעות הוואטסאפ נקראות על ידי צוות משבק כדי לענות עליהן",
             "חשבון שלא נכנסו אליו שלוש שנים: ניצור קשר, ואם לא תבקשו לשמור אותו, המידע יימחק או יהפוך לאנונימי",
             "בתום התקופה המידע יימחק או יהפוך לאנונימי, אלא אם חלה עלינו חובה שבדין לשמור אותו זמן רב יותר או שביקשתם להאריך את שמירתו",
             "אפשר לבקש מחיקה בכל עת, לפני תום התקופה, ב-info@mashbak.org",

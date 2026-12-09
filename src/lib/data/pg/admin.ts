@@ -4,6 +4,7 @@ import { withService, withViewer } from "@/server/db";
 import type { Application } from "@/lib/types";
 import type { AdminStats, MemberHealth, Repo, ReviewApplicationResult } from "../repo";
 import { audit } from "./audit";
+import { OPTIONAL_OFF } from "@/lib/notify/prefs";
 import { asViewer, sessionViewerId } from "./db";
 import { nameKey } from "./content";
 import { mapContactMessage, mapProfile, plain, type Row } from "./map";
@@ -199,7 +200,14 @@ export const adminRepo: Pick<
         ).rows[0];
         if (!row) return { result: "not_found", app: null };
         if (status === "approved") {
-          await c.query("update profiles set status = 'active' where lower(email) = lower($1) and status = 'pending'", [row.email]);
+          // PLAN D120: a profile made before the approval takes the application's news choice with it
+          await c.query(
+            `update profiles set status = 'active',
+                    notify_prefs = case when $2 is false then notify_prefs || $3::jsonb else notify_prefs end,
+                    news_consent_at = case when $2 is not false then coalesce(news_consent_at, $4) else news_consent_at end
+              where lower(email) = lower($1) and status = 'pending'`,
+            [row.email, row.news_consent, JSON.stringify(OPTIONAL_OFF), row.created_at],
+          );
         }
         await audit(c, "application.review", { id, status, email: row.email, changed });
         return { result: "ok", app: mapApplication(row), changed };

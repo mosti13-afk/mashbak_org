@@ -229,12 +229,12 @@ export const contentRepo: Pick<
         await c.query(
           `insert into applications (full_name, email, phone, city, headline, company, sector, years_experience, linkedin_url, motivation,
                                      referral_source, age_confirmed, date_of_birth, gender, academic_title, is_manager,
-                                     mentoring_participated, locale, whatsapp_opt_in, sms_opt_in)
-           values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20)`,
+                                     mentoring_participated, locale, whatsapp_opt_in, sms_opt_in, news_consent)
+           values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21)`,
           [a.full_name, a.email, a.phone, a.city ?? null, a.headline, a.company ?? null, a.sector ?? null, a.years_experience,
             a.linkedin_url ?? null, a.motivation, a.referral_source ?? null, a.age_confirmed, a.date_of_birth ?? null, a.gender ?? null,
             a.academic_title ?? null, a.is_manager ?? null, a.mentoring_participated ?? null, a.locale ?? "ar",
-            a.whatsapp_opt_in ?? true, a.sms_opt_in ?? false],
+            a.whatsapp_opt_in ?? true, a.sms_opt_in ?? false, a.news_consent ?? false],
         );
         return "ok" as const;
       });

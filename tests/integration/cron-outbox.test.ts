@@ -33,7 +33,7 @@ describe("GET /api/cron/outbox", () => {
       calendar: { synced: expect.any(Number), failed: expect.any(Number), deleted: expect.any(Number) },
       cleanup: {
         verifications: expect.any(Number), webhookEvents: expect.any(Number), staleAi: expect.any(Number), rateLimits: expect.any(Number),
-        loginCodes: expect.any(Number), privateText: expect.any(Number),
+        loginCodes: expect.any(Number), privateText: expect.any(Number), rejected: expect.any(Number), sendLog: expect.any(Number), waInbox: expect.any(Number),
       },
     });
   });

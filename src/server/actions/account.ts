@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { defaultLocale, locales, type Locale } from "@/i18n/config";
 import { repo } from "@/lib/data";
-import { ALWAYS_WHATSAPP, CATEGORIES, resolvePrefs, type NotifyPrefs } from "@/lib/notify/prefs";
+import { ALWAYS_WHATSAPP, CATEGORIES, optsIn, resolvePrefs, type NotifyPrefs } from "@/lib/notify/prefs";
 import { LocaleSchema, PrefsSchema } from "@/lib/schemas/community";
 import { formInput } from "@/lib/schemas/shared";
 import { PROFILE_BAR_COOKIE } from "@/lib/hints";
@@ -51,6 +51,8 @@ export async function saveNotificationPrefs(f: FormData): Promise<void> {
     notify_sms: smsOk ? p.notify_sms : !!v.notify_sms,
     notify_prefs: prefs,
   });
+  // PLAN D120: an optional message switched on is a new consent, kept with its time (server-only column)
+  if (optsIn(v.notify_prefs, prefs)) await withService((c) => c.query("update profiles set news_consent_at = now() where id = $1", [v.id]));
   // WhatsApp turned back on: the member's own earlier opt-out no longer blocks pasted-list sends (PLAN D87)
   const e164 = waOk && v.notify_whatsapp === false && f.get("wa_on") === "1" ? toE164(v.phone ?? "") : null;
   if (e164) await withService((c) => c.query("delete from wa_optouts where phone = $1", [e164]));
@@ -69,8 +71,10 @@ export async function answerNewsWhatsApp(f: FormData): Promise<void> {
   const prefs = resolvePrefs(v.notify_prefs);
   if (yes && canWa) prefs.news.whatsapp = true;
   await withService((c) => c.query(
-    "update profiles set news_wa_asked_at = coalesce(news_wa_asked_at, now()), notify_prefs = case when $2 then $3::jsonb else notify_prefs end where id = $1",
-    [v.id, yes && canWa, JSON.stringify(prefs)],
+    // PLAN D120: a yes that turns news on is a consent, kept with its time
+    `update profiles set news_wa_asked_at = coalesce(news_wa_asked_at, now()), notify_prefs = case when $2 then $3::jsonb else notify_prefs end,
+            news_consent_at = case when $2 and $4 then now() else news_consent_at end where id = $1`,
+    [v.id, yes && canWa, JSON.stringify(prefs), optsIn(v.notify_prefs, prefs)],
   ));
   revalidatePath("/", "layout");
   redirect(`/${locale}/app?newsWa=${yes && canWa ? "yes" : "no"}`);

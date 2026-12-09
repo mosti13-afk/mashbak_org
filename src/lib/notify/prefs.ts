@@ -34,3 +34,17 @@ export function wants(prefs: NotifyPrefs | null | undefined, cat: TemplateCatego
 export function resolvePrefs(prefs: NotifyPrefs | null | undefined) {
   return Object.fromEntries(CATEGORIES.map((c) => [c, Object.fromEntries(CHANNELS.map((ch) => [ch, wants(prefs, c, ch)]))])) as Record<Category, Record<Channel, boolean>>;
 }
+
+/** The optional messages behind the join form's news consent (PLAN D120, Fadi's review 7 Dec 2026: joining cannot
+ *  depend on consent to updates): the summary, the request reminders, the monthly note and announcements. Service
+ *  messages (requests, updates, events, account) go to every member. */
+export const OPTIONAL_CATEGORIES: readonly Category[] = ["digest", "news"];
+
+/** Every channel of the optional categories off: for an applicant who left the news consent unticked. */
+export const OPTIONAL_OFF: NotifyPrefs = Object.fromEntries(OPTIONAL_CATEGORIES.map((c) => [c, { email: false, whatsapp: false, sms: false }]));
+
+/** True when a change turns on an optional channel that was off: a new opt-in, recorded as news_consent_at. */
+export function optsIn(before: NotifyPrefs | null | undefined, after: NotifyPrefs | null | undefined): boolean {
+  const b = resolvePrefs(before), a = resolvePrefs(after);
+  return OPTIONAL_CATEGORIES.some((c) => CHANNELS.some((ch) => a[c][ch] && !b[c][ch]));
+}

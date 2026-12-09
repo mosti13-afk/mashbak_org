@@ -45,19 +45,20 @@ async function fillWork(page: Page) {
   await page.locator('input[name="is_manager"][value="true"]').check();
 }
 
-async function fillConsents(page: Page) {
-  // Two steps since 10 Nov 2026: the consents sit at the end of step 2; channels default to email plus WhatsApp
+async function fillConsents(page: Page, news = true) {
+  // Two steps since 10 Nov 2026: the consents sit at the end of step 2; channels default to email plus WhatsApp.
+  // The news consent is optional since PLAN D120.
   await page.locator('input[name="privacy"]').check();
-  await page.locator('input[name="channels_consent"]').check();
+  if (news) await page.locator('input[name="channels_consent"]').check();
 }
 
 /** Fills both steps; `before` runs just before submitting. */
-async function apply(page: Page, email: string, o: { city?: string; dob?: string; before?: () => Promise<void> } = {}) {
+async function apply(page: Page, email: string, o: { city?: string; dob?: string; news?: boolean; before?: () => Promise<void> } = {}) {
   await page.goto("/en/application");
   await fillWork(page);
   await page.getByRole("button", { name: A.next }).click();
   await fillPerson(page, email, o);
-  await fillConsents(page);
+  await fillConsents(page, o.news ?? true);
   await o.before?.();
   await page.getByRole("button", { name: A.submit }).click();
 }
@@ -142,6 +143,16 @@ test("a full application is stored, confirmed and notified; a second one with th
   await expect(page).toHaveURL(/\/en\/application\?error=dup$/);
   await expect(alert(page, A.errors.dup)).toBeVisible();
   expect(await sql("select 1 from applications where email = $1", [email])).toHaveLength(1);
+});
+
+test("the news consent is optional: an application without it is stored with news_consent false (PLAN D120)", async ({ page }) => {
+  const email = emailFor(test.info(), "nonews");
+  await apply(page, email, { news: false });
+  await expect(page).toHaveURL(/\/en\/application\?ok=1$/);
+  expect(await sql("select news_consent from applications where email = $1", [email])).toEqual([{ news_consent: false }]);
+  const yes = emailFor(test.info(), "news");
+  await apply(page, yes);
+  expect(await sql("select news_consent from applications where email = $1", [yes])).toEqual([{ news_consent: true }]);
 });
 
 test("an accepted applicant who applies again is pointed to sign-in, and no second application is stored (D115)", async ({ page }) => {

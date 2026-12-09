@@ -28,10 +28,10 @@ describe("privacy policy 2.1", () => {
   });
   it("says what is essential to give, the retention periods and the 30-day answer", () => {
     expect(text("he")).toContain("אין חובה חוקית למסור");
-    expect(text("he")).toContain("שלוש שנים ממועד המגע האחרון");
+    expect(text("he")).toContain("12 חודשים ממועד ההחלטה או השליחה"); // D120
     expect(text("he")).toContain("נשיב תוך 30 יום");
-    expect(text("en")).toContain("three years from our last contact");
-    expect(text("ar")).toContain("ثلاث سنوات من آخر تواصل");
+    expect(text("en")).toContain("kept for 12 months from the decision or the sending"); // D120
+    expect(text("ar")).toContain("12 شهرًا من تاريخ القرار أو الإرسال"); // D120
   });
   it("tells the truth about where data goes: Belgium, and providers outside Israel, Dualhook included", () => {
     for (const l of L) {
