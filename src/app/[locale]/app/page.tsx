@@ -19,12 +19,14 @@ import { shellDict } from "@/i18n/shell";
 import { repo } from "@/lib/data";
 import { count } from "@/i18n/count";
 import { tr } from "@/i18n/config";
-import { displayName, fmtDayMonth, fmtRelative, fmtTileDay, fmtTime } from "@/lib/format";
+import { displayName, fmtDayMonth, fmtRelative, fmtTileDay, fmtTime, waLink } from "@/lib/format";
 import { dayHash } from "@/lib/insiders";
 import { givesMostly, nearMatch, recommendAsks, recommendEvents, recommendHelpees, recommendJobs, recommendPeople, strongMatch, type Why } from "@/lib/recommend";
-import { respondConnection, saveEventSurvey } from "@/server/actions/community";
+import { answerTalked, respondConnection, saveEventSurvey } from "@/server/actions/community";
 import { jobPool, jobViewer } from "@/server/job-pool";
 import { pickAfterEvent } from "@/lib/after-event";
+import { pickTalked } from "@/lib/talked";
+import { waOpening } from "@/lib/wa-opening";
 import type { Locale } from "@/i18n";
 import { pageLocale, type LocaleParams } from "@/lib/page";
 import { jerusalemToday } from "@/lib/schemas/application";
@@ -71,6 +73,7 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
   const welcomed = sp(query.welcome);
   const newsWaDone = sp(query.newsWa);
   const cvShareDone = sp(query.cvShare);
+  const talkedDone = sp(query.talked);
   // PLAN D90 (Mostafa, 17 Nov 2026: "ask once in the app"): community news goes by email unless the member chooses
   // WhatsApp too (D87). One light card in the side column asks once, only a member who could get it there.
   // PLAN D111: asked in the member's first week only; later the choice is in the notification settings
@@ -83,7 +86,7 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
   const since = await repo.touchSeen().catch(() => null);
   // The member as the job matching reads them (company industry, CV text), then the jobs looked up by it
   const jv = await jobViewer(v);
-  const [pool, refs, cons, members, events, asksAll, survey, newest, metAll] = await Promise.all([
+  const [pool, refs, cons, members, events, asksAll, survey, newest, metAll, talkedAll] = await Promise.all([
     jobPool(jv, followed),
     repo.listMyReferrals(v.id),
     repo.listConnections(v.id),
@@ -96,6 +99,8 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
     repo.listMembers({ viewerId: v.id, limit: 4 }).catch(() => []),
     // Home's "you met people at <event>?" card (28 Nov 2026)
     repo.afterEventCandidates(v.id).catch(() => []),
+    // «تحدّثتما؟» (D121): the member's own answers about the تشبيك requests they sent
+    repo.listTalked(v.id).catch(() => []),
   ]);
   // Recommendations come from the member's profile (12 Nov 2026, lib/recommend.ts): jobs at followed companies plus
   // the newest 150 open jobs ranked by role, field, interests, city, management goal and colleagues inside; each row
@@ -132,6 +137,10 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
     people: x.people.filter((m) => !waitingIds.has(m.id))
       .sort((a, z) => dayHash(`${v.id}|${day}|met|${a.id}`) - dayHash(`${v.id}|${day}|met|${z.id}`)),
   })));
+  // «تحدّثتما؟» (D121, the Studio's idea, Mostafa's yes 7 Dec 2026): 7 to 21 days after a تشبيك request the member sent
+  // was accepted, one light line asks once whether the two talked; «ليس بعد» brings back the WhatsApp button (D76
+  // text) for a week. Nothing is sent and the other member never sees the answer (lib/talked.ts, migration 0052).
+  const talked = pickTalked(cons, new Map(talkedAll.map((x) => [x.connection_id, x])));
   // People: who can help with what the member is working on, who is inside a followed company, the same field or
   // interests; the daily hash rotates members who match equally, so the list changes from day to day.
   const open = members.filter((m) => !m.connection || m.connection.status === "declined" || m.connection.status === "withdrawn");
@@ -302,6 +311,7 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
 
       {welcomed && <div role="status" className="mb-4"><Notice>{W.saved}</Notice></div>}
       {(newsWaDone === "yes" || newsWaDone === "no") && <div className="mb-4" data-testid="news-wa-done"><Notice>{newsWaDone === "yes" ? H.newsWa.doneYes : H.newsWa.doneNo}</Notice></div>}
+      {talkedDone === "yes" && <div className="mb-4" data-testid="talked-done"><Notice>{H.talked.doneYes}</Notice></div>}
       {(cvShareDone === "yes" || cvShareDone === "no") && <div className="mb-4" data-testid="cv-share-done"><Notice>{cvShareDone === "yes" ? H.cvShare.doneYes : H.cvShare.doneNo}</Notice></div>}
 
       <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr] [&>*]:min-w-0">
@@ -380,6 +390,47 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
               </div>
             </section>
           )}
+
+          {talked && (() => {
+            const T = H.talked;
+            const c = talked.c;
+            const full = displayName(c.other, locale);
+            const name = full.split(" ")[0];
+            const hidden = <><input type="hidden" name="locale" value={locale} /><input type="hidden" name="id" value={c.id} /></>;
+            return (
+              <section className="rounded-[20px] border border-line bg-white p-4 lg:p-5" data-testid="home-talked" data-state={talked.state} aria-labelledby="talked-title">
+                <div className="flex items-center gap-3">
+                  <Link href={`${b}/members/${c.other.id}`} className="shrink-0" aria-label={full}><Avatar src={c.other.avatar_url} name={full} size={44} /></Link>
+                  <div className="min-w-0">
+                    <h2 id="talked-title" className="text-[16px] font-bold leading-6 text-ink" dir="auto">{fmt(talked.state === "ask" ? T.title : T.remindTitle, { name })}</h2>
+                    <p className="text-[14px] leading-6 text-ink-2">{talked.state === "ask" ? fmt(T.sub, { when: fmtRelative(c.responded_at ?? c.created_at, locale) }) : T.remindSub}</p>
+                  </div>
+                </div>
+                {talked.state === "ask" ? (
+                  <form action={answerTalked} className="mt-3 flex gap-3">
+                    {hidden}
+                    <button name="yes" value="1" className="tap h-11 flex-1 rounded-xl bg-navy text-[14px] font-bold text-white hover:bg-navy/90" data-testid="talked-yes">{T.yes}</button>
+                    <button name="yes" value="0" className="tap h-11 flex-1 rounded-xl border border-line bg-white text-[14px] font-bold text-navy hover:border-navy" data-testid="talked-not-yet">{T.notYet}</button>
+                  </form>
+                ) : (
+                  <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:gap-3">
+                    {/* The same opening text as the button on Activity (D76); the member can still change it in WhatsApp */}
+                    {c.phone ? (
+                      <a href={waLink(c.phone, waOpening(locale, v, c.other, true))} target="_blank" rel="noopener noreferrer" data-testid="talked-wa" className="tap flex h-11 shrink-0 items-center sm:flex-1 justify-center gap-2 rounded-xl bg-[#25D366] px-3 text-[14px] font-bold text-navy-deep hover:bg-[#1ebe5a]">
+                        <MessageCircle className="h-4 w-4" aria-hidden />{M.requests.whatsapp}
+                      </a>
+                    ) : (
+                      <Link href={`${b}/members/${c.other.id}`} data-testid="talked-profile" className="tap flex h-11 shrink-0 items-center sm:flex-1 justify-center rounded-xl bg-navy px-3 text-[14px] font-bold text-white hover:bg-navy/90" dir="auto">{fmt(T.profile, { name })}</Link>
+                    )}
+                    <form action={answerTalked} className="flex sm:flex-1">
+                      {hidden}
+                      <button name="yes" value="1" className="tap h-11 flex-1 rounded-xl border border-line bg-white px-3 text-[14px] font-bold text-navy hover:border-navy" data-testid="talked-yes">{T.talkedNow}</button>
+                    </form>
+                  </div>
+                )}
+              </section>
+            );
+          })()}
 
           {met && (() => {
             const MA = H.metAt;

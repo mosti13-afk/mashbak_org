@@ -7,7 +7,7 @@ import { defaultLocale, locales, type Locale } from "@/i18n/config";
 import { repo } from "@/lib/data";
 import type { CheckinResult } from "@/lib/data/repo";
 import { CheckinSchema } from "@/lib/schemas/admin-ops";
-import { ConnectionSchema, RespondConnectionSchema } from "@/lib/schemas/community";
+import { ConnectionSchema, RespondConnectionSchema, TalkedSchema } from "@/lib/schemas/community";
 import { formInput, uuid } from "@/lib/schemas/shared";
 import { requireMember } from "@/lib/session";
 import { onConnectionRequested, onConnectionResponded, onEventRegistered, onWaitlistPromoted } from "@/server/notify/hooks";
@@ -61,6 +61,19 @@ export async function respondConnection(f: FormData): Promise<void> {
   revalidatePath("/", "layout");
   // After a yes the member lands on Activity, where the next step (the WhatsApp message) is one tap away (D101)
   redirect(ok && accept ? withFlags(`/${locale}/app/activity`, { accepted: id }) : to);
+}
+
+/** «تحدّثتما؟» on Home (D121): the asker of an accepted تشبيك answers «نعم» or «ليس بعد». Nothing is sent to anyone and
+ *  the other member never sees it; «ليس بعد» keeps the WhatsApp button on Home for a week. */
+export async function answerTalked(f: FormData): Promise<void> {
+  const locale = loc(f);
+  const v = await requireMember(locale);
+  const parsed = TalkedSchema.safeParse(formInput(f));
+  if (!parsed.success) redirect(`/${locale}/app`);
+  const { id, yes } = parsed.data;
+  const ok = await repo.answerTalked(id, v.id, yes);
+  revalidatePath(`/${locale}/app`);
+  redirect(ok && yes ? `/${locale}/app?talked=yes` : `/${locale}/app`);
 }
 
 /** Register for an event or join its waitlist (spec 7.8, decision 5, Q24 A: members only). */

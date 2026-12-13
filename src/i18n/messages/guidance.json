@@ -374,6 +374,17 @@
         "sub": "طلب تشبيك الآن يكمل الحديث الذي بدأ في الفعالية.",
         "request": "طلب تشبيك",
         "all": "كل من حضر"
+      },
+      "talked": {
+        "title": "هل تحدّثت مع {name}؟",
+        "sub": "قُبل طلب التشبيك {when}.",
+        "yes": "نعم",
+        "notYet": "ليس بعد",
+        "remindTitle": "رسالة قصيرة إلى {name}؟",
+        "remindSub": "الرسالة الأولى جاهزة، ويمكن تعديلها قبل الإرسال.",
+        "talkedNow": "تحدّثنا",
+        "profile": "صفحة {name}",
+        "doneYes": "سجّلنا ذلك، شكرًا."
       }
     },
     "find": {
@@ -789,6 +800,17 @@
         "sub": "A chat request now picks up the conversation you started at the event.",
         "request": "Chat request",
         "all": "Everyone who came"
+      },
+      "talked": {
+        "title": "Did you talk with {name}?",
+        "sub": "Your chat request was accepted {when}.",
+        "yes": "Yes",
+        "notYet": "Not yet",
+        "remindTitle": "A short message to {name}?",
+        "remindSub": "The first message is ready, and you can change it before you send it.",
+        "talkedNow": "We talked",
+        "profile": "{name}'s page",
+        "doneYes": "Noted, thank you."
       }
     },
     "find": {
@@ -1204,6 +1226,17 @@
         "sub": "בקשה לשיחה עכשיו ממשיכה את השיחה שהתחילה באירוע.",
         "request": "בקשה לשיחה",
         "all": "כל מי שהשתתף"
+      },
+      "talked": {
+        "title": "דיברת עם {name}?",
+        "sub": "הבקשה לשיחה התקבלה {when}.",
+        "yes": "כן",
+        "notYet": "עוד לא",
+        "remindTitle": "הודעה קצרה אל {name}?",
+        "remindSub": "ההודעה הראשונה מוכנה, ואפשר לשנות אותה לפני השליחה.",
+        "talkedNow": "דיברנו",
+        "profile": "הדף של {name}",
+        "doneYes": "נרשם, תודה."
       }
     },
     "find": {

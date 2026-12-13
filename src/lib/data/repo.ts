@@ -176,6 +176,10 @@ export interface Repo {
   requestConnection(from: string, to: string, message: string): Promise<ConnectResult>;
   respondConnection(id: string, viewerId: string, accept: boolean): Promise<boolean>;
   listConnections(viewerId: string): Promise<ConnectionWithPeople[]>;
+  /** «تحدّثتما؟» (D121): the viewer's own answers about the تشبيك requests they sent (connection_talked, 0052). */
+  listTalked(viewerId: string): Promise<{ connection_id: string; answer: "yes" | "not_yet"; answered_at: string }[]>;
+  /** The asker of an accepted request answers «نعم» (yes) or «ليس بعد»; false when it is not theirs or not accepted. */
+  answerTalked(id: string, viewerId: string, yes: boolean): Promise<boolean>;
 
   // jobs & referrals
   /** withInsiders: only jobs with at least one insider (insiders_count > 0), filtered in SQL before the limit.

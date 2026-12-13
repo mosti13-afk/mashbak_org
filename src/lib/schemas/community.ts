@@ -6,6 +6,8 @@ import { checkbox, flag, uuid } from "./shared";
 export const ConnectionSchema = z.object({ to: uuid, message: z.string().trim().min(5).max(600) });
 
 export const RespondConnectionSchema = z.object({ id: uuid, accept: flag });
+/** «تحدّثتما؟» (D121): the asker's answer about an accepted request. */
+export const TalkedSchema = z.object({ id: uuid, yes: flag });
 
 type PrefKey = `${Category}.${Channel}`;
 const prefShape = Object.fromEntries(CATEGORIES.flatMap((c) => CHANNELS.map((ch) => [`${c}.${ch}`, checkbox]))) as Record<PrefKey, typeof checkbox>;

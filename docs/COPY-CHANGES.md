@@ -3258,3 +3258,12 @@ No other new string in D102 (the hero, the closing band, the fade above the tab 
 |---|---|---|
 | public-site | application.channels.consent (ar, en, he) | the join form's second box is optional and only about news: أرغب في تلقي الأخبار والملخصات وتذكيرات الطلبات من مشبك بالبريد الإلكتروني والواتساب (اختياري). الرسائل عن طلبي وعن الطلبات والفعاليات وتذكيراتها تصل في كل الأحوال. / I'd like news, summaries and request reminders from Mashbak by email and WhatsApp (optional). Messages about my application, requests and events, with event reminders, come either way. / אני רוצה לקבל ממשבק חדשות, סיכומים ותזכורות על בקשות במייל ובוואטסאפ (רשות). הודעות על הבקשה שלי, על בקשות ועל אירועים, כולל תזכורות לאירועים, יגיעו בכל מקרה. |
 | site-pages | policy sections "Giving information voluntarily", "Service providers" (Meta line), "Keeping information" (ar, en, he) | the consent to messages is no longer essential; the date of birth is used only to check 18+ and never shown; service messages go to every member, news, summaries and reminders only with the optional consent, whose time is kept; rejected applications, the send log (with open and click data) and WhatsApp messages are kept 12 months and then deleted automatically |
+
+### D121: «تحدّثتما؟» on Home (13 Dec 2026, waiting for Mostafa's yes to go live)
+
+| File | Key | Change |
+|---|---|---|
+| guidance | hub.talked.title, sub, yes, notYet (ar, en, he) | new light card on Home for the member who sent an accepted تشبيك request, 7 to 21 days after the yes: هل تحدّثت مع {name}؟ / قُبل طلب التشبيك {when}. / نعم / ليس بعد; Did you talk with {name}? / Your chat request was accepted {when}. / Yes / Not yet; דיברת עם {name}? / הבקשה לשיחה התקבלה {when}. / כן / עוד לא |
+| guidance | hub.talked.remindTitle, remindSub, talkedNow, profile (ar, en, he) | after «ليس بعد», for a week: رسالة قصيرة إلى {name}؟ / الرسالة الأولى جاهزة، ويمكن تعديلها قبل الإرسال. / تحدّثنا / صفحة {name} (when the member does not share a phone); A short message to {name}? / The first message is ready, and you can change it before you send it. / We talked / {name}'s page; הודעה קצרה אל {name}? / ההודעה הראשונה מוכנה, ואפשר לשנות אותה לפני השליחה. / דיברנו / הדף של {name} |
+| guidance | hub.talked.doneYes (ar, en, he) | notice after «نعم»: سجّلنا ذلك، شكرًا. / Noted, thank you. / נרשם, תודה. |
+
