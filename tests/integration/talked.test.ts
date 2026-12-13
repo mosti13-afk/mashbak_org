@@ -14,11 +14,11 @@ const viewer = vi.mocked(getViewer);
 const signIn = (id: string | null) => viewer.mockResolvedValue(id ? ({ id } as Profile) : null);
 const asMember = <T,>(id: string, fn: () => Promise<T>) => { signIn(id); return fn(); };
 
-async function connection(status: "pending" | "accepted" | "declined" = "accepted") {
+async function connection(status: "pending" | "accepted" | "declined" = "accepted", days = 8) {
   const [a, b] = [await makeMember(), await makeMember()];
   const id = (await service<{ id: string }>(
-    "insert into connections (requester_id, recipient_id, message, status, responded_at) values ($1, $2, 'Hello, a short chat?', $3::connection_status, case when $3::text = 'pending' then null else now() - interval '8 days' end) returning id",
-    [a, b, status])).rows[0].id;
+    "insert into connections (requester_id, recipient_id, message, status, responded_at) values ($1, $2, 'Hello, a short chat?', $3::connection_status, case when $3::text = 'pending' then null else now() - make_interval(days => $4) end) returning id",
+    [a, b, status, days])).rows[0].id;
   return { id, a, b };
 }
 
@@ -53,6 +53,9 @@ describe("answerTalked and listTalked", () => {
       const p = await connection(status);
       expect(await asMember(p.a, () => repo.answerTalked(p.id, p.a, true))).toBe(false);
     }
+    // accepted only two days ago: Home does not ask yet, and the server refuses too
+    const fresh = await connection("accepted", 2);
+    expect(await asMember(fresh.a, () => repo.answerTalked(fresh.id, fresh.a, false))).toBe(false);
     expect((await service("select 1 from connection_talked where connection_id = $1", [id])).rowCount).toBe(0);
   });
 

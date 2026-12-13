@@ -24,7 +24,9 @@ language plpgsql security definer set search_path = public as $$
 declare me uuid := auth.uid();
 begin
   if me is null or p_yes is null then return false; end if;
-  if not exists (select 1 from connections where id = p_id and requester_id = me and status = 'accepted') then
+  if not exists (select 1 from connections where id = p_id and requester_id = me and status = 'accepted'
+                   -- not before Home asks (day 7; 6 days covers the Jerusalem day boundary)
+                   and responded_at <= now() - interval '6 days') then
     return false;
   end if;
   insert into connection_talked (connection_id, member_id, answer)
