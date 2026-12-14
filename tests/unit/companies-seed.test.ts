@@ -7,9 +7,9 @@ import seed from "@/server/seed/data/companies-seed.json";
 const companies = seed.defaultCompanies;
 
 describe("companies seed", () => {
-  it("has 387 companies, 66 of them Co-Impact partners, each with a unique slug", () => {
-    expect(companies).toHaveLength(387); // 387 with 122 large employers whose careers page was opened (15 Nov 2026, D80); 265 after D73; 392 before the companies nobody could place were removed (PLAN D73)
-    expect(companies.filter((c) => c.is_partner)).toHaveLength(66);
+  it("has 388 companies, 67 of them Co-Impact partners, each with a unique slug", () => {
+    expect(companies).toHaveLength(388); // 388 with Milotal (14 Dec 2026); 387 with 122 large employers whose careers page was opened (15 Nov 2026, D80); 265 after D73; 392 before the companies nobody could place were removed (PLAN D73)
+    expect(companies.filter((c) => c.is_partner)).toHaveLength(67); // 67 with Milotal (14 Dec 2026)
     expect(new Set(companies.map((c) => c.slug)).size).toBe(companies.length);
     for (const c of companies) expect(c.slug, c.name).toMatch(/^[a-z0-9-]{2,60}$/);
   });

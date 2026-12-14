@@ -47,7 +47,7 @@ test("the directory has the companies of the list", async () => {
     "select count(*)::int as n, count(*) filter (where is_partner)::int as partners, count(*) filter (where website is not null)::int as sites from companies",
   );
   expect(n).toBeGreaterThanOrEqual(265); // 391 before the companies nobody could place were removed (PLAN D73)
-  expect(partners).toBe(66);
+  expect(partners).toBe(67); // 67 with Milotal (14 Dec 2026)
   expect(sites).toBeGreaterThanOrEqual(219);
 });
 
