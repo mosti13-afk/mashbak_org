@@ -3267,7 +3267,6 @@ No other new string in D102 (the hero, the closing band, the fade above the tab 
 | guidance | hub.talked.remindTitle, remindSub, talkedNow, profile (ar, en, he) | after «ليس بعد», for a week: رسالة قصيرة إلى {name}؟ / الرسالة الأولى جاهزة، ويمكن تعديلها قبل الإرسال. / تحدّثنا / صفحة {name} (when the member does not share a phone); A short message to {name}? / The first message is ready, and you can change it before you send it. / We talked / {name}'s page; הודעה קצרה אל {name}? / ההודעה הראשונה מוכנה, ואפשר לשנות אותה לפני השליחה. / דיברנו / הדף של {name} |
 | guidance | hub.talked.doneYes (ar, en, he) | notice after «نعم»: سجّلنا ذلك، شكرًا. / Noted, thank you. / נרשם, תודה. |
 
-
 ### D122: «قدّم طلبًا وسجّل للمؤتمر» (14 Dec 2026, Mostafa's yes, live 14 Dec)
 
 | File | Key | Change |
@@ -3276,6 +3275,7 @@ No other new string in D102 (the hero, the closing band, the fade above the tab 
 | guidance | hub.conference.title, sub, book, events (ar, en, he) | Home card for a member approved from the conference card: المؤتمر السنوي لمشبك / العضوية فعّالة الآن. التسجيل للمؤتمر من صفحة الفعاليات، وفيها تظهر التفاصيل عند نشرها. / حجز مقعد / صفحة الفعاليات; Mashbak annual conference / Your membership is active. Conference registration is on the events page, where the details appear once published. / Book a seat / Events page; הכנס השנתי של משבק / החברות פעילה. ההרשמה לכנס בעמוד האירועים, ושם יופיעו הפרטים כשיתפרסמו. / שריון מקום / עמוד האירועים |
 | app-dictionary | apply.cameFor (ar, en, he) | Admin > Applications, one application: جاء الطلب من بطاقة المؤتمر / Came from the conference card / הבקשה הגיעה מכרטיס הכנס |
 | app-dictionary | apply.cameForLabel (ar, en, he) | screen reader label of that row: مصدر الطلب / Where the application came from / מקור הבקשה |
+
 ### D123: auto-accept list (14 Dec 2026, Mostafa's yes, live 14 Dec)
 
 | File | Key | Change |
