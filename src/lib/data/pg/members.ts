@@ -39,7 +39,7 @@ async function connectionsWith(c: Db, viewerId: string, others: string[]): Promi
 export const membersRepo: Pick<
   Repo,
   "updateProfile" | "listMembers" | "getMember" | "memberStats" | "pendingCounts" | "setDeletionRequest" | "touchSeen"
-  | "listGroups" | "groupMembers" | "setGroupMember" | "adminGroupMembers" | "adminSetGroupMember" | "eventAttendees" | "afterEventCandidates"
+  | "listGroups" | "groupMembers" | "setGroupMember" | "adminGroupMembers" | "adminSetGroupMember" | "eventAttendees" | "eventGoing" | "setMyGoing" | "afterEventCandidates"
 > = {
   async listGroups(viewerId) {
     return asViewer(async (c) =>
@@ -85,6 +85,23 @@ export const membersRepo: Pick<
     return asViewer(async (c) =>
       (await c.query("select mp.* from member_profiles mp where mp.id in (select public.event_attendees($1)) order by mp.full_name_en, mp.id limit 300", [eventId])).rows
         .map((r) => ({ ...plain<MemberCard>(r), connection: null, phone: null })));
+  },
+
+  // PLAN D124: the database decides who is listed and who may see the list (event_going, migration 0055)
+  async eventGoing(eventId, viewerId) {
+    if (!UUID.test(eventId)) return [];
+    return asViewer(async (c) => {
+      const people = (await c.query(
+        `select mp.* from public.event_going($1) g join member_profiles mp on mp.id = g.member_id order by g.registered_at desc, mp.id`, [eventId])).rows
+        .map((r) => plain<MemberCard>(r));
+      const cons = await connectionsWith(c, viewerId, people.map((m) => m.id));
+      return people.map((m) => ({ ...m, connection: cons.get(m.id) ?? null, phone: null }));
+    });
+  },
+
+  async setMyGoing(eventId, show) {
+    if (!UUID.test(eventId)) return;
+    await asViewer(async (c) => { await c.query("select public.set_my_going($1, $2)", [eventId, show]); });
   },
 
   async afterEventCandidates(viewerId) {

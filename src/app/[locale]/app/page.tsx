@@ -8,6 +8,8 @@ import { Chevron } from "@/components/shell/page";
 import engagement from "@/i18n/messages/member-engagement.json";
 import guidance from "@/i18n/messages/guidance.json";
 import { Avatar } from "@/components/ui";
+import { GoingFaces } from "@/components/app/Going";
+import { GOING_MIN, goingSummary } from "@/lib/going";
 import { helpedCount, JobRow } from "@/components/v2";
 import { JobsAskLine } from "@/components/app/JobsAskLine";
 import { ProfileCompletion } from "@/components/app/ProfileCompletion";
@@ -220,6 +222,11 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
   const person = (giver ? helpees : people).find((x) => !taken.has(x.m.id)) ?? people.find((x) => !taken.has(x.m.id)) ?? null;
   const event = upcoming.find((x) => x.e.id !== soon?.id) ?? null;
   const ask = recommendAsks(asksAll, v, v.id, { limit: 1 })[0] ?? null;
+  // Who's coming on the event row (D124): a few faces and the count, from the 3rd registration
+  const eventGoing = event && event.e.registered_count >= GOING_MIN
+    ? goingSummary(await repo.eventGoing(event.e.id, v.id).catch(() => []), event.e.registered_count, v,
+      event.e.my_registration?.status === "registered" || event.e.my_registration?.status === "attended")
+    : null;
   const E = engagement[locale].asks;
   const rows = [person, event, ask].filter(Boolean).length;
   // A quiet week (no event or no post): a second person takes the free row
@@ -498,7 +505,13 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
               {event ? (
                 <WeekRow href={`${b}/events/${event.e.id}`} testid="home-events" label={event.e.my_registration?.status === "registered" ? `${H.kinds.event} · ${t.events.registered}` : H.kinds.event}
                   icon={<DateTile iso={event.e.starts_at} locale={locale} />}
-                  title={tr(event.e.title, locale)} meta={<><bdi>{when(event.e.starts_at)}</bdi> · {event.e.is_online ? t.events.online : tr(event.e.location, locale)}</>} reason={say(event.why)} />
+                  title={tr(event.e.title, locale)} meta={<><bdi>{when(event.e.starts_at)}</bdi> · {event.e.is_online ? t.events.online : tr(event.e.location, locale)}</>} reason={say(event.why)}
+                  foot={eventGoing?.show && (
+                    <span className="mt-1.5 flex items-center gap-2" data-testid="home-going">
+                      {eventGoing.faces.length > 0 && <GoingFaces people={eventGoing.faces.slice(0, 3)} more={0} locale={locale} size={24} />}
+                      <span className="text-[13px] leading-5 text-ink-2" dir="auto">{fmt(guidance[locale].hub.going.count, { n: event.e.registered_count })}</span>
+                    </span>
+                  )} />
               ) : !soon && (
                 /* No event scheduled: the question about the next topic lives on the Events tab */
                 <WeekRow href={`${b}/events`} testid="home-events" label={H.kinds.event} icon={<IconDisc><CalendarDays className="h-5 w-5" aria-hidden /></IconDisc>} title={N.noEvents} />
@@ -575,8 +588,9 @@ function DateTile({ iso, locale }: { iso: string; locale: Locale }) {
 }
 
 /** One row of "This week for you": what kind of thing it is, its title, one line of detail and the reason it is here. */
-function WeekRow({ href, testid, label, icon, title, meta, reason, tone }: {
+function WeekRow({ href, testid, label, icon, title, meta, reason, tone, foot }: {
   href: string; testid: string; label: string; icon: React.ReactNode; title: string; meta?: React.ReactNode; reason?: string; tone?: "sand" | "mint";
+  foot?: React.ReactNode;
 }) {
   return (
     <Link href={href} className="row items-start py-4" data-testid={testid}>
@@ -586,6 +600,7 @@ function WeekRow({ href, testid, label, icon, title, meta, reason, tone }: {
         <span className="line-clamp-2 text-[16px] font-bold leading-6 text-ink" dir="auto">{title}</span>
         {meta && <span className="line-clamp-2 text-[14px] leading-6 text-ink-2" dir="auto">{meta}</span>}
         {reason && <span className="mt-0.5 flex items-start gap-1 text-[14px] leading-6 text-green-deep" data-testid="why"><span className="line-clamp-2 min-w-0" dir="auto">{reason}</span></span>}
+        {foot}
       </span>
       <Chevron />
     </Link>

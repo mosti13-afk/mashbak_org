@@ -15,7 +15,8 @@ import { siteDict } from "@/i18n/site";
 import { displayName, fmtDate, fmtTime } from "@/lib/format";
 import type { EventWithStats, Profile } from "@/lib/types";
 import { loginPath } from "@/server/actions/back";
-import { cancelEvent, registerEvent } from "@/server/actions/community";
+import { cancelEvent, registerEvent, setGoingVisible } from "@/server/actions/community";
+import { GoingMine } from "@/components/app/Going";
 import { DoneCard } from "@/components/shell/page";
 
 // Ported from H/06-source-code/src/components/EventDetail.tsx.
@@ -69,12 +70,16 @@ function memberAction(e: EventWithStats, locale: Locale, t: Dict, C: CommunityDi
   return (
     <form action={registerEvent}>{hidden}
       <SubmitButton className="btn btn-primary btn-lg w-full">{left === 0 ? t.events.joinWaitlist : t.events.register}</SubmitButton>
+      {/* D124: booking shows the member's name and photo among those registered; said before the tap */}
+      <p className="t-small mt-1.5 text-center" data-testid="going-note">{guidance[locale].hub.going.note}</p>
     </form>
   );
 }
 
-export async function EventDetail({ e, locale, t, viewer, backHref, member, extra }: {
+export async function EventDetail({ e, locale, t, viewer, backHref, member, extra, going }: {
   e: EventWithStats; locale: Locale; t: Dict; viewer: Profile | null; backHref: string; member?: MemberMode;
+  /** "Who's coming" (D124), right under the date, place and seats; given only when it shows (from the 3rd registration) */
+  going?: ReactNode;
   /** Shown under the ticket and above the room kept for the phone's action bar, so the bar never covers it (the door
    *  helper's link was hidden under the waitlist bar on a phone: D97) */
   extra?: ReactNode;
@@ -121,12 +126,19 @@ export async function EventDetail({ e, locale, t, viewer, backHref, member, extr
         </Fact>
         <Fact icon={e.is_online ? <Video className="h-[18px] w-[18px]" /> : <MapPin className="h-[18px] w-[18px]" />}>{e.is_online ? t.events.online : tr(e.location, locale)}</Fact>
         {/* Seats (UX review 13 Nov 2026, item 1): "full", a few seats left, or how many registered; never a large number of empty seats */}
-        {!past && !off && (left === 0 || seatNote(locale, e.capacity, e.registered_count)) && (
+        {/* With "who's coming" on screen (D124) the count is said there; a few seats left still shows here */}
+        {!past && !off && (left === 0 || (seatNote(locale, e.capacity, e.registered_count) && !(going && (left === null || left > 10)))) && (
           <Fact icon={<Users className="h-[18px] w-[18px]" />}>
             <span className="text-green-deep">{left === 0 ? t.events.full : seatNote(locale, e.capacity, e.registered_count)}</span>
           </Fact>
         )}
       </div>
+      {going}
+      {/* D124: whether the member's name shows among those registered (a waitlist place is not listed), and the one tap
+          that changes it; on the page, not in the phone's action bar */}
+      {member && reg?.status === "registered" && !past && !off && (
+        <div className="mt-2 px-1"><GoingMine shown={reg.show_going !== false} locale={locale} eventId={e.id} action={setGoingVisible} /></div>
+      )}
 
       {member && holds && e.is_online && e.online_url && (
         <a href={e.online_url} target="_blank" rel="noopener noreferrer" className="btn btn-outline mt-3 w-full" data-testid="online-link">
