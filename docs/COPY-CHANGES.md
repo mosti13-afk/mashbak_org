@@ -3267,3 +3267,10 @@ No other new string in D102 (the hero, the closing band, the fade above the tab 
 | guidance | hub.talked.remindTitle, remindSub, talkedNow, profile (ar, en, he) | after «ليس بعد», for a week: رسالة قصيرة إلى {name}؟ / الرسالة الأولى جاهزة، ويمكن تعديلها قبل الإرسال. / تحدّثنا / صفحة {name} (when the member does not share a phone); A short message to {name}? / The first message is ready, and you can change it before you send it. / We talked / {name}'s page; הודעה קצרה אל {name}? / ההודעה הראשונה מוכנה, ואפשר לשנות אותה לפני השליחה. / דיברנו / הדף של {name} |
 | guidance | hub.talked.doneYes (ar, en, he) | notice after «نعم»: سجّلنا ذلك، شكرًا. / Noted, thank you. / נרשם, תודה. |
 
+### D123: auto-accept list (14 Dec 2026, waiting for Mostafa's yes to go live)
+
+| File | Key | Change |
+|---|---|---|
+| public-site | application.acceptedTitle, acceptedBody, acceptedCta (ar, en, he) | confirmation page when the application was accepted at once: تمّ قبول طلبك / أهلًا وسهلًا في مشبك. أرسلنا رسالة الترحيب إلى بريدك الإلكتروني، والدخول يكون بالبريد الإلكتروني الذي قُدّم به الطلب. / تسجيل الدخول; Your application is accepted / Welcome to Mashbak. We've emailed you a welcome message. Sign in with the email you applied with. / Sign in; הבקשה אושרה / ברוכים הבאים למשבק. שלחנו הודעת ברוכים הבאים למייל, והכניסה לפלטפורמה היא עם המייל שאיתו הוגשה הבקשה. / כניסה |
+| admin-ops | applications.autoAccept.* (ar, en, he) | admin page and link: قائمة القبول التلقائي / من يقدّم طلبًا بهذا البريد أو الهاتف يُقبل فورًا. تُحذف القائمة تلقائيًا بعد 30 يومًا. / بريد إلكتروني أو رقم هاتف في كل سطر / ملاحظة (اختياري) / مثلًا: مدعوّو المؤتمر / إضافة إلى القائمة / أُضيف إلى القائمة: {n} / أسطر لم تُحفظ لأنها ليست بريدًا ولا هاتفًا: {n} / في القائمة الآن: {n} / القائمة فارغة. / حذف / قُبل الطلب / حتى {when}; English and Hebrew equivalents |
+| admin-ops | auditActions preapproved.add, preapproved.remove, application.auto_approve (ar, en, he) | audit log labels: إضافة إلى قائمة القبول التلقائي / حذف من قائمة القبول التلقائي / قبول تلقائي لطلب |

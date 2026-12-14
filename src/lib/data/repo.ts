@@ -7,6 +7,9 @@ import type {
   PublicProfile, RegisterOutcome, CancelResult, ConnectResult, ReferralResult, CvChoice, PendingCounts, ReferralCv, CheckinPreview,
   AskInput, AskReplyResult, BroadcastInput, BroadcastRow, DigestRun, AssistantMember, AiUsageSummary,
 } from "../types";
+import type { PreapprovedEntry } from "../preapproved";
+
+export interface PreapprovedRow { id: string; kind: "email" | "phone"; value: string; note: string | null; created_at: string; used_at: string | null; expires_at: string }
 
 export interface EventSurvey { rating: number; comment: string; improve: string }
 
@@ -180,6 +183,13 @@ export interface Repo {
   listTalked(viewerId: string): Promise<{ connection_id: string; answer: "yes" | "not_yet"; answered_at: string }[]>;
   /** The asker of an accepted request answers «نعم» (yes) or «ليس بعد»; false when it is not theirs or not accepted. */
   answerTalked(id: string, viewerId: string, yes: boolean): Promise<boolean>;
+  /** Auto-accept list (PLAN D123, migration 0054): admins only; a visitor or member reads nothing and writes nothing. */
+  listPreapproved(): Promise<PreapprovedRow[]>;
+  /** Adds entries (existing ones get a fresh 30 days). Returns how many were new. */
+  addPreapproved(entries: PreapprovedEntry[], note: string | null): Promise<number>;
+  removePreapproved(id: string): Promise<void>;
+  /** After the join form stored an application: accepts it when its email or phone is on the list; null otherwise. */
+  autoApproveListed(email: string): Promise<Application | null>;
 
   // jobs & referrals
   /** withInsiders: only jobs with at least one insider (insiders_count > 0), filtered in SQL before the limit.

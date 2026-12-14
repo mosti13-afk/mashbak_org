@@ -413,7 +413,8 @@ export type AuditAction =
   | "company.sync" | "broadcast.send"
   | "phone.verify" | "account.open_by_phone" | "whatsapp.optout" | "members.export" | "cv.view"
   | "event.whatsapp" | "event.autoflow" | "event.answer" | "campaign.send" | "campaign.test" | "whatsapp.reply"
-  | "calendar.connect" | "calendar.disconnect";
+  | "calendar.connect" | "calendar.disconnect"
+  | "preapproved.add" | "preapproved.remove" | "application.auto_approve";
 export interface AuditEntry { id: number; actor: string | null; actor_name: string | null; action: AuditAction; detail: Record<string, unknown>; created_at: string }
 export type MessageStatus = "pending" | "sent" | "failed" | "skipped" | "simulated";
 export interface MessageLogRow {

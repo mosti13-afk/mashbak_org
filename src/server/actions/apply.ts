@@ -81,6 +81,18 @@ export async function submitApplication(f: FormData) {
     if (v && !known.has(`${type}:${v}`)) await repo.suggestDropdown(type, v).catch(() => undefined);
   }
   await recordEvent({ event: "application_submitted", path: page });
+  // PLAN D123: an email or phone on the admins' auto-accept list is accepted at once and gets the usual welcome instead
+  // of the "received" confirmation. Only the person who applied learns it, on their own confirmation page. A failure here
+  // leaves the application pending for an admin, as before.
+  const accepted = await repo.autoApproveListed(input.email).catch((e) => {
+    console.error(JSON.stringify({ severity: "ERROR", message: "autoApproveListed failed", code: (e as { code?: string })?.code ?? null }));
+    return null;
+  });
+  if (accepted) {
+    if (await hit("apply:mail:all", MAIL_DAILY.hits, MAIL_DAILY.windowSec).catch(() => true)) await onApplicationReviewed(accepted, "approved", null);
+    else console.error(JSON.stringify({ severity: "ERROR", message: "application mail day cap reached", cap: MAIL_DAILY.hits }));
+    redirect(`${page}?ok=accepted`);
+  }
   // The application is stored: a counter error must not turn that into an error page (the mail then goes out)
   if (await hit("apply:mail:all", MAIL_DAILY.hits, MAIL_DAILY.windowSec).catch(() => true)) await onApplicationSubmitted(input);
   else console.error(JSON.stringify({ severity: "ERROR", message: "application mail day cap reached", cap: MAIL_DAILY.hits }));
