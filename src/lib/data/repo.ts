@@ -192,8 +192,11 @@ export interface Repo {
   /** Adds entries (existing ones get a fresh 30 days). Returns how many were new. */
   addPreapproved(entries: PreapprovedEntry[], note: string | null): Promise<number>;
   removePreapproved(id: string): Promise<void>;
-  /** After the join form stored an application: accepts it when its email or phone is on the list; null otherwise. */
-  autoApproveListed(email: string): Promise<Application | null>;
+  /** After the join form stored an application: accepts it when its email or phone is on the list (each entry once);
+   *  byEmail = an email entry matched. Null otherwise. */
+  autoApproveListed(email: string): Promise<{ app: Application; byEmail: boolean } | null>;
+  /** After an admin added entries: the pending applications that already match, accepted now. Admins only. */
+  approveListedPending(): Promise<Application[]>;
 
   // jobs & referrals
   /** withInsiders: only jobs with at least one insider (insiders_count > 0), filtered in SQL before the limit.

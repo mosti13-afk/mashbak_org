@@ -92,9 +92,11 @@ export async function submitApplication(f: FormData) {
     return null;
   });
   if (accepted) {
-    if (await hit("apply:mail:all", MAIL_DAILY.hits, MAIL_DAILY.windowSec).catch(() => true)) await onApplicationReviewed(accepted, "approved", null);
+    if (await hit("apply:mail:all", MAIL_DAILY.hits, MAIL_DAILY.windowSec).catch(() => true)) await onApplicationReviewed(accepted.app, "approved", null);
     else console.error(JSON.stringify({ severity: "ERROR", message: "application mail day cap reached", cap: MAIL_DAILY.hits }));
-    redirect(`${page}?ok=accepted`);
+    // Only an email entry says so on the page: a phone match shows the usual page (the welcome still goes out), so the
+    // page never tells a visitor that a phone number is on the list
+    redirect(`${page}?ok=${accepted.byEmail ? "accepted" : "1"}`);
   }
   // The application is stored: a counter error must not turn that into an error page (the mail then goes out)
   if (await hit("apply:mail:all", MAIL_DAILY.hits, MAIL_DAILY.windowSec).catch(() => true)) await onApplicationSubmitted(input);

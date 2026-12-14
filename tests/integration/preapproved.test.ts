@@ -65,7 +65,9 @@ describe("the auto-accept list", () => {
     const email = mail();
     await list(email);
     expect(await repo.createApplication(form(email.toUpperCase(), phone()))).toBe("ok");
-    const app = await repo.autoApproveListed(email.toUpperCase());
+    const r = await repo.autoApproveListed(email.toUpperCase());
+    expect(r?.byEmail).toBe(true);
+    const app = r?.app;
     expect(app?.status).toBe("approved");
     expect(await statusOf(email)).toEqual({ status: "approved", review_note: "auto: preapproved list" });
     expect((await service("select used_at from preapproved_contacts where value = $1", [email])).rows[0].used_at).not.toBeNull();
@@ -80,7 +82,9 @@ describe("the auto-accept list", () => {
     await list(local);
     const email = mail();
     expect(await repo.createApplication(form(email, `+972 0${tel.slice(4)}`))).toBe("ok");
-    expect((await repo.autoApproveListed(email))?.status).toBe("approved");
+    const r = await repo.autoApproveListed(email);
+    expect(r?.app.status).toBe("approved");
+    expect(r?.byEmail).toBe(false); // the page then shows the usual confirmation
 
     const other = mail();
     expect(await repo.createApplication(form(other, phone()))).toBe("ok");
@@ -113,7 +117,77 @@ describe("the auto-accept list", () => {
     expect(await repo.createApplication(form(email, phone()))).toBe("ok");
     // an account opened in between (for example by phone) waits as a pending profile
     const id = await makeMember({ email, status: "pending" });
-    expect((await repo.autoApproveListed(email))?.status).toBe("approved");
+    expect((await repo.autoApproveListed(email))?.app.status).toBe("approved");
     expect((await service<{ status: string }>("select status::text as status from profiles where id = $1", [id])).rows[0].status).toBe("active");
+  });
+
+  it("each entry is used once; pasting it again makes it usable again", async () => {
+    const email = mail();
+    await list(email);
+    await repo.createApplication(form(email, phone()));
+    expect(await repo.autoApproveListed(email)).not.toBeNull();
+    // the person is rejected later and applies again: the used entry does not accept them a second time
+    await service("update applications set status = 'rejected', reviewed_at = now() where lower(email) = $1", [email]);
+    expect(await repo.createApplication(form(email, phone()))).toBe("ok");
+    expect(await repo.autoApproveListed(email)).toBeNull();
+    expect((await statusOf(email)).status).toBe("pending");
+    await list(email);
+    expect((await service("select used_at from preapproved_contacts where value = $1", [email])).rows[0].used_at).toBeNull();
+    expect((await repo.autoApproveListed(email))?.app.status).toBe("approved");
+  });
+
+  it("a listed phone accepts one person: a second stranger with the same phone stays pending", async () => {
+    const tel = phone();
+    await list(tel);
+    const first = mail();
+    await repo.createApplication(form(first, tel));
+    expect((await repo.autoApproveListed(first))?.byEmail).toBe(false);
+    const stranger = mail();
+    expect(await repo.createApplication(form(stranger, tel))).toBe("ok");
+    expect(await repo.autoApproveListed(stranger)).toBeNull();
+    expect((await statusOf(stranger)).status).toBe("pending");
+  });
+
+  it("a listed phone that another application or a member already carries accepts no one", async () => {
+    const tel = phone();
+    const earlier = mail();
+    await repo.createApplication(form(earlier, tel)); // not listed yet: stays pending
+    await list(tel.replace("+972", "0"));
+    const next = mail();
+    await repo.createApplication(form(next, tel));
+    expect(await repo.autoApproveListed(next)).toBeNull();
+
+    const memberPhone = phone();
+    await makeMember({ phone: memberPhone });
+    await list(memberPhone);
+    const other = mail();
+    await repo.createApplication(form(other, memberPhone));
+    expect(await repo.autoApproveListed(other)).toBeNull();
+    expect((await statusOf(other)).status).toBe("pending");
+    expect((await service("select used_at from preapproved_contacts where value = $1", [memberPhone])).rows[0].used_at).toBeNull();
+  });
+
+  it("when both the email and the phone are listed, both entries are used", async () => {
+    const [email, tel] = [mail(), phone()];
+    await list(`${email}\n${tel}`);
+    await repo.createApplication(form(email, tel));
+    expect((await repo.autoApproveListed(email))?.byEmail).toBe(true);
+    expect((await service("select count(*)::int as n from preapproved_contacts where value = any($1) and used_at is not null", [[email, tel]])).rows[0].n).toBe(2);
+  });
+
+  it("adding entries accepts a pending application that already matches, once; only admins can run it", async () => {
+    const email = mail();
+    await repo.createApplication(form(email, phone()));
+    await list(email);
+    expect((await statusOf(email)).status).toBe("pending");
+    await admin();
+    const now = await repo.approveListedPending();
+    expect(now.filter((a) => a.email === email).map((a) => a.status)).toEqual(["approved"]);
+    expect((await repo.approveListedPending()).some((a) => a.email === email)).toBe(false);
+    expect((await statusOf(email)).status).toBe("approved");
+    signIn(await makeMember());
+    await expect(repo.approveListedPending()).rejects.toThrow();
+    signIn(null);
+    await expect(repo.approveListedPending()).rejects.toThrow();
   });
 });

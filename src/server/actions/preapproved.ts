@@ -6,6 +6,7 @@ import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 import { repo } from "@/lib/data";
 import { parsePreapproved } from "@/lib/preapproved";
 import { requireAdmin } from "@/lib/session";
+import { onApplicationReviewed } from "@/server/notify/hooks";
 
 // Auto-accept list (PLAN D123, Mostafa 14 Dec 2026): admins paste the emails and phones of people they invite; an
 // application from one of them is accepted at once (server/actions/apply.ts, migration 0054). Admins only.
@@ -19,7 +20,7 @@ const AddSchema = z.object({
   note: z.string().trim().max(200).optional().transform((v) => v || null),
 });
 
-/** Adds the pasted contacts. Redirects with ?added=<new>&invalid=<unreadable lines>. */
+/** Adds the pasted contacts. Redirects with ?added=<new>&invalid=<unreadable lines>&accepted=<pending applications accepted now>. */
 export async function addPreapproved(f: FormData) {
   const locale = loc(f);
   await requireAdmin(locale);
@@ -28,7 +29,10 @@ export async function addPreapproved(f: FormData) {
   if (!r.success) redirect(`${page}?error=1`);
   const { entries, invalid } = parsePreapproved(r.data.list);
   const added = await repo.addPreapproved(entries, r.data.note);
-  redirect(`${page}?added=${added}&invalid=${invalid}`);
+  // Pending applications that already match are accepted now, each with the usual welcome (once: it is no longer pending)
+  const accepted = await repo.approveListedPending();
+  for (const app of accepted) await onApplicationReviewed(app, "approved", null).catch(() => undefined);
+  redirect(`${page}?added=${added}&invalid=${invalid}&accepted=${accepted.length}`);
 }
 
 export async function removePreapproved(f: FormData) {
