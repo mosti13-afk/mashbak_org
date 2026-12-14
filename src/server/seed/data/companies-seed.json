@@ -6039,6 +6039,24 @@
       "is_partner": false
     },
     {
+      "slug": "milotal",
+      "name": "Milotal",
+      "name_ar": "ميلوتال",
+      "name_he": "מילוטל",
+      "website": "https://milotal.com",
+      "sector": "Food",
+      "careers_url": null,
+      "aliases": [
+        "milotal",
+        "ميلوتال",
+        "מילוטל",
+        "milotal.com"
+      ],
+      "location_filter": "israel",
+      "sync_enabled": false,
+      "is_partner": true
+    },
+    {
       "slug": "diplomat",
       "name": "Diplomat",
       "name_ar": "دبلومات",
