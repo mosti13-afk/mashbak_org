@@ -25,8 +25,10 @@ declare me uuid := auth.uid();
 begin
   if me is null or p_yes is null then return false; end if;
   if not exists (select 1 from connections where id = p_id and requester_id = me and status = 'accepted'
-                   -- not before Home asks (day 7; 6 days covers the Jerusalem day boundary)
-                   and responded_at <= now() - interval '6 days') then
+                   -- not before Home asks: the same Jerusalem calendar day 7 as pickTalked (talked.ts), so a tap on
+                   -- the card is never refused around midnight or a clock change
+                   and (now() at time zone 'Asia/Jerusalem')::date
+                       - (responded_at at time zone 'Asia/Jerusalem')::date >= 7) then
     return false;
   end if;
   insert into connection_talked (connection_id, member_id, answer)

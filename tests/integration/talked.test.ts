@@ -59,6 +59,22 @@ describe("answerTalked and listTalked", () => {
     expect((await service("select 1 from connection_talked where connection_id = $1", [id])).rowCount).toBe(0);
   });
 
+  it("follows Home's Jerusalem calendar days: day 6 is refused even after 6 full days, day 7 is answered at any hour", async () => {
+    const at = async (days: number, time: string) => {
+      const c = await connection();
+      await service(
+        "update connections set responded_at = (((now() at time zone 'Asia/Jerusalem')::date - $2::int) + $3::time) at time zone 'Asia/Jerusalem' where id = $1",
+        [c.id, days, time]);
+      return c;
+    };
+    // 6 calendar days ago at 00:00:01: more than 6 days have usually passed, but Home does not ask until day 7
+    const early = await at(6, "00:00:01");
+    expect(await asMember(early.a, () => repo.answerTalked(early.id, early.a, false))).toBe(false);
+    // 7 calendar days ago at 23:59:59: Home asks today, so the tap counts even just after midnight
+    const late = await at(7, "23:59:59");
+    expect(await asMember(late.a, () => repo.answerTalked(late.id, late.a, false))).toBe(true);
+  });
+
   it("the answer is private to the asker: the other member and a stranger read nothing, and no one writes the table directly", async () => {
     const { id, a, b } = await connection();
     const stranger = await makeMember();
