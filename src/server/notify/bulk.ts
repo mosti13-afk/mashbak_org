@@ -485,7 +485,7 @@ export const AI_STALE_MIN = 15;
  *  months. The privacy policy states it; change both together. */
 export const RETENTION_MONTHS = 12;
 
-export async function cleanupM5(): Promise<{ verifications: number; webhookEvents: number; staleAi: number; rateLimits: number; loginCodes: number; privateText: number; rejected: number; sendLog: number; waInbox: number }> {
+export async function cleanupM5(): Promise<{ verifications: number; webhookEvents: number; staleAi: number; rateLimits: number; loginCodes: number; privateText: number; rejected: number; sendLog: number; waInbox: number; preapproved: number }> {
   try {
     return await withService(async (c) => ({
       verifications: (await c.query("delete from phone_verifications where expires_at < now() - interval '1 day'")).rowCount ?? 0,
@@ -514,9 +514,11 @@ export async function cleanupM5(): Promise<{ verifications: number; webhookEvent
         [RETENTION_MONTHS],
       )).rowCount ?? 0,
       waInbox: (await c.query("delete from wa_messages where created_at < now() - make_interval(months => $1)", [RETENTION_MONTHS])).rowCount ?? 0,
+      // PLAN D123: the auto-accept list keeps an invited contact 30 days
+      preapproved: (await c.query("delete from preapproved_contacts where expires_at < now()")).rowCount ?? 0,
     }));
   } catch (e) {
     log("ERROR", "cleanupM5 failed", { error: errMsg(e) });
-    return { verifications: 0, webhookEvents: 0, staleAi: 0, rateLimits: 0, loginCodes: 0, privateText: 0, rejected: 0, sendLog: 0, waInbox: 0 };
+    return { verifications: 0, webhookEvents: 0, staleAi: 0, rateLimits: 0, loginCodes: 0, privateText: 0, rejected: 0, sendLog: 0, waInbox: 0, preapproved: 0 };
   }
 }

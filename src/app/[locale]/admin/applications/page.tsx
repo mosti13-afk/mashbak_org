@@ -69,7 +69,10 @@ export default async function Applications({ params, searchParams }: { params: P
   );
   return (
     <>
-      <PageHeader title={t.admin.nav.applications} />
+      <PageHeader title={t.admin.nav.applications} actions={
+        /* PLAN D123: the auto-accept list for people invited personally */
+        <Link href={`${b}/auto-accept`} className="btn btn-outline" data-testid="auto-accept-link">{OP.autoAccept.open}</Link>
+      } />
       {/* R17: moving an application back to pending while the same person has another pending one */}
       {sp(q.error) === "dup" && <Notice tone="red">{adminDict[locale].ui.errDupPending}</Notice>}
       {sp(q.done) === "approved" && <div data-testid="review-done"><Notice>{L.doneApproved}</Notice></div>}

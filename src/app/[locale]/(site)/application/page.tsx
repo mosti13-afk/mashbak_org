@@ -37,6 +37,22 @@ export default async function Application({ params, searchParams }: { params: Pr
   const viewer = await getViewer();
   if (viewer && (viewer.status === "active" || viewer.role === "admin")) redirect(`/${locale}/app`); // bug report #8
 
+  // PLAN D123: the email or phone was on the admins' auto-accept list, so the application is already accepted
+  if (sp(q.ok) === "accepted") {
+    return (
+      <div className="container-x max-w-3xl py-10 sm:py-16" data-testid="application-accepted">
+        <ClearApplyDraft />
+        <span className="grid h-14 w-14 place-items-center rounded-[20px] bg-mint-soft text-green-deep"><BadgeCheck className="h-6 w-6" /></span>
+        <h1 className="mt-5 t-h1">{t.application.acceptedTitle}</h1>
+        <p className="mt-2 text-[16px] leading-8 text-ink-2">{t.application.acceptedBody}</p>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Link href={loginPath(locale)} className="btn btn-primary">{t.application.acceptedCta}</Link>
+          <Link href={`/${locale}`} className="btn btn-ghost">{t.nav.backHome}</Link>
+        </div>
+      </div>
+    );
+  }
+
   if (sp(q.ok)) {
     const S = t.application.confirmation;
     const wa = whatsappConfigured();

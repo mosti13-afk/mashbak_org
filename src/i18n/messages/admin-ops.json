@@ -38,7 +38,8 @@
       "rejectSend": "رفض الطلب",
       "approveTitle": "قبول الطلب: {name}",
       "approveBody": "سنرسل رسالة الترحيب الآن بالبريد وواتساب.",
-      "approveSend": "قبول وإرسال الترحيب"
+      "approveSend": "قبول وإرسال الترحيب",
+      "autoAccept": {"title": "قائمة القبول التلقائي", "hint": "من يقدّم طلبًا بهذا البريد أو الهاتف يُقبل فورًا. تُحذف القائمة تلقائيًا بعد 30 يومًا.", "label": "بريد إلكتروني أو رقم هاتف في كل سطر", "note": "ملاحظة (اختياري)", "notePh": "مثلًا: مدعوّو المؤتمر", "add": "إضافة إلى القائمة", "added": "أُضيف إلى القائمة: {n}", "invalid": "أسطر لم تُحفظ لأنها ليست بريدًا ولا هاتفًا: {n}", "count": "في القائمة الآن: {n}", "empty": "القائمة فارغة.", "remove": "حذف", "used": "قُبل الطلب", "expires": "حتى {when}", "open": "قائمة القبول التلقائي", "email": "بريد", "phone": "هاتف"}
     },
     "events": {
       "draftHint": "تبقى الفعالية مسودة حتى اختيار \"منشور\".",
@@ -106,6 +107,9 @@
       "whatsapp.optout": "إيقاف رسائل واتساب لعضو",
       "calendar.connect": "ربط تقويم Google",
       "calendar.disconnect": "فصل تقويم Google",
+      "preapproved.add": "إضافة إلى قائمة القبول التلقائي",
+      "preapproved.remove": "حذف من قائمة القبول التلقائي",
+      "application.auto_approve": "قبول تلقائي لطلب",
       "phone.verify": "تأكيد رقم هاتف",
       "account.open_by_phone": "أول دخول برقم الهاتف"
     },
@@ -155,7 +159,8 @@
       "rejectSend": "Reject application",
       "approveTitle": "Approve application: {name}",
       "approveBody": "The welcome message is sent now by email and WhatsApp.",
-      "approveSend": "Approve and send the welcome"
+      "approveSend": "Approve and send the welcome",
+      "autoAccept": {"title": "Auto-accept list", "hint": "Anyone who applies with one of these emails or phones is accepted at once. The list is deleted automatically after 30 days.", "label": "One email or phone number per line", "note": "Note (optional)", "notePh": "For example: conference invitees", "add": "Add to the list", "added": "Added to the list: {n}", "invalid": "Lines not saved because they are not an email or a phone: {n}", "count": "On the list now: {n}", "empty": "The list is empty.", "remove": "Remove", "used": "Accepted", "expires": "Until {when}", "open": "Auto-accept list", "email": "Email", "phone": "Phone"}
     },
     "events": {
       "draftHint": "The event stays a draft until you choose Published.",
@@ -223,6 +228,9 @@
       "whatsapp.optout": "WhatsApp messages stopped for a member",
       "calendar.connect": "Google Calendar connected",
       "calendar.disconnect": "Google Calendar disconnected",
+      "preapproved.add": "Added to the auto-accept list",
+      "preapproved.remove": "Removed from the auto-accept list",
+      "application.auto_approve": "Application accepted automatically",
       "phone.verify": "Phone number verified",
       "account.open_by_phone": "First sign-in by phone number"
     },
@@ -272,7 +280,8 @@
       "rejectSend": "דחיית הבקשה",
       "approveTitle": "אישור הבקשה: {name}",
       "approveBody": "הודעת הברוכים הבאים תישלח עכשיו במייל ובוואטסאפ.",
-      "approveSend": "אישור ושליחת הודעת הברוכים הבאים"
+      "approveSend": "אישור ושליחת הודעת הברוכים הבאים",
+      "autoAccept": {"title": "רשימת אישור אוטומטי", "hint": "מי שמגישים בקשה עם המייל או הטלפון האלה מאושרים מיד. הרשימה נמחקת אוטומטית אחרי 30 יום.", "label": "מייל או מספר טלפון בכל שורה", "note": "הערה (רשות)", "notePh": "למשל: מוזמנים לכנס", "add": "הוספה לרשימה", "added": "נוספו לרשימה: {n}", "invalid": "שורות שלא נשמרו כי אינן מייל או טלפון: {n}", "count": "ברשימה עכשיו: {n}", "empty": "הרשימה ריקה.", "remove": "הסרה", "used": "אושרה", "expires": "עד {when}", "open": "רשימת אישור אוטומטי", "email": "מייל", "phone": "טלפון"}
     },
     "events": {
       "draftHint": "האירוע נשאר טיוטה עד שבוחרים \"פורסם\".",
@@ -340,6 +349,9 @@
       "whatsapp.optout": "עצירת הודעות וואטסאפ",
       "calendar.connect": "חיבור יומן Google",
       "calendar.disconnect": "ניתוק יומן Google",
+      "preapproved.add": "הוספה לרשימת אישור אוטומטי",
+      "preapproved.remove": "הסרה מרשימת אישור אוטומטי",
+      "application.auto_approve": "בקשה אושרה אוטומטית",
       "phone.verify": "אימות מספר טלפון",
       "account.open_by_phone": "כניסה ראשונה עם מספר טלפון"
     },

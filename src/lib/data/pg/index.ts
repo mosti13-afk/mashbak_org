@@ -17,6 +17,7 @@ import { jobsRepo } from "./jobs";
 import { membersRepo } from "./members";
 import { notificationsRepo } from "./notifications";
 import { notifyStoreRepo } from "./notify-store";
+import { preapprovedRepo } from "./preapproved";
 import { profilesRepo } from "./profiles";
 import { referralsRepo } from "./referrals";
 
@@ -28,7 +29,7 @@ import { referralsRepo } from "./referrals";
 const implemented = {
   ...contentRepo, ...eventsRepo, ...profilesRepo, ...notificationsRepo, ...adminRepo, ...auditRepo, ...analyticsRepo, ...notifyStoreRepo,
   ...membersRepo, ...connectionsRepo, ...jobsRepo, ...referralsRepo, ...companiesRepo, ...accountRepo,
-  ...asksRepo, ...careersRepo, ...broadcastsRepo, ...assistantRepo,
+  ...asksRepo, ...careersRepo, ...broadcastsRepo, ...assistantRepo, ...preapprovedRepo,
 };
 type Pending = Exclude<keyof Repo, keyof typeof implemented>;
 

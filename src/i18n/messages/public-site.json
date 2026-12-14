@@ -282,7 +282,10 @@
         "member": "هذا البريد الإلكتروني مرتبط بعضوية قائمة في مشبك. يمكنك تسجيل الدخول مباشرة.",
         "rate": "محاولات كثيرة في وقت قصير. يمكن المحاولة بعد قليل."
       },
-      "countryCode": "رمز الدولة"
+      "countryCode": "رمز الدولة",
+      "acceptedTitle": "تمّ قبول طلبك",
+      "acceptedBody": "أهلًا وسهلًا في مشبك. أرسلنا رسالة الترحيب إلى بريدك الإلكتروني، والدخول يكون بالبريد الإلكتروني الذي قُدّم به الطلب.",
+      "acceptedCta": "تسجيل الدخول"
     },
     "login": {
       "expired": "انتهت الجلسة، فلم يُحفظ الإجراء الأخير. يمكن تسجيل الدخول من جديد والمتابعة من الصفحة نفسها.",
@@ -615,7 +618,10 @@
         "member": "This email already belongs to a Mashbak member. You can sign in directly.",
         "rate": "Too many attempts. You can try again later."
       },
-      "countryCode": "Country code"
+      "countryCode": "Country code",
+      "acceptedTitle": "Your application is accepted",
+      "acceptedBody": "Welcome to Mashbak. We've emailed you a welcome message. Sign in with the email you applied with.",
+      "acceptedCta": "Sign in"
     },
     "login": {
       "expired": "Your session ended, so the last step was not saved. Sign in again to continue on the same page.",
@@ -948,7 +954,10 @@
         "member": "כתובת המייל הזו כבר שייכת לחשבון במשבק. אפשר להיכנס ישירות.",
         "rate": "יותר מדי ניסיונות. אפשר לנסות שוב מאוחר יותר."
       },
-      "countryCode": "קידומת מדינה"
+      "countryCode": "קידומת מדינה",
+      "acceptedTitle": "הבקשה אושרה",
+      "acceptedBody": "ברוכים הבאים למשבק. שלחנו הודעת ברוכים הבאים למייל, והכניסה לפלטפורמה היא עם המייל שאיתו הוגשה הבקשה.",
+      "acceptedCta": "כניסה"
     },
     "login": {
       "expired": "החיבור הסתיים, ולכן הפעולה האחרונה לא נשמרה. אפשר להתחבר שוב ולהמשיך מאותו עמוד.",
