@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
@@ -31,7 +32,12 @@ export async function addPreapproved(f: FormData) {
   const added = await repo.addPreapproved(entries, r.data.note);
   // Pending applications that already match are accepted now, each with the usual welcome (once: it is no longer pending)
   const accepted = await repo.approveListedPending();
-  for (const app of accepted) await onApplicationReviewed(app, "approved", null).catch(() => undefined);
+  for (const app of accepted) {
+    // Code only: the error detail can carry the applicant's personal data (as in apply.ts)
+    await onApplicationReviewed(app, "approved", null).catch((e) =>
+      console.error(JSON.stringify({ severity: "ERROR", message: "preapproved welcome failed", code: (e as { code?: string })?.code ?? null })));
+  }
+  if (accepted.length) revalidatePath("/", "layout");
   redirect(`${page}?added=${added}&invalid=${invalid}&accepted=${accepted.length}`);
 }
 
