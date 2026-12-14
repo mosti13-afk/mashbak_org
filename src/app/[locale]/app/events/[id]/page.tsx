@@ -5,6 +5,8 @@ import { QrCode } from "lucide-react";
 import { notFound } from "next/navigation";
 import { EventDetail, type RegNotice } from "@/components/EventDetail";
 import { PersonRow } from "@/components/v2";
+import { GoingCard } from "@/components/app/Going";
+import { GOING_MIN } from "@/lib/going";
 import { communityDict, memberDict } from "@/i18n/member";
 import guidance from "@/i18n/messages/guidance.json";
 import { EventSurvey } from "@/components/app/EventSurvey";
@@ -53,9 +55,14 @@ export default async function AppEvent({ params, searchParams }: { params: Promi
   const H = guidance[locale].hub.attendees;
   // A door helper of this event (13 Nov 2026) gets the way to the door page; admins use Admin
   const door = v.role !== "admin" && (await repo.atDoor(e.id).catch(() => false));
+  // Who's coming (D124): from the 3rd registration, on an upcoming published event
+  const upcoming = e.status === "published" && !hasEnded(e.ends_at);
+  const going = upcoming && e.registered_count >= GOING_MIN ? await repo.eventGoing(e.id, v.id).catch(() => []) : [];
+  const mine = e.my_registration?.status === "registered" || e.my_registration?.status === "attended";
   return (
     <>
       <EventDetail e={e} locale={locale} t={t} viewer={v} backHref={`/${locale}/app/events`} member={{ C: communityDict[locale], notice }}
+        going={upcoming && e.registered_count >= GOING_MIN && <GoingCard people={going} total={e.registered_count} viewer={v} viewerCounted={mine} locale={locale} href={`/${locale}/app/events/${e.id}/going`} />}
         extra={door && (
           <div className="mt-6">
             {/* A full page load, not an in-app move: the door page then has its own camera permission, so the scanner opens

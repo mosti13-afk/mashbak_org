@@ -108,6 +108,10 @@ export interface Repo {
   adminSetGroupMember(programId: string, who: { email?: string; memberId?: string }, on: boolean): Promise<"ok" | "not_found">;
   /** The other members who came to an event, for a member who came, until 14 days after it (0012). */
   eventAttendees(eventId: string): Promise<MemberCard[]>;
+  /** PLAN D124: registered members of an upcoming event who show their name, newest first, with the viewer's connection. */
+  eventGoing(eventId: string, viewerId: string): Promise<MemberCard[]>;
+  /** PLAN D124: show or hide the viewer's own name on an event's "who's coming" list. */
+  setMyGoing(eventId: string, show: boolean): Promise<void>;
   /** Home's "you met people at <event>?" card (28 Nov 2026): the events of the last 8 days the viewer came to, each with
    *  the others who came (event_attendees, so the D50 rules decide) and the viewer's connection with each of them. */
   afterEventCandidates(viewerId: string): Promise<{ event: { id: string; title: L10n; ends_at: string }; people: MemberCard[] }[]>;

@@ -168,6 +168,8 @@ export interface Registration {
   rsvp?: "confirmed" | "declined" | null;
   feedback?: "great" | "ok" | "improve" | null;
   absence_reason?: "emergency" | "timing" | "forgot" | null;
+  /** PLAN D124: the member's name shows on the event's "who's coming" list (new registrations yes, older ones no). */
+  show_going?: boolean;
 }
 
 export interface Job {

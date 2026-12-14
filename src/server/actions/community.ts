@@ -87,9 +87,24 @@ export async function registerEvent(f: FormData): Promise<void> {
   // confirms once. Members promoted by this call (seats freed elsewhere, R3) get event_promoted.
   const { result, created, promoted } = await repo.registerForEvent(id, v.id);
   if (created && (result === "registered" || result === "waitlist")) await quietly(onEventRegistered(id, v.id, result));
+  // PLAN D124: booking shows the member's name on "who's coming" (the note under the button says so); this also covers
+  // a seat booked again on a registration made before D124, which started hidden
+  if (created && (result === "registered" || result === "waitlist")) await quietly(repo.setMyGoing(id, true));
   if (promoted.length) await quietly(onWaitlistPromoted(id, promoted));
   revalidatePath("/", "layout");
   redirect(result === "not_found" ? `/${locale}/app/events` : `/${locale}/app/events/${id}?reg=${result}`);
+}
+
+/** PLAN D124: the member shows or hides their own name on the event's "who's coming" list. */
+export async function setGoingVisible(f: FormData): Promise<void> {
+  const locale = loc(f);
+  await requireMember(locale);
+  const parsed = EventId.safeParse(formInput(f));
+  if (!parsed.success) redirect(`/${locale}/app/events`);
+  const id = parsed.data.event_id;
+  await repo.setMyGoing(id, f.get("show") === "1");
+  revalidatePath("/", "layout");
+  redirect(`/${locale}/app/events/${id}`);
 }
 
 /** Cancel a registration or leave the waitlist; promoted members are told (decision 5). */
