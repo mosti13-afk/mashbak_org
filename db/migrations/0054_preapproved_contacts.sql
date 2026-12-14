@@ -36,27 +36,36 @@ language sql immutable set search_path = public as $$
         select regexp_replace(coalesce(p, ''), '[^0-9]', '', 'g') as y) a) b) c
 $$;
 
--- Called by the join form right after it stored an application (server/actions/apply.ts). Accepts the newest pending
--- application of this email when the email, or the phone that application carries, is on the list and not expired:
--- the same columns an admin's acceptance sets (status, reviewed_at, review note; no reviewer), the same profile update
--- (a profile opened before acceptance becomes active, with the application's news choice), and an audit row. Returns
--- the accepted application, or nothing. It reads the phone from the stored application, never from the caller.
-create or replace function public.auto_approve_listed(p_email text) returns setof public.applications
+-- Accepts one pending application through the list (the core of the two functions below; no grant of its own). Each
+-- entry is single-use and claimed race-safe (for update skip locked: two applications cannot use one entry). A phone
+-- entry counts only while no other person carries that phone: no application with another email and no profile with
+-- another email (the join form does not verify phones, so a listed phone must not open the door to someone else). When
+-- both an email and a phone entry match, both are used. Then the same columns an admin's acceptance sets (status,
+-- reviewed_at, review note; the admin as reviewer when an admin's paste triggered it), the same profile update (a profile
+-- opened before acceptance becomes active, with the application's news choice) and an audit row.
+-- Returns {app, by_email} or null.
+create or replace function public.preapproved_accept(p_app uuid) returns jsonb
 language plpgsql security definer set search_path = public as $$
-declare a public.applications; hit uuid;
+declare a public.applications; ph text; phone_ok boolean; kinds text[];
 begin
-  select * into a from applications where lower(email) = lower(p_email) and status = 'pending'
-   order by created_at desc limit 1 for update;
-  if a.id is null then return; end if;
-  select id into hit from preapproved_contacts
-   where expires_at > now()
-     and ((kind = 'email' and value = lower(a.email)) or (kind = 'phone' and value = preapproved_phone(a.phone)))
-   order by kind limit 1;
-  if hit is null then return; end if;
-  update applications set status = 'approved', reviewed_at = now(), reviewed_by = null,
+  select * into a from applications where id = p_app and status = 'pending' for update;
+  if a.id is null then return null; end if;
+  ph := preapproved_phone(a.phone);
+  phone_ok := ph is not null
+    and not exists (select 1 from applications b where lower(b.email) <> lower(a.email) and preapproved_phone(b.phone) = ph)
+    and not exists (select 1 from profiles p where lower(p.email) <> lower(a.email) and preapproved_phone(p.phone) = ph);
+  with claimed as (
+    update preapproved_contacts set used_at = now()
+     where id in (select id from preapproved_contacts
+                   where used_at is null and expires_at > now()
+                     and ((kind = 'email' and value = lower(a.email)) or (phone_ok and kind = 'phone' and value = ph))
+                   for update skip locked)
+    returning kind)
+  select array_agg(kind) into kinds from claimed;
+  if kinds is null then return null; end if;
+  update applications set status = 'approved', reviewed_at = now(), reviewed_by = auth.uid(),
          review_note = coalesce(nullif(review_note, ''), 'auto: preapproved list'), reject_reason = null, reject_notify_at = null
    where id = a.id returning * into a;
-  update preapproved_contacts set used_at = now() where id = hit;
   update profiles set status = 'active',
          notify_prefs = case when a.news_consent is false
            then notify_prefs || '{"digest":{"email":false,"whatsapp":false,"sms":false},"news":{"email":false,"whatsapp":false,"sms":false}}'::jsonb
@@ -64,9 +73,44 @@ begin
          news_consent_at = case when a.news_consent is not false then coalesce(news_consent_at, a.created_at) else news_consent_at end
    where lower(email) = lower(a.email) and status = 'pending';
   insert into audit_log (actor, action, detail)
-  values (null, 'application.auto_approve', jsonb_build_object('id', a.id, 'email', a.email, 'entry', hit));
-  return next a;
+  values (auth.uid(), 'application.auto_approve', jsonb_build_object('id', a.id, 'email', a.email, 'by', kinds));
+  return jsonb_build_object('app', to_jsonb(a), 'by_email', 'email' = any(kinds));
+end $$;
+revoke execute on function public.preapproved_accept(uuid) from public;
+
+-- (A first draft of 0054 returned setof applications; the return type changed.)
+drop function if exists public.auto_approve_listed(text);
+
+-- Called by the join form right after it stored an application (server/actions/apply.ts): the newest pending
+-- application of this email, through the list. It reads the phone from the stored application, never from the caller.
+create or replace function public.auto_approve_listed(p_email text) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare app uuid;
+begin
+  select id into app from applications where lower(email) = lower(p_email) and status = 'pending' order by created_at desc limit 1;
+  if app is null then return null; end if;
+  return preapproved_accept(app);
+end $$;
+
+-- Called after an admin added entries: pending applications that already match are accepted now. Admins only.
+create or replace function public.approve_listed_pending() returns setof jsonb
+language plpgsql security definer set search_path = public as $$
+declare app uuid; r jsonb;
+begin
+  if not is_admin() then raise exception 'admins only' using errcode = '42501'; end if;
+  for app in
+    select a.id from applications a
+     where a.status = 'pending'
+       and exists (select 1 from preapproved_contacts c where c.used_at is null and c.expires_at > now()
+                     and ((c.kind = 'email' and c.value = lower(a.email)) or (c.kind = 'phone' and c.value = preapproved_phone(a.phone))))
+     order by a.created_at
+  loop
+    r := preapproved_accept(app);
+    if r is not null then return next r; end if;
+  end loop;
 end $$;
 
 revoke execute on function public.auto_approve_listed(text) from public;
 grant execute on function public.auto_approve_listed(text) to mashbak_app;
+revoke execute on function public.approve_listed_pending() from public;
+grant execute on function public.approve_listed_pending() to mashbak_app;

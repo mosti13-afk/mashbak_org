@@ -282,7 +282,7 @@
       },
       "countryCode": "رمز الدولة",
       "acceptedTitle": "تمّ قبول طلبك",
-      "acceptedBody": "أهلًا وسهلًا في مشبك. أرسلنا رسالة الترحيب إلى بريدك الإلكتروني، والدخول يكون بالبريد الإلكتروني الذي قُدّم به الطلب.",
+      "acceptedBody": "أهلًا وسهلًا في مشبك. الدخول يكون بالبريد الإلكتروني الذي قُدّم به الطلب.",
       "acceptedCta": "تسجيل الدخول"
     },
     "login": {
@@ -616,7 +616,7 @@
       },
       "countryCode": "Country code",
       "acceptedTitle": "Your application is accepted",
-      "acceptedBody": "Welcome to Mashbak. We've emailed you a welcome message. Sign in with the email you applied with.",
+      "acceptedBody": "Welcome to Mashbak. Sign in with the email you applied with.",
       "acceptedCta": "Sign in"
     },
     "login": {
@@ -950,7 +950,7 @@
       },
       "countryCode": "קידומת מדינה",
       "acceptedTitle": "הבקשה אושרה",
-      "acceptedBody": "ברוכים הבאים למשבק. שלחנו הודעת ברוכים הבאים למייל, והכניסה לפלטפורמה היא עם המייל שאיתו הוגשה הבקשה.",
+      "acceptedBody": "ברוכים הבאים למשבק. הכניסה היא עם המייל שאיתו הוגשה הבקשה.",
       "acceptedCta": "כניסה"
     },
     "login": {

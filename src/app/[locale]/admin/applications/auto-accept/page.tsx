@@ -25,12 +25,14 @@ export default async function AutoAccept({ params, searchParams }: { params: Pro
   const list = await repo.listPreapproved();
   const added = count(sp(q.added));
   const invalid = count(sp(q.invalid));
+  const acceptedNow = count(sp(q.accepted));
   return (
     <>
       <BackLink href={`/${locale}/admin/applications`} label={t.admin.nav.applications} />
       <PageHeader title={A.title} sub={A.hint} />
       {sp(q.error) && <Notice tone="red">{adminDict[locale].ui.error}</Notice>}
       {added !== null && <div data-testid="auto-accept-added"><Notice>{fmtA(A.added, { n: added })}</Notice></div>}
+      {!!acceptedNow && <div data-testid="auto-accept-accepted"><Notice>{fmtA(A.acceptedNow, { n: acceptedNow })}</Notice></div>}
       {!!invalid && <div data-testid="auto-accept-invalid"><Notice tone="red">{fmtA(A.invalid, { n: invalid })}</Notice></div>}
       <div className="grid gap-5 lg:grid-cols-[1fr_1.2fr]">
         <form action={addPreapproved} className="card h-fit space-y-4 p-5 sm:p-6" data-testid="auto-accept-form">

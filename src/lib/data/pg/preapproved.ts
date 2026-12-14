@@ -10,7 +10,7 @@ import { plain, type Row } from "./map";
 // visitor through auto_approve_listed(), which never shows the list, only accepts the caller's own application.
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-export const preapprovedRepo: Pick<Repo, "listPreapproved" | "addPreapproved" | "removePreapproved" | "autoApproveListed"> = {
+export const preapprovedRepo: Pick<Repo, "listPreapproved" | "addPreapproved" | "removePreapproved" | "autoApproveListed" | "approveListedPending"> = {
   async listPreapproved() {
     return asViewer(async (c) =>
       (await c.query("select id, kind, value, note, created_at, used_at, expires_at from preapproved_contacts where expires_at > now() order by created_at desc, value"))
@@ -22,11 +22,11 @@ export const preapprovedRepo: Pick<Repo, "listPreapproved" | "addPreapproved" | 
     return asViewer(async (c) => {
       const kinds = entries.map((e) => e.kind);
       const values = entries.map((e) => e.value);
-      // A second paste of the same contact gives it a fresh 30 days (and the new note when one is given)
+      // A second paste of the same contact makes it usable again for a fresh 30 days (and takes the new note when one is given)
       const r = await c.query<{ fresh: boolean }>(
         `insert into preapproved_contacts (kind, value, note, added_by)
          select k, v, $3, auth.uid() from unnest($1::text[], $2::text[]) as t(k, v)
-         on conflict (kind, value) do update set expires_at = now() + interval '30 days',
+         on conflict (kind, value) do update set expires_at = now() + interval '30 days', used_at = null,
                                                  note = coalesce(excluded.note, preapproved_contacts.note)
          returning (xmax = 0) as fresh`,
         [kinds, values, note],
@@ -46,7 +46,12 @@ export const preapprovedRepo: Pick<Repo, "listPreapproved" | "addPreapproved" | 
   },
 
   async autoApproveListed(email) {
-    const row = await asAnon(async (c) => (await c.query("select * from auto_approve_listed($1)", [email])).rows[0]);
-    return row ? plain<Application>(row) : null;
+    const r = (await asAnon(async (c) => (await c.query<{ r: { app: Row; by_email: boolean } | null }>("select auto_approve_listed($1) as r", [email])).rows[0]))?.r;
+    return r ? { app: plain<Application>(r.app), byEmail: r.by_email } : null;
+  },
+
+  async approveListedPending() {
+    return asViewer(async (c) =>
+      (await c.query<{ r: { app: Row } }>("select approve_listed_pending() as r")).rows.map((x) => plain<Application>(x.r.app)));
   },
 };
