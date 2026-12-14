@@ -3259,7 +3259,7 @@ No other new string in D102 (the hero, the closing band, the fade above the tab 
 | public-site | application.channels.consent (ar, en, he) | the join form's second box is optional and only about news: أرغب في تلقي الأخبار والملخصات وتذكيرات الطلبات من مشبك بالبريد الإلكتروني والواتساب (اختياري). الرسائل عن طلبي وعن الطلبات والفعاليات وتذكيراتها تصل في كل الأحوال. / I'd like news, summaries and request reminders from Mashbak by email and WhatsApp (optional). Messages about my application, requests and events, with event reminders, come either way. / אני רוצה לקבל ממשבק חדשות, סיכומים ותזכורות על בקשות במייל ובוואטסאפ (רשות). הודעות על הבקשה שלי, על בקשות ועל אירועים, כולל תזכורות לאירועים, יגיעו בכל מקרה. |
 | site-pages | policy sections "Giving information voluntarily", "Service providers" (Meta line), "Keeping information" (ar, en, he) | the consent to messages is no longer essential; the date of birth is used only to check 18+ and never shown; service messages go to every member, news, summaries and reminders only with the optional consent, whose time is kept; rejected applications, the send log (with open and click data) and WhatsApp messages are kept 12 months and then deleted automatically |
 
-### D121: «تحدّثتما؟» on Home (13 Dec 2026, waiting for Mostafa's yes to go live)
+### D121: «تحدّثتما؟» on Home (13 Dec 2026, live 14 Dec)
 
 | File | Key | Change |
 |---|---|---|
@@ -3268,7 +3268,7 @@ No other new string in D102 (the hero, the closing band, the fade above the tab 
 | guidance | hub.talked.doneYes (ar, en, he) | notice after «نعم»: سجّلنا ذلك، شكرًا. / Noted, thank you. / נרשם, תודה. |
 
 
-### D122: «قدّم طلبًا وسجّل للمؤتمر» (14 Dec 2026, waiting for Mostafa's yes to go live)
+### D122: «قدّم طلبًا وسجّل للمؤتمر» (14 Dec 2026, Mostafa's yes, live 14 Dec)
 
 | File | Key | Change |
 |---|---|---|
@@ -3276,7 +3276,7 @@ No other new string in D102 (the hero, the closing band, the fade above the tab 
 | guidance | hub.conference.title, sub, book, events (ar, en, he) | Home card for a member approved from the conference card: المؤتمر السنوي لمشبك / العضوية فعّالة الآن. التسجيل للمؤتمر من صفحة الفعاليات، وفيها تظهر التفاصيل عند نشرها. / حجز مقعد / صفحة الفعاليات; Mashbak annual conference / Your membership is active. Conference registration is on the events page, where the details appear once published. / Book a seat / Events page; הכנס השנתי של משבק / החברות פעילה. ההרשמה לכנס בעמוד האירועים, ושם יופיעו הפרטים כשיתפרסמו. / שריון מקום / עמוד האירועים |
 | app-dictionary | apply.cameFor (ar, en, he) | Admin > Applications, one application: جاء الطلب من بطاقة المؤتمر / Came from the conference card / הבקשה הגיעה מכרטיס הכנס |
 | app-dictionary | apply.cameForLabel (ar, en, he) | screen reader label of that row: مصدر الطلب / Where the application came from / מקור הבקשה |
-### D123: auto-accept list (14 Dec 2026, waiting for Mostafa's yes to go live)
+### D123: auto-accept list (14 Dec 2026, Mostafa's yes, live 14 Dec)
 
 | File | Key | Change |
 |---|---|---|
