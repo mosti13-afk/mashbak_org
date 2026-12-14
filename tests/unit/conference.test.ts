@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ApplicationSchema, toApplicationInput } from "@/lib/schemas/application";
-import { CONFERENCE_CARD_DAYS, showConferenceCard } from "@/lib/conference";
+import { CONFERENCE_CARD_DAYS, conferenceCta, showConferenceCard } from "@/lib/conference";
 
 // «قدّم طلبًا وسجّل للمؤتمر» (PLAN D122): the application remembers the conference card, and Home shows one card that
 // leads to the events page for 30 days after the approval, until the member registers for an upcoming event.
@@ -49,5 +49,14 @@ describe("showConferenceCard", () => {
     expect(showConferenceCard(approved(2), { comingOn: true, upcoming: [{ my_registration: { status: "registered" } }] }, now)).toBe(false);
     expect(showConferenceCard(approved(2), { comingOn: true, upcoming: [{ my_registration: { status: "waitlist" } }] }, now)).toBe(false);
     expect(showConferenceCard(approved(2), { comingOn: true, upcoming: [{ my_registration: { status: "cancelled" } }] }, now)).toBe(true);
+  });
+});
+
+describe("conferenceCta", () => {
+  it("«حجز مقعد» only when the «قريبًا» card is off and an event is upcoming; otherwise the events page", () => {
+    expect(conferenceCta(false, 2)).toBe("book");
+    expect(conferenceCta(true, 2)).toBe("events");
+    expect(conferenceCta(true, 0)).toBe("events");
+    expect(conferenceCta(false, 0)).toBe("events");
   });
 });

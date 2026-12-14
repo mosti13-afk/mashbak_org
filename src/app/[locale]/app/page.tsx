@@ -26,7 +26,7 @@ import { answerTalked, respondConnection, saveEventSurvey } from "@/server/actio
 import { jobPool, jobViewer } from "@/server/job-pool";
 import { pickAfterEvent } from "@/lib/after-event";
 import { pickTalked } from "@/lib/talked";
-import { showConferenceCard } from "@/lib/conference";
+import { conferenceCta, showConferenceCard } from "@/lib/conference";
 import { comingEvent } from "@/lib/settings";
 import { waOpening } from "@/lib/wa-opening";
 import type { Locale } from "@/i18n";
@@ -329,7 +329,7 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
           <section className="mb-6 rounded-[20px] bg-navy p-4 text-white lg:p-5" data-testid="home-conference" aria-labelledby="conference-title">
             <h2 id="conference-title" className="text-[16px] font-bold leading-6">{CF.title}</h2>
             <p className="mt-1 text-[14px] leading-6 text-white/80">{CF.sub}</p>
-            <Link href={`${b}/events`} className="mt-4 flex h-12 items-center justify-center rounded-xl bg-white px-4 text-[16px] font-bold text-navy hover:bg-mint-soft sm:w-fit" data-testid="conference-book">{events.length ? CF.book : CF.events}</Link>
+            <Link href={`${b}/events`} className="mt-4 flex h-12 items-center justify-center rounded-xl bg-white px-4 text-[16px] font-bold text-navy hover:bg-mint-soft sm:w-fit" data-testid="conference-book">{conferenceCta(!!settings && comingEvent(settings), events.length) === "book" ? CF.book : CF.events}</Link>
           </section>
         );
       })()}

@@ -3272,6 +3272,7 @@ No other new string in D102 (the hero, the closing band, the fade above the tab 
 
 | File | Key | Change |
 |---|---|---|
-| public-site | events.coming.apply, applyHint (ar, en, he) | on the public «قريبًا» conference card: تقديم طلب انضمام / لغير الأعضاء: بعد قبول طلب الانضمام يمكن التسجيل للمؤتمر من هنا.; Apply to join / Not a member yet? Once your application is accepted, you can register for the conference here.; הגשת בקשת הצטרפות / עדיין לא חברים? אחרי שהבקשה מתקבלת אפשר להירשם לכנס מכאן. |
+| public-site | events.coming.apply, applyHint (ar, en, he) | on the public «قريبًا» conference card: تقديم طلب انضمام / لغير الأعضاء: بعد قبول طلب الانضمام يمكن التسجيل للمؤتمر من هنا.; Apply to join / Not a member yet? Once your application is accepted, you can register for the conference here.; הגשת בקשת הצטרפות / עדיין לא חברות או חברים? אחרי שהבקשה מתקבלת אפשר להירשם לכנס מכאן. |
 | guidance | hub.conference.title, sub, book, events (ar, en, he) | Home card for a member approved from the conference card: المؤتمر السنوي لمشبك / العضوية فعّالة الآن. التسجيل للمؤتمر من صفحة الفعاليات، وفيها تظهر التفاصيل عند نشرها. / حجز مقعد / صفحة الفعاليات; Mashbak annual conference / Your membership is active. Conference registration is on the events page, where the details appear once published. / Book a seat / Events page; הכנס השנתי של משבק / החברות פעילה. ההרשמה לכנס בעמוד האירועים, ושם יופיעו הפרטים כשיתפרסמו. / שריון מקום / עמוד האירועים |
 | app-dictionary | apply.cameFor (ar, en, he) | Admin > Applications, one application: جاء الطلب من بطاقة المؤتمر / Came from the conference card / הבקשה הגיעה מכרטיס הכנס |
+| app-dictionary | apply.cameForLabel (ar, en, he) | screen reader label of that row: مصدر الطلب / Where the application came from / מקור הבקשה |

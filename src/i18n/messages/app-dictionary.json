@@ -185,7 +185,8 @@
       "successTitle": "وصلنا طلبك",
       "successBody": "شكرًا لك. نراجع الطلبات أسبوعيًا وسنتواصل معك عبر البريد أو الهاتف.",
       "criteriaTitle": "ما الذي نبحث عنه",
-      "cameFor": "جاء الطلب من بطاقة المؤتمر"
+      "cameFor": "جاء الطلب من بطاقة المؤتمر",
+      "cameForLabel": "مصدر الطلب"
     },
     "login": {
       "title": "دخول الأعضاء",
@@ -652,7 +653,8 @@
       "successTitle": "Application received",
       "successBody": "Thank you. We review applications weekly and will contact you by email or phone.",
       "criteriaTitle": "What we look for",
-      "cameFor": "Came from the conference card"
+      "cameFor": "Came from the conference card",
+      "cameForLabel": "Where the application came from"
     },
     "login": {
       "title": "Member sign-in",
@@ -1119,7 +1121,8 @@
       "successTitle": "הבקשה התקבלה",
       "successBody": "תודה. אנחנו בודקים בקשות מדי שבוע וניצור קשר באימייל או בטלפון.",
       "criteriaTitle": "מה אנחנו מחפשים",
-      "cameFor": "הבקשה הגיעה מכרטיס הכנס"
+      "cameFor": "הבקשה הגיעה מכרטיס הכנס",
+      "cameForLabel": "מקור הבקשה"
     },
     "login": {
       "title": "כניסת חברים",

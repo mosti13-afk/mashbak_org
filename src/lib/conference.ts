@@ -10,6 +10,14 @@ export const CONFERENCE_CARD_DAYS = 30;
 export interface CameFor { came_for: string | null; approved_at: string | null }
 
 /**
+ * The card's button: «حجز مقعد» only when an event is upcoming and the «قريبًا» card is off (the conference is then
+ * bookable); while the «قريبًا» card is on, or with nothing scheduled, it names the events page.
+ */
+export function conferenceCta(comingOn: boolean, upcomingCount: number): "book" | "events" {
+  return !comingOn && upcomingCount > 0 ? "book" : "events";
+}
+
+/**
  * Whether Home shows the conference card: the member's approved application came from the card, within the last
  * CONFERENCE_CARD_DAYS days, there is something to book (the «قريبًا» card is on or an event is upcoming), and the member
  * has no registration for an upcoming event yet.
