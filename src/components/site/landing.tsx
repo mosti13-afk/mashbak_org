@@ -226,7 +226,7 @@ export function HomeEvents({ events, locale, past, coming }: { events: EventWith
             {events.slice(0, coming ? 2 : 3).map((e) => <EventRow key={e.id} e={e} locale={locale} href={`/${locale}/events/${e.id}`} labels={labels} />)}
           </div>
         )}
-        {coming && <ComingEvent locale={locale} className={clsx("max-w-3xl", events.length ? "mt-3" : "mt-8")} />}
+        {coming && <ComingEvent locale={locale} apply className={clsx("max-w-3xl", events.length ? "mt-3" : "mt-8")} />}
         <div className="mt-6 sm:hidden"><Link href={`/${locale}/events`} className="btn btn-outline btn-lg">{site[locale].events.all}</Link></div>
       </div>
     </section>

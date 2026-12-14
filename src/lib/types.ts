@@ -106,6 +106,8 @@ export interface Application {
   linkedin_url: string | null;
   motivation: string;
   referral_source: string | null;
+  /** PLAN D122: "conference" when the application came from the conference card (older rows: absent). */
+  came_for?: string | null;
   age_confirmed: boolean;
   date_of_birth: string | null;
   gender: "male" | "female" | null;

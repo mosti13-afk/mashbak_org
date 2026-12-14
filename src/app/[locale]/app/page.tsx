@@ -26,6 +26,8 @@ import { answerTalked, respondConnection, saveEventSurvey } from "@/server/actio
 import { jobPool, jobViewer } from "@/server/job-pool";
 import { pickAfterEvent } from "@/lib/after-event";
 import { pickTalked } from "@/lib/talked";
+import { showConferenceCard } from "@/lib/conference";
+import { comingEvent } from "@/lib/settings";
 import { waOpening } from "@/lib/wa-opening";
 import type { Locale } from "@/i18n";
 import { pageLocale, type LocaleParams } from "@/lib/page";
@@ -86,7 +88,7 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
   const since = await repo.touchSeen().catch(() => null);
   // The member as the job matching reads them (company industry, CV text), then the jobs looked up by it
   const jv = await jobViewer(v);
-  const [pool, refs, cons, members, events, asksAll, survey, newest, metAll, talkedAll] = await Promise.all([
+  const [pool, refs, cons, members, events, asksAll, survey, newest, metAll, talkedAll, cameFor, settings] = await Promise.all([
     jobPool(jv, followed),
     repo.listMyReferrals(v.id),
     repo.listConnections(v.id),
@@ -101,6 +103,9 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
     repo.afterEventCandidates(v.id).catch(() => []),
     // «تحدّثتما؟» (D121): the member's own answers about the تشبيك requests they sent
     repo.listTalked(v.id).catch(() => []),
+    // PLAN D122: whether the member's application came from the conference card
+    repo.myCameFor().catch(() => null),
+    repo.getSettings().catch(() => null),
   ]);
   // Recommendations come from the member's profile (12 Nov 2026, lib/recommend.ts): jobs at followed companies plus
   // the newest 150 open jobs ranked by role, field, interests, city, management goal and colleagues inside; each row
@@ -141,6 +146,10 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
   // was accepted, one light line asks once whether the two talked; «ليس بعد» brings back the WhatsApp button (D76
   // text) for a week. Nothing is sent and the other member never sees the answer (lib/talked.ts, migration 0052).
   const talked = pickTalked(cons, new Map(talkedAll.map((x) => [x.connection_id, x])));
+  // «قدّم طلبًا وسجّل للمؤتمر» (D122, the Studio's idea, Mostafa's yes 13 Dec 2026): someone who applied from the
+  // conference card sees, for 30 days after the approval, one card on top that leads to the events page, until they
+  // register for an upcoming event (lib/conference.ts, migration 0053). Registration stays the ordinary one.
+  const conference = showConferenceCard(cameFor, { comingOn: !!settings && comingEvent(settings), upcoming: events });
   // People: who can help with what the member is working on, who is inside a followed company, the same field or
   // interests; the daily hash rotates members who match equally, so the list changes from day to day.
   const open = members.filter((m) => !m.connection || m.connection.status === "declined" || m.connection.status === "withdrawn");
@@ -313,6 +322,17 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
       {(newsWaDone === "yes" || newsWaDone === "no") && <div className="mb-4" data-testid="news-wa-done"><Notice>{newsWaDone === "yes" ? H.newsWa.doneYes : H.newsWa.doneNo}</Notice></div>}
       {talkedDone === "yes" && <div className="mb-4" data-testid="talked-done"><Notice>{H.talked.doneYes}</Notice></div>}
       {(cvShareDone === "yes" || cvShareDone === "no") && <div className="mb-4" data-testid="cv-share-done"><Notice>{cvShareDone === "yes" ? H.cvShare.doneYes : H.cvShare.doneNo}</Notice></div>}
+
+      {conference && (() => {
+        const CF = H.conference;
+        return (
+          <section className="mb-6 rounded-[20px] bg-navy p-4 text-white lg:p-5" data-testid="home-conference" aria-labelledby="conference-title">
+            <h2 id="conference-title" className="text-[16px] font-bold leading-6">{CF.title}</h2>
+            <p className="mt-1 text-[14px] leading-6 text-white/80">{CF.sub}</p>
+            <Link href={`${b}/events`} className="mt-4 flex h-12 items-center justify-center rounded-xl bg-white px-4 text-[16px] font-bold text-navy hover:bg-mint-soft sm:w-fit" data-testid="conference-book">{events.length ? CF.book : CF.events}</Link>
+          </section>
+        );
+      })()}
 
       <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr] [&>*]:min-w-0">
         <div className="flex flex-col gap-8 [&>*]:min-w-0">

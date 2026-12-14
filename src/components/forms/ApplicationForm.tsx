@@ -68,7 +68,7 @@ function YesNo({ name, yes, no, labelledBy, value }: { name: string; yes: string
   );
 }
 
-export function ApplicationForm({ t, locale, lists, maxDob, error }: { t: T; locale: string; lists: Lists; maxDob: string; error?: ReactNode }) {
+export function ApplicationForm({ t, locale, lists, maxDob, error, cameFor }: { t: T; locale: string; lists: Lists; maxDob: string; error?: ReactNode; cameFor?: "conference" }) {
   const [step, setStep] = useState(1);
   // The unfinished application of an earlier visit: read once after the page loads, then the fields are drawn again
   // with it (`round` is their key). Nothing is read on the server, so the first paint is always the empty form.
@@ -184,6 +184,8 @@ export function ApplicationForm({ t, locale, lists, maxDob, error }: { t: T; loc
       {/* Saved as the applicant goes: after a field changes, after a choice in a list (a click) and when the page is left */}
       <form key={round} ref={form} action={submitApplication} onFocus={onFocus} onChange={save} onBlur={save} onClick={() => setTimeout(save, 0)} className="rounded-[24px] bg-white p-5 ring-1 ring-line sm:p-8">
         <input type="hidden" name="locale" value={locale} />
+        {/* PLAN D122: the application came from the conference card */}
+        {cameFor && <input type="hidden" name="came_for" value={cameFor} />}
         <input type="text" name="website" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden />
         {/* Step 1: work (product decision 11 Nov 2026: professional details first, personal details second) */}
         <div ref={step1} className={clsx(step !== 1 && "hidden")}>

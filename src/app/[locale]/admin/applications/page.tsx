@@ -133,6 +133,7 @@ export default async function Applications({ params, searchParams }: { params: P
                 {field(L.gender, selected.gender ? L[selected.gender] : "-")}
                 {/* asked only on older applications (the form dropped both questions in Nov 2026) */}
                 {selected.mentoring_participated != null && field(L.mentoring, yn(selected.mentoring_participated))}
+                {selected.came_for === "conference" && <div className="col-span-2" data-testid="came-for-conference"><dt className="sr-only">{t.apply.source}</dt><dd className="text-[14px] font-bold text-green-deep">{t.apply.cameFor}</dd></div>}
                 {selected.referral_source && field(t.apply.source, labelFor(dd, "REFERRAL_SOURCE", selected.referral_source, locale) || "-")}
                 {selected.linkedin_url && <div className="col-span-2"><dt className="sr-only">{t.common.linkedin}</dt><dd><a href={selected.linkedin_url} target="_blank" rel="noreferrer noopener" className="inline-flex h-11 items-center gap-1 font-bold text-navy"><ExternalLink aria-hidden className="h-4 w-4" />LinkedIn</a></dd></div>}
                 <div className="col-span-2 flex min-w-0 items-center gap-2"><dt className="sr-only">{t.common.email}</dt><dd className="flex min-w-0 items-center gap-2"><Mail aria-hidden className="h-4 w-4 shrink-0 text-mist" /><a href={`mailto:${selected.email}`} className="break-all font-semibold hover:underline" dir="ltr">{selected.email}</a></dd></div>

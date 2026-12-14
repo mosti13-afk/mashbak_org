@@ -39,7 +39,7 @@ export default async function Events({ params, searchParams }: { params: Promise
           <div className="list" data-testid="event-list">{events.map((e) => <EventRow key={e.id} e={e} locale={locale} href={`/${locale}/events/${e.id}`} labels={labels} />)}</div>
         ) : !coming && <EmptyState title={when === "past" ? guidance[locale].empty.noPastEvents : t.events.noEvents} />}
         {/* Coming soon (D101): after the dated events, as the latest on the list; alone when nothing is scheduled */}
-        {coming && <ComingEvent locale={locale} className={events.length ? "mt-4" : undefined} />}
+        {coming && <ComingEvent locale={locale} apply className={events.length ? "mt-4" : undefined} />}
       </section>
     </>
   );

@@ -25,6 +25,8 @@ export interface ApplicationInput {
   whatsapp_opt_in?: boolean; sms_opt_in?: boolean;
   /** PLAN D120: the optional consent to news, summaries and reminders. */
   news_consent?: boolean;
+  /** PLAN D122: "conference" when the application came from the conference card. */
+  came_for?: "conference" | null;
 }
 export interface ContactInput { name: string; email: string; phone: string | null; subject: string | null; message: string; locale: Locale }
 export interface JobInput {
@@ -117,6 +119,8 @@ export interface Repo {
   upsertReview(r: MemberReview): Promise<void>;
   deleteReview(id: string): Promise<void>;
   createApplication(a: ApplicationInput): Promise<"ok" | "duplicate">;
+  /** PLAN D122: the viewer's latest approved application, whether it came from the conference card (my_came_for()). */
+  myCameFor(): Promise<{ came_for: string | null; approved_at: string | null } | null>;
   /** all = admin view (inactive and pending), as viewer, no built-in fallback. */
   listDropdowns(opts?: { all?: boolean }): Promise<DropdownOption[]>;
   suggestDropdown(type: string, key: string): Promise<void>;

@@ -143,7 +143,9 @@
         "title": "المؤتمر السنوي لمشبك",
         "month": "يناير",
         "year": "2027",
-        "note": "التفاصيل قريبًا. التسجيل لم يُفتح بعد، وسيكون للأعضاء من هنا."
+        "note": "التفاصيل قريبًا. التسجيل لم يُفتح بعد، وسيكون للأعضاء من هنا.",
+        "apply": "تقديم طلب انضمام",
+        "applyHint": "لغير الأعضاء: بعد قبول طلب الانضمام يمكن التسجيل للمؤتمر من هنا."
       }
     },
     "contact": {
@@ -474,7 +476,9 @@
         "title": "Mashbak annual conference",
         "month": "January",
         "year": "2027",
-        "note": "Details soon. Registration is not open yet, and it will be for members, from here."
+        "note": "Details soon. Registration is not open yet, and it will be for members, from here.",
+        "apply": "Apply to join",
+        "applyHint": "Not a member yet? Once your application is accepted, you can register for the conference here."
       }
     },
     "contact": {
@@ -805,7 +809,9 @@
         "title": "הכנס השנתי של משבק",
         "month": "ינואר",
         "year": "2027",
-        "note": "הפרטים בקרוב. ההרשמה עדיין לא נפתחה, והיא תהיה לחברות ולחברים, מכאן."
+        "note": "הפרטים בקרוב. ההרשמה עדיין לא נפתחה, והיא תהיה לחברות ולחברים, מכאן.",
+        "apply": "הגשת בקשת הצטרפות",
+        "applyHint": "עדיין לא חברים? אחרי שהבקשה מתקבלת אפשר להירשם לכנס מכאן."
       }
     },
     "contact": {

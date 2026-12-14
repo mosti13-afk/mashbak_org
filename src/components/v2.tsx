@@ -228,10 +228,10 @@ export function LocationLine({ text }: { text?: string | null }) {
  * with not much details, so people can see there is an event coming"). A card, not an event: it has no page and no
  * registration. Shown while the site setting COMING_EVENT is true; the copy is `public-site` events.coming.
  */
-export function ComingEvent({ locale, className }: { locale: Locale; className?: string }) {
+export function ComingEvent({ locale, className, apply }: { locale: Locale; className?: string; apply?: boolean }) {
   const C = publicSite[locale].events.coming;
   return (
-    <div className={clsx("flex items-center gap-4 rounded-[20px] border border-line bg-white p-4 sm:p-5", className)} data-testid="coming-event">
+    <div className={clsx("flex gap-4 rounded-[20px] border border-line bg-white p-4 sm:p-5", apply ? "items-start" : "items-center", className)} data-testid="coming-event">
       <span className="grid h-16 w-16 shrink-0 place-items-center rounded-[20px] bg-navy text-center leading-none text-white" aria-hidden>
         <span><span className="block text-[14px] font-bold">{C.month}</span><span className="mt-1 block text-[14px] text-white/90" dir="ltr">{C.year}</span></span>
       </span>
@@ -240,6 +240,14 @@ export function ComingEvent({ locale, className }: { locale: Locale; className?:
         <p className="mt-1 text-balance text-[20px] font-bold leading-7 text-navy-ink">{C.title}</p>
         <p className="sr-only">{C.month} <span dir="ltr">{C.year}</span></p>
         <p className="mt-0.5 text-[14px] leading-6 text-ink-2">{C.note}</p>
+        {/* PLAN D122: on the public site, the way in for someone who is not a member yet. The application remembers the
+            card (came_for), and once approved, Home leads to the events page. Members who follow it land on Home. */}
+        {apply && (
+          <div className="mt-3 flex flex-col items-start gap-2" data-testid="coming-event-apply">
+            <p className="text-[14px] leading-6 text-ink-2">{C.applyHint}</p>
+            <Link href={`/${locale}/application?for=conference`} className="btn btn-primary max-sm:w-full">{C.apply}</Link>
+          </div>
+        )}
       </div>
     </div>
   );

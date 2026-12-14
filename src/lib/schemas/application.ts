@@ -58,6 +58,8 @@ export const ApplicationSchema = z
     privacy: z.literal("on"),
     // PLAN D120 (Fadi's review, 9 Dec 2026): optional; joining no longer depends on consent to news and summaries
     channels_consent: checkbox,
+    // PLAN D122: the application came from the conference card (/application?for=conference); anything else is null
+    came_for: z.string().optional().transform((v) => (v === "conference" ? ("conference" as const) : null)),
   })
   .superRefine((a, ctx) => {
     if (ageOn(a.date_of_birth, jerusalemToday()) < 18) ctx.addIssue({ code: "custom", path: ["date_of_birth"], message: "under_18" });
@@ -83,5 +85,6 @@ export function toApplicationInput(a: ApplicationForm, locale: "ar" | "en" | "he
     date_of_birth: a.date_of_birth, gender: a.gender, academic_title: a.academic_title, is_manager: a.is_manager,
     mentoring_participated: a.mentoring_participated, locale, whatsapp_opt_in: a.whatsapp_opt_in, sms_opt_in: a.sms_opt_in,
     news_consent: a.channels_consent,
+    came_for: a.came_for,
   };
 }

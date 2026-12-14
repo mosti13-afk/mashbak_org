@@ -37,7 +37,7 @@ export const contentRepo: Pick<
   Repo,
   | "getSettings" | "saveSettings" | "resetSetting" | "listPrograms" | "getProgram" | "upsertProgram" | "deleteProgram"
   | "listFaqs" | "upsertFaq" | "deleteFaq" | "listReviews" | "upsertReview" | "deleteReview" | "listDropdowns"
-  | "suggestDropdown" | "upsertDropdown" | "deleteDropdown" | "platformStats" | "createApplication" | "createContactMessage"
+  | "suggestDropdown" | "upsertDropdown" | "deleteDropdown" | "platformStats" | "createApplication" | "myCameFor" | "createContactMessage"
 > = {
   async getSettings() {
     const rows = await asAnon(async (c) => (await c.query<{ key: string; value: unknown }>("select key, value from site_settings")).rows);
@@ -229,12 +229,12 @@ export const contentRepo: Pick<
         await c.query(
           `insert into applications (full_name, email, phone, city, headline, company, sector, years_experience, linkedin_url, motivation,
                                      referral_source, age_confirmed, date_of_birth, gender, academic_title, is_manager,
-                                     mentoring_participated, locale, whatsapp_opt_in, sms_opt_in, news_consent)
-           values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21)`,
+                                     mentoring_participated, locale, whatsapp_opt_in, sms_opt_in, news_consent, came_for)
+           values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22)`,
           [a.full_name, a.email, a.phone, a.city ?? null, a.headline, a.company ?? null, a.sector ?? null, a.years_experience,
             a.linkedin_url ?? null, a.motivation, a.referral_source ?? null, a.age_confirmed, a.date_of_birth ?? null, a.gender ?? null,
             a.academic_title ?? null, a.is_manager ?? null, a.mentoring_participated ?? null, a.locale ?? "ar",
-            a.whatsapp_opt_in ?? true, a.sms_opt_in ?? false, a.news_consent ?? false],
+            a.whatsapp_opt_in ?? true, a.sms_opt_in ?? false, a.news_consent ?? false, a.came_for ?? null],
         );
         return "ok" as const;
       });
@@ -243,6 +243,14 @@ export const contentRepo: Pick<
       if (err.code === "23505" && err.constraint === "applications_one_pending_idx") return "duplicate";
       throw e;
     }
+  },
+
+  // PLAN D122: through the security definer my_came_for(), since members cannot read applications
+  async myCameFor() {
+    return asViewer(async (c) => {
+      const r = (await c.query<{ came_for: string | null; approved_at: Date | string | null }>("select came_for, approved_at from public.my_came_for()")).rows[0];
+      return r ? { came_for: r.came_for, approved_at: r.approved_at ? new Date(r.approved_at).toISOString() : null } : null;
+    });
   },
 
   // Learned spam (D63): a visitor cannot read contact_messages, so the count runs through the service pool. Only

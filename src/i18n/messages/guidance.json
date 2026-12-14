@@ -385,6 +385,12 @@
         "talkedNow": "تحدّثنا",
         "profile": "صفحة {name}",
         "doneYes": "سجّلنا ذلك، شكرًا."
+      },
+      "conference": {
+        "title": "المؤتمر السنوي لمشبك",
+        "sub": "العضوية فعّالة الآن. التسجيل للمؤتمر من صفحة الفعاليات، وفيها تظهر التفاصيل عند نشرها.",
+        "book": "حجز مقعد",
+        "events": "صفحة الفعاليات"
       }
     },
     "find": {
@@ -811,6 +817,12 @@
         "talkedNow": "We talked",
         "profile": "{name}'s page",
         "doneYes": "Noted, thank you."
+      },
+      "conference": {
+        "title": "Mashbak annual conference",
+        "sub": "Your membership is active. Conference registration is on the events page, where the details appear once published.",
+        "book": "Book a seat",
+        "events": "Events page"
       }
     },
     "find": {
@@ -1237,6 +1249,12 @@
         "talkedNow": "דיברנו",
         "profile": "הדף של {name}",
         "doneYes": "נרשם, תודה."
+      },
+      "conference": {
+        "title": "הכנס השנתי של משבק",
+        "sub": "החברות פעילה. ההרשמה לכנס בעמוד האירועים, ושם יופיעו הפרטים כשיתפרסמו.",
+        "book": "שריון מקום",
+        "events": "עמוד האירועים"
       }
     },
     "find": {

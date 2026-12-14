@@ -41,20 +41,23 @@ const SUGGEST = [["CITY", "city"], ["ORGANIZATION", "company"], ["WORK_SECTOR", 
 /** Application form (P7, V3, CL-5). Redirects to ?ok=1 or ?error=1|age|dup|member|rate. */
 export async function submitApplication(f: FormData) {
   const locale = loc(f);
+  // PLAN D122: an application from the conference card keeps ?for=conference on the way back, so a corrected form
+  // still carries it
   const page = `/${locale}/application`;
+  const p = f.get("came_for") === "conference" ? `${page}?for=conference&` : `${page}?`;
   // Honeypot: bots fill hidden fields; they see the success page and nothing is stored
-  if (String(f.get("website") ?? "").trim()) redirect(`${page}?ok=1`);
-  if (!(await hit(`apply:ip:${await clientIp()}`, LIMIT_IP.hits, LIMIT_IP.windowSec))) redirect(`${page}?error=rate`);
+  if (String(f.get("website") ?? "").trim()) redirect(`${p}ok=1`);
+  if (!(await hit(`apply:ip:${await clientIp()}`, LIMIT_IP.hits, LIMIT_IP.windowSec))) redirect(`${p}error=rate`);
 
   const parsed = ApplicationSchema.safeParse(applicationFromForm(f));
   if (!parsed.success) {
-    if (parsed.error.issues.some((i) => i.path[0] === "date_of_birth" && i.message === "under_18")) redirect(`${page}?error=age`);
+    if (parsed.error.issues.some((i) => i.path[0] === "date_of_birth" && i.message === "under_18")) redirect(`${p}error=age`);
     // Paths only: the values are personal data
     console.warn(JSON.stringify({ severity: "WARNING", message: "application invalid", paths: parsed.error.issues.map((i) => i.path.join(".")) }));
-    redirect(`${page}?error=1`);
+    redirect(`${p}error=1`);
   }
   const a = parsed.data;
-  if (!(await hit(`apply:email:${a.email}`, LIMIT_EMAIL.hits, LIMIT_EMAIL.windowSec))) redirect(`${page}?error=rate`);
+  if (!(await hit(`apply:email:${a.email}`, LIMIT_EMAIL.hits, LIMIT_EMAIL.windowSec))) redirect(`${p}error=rate`);
 
   const lists = await repo.listDropdowns().catch(() => []);
   const input = toApplicationInput(a, locale);
@@ -68,12 +71,12 @@ export async function submitApplication(f: FormData) {
     // Code and constraint only: the error detail can carry the applicant's personal data (review R16, R19).
     const err = e as { code?: string; constraint?: string };
     console.error(JSON.stringify({ severity: "ERROR", message: "createApplication failed", code: err?.code ?? null, constraint: err?.constraint ?? null }));
-    redirect(`${page}?error=1`);
+    redirect(`${p}error=1`);
   }
   // Decision 9 counts an existing profile as a duplicate too: an active member, and since D115 an accepted applicant who
   // has not signed in yet, is pointed to sign-in, while a pending application (or a pending or suspended profile) keeps
   // the "under review" message, also when the lookup fails.
-  if (created === "duplicate") redirect(`${page}?error=${(await canSignInAsMember(a.email).catch(() => false)) ? "member" : "dup"}`);
+  if (created === "duplicate") redirect(`${p}error=${(await canSignInAsMember(a.email).catch(() => false)) ? "member" : "dup"}`);
 
   const known = new Set(lists.map((d) => `${d.type}:${d.key}`));
   for (const [type, field] of SUGGEST) {
@@ -84,7 +87,7 @@ export async function submitApplication(f: FormData) {
   // The application is stored: a counter error must not turn that into an error page (the mail then goes out)
   if (await hit("apply:mail:all", MAIL_DAILY.hits, MAIL_DAILY.windowSec).catch(() => true)) await onApplicationSubmitted(input);
   else console.error(JSON.stringify({ severity: "ERROR", message: "application mail day cap reached", cap: MAIL_DAILY.hits }));
-  redirect(`${page}?ok=1`);
+  redirect(`${p}ok=1`);
 }
 
 /**
