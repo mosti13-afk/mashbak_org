@@ -8,7 +8,22 @@ const g = globalThis as unknown as { __mashbakPools?: Partial<Record<DbRole, pg.
 const pools = (g.__mashbakPools ??= {});
 
 function pool(role: DbRole): pg.Pool {
-  return (pools[role] ??= new pg.Pool({ ...dbConfig(role), idleTimeoutMillis: 30_000 }));
+  return (pools[role] ??= createPool(role));
+}
+
+/**
+ * The Cloud SQL socket sometimes closes a connection that sits idle in the pool ("Connection terminated unexpectedly").
+ * pg then emits "error" on the pool; with no listener Node treats it as an uncaught exception, which logged a stack as
+ * ERROR and fired the production alert every few hours (Dec 2026) although no request was running. The pool drops the
+ * dead client by itself and opens a new one on the next query, so a WARNING line is enough. keepAlive makes such
+ * drops rarer.
+ */
+function createPool(role: DbRole): pg.Pool {
+  const p = new pg.Pool({ ...dbConfig(role), idleTimeoutMillis: 30_000, keepAlive: true });
+  p.on("error", (e) => {
+    console.log(JSON.stringify({ severity: "WARNING", message: "db idle connection closed; the pool opens a new one", pool: role, error: e instanceof Error ? e.message : String(e) }));
+  });
+  return p;
 }
 
 async function inTransaction<T>(p: pg.Pool, setup: ((c: Db) => Promise<unknown>) | null, fn: (c: Db) => Promise<T>): Promise<T> {
