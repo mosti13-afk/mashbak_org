@@ -65,9 +65,11 @@ export default async function AppEvents({ params, searchParams }: { params: Prom
       {lead && (
         // On a wide screen the photo sits beside the text at a fixed height (Mostafa, 17 Nov 2026: one event filled the
         // whole screen); on a phone it stays above, a little lower than before
-        <Link href={`${b}/events/${lead.id}`} data-testid="event-lead" className="mb-4 block overflow-hidden rounded-[20px] bg-navy text-white transition-shadow hover:shadow-[var(--shadow-float)] md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-          {lead.cover_url && <EventCover src={lead.cover_url} size="card" className="max-h-[260px] md:h-full md:max-h-none md:min-h-[240px] md:aspect-auto" />}
-          <span className="flex flex-col justify-center p-5 sm:p-6">
+        <Link href={`${b}/events/${lead.id}`} data-testid="event-lead" className="mb-4 block overflow-hidden rounded-[20px] bg-navy text-white transition-shadow hover:shadow-[var(--shadow-float)] md:flex md:items-stretch">
+          {/* Beside the text on a wide screen the photo takes its own shape at the card's height (Mostafa, 15 Dec 2026: no
+              bands or corners around it), between 4:5 and 2:1 and never more than half the card */}
+          {lead.cover_url && <EventCover src={lead.cover_url} size="card" className="max-h-[260px] md:max-h-none md:min-h-[240px] md:w-auto md:max-w-[50%] md:shrink-0" />}
+          <span className="flex min-w-0 flex-1 flex-col justify-center p-5 sm:p-6">
             <span className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] text-white/85">
               <span className="flex items-center gap-1.5"><CalendarDays className="h-4 w-4 shrink-0 text-mint" aria-hidden />{fmtDate(lead.starts_at, locale, { weekday: "long", day: "numeric", month: "long" })} · <bdi dir="ltr">{fmtTime(lead.starts_at, locale)}</bdi></span>
               <span className="flex items-center gap-1.5"><MapPin className="h-4 w-4 shrink-0 text-mint" aria-hidden />{lead.is_online ? t.events.online : tr(lead.location, locale)}</span>
