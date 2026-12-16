@@ -3292,3 +3292,11 @@ No other new string in D102 (the hero, the closing band, the fade above the tab 
 | guidance | hub.going.title, sub (ar, en, he) | full list page: من سيحضر / أعضاء سجّلوا لهذه الفعالية وأظهروا أسماءهم. طلب تشبيك 20 دقيقة يبدأ من ملف العضو.; Who's coming / Members who registered for this event and show their name. A 20-minute chat request starts from the member's profile.; מי מגיע לאירוע / חברים וחברות שנרשמו לאירוע והשם שלהם מוצג. בקשת שיחה של 20 דקות מתחילה בפרופיל. |
 | guidance | hub.going.note (ar, en, he) | under every booking button: عند الحجز يظهر اسمك وصورتك للأعضاء ضمن المسجّلين.; When you book, other members see your name and photo among those registered.; בהרשמה, השם והתמונה שלך יוצגו לחברי וחברות הקהילה ברשימת הנרשמים. |
 | guidance | hub.going.shown, hide, hidden, show (ar, en, he) | for a member with a seat: يظهر اسمك ضمن المسجّلين. / إخفاء اسمي / اسمك مخفي عن قائمة المسجّلين. / إظهار اسمي; Your name shows among those registered. / Hide my name / Your name is hidden from the list. / Show my name; Hebrew equivalents |
+
+### Hebrew split headings keep the prefix joined (16 Dec 2026, Platform Studio wording fix)
+
+| File | Key | Change |
+|---|---|---|
+| public-site | he.application.titleA, titleB | the apply page heading read «בקשת הצטרפות ל משבק» (a space after the prefix ל); now «בקשת הצטרפות למשבק» in titleA and titleB empty |
+| public-site | he.join.titleA, titleB | «איך מצטרפים ל משבק» becomes «איך מצטרפים למשבק» |
+| public-site | he.contact.titleA, titleB | «הישארו ב קשר עם הצוות שלנו» becomes «הישארו בקשר עם הצוות שלנו» (titleC unchanged) |
