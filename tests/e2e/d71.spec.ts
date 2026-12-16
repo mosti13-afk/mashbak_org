@@ -70,11 +70,12 @@ test("a wide photo fills the width of the event page as before", async ({ page }
   await page.setViewportSize({ width: 390, height: 844 });
   const s = await seen(page);
   expect(Math.abs(s.natural[0] / s.natural[1] - 1600 / 1067)).toBeLessThan(0.02); // 3000 x 2000, whole (shape: see above)
-  // The photo spans its frame, shown whole (contain). Since the 16 Nov review the frame has a fixed 16:10 shape so the
-  // page does not jump when the photo arrives (PERF-03); a 3:2 photo leaves a thin band of its own blurred copy.
+  // The photo spans its frame, shown whole (contain). The frame starts at 16:10 so the page does not jump while the
+  // photo loads (PERF-03), then takes the photo's own shape, so no band or corner shows around it (Mostafa, 15 Dec 2026).
+  await expect(page.getByTestId("event-cover")).toHaveAttribute("data-fit", "photo");
   const frame = (await page.getByTestId("event-cover").boundingBox())!;
   expect(Math.abs(s.width - Math.round(frame.width))).toBeLessThanOrEqual(1);
   expect(Math.abs(s.height - Math.round(frame.height))).toBeLessThanOrEqual(1);
   expect(s.fit).toBe("contain");
-  expect(Math.abs(frame.width / frame.height - 16 / 10)).toBeLessThan(0.02);
+  expect(Math.abs(frame.width / frame.height - 3 / 2)).toBeLessThan(0.02);
 });
