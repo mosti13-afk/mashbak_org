@@ -70,20 +70,36 @@ export async function templateCatalog(opts: { fresh?: boolean; fetchImpl?: typeo
 /**
  * False only when the account's list, read at most 30 minutes ago, names this template in this language with a status
  * other than APPROVED (in review after an edit, rejected, paused): Meta refuses such a send, so the caller uses the
- * member's other channels. True when the list is unknown, too old, or does not name the template: Meta decides then, as
- * before. Says so in the error log once per template and language in 30 minutes, so the alert still reaches us.
+ * member's other channels; also false when the list names the template only in other languages (Meta answers 132001).
+ * True when the list is unknown, too old, or does not name the template at all: Meta decides then, as before. Says so in the error log once per template and language in 30 minutes, so the alert still reaches us.
  */
 export function waTemplateSendable(name: string, lang: string, now = Date.now()): boolean {
   warmTemplateStatuses(now);
   if (!statuses || now - statuses.at > STATUS_MAX_AGE_MS) return true;
   const key = `${name}|${lang}`;
   const status = statuses.byKey.get(key);
+  // 14 Dec 2026: mashbak_event_registered exists only in Arabic, and three members whose app is in English or Hebrew
+  // lost their seat confirmation to "132001 Template name does not exist in the translation". A template the list names
+  // in other languages but not in this one is refused the same way, so the message goes by the other channels.
+  if (!status && hasOtherLanguage(statuses.byKey, name)) {
+    if (now - (reported.get(key) ?? -Infinity) >= STATUS_MAX_AGE_MS) {
+      if (reported.size > 500) reported.clear();
+      reported.set(key, now);
+      console.log(JSON.stringify({ severity: "WARNING", message: "whatsapp template has no version in this language at Meta: these messages go by the other channels", template: name, lang }));
+    }
+    return false;
+  }
   if (!status || status === "APPROVED") return true; // not named, or named without a status: Meta decides
   if (now - (reported.get(key) ?? -Infinity) >= STATUS_MAX_AGE_MS) {
     if (reported.size > 500) reported.clear();
     reported.set(key, now);
     console.error(JSON.stringify({ severity: "ERROR", message: "whatsapp template not approved at Meta: these messages go by the other channels", template: name, lang, status }));
   }
+  return false;
+}
+
+function hasOtherLanguage(byKey: Map<string, string>, name: string): boolean {
+  for (const k of byKey.keys()) if (k.startsWith(`${name}|`)) return true;
   return false;
 }
 

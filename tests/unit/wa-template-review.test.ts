@@ -87,6 +87,18 @@ describe("a WhatsApp template Meta is reviewing again (30 Nov 2026)", () => {
     expect(waTemplateSendable("mashbak_event_reminder", "ar")).toBe(false);
   });
 
+  it("a template the list names only in other languages is not sent in this one (132001, 14 Dec 2026)", async () => {
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    await account([tpl("mashbak_event_registered", "ar", "APPROVED")]);
+    expect(waTemplateSendable("mashbak_event_registered", "ar")).toBe(true);
+    expect(waTemplateSendable("mashbak_event_registered", "en")).toBe(false);
+    expect(channels("event_registered", row({ locale: "en" }))).toEqual(["email:pending"]);
+    expect(channels("event_registered")).toEqual(["whatsapp:pending"]);
+    const lines = log.mock.calls.map((c) => String(c[0])).filter((l) => l.includes("no version in this language"));
+    expect(lines).toHaveLength(1);
+    expect(JSON.parse(lines[0])).toMatchObject({ severity: "WARNING", template: "mashbak_event_registered", lang: "en" });
+  });
+
   it("a list older than 30 minutes is not trusted, and approval brings WhatsApp back", async () => {
     await account([tpl("mashbak_connection_request", "ar", "PENDING")]);
     expect(waTemplateSendable("mashbak_connection_request", "ar")).toBe(false);
