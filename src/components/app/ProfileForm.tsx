@@ -166,10 +166,15 @@ export function ProfileSectionForm({ section, v, locale, t, M, O, companies, sec
               <input name="company" list="mb-companies" defaultValue={v.company ?? ""} maxLength={120} className="input" dir="auto" autoComplete="off" />
               <datalist id="mb-companies">{companies.map((c) => <option key={c.id} value={c.name}>{[c.name_ar, c.name_he].filter(Boolean).join(" · ")}</option>)}</datalist>
             </F>
-            {/* Up to two fields of work (PLAN D107, Mostafa 2 Dec 2026): the second is optional and from the same list */}
-            <div className="grid gap-4 sm:grid-cols-2">
-              <F label={t.common.sector}><ListSelect name="sector" value={v.sector} options={sectors} /></F>
-              <F label={E.sector2} hint={E.sector2Hint}><ListSelect name="sector_2" value={v.sector_2} options={sectors} testid="sector-2" /></F>
+            {/* Up to three fields of work (PLAN D107, D125; Mostafa 2 and 21 Dec 2026): the second and third are optional
+                and from the same list; one hint under the three */}
+            <div>
+              <div className="grid gap-4 sm:grid-cols-3">
+                <F label={t.common.sector}><ListSelect name="sector" value={v.sector} options={sectors} /></F>
+                <F label={E.sector2}><ListSelect name="sector_2" value={v.sector_2} options={sectors} testid="sector-2" /></F>
+                <F label={E.sector3}><ListSelect name="sector_3" value={v.sector_3} options={sectors} testid="sector-3" /></F>
+              </div>
+              <span className="hint block">{E.sector2Hint}</span>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <F label={t.common.city}><ListSelect name="city" value={v.city} options={cities} /></F>

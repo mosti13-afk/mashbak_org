@@ -8,7 +8,7 @@ describe("audienceFilter", () => {
     expect(audienceFilter("all", 1)).toEqual({ sql: "true", val: null });
     expect(audienceFilter("mentors", 1)).toEqual({ sql: "p.open_to_mentoring", val: null });
     // either of a member's two fields (PLAN D107)
-    expect(audienceFilter("sector:Tech", 2)).toEqual({ sql: "(p.sector = $2 or p.sector_2 = $2)", val: "Tech" });
+    expect(audienceFilter("sector:Tech", 2)).toEqual({ sql: "(p.sector = $2 or p.sector_2 = $2 or p.sector_3 = $2)", val: "Tech" });
   });
 
   it.each(["", "everyone", "All", "mentor", "sector", "sector:", "admins"])("throws on unknown audience %j", (a) => {

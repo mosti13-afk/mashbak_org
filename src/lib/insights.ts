@@ -13,7 +13,7 @@ import type { Profile } from "./types";
  */
 type Row = Pick<Profile, "status" | "sector" | "city" | "career_goals" | "help_offers" | "open_to_mentoring" | "headline" | "bio" | "avatar_url" |
   "linkedin_url" | "company" | "company_id" | "years_experience" | "interests"> & {
-  sector_2?: string | null; current_interests?: string[] | null; job_search?: string | null; mentor_requested_at?: string | null; mentee_requested_at?: string | null;
+  sector_2?: string | null; sector_3?: string | null; current_interests?: string[] | null; job_search?: string | null; mentor_requested_at?: string | null; mentee_requested_at?: string | null;
   expertise?: string[] | null; cv_file?: string | null; cv_url?: string | null;
 };
 

@@ -31,12 +31,12 @@ export function listLabel(dropdowns: DropdownOption[], type: Kind, key: string |
 }
 
 /** A member's field of work and city in the page's language. */
-export function placeLabels(dropdowns: DropdownOption[], m: { sector?: string | null; sector_2?: string | null; city?: string | null }, locale: Locale) {
+export function placeLabels(dropdowns: DropdownOption[], m: { sector?: string | null; sector_2?: string | null; sector_3?: string | null; city?: string | null }, locale: Locale) {
   return { field: fieldLabel(dropdowns, m, locale), city: listLabel(dropdowns, "CITY", m.city, locale) };
 }
 
-/** A member's one or two fields of work (PLAN D107) as one label in the page's language. */
-export function fieldLabel(dropdowns: DropdownOption[], m: { sector?: string | null; sector_2?: string | null }, locale: Locale) {
+/** A member's one to three fields of work (PLAN D107, D125) as one label in the page's language. */
+export function fieldLabel(dropdowns: DropdownOption[], m: { sector?: string | null; sector_2?: string | null; sector_3?: string | null }, locale: Locale) {
   return fieldsOf(m).map((k) => listLabel(dropdowns, "WORK_SECTOR", k, locale)).filter(Boolean).join(locale === "ar" ? "، " : ", ");
 }
 

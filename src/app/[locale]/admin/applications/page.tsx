@@ -11,6 +11,7 @@ import { adminTitle } from "@/lib/admin-meta";
 import { siteDict } from "@/i18n/site";
 import { repo } from "@/lib/data";
 import { labelFor } from "@/lib/dropdowns";
+import { fieldsOf } from "@/lib/fields";
 import { fmtDate, fmtDateTime, fmtRelative } from "@/lib/format";
 import { isAhead } from "@/lib/newcomer";
 import { rejectionNoticeSent } from "@/server/notify/hooks";
@@ -127,7 +128,7 @@ export default async function Applications({ params, searchParams }: { params: P
                   on a phone too; contact details after them */}
               <dl className="mt-5 grid grid-cols-2 gap-2 text-sm" data-testid="application-fields">
                 {field(t.common.years, <span dir="ltr">{selected.years_experience}</span>)}
-                {field(t.common.sector, <span dir="auto">{labelFor(dd, "WORK_SECTOR", selected.sector, locale) || "-"}</span>)}
+                {field(t.common.sector, <span dir="auto">{fieldsOf(selected).map((k) => labelFor(dd, "WORK_SECTOR", k, locale)).filter(Boolean).join(locale === "ar" ? "، " : ", ") || "-"}</span>)}
                 {field(L.manager, yn(selected.is_manager))}
                 {field(t.common.city, <span dir="auto">{labelFor(dd, "CITY", selected.city, locale) || "-"}</span>)}
                 {field(L.degree, labelFor(dd, "ACADEMIC_TITLE", selected.academic_title, locale) || "-")}

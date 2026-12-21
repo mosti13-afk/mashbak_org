@@ -3300,3 +3300,21 @@ No other new string in D102 (the hero, the closing band, the fade above the tab 
 | public-site | he.application.titleA, titleB | the apply page heading read «בקשת הצטרפות ל משבק» (a space after the prefix ל); now «בקשת הצטרפות למשבק» in titleA and titleB empty |
 | public-site | he.join.titleA, titleB | «איך מצטרפים ל משבק» becomes «איך מצטרפים למשבק» |
 | public-site | he.contact.titleA, titleB | «הישארו ב קשר עם הצוות שלנו» becomes «הישארו בקשר עם הצוות שלנו» (titleC unchanged) |
+
+## D125 (21 Dec 2026): up to three fields of work
+
+### `public-site.json`, `application`
+
+| Key | ar | en | he | Reason |
+|---|---|---|---|---|
+| `application.sector2` | مجال ثانٍ (اختياري) | Second field (optional) | תחום נוסף (לא חובה) | D125: optional second field in the join form, label |
+| `application.sector3` | مجال ثالث (اختياري) | Third field (optional) | תחום שלישי (לא חובה) | D125: optional third field, label |
+| `application.addSector` | إضافة مجال آخر | Add another field | הוספת תחום | D125: opens the next field |
+| `application.sectorsHint` | يمكنك اختيار حتى ثلاثة مجالات. | You can choose up to three fields. | אפשר לבחור עד שלושה תחומים. | D125: hint once a second field is open |
+
+### `profile-edit.json`
+
+| Key | ar | en | he | Reason |
+|---|---|---|---|---|
+| `sector2Hint` (changed) | يمكنك اختيار حتى ثلاثة مجالات، ويظهر ملفك في كل واحد منها. | You can choose up to three fields, and your profile appears in each of them. | אפשר לבחור עד שלושה תחומים, והפרופיל מופיע בכל אחד מהם. | D125: one hint under the three fields (was about two) |
+| `sector3` | مجال ثالث (اختياري) | Third field (optional) | תחום שלישי (לא חובה) | D125: third field in the profile, label |

@@ -16,7 +16,7 @@ import type { EventWithStats, JobWithPoster, Profile } from "./types";
 
 export type Why = { key: string; x?: string };
 
-type Viewer = Pick<Profile, "career_goals" | "headline" | "years_experience" | "sector" | "city" | "interests" | "current_interests" | "company_id"> & { sector_2?: string | null; job_search?: string | null; mentee_requested_at?: string | null; bio?: string | null; company_sector?: string | null; cv_text?: string | null; job_fields?: string[] | null; job_roles?: string[] | null;
+type Viewer = Pick<Profile, "career_goals" | "headline" | "years_experience" | "sector" | "city" | "interests" | "current_interests" | "company_id"> & { sector_2?: string | null; sector_3?: string | null; job_search?: string | null; mentee_requested_at?: string | null; bio?: string | null; company_sector?: string | null; cv_text?: string | null; job_fields?: string[] | null; job_roles?: string[] | null;
   job_regions?: string[] | null; job_modes?: string[] | null; job_types?: string[] | null; job_manage?: string | null };
 
 /** What the member said they are looking for (PLAN D91): job-field keys and role names in their own words. */
@@ -95,7 +95,7 @@ export function roleOf(title: string | null | undefined): { family: string | nul
 
 /** Words to look jobs up by, so a fitting job older than the newest ones is still found: the subject of the
  *  member's role and the first stated interests. */
-export function jobSearchTerms(v: Pick<Viewer, "headline" | "interests"> & { sector?: string | null; sector_2?: string | null; bio?: string | null; cv_text?: string | null; job_fields?: string[] | null; job_roles?: string[] | null }): string[] {
+export function jobSearchTerms(v: Pick<Viewer, "headline" | "interests"> & { sector?: string | null; sector_2?: string | null; sector_3?: string | null; bio?: string | null; cv_text?: string | null; job_fields?: string[] | null; job_roles?: string[] | null }): string[] {
   // What the member is looking for comes first (PLAN D91), and the CV is left out once it is set
   const t = targetsOf(v);
   if (t.fields.length || t.roles.length) {
@@ -106,7 +106,7 @@ export function jobSearchTerms(v: Pick<Viewer, "headline" | "interests"> & { sec
   const interests = (v.interests ?? []).map((i) => i.trim()).filter((i) => i.length >= 3).slice(0, 2);
   // The field and the interests as job titles name them (14 Nov 2026): "محاسبة" is looked up as "finance", "accounting";
   // the work the member's own title and bio name, too (15 Nov 2026, D78: "تشبيك وأفكار تسويقية" is looked up as "marketing")
-  const fields = [...fieldSearchTerms(v.sector, 3), ...fieldSearchTerms(v.sector_2, 2), ...fieldSearchTerms(v.headline, 2), ...interests.flatMap((i) => fieldSearchTerms(i, 1)), ...fieldSearchTerms(v.bio, 1),
+  const fields = [...fieldSearchTerms(v.sector, 3), ...fieldSearchTerms(v.sector_2, 2), ...fieldSearchTerms(v.sector_3, 2), ...fieldSearchTerms(v.headline, 2), ...interests.flatMap((i) => fieldSearchTerms(i, 1)), ...fieldSearchTerms(v.bio, 1),
     ...cvFieldTerms(v.cv_text).filter((t) => /^[a-z&+ -]{4,}$/.test(t)).slice(0, 1)];
   const terms = [...(r.head.length ? r.head : r.topics).slice(0, 2), ...interests, ...fields];
   return [...new Set(terms.map((t) => t.toLowerCase()))].slice(0, 8);
@@ -231,7 +231,7 @@ export function recommendJobs<J extends RecJob>(jobs: J[], v: Viewer, followed: 
 
 // ---------- people ----------
 type RecMember = {
-  id: string; headline?: string | null; sector?: string | null; sector_2?: string | null; city?: string | null; company?: string | null; company_id?: string | null;
+  id: string; headline?: string | null; sector?: string | null; sector_2?: string | null; sector_3?: string | null; city?: string | null; company?: string | null; company_id?: string | null;
   interests?: string[] | null; help_offers?: string[] | null; open_to_mentoring?: boolean | null; expertise?: string[] | null;
 };
 const MENTOR = /mentor|إرشاد|مرشد|חניכ|מנטור/i;

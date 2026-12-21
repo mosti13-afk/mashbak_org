@@ -36,7 +36,7 @@ const LIMIT_EMAIL = { hits: 3, windowSec: 24 * 60 * 60 };
 // they go out at most once an hour (notify/hooks.ts).
 const MAIL_DAILY = { hits: 2000, windowSec: 24 * 60 * 60 };
 /** Free-text lists whose new values become suggestions for admins (bug report #7); at most these 3 per submission. */
-const SUGGEST = [["CITY", "city"], ["ORGANIZATION", "company"], ["WORK_SECTOR", "sector"]] as const;
+const SUGGEST = [["CITY", "city"], ["ORGANIZATION", "company"], ["WORK_SECTOR", "sector"], ["WORK_SECTOR", "sector_2"], ["WORK_SECTOR", "sector_3"]] as const;
 
 /** Application form (P7, V3, CL-5). Redirects to ?ok=1 or ?error=1|age|dup|member|rate. */
 export async function submitApplication(f: FormData) {
