@@ -309,12 +309,40 @@ body {
 /* The whole Heavy cut (digits and Latin too) for the phone screen, which draws "15 كبسة" in one face. */
 @font-face { font-family: "Keypad Heavy"; src: url("/fonts/ooredoo/ooredoo-arabic-Heavy.woff2") format("woff2"); font-display: swap; }
 
-.kp-phone {
-  position: relative; width: 100%; max-width: 440px; margin-inline: auto; aspect-ratio: 780 / 1610; direction: ltr;
+/* Layout. Phone (under 768 px): headline and result, then the phone cropped to its screen and keys so they fill the
+   width and fit one screen with the headline, then the keys' letters, the buttons and the hint. Tablet and desktop: the
+   whole phone in one column, as tall as the window allows, and the words in the other. */
+.kp-game { display: grid; gap: 12px 32px; align-items: start; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "phone" "strip" "controls" "hint"; }
+@media (min-width: 768px) {
+  .kp-game { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto auto 1fr; gap: 16px 32px;
+    grid-template-areas: "phone head" "phone strip" "phone controls" "phone hint" "phone ."; }
+}
+
+/* The visible part of the 780 x 1610 photo: --x, --y, --w, --h in photo pixels. */
+.kp-frame {
+  --x: 0; --y: 0; --w: 780; --h: 1610;
+  position: relative; overflow: hidden; width: 100%; margin-inline: auto; aspect-ratio: var(--w) / var(--h);
+  max-width: min(440px, calc((100svh - 150px) * 780 / 1610)); min-width: min(100%, 260px);
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 4%, #000 96%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 4%, #000 96%, transparent 100%);
   mask-composite: intersect;
+}
+@media (max-width: 767.98px) {
+  /* From just above the screen to just below the last row of keys, the body with a narrow margin: bigger keys and no
+     scrolling between the screen and the keypad. 275 px leaves room for the site header, the headline and the two lines kept for the result, so the keys never move under a thumb.
+     The margin is where the edges fade, so the photo's lighter grey never shows as a box. */
+  .kp-frame {
+    --x: 16; --y: 400; --w: 748; --h: 1120;
+    max-width: min(440px, calc((100svh - 275px) * 748 / 1120));
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 3%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 3%, #000 92%, transparent 100%);
+  }
+}
+.kp-phone {
+  position: absolute; direction: ltr; aspect-ratio: 780 / 1610;
+  width: calc(780 / var(--w) * 100%); left: calc(var(--x) / var(--w) * -100%); top: calc(var(--y) / var(--h) * -100%);
 }
 .kp-photo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
 /* The screen's place in the 780 x 1610 photo. */
@@ -328,6 +356,8 @@ body {
   content: ""; position: absolute; inset: 4%; border-radius: 50%; background: rgb(120 245 180); mix-blend-mode: multiply; opacity: 0;
   box-shadow: 0 0 14px 5px rgb(130 250 190 / 0.9); transition: opacity 0.12s ease-out;
 }
+/* The hit area reaches past the oval into the gaps between keys, so a thumb that lands a little off still counts. */
+.kp-key::before { content: ""; position: absolute; inset: -36% -12%; border-radius: 40%; }
 .kp-key:focus-visible { outline: 3px solid var(--color-mint); outline-offset: 2px; }
 .kp-on::after { opacity: 1; transition: none; }
 /* The outer columns of keys lean on the photo. */

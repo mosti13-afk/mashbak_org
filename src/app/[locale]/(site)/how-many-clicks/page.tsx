@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import Link from "next/link";
 import { KeypadGame } from "@/components/site/KeypadGame";
 import { pagesDict } from "@/i18n/pages";
@@ -25,8 +26,8 @@ export default async function HowManyClicks({ params }: LocaleParams) {
     });
   return (
     <div className="bg-[#e9eae6] text-ink">
-      <div className="mx-auto max-w-[980px] px-5 pb-10 pt-4">
-        <div className="mb-2 flex justify-start">
+      <div className="mx-auto max-w-[980px] px-4 pb-10 pt-4 sm:px-5">
+        <div className="mb-2 flex justify-start max-md:hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/media/how-many-clicks/wordmark.png" alt={S.wordmark} width={306} height={101} className="h-8 w-auto" />
         </div>
@@ -47,7 +48,7 @@ export default async function HowManyClicks({ params }: LocaleParams) {
               {S.confWhere}
             </p>
           </div>
-          <Link href={`/${locale}/application?for=conference`} className={`btn btn-primary btn-lg max-md:w-full${locale === "ar" ? " pb-[3px]" : ""}`} data-testid="keypad-cta">{S.cta}</Link>
+          <Link href={`/${locale}/application?for=conference`} className={clsx("btn btn-primary btn-lg max-md:w-full", locale === "ar" && "pb-[3px]")} data-testid="keypad-cta">{S.cta}</Link>
         </section>
       </div>
     </div>

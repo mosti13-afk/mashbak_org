@@ -52,4 +52,30 @@ test.describe("how many presses to type your name", () => {
     await expect(page.locator('[data-key="3"]')).toHaveAttribute("aria-label", "מקש 3: ا أ إ آ ى ؤ ئ ء");
     await expect(page.locator('[data-key="0"]')).toHaveAttribute("aria-label", "מקש 0: רווח");
   });
+
+  test("fits the device: on a phone the screen and all twelve keys are in the first screen, on a tablet and desktop the whole phone", async ({ page }) => {
+    for (const [width, height] of [[390, 844], [768, 1024], [1440, 900]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto("/ar/how-many-clicks");
+      for (const k of ["1", "#", "0"]) {
+        const box = (await page.locator(`[data-key="${k}"]`).boundingBox())!;
+        expect(box.y + box.height, `key ${k} at ${width}px`).toBeLessThanOrEqual(height);
+        expect(box.x >= 0 && box.x + box.width <= width, `key ${k} inside at ${width}px`).toBe(true);
+      }
+      const lcd = (await page.locator("canvas").first().boundingBox())!;
+      expect(lcd.y, `screen at ${width}px`).toBeGreaterThan(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `no overflow at ${width}px`).toBe(true);
+    }
+  });
+
+  test("on a phone the join bar stays away and the buttons fit", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto("/ar/how-many-clicks");
+    await page.mouse.wheel(0, 900);
+    await page.waitForTimeout(500);
+    await expect(page.locator("div.fixed.bottom-0 a.btn")).toHaveCount(0);
+    for (const b of await page.getByTestId("keypad-game").locator(".btn").all()) {
+      expect(await b.evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(true);
+    }
+  });
 });

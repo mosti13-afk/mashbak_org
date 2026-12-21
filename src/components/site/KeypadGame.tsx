@@ -92,6 +92,7 @@ export function KeypadGame({ S, locale }: { S: S; locale: Locale }) {
 
   const userPress = useCallback((key: string) => {
     const fresh = stopDemo() || example;
+    navigator.vibrate?.(8); // a small tick under the finger where the phone supports it
     hit(key, fresh);
     if (example && KEYMAP[key]) setExample(false);
   }, [hit, example, stopDemo]);
@@ -196,55 +197,65 @@ export function KeypadGame({ S, locale }: { S: S; locale: Locale }) {
   };
 
   return (
-    <div ref={game} className="grid items-start gap-x-8 gap-y-2 md:grid-cols-2" data-testid="keypad-game">
-      <div className="flex flex-col gap-3 pt-1 md:gap-[18px] md:pt-6">
+    <div ref={game} className="kp-game" data-testid="keypad-game">
+      <div className="flex flex-col gap-2 [grid-area:head] md:gap-[18px] md:pt-6">
         <h1 className="m-0">
           {locale === "ar" ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src="/media/how-many-clicks/headline.png" alt={S.title} width={872} height={679} className="block h-auto w-full max-w-[234px] md:max-w-[374px]" />
+            <img src="/media/how-many-clicks/headline.png" alt={S.title} width={872} height={679} className="block h-auto w-full max-w-[150px] md:max-w-[300px] lg:max-w-[374px]" />
           ) : (
-            <span className="block text-balance text-[30px] font-extrabold leading-tight text-navy md:text-[40px]">{S.title}</span>
+            <span className="block text-balance text-[24px] font-extrabold leading-tight text-navy md:text-[34px] lg:text-[40px]">{S.title}</span>
           )}
         </h1>
-        <p className="m-0 min-h-[2.8em] font-extrabold text-[20px] leading-[1.4] text-green-deep [overflow-wrap:anywhere] md:text-[26px]" aria-live="polite" data-testid="keypad-result">
+        <p className="m-0 min-h-[2.8em] font-extrabold text-[18px] leading-[1.4] text-green-deep [overflow-wrap:anywhere] md:text-[22px] lg:text-[26px]" aria-live="polite" data-testid="keypad-result">
           {name ? (
             <>
               <bdi className="text-navy" dir="rtl">{name}</bdi>: {count(locale, "press", typing.count)}{example ? `. ${S.yourTurn}` : ""}
             </>
           ) : S.prompt}
         </p>
-        <div className="-my-1.5 flex min-h-11 flex-wrap items-center gap-1.5" dir="rtl" aria-hidden data-testid="keypad-letters">
-          {inHand.map((ch, i) => (
-            <span key={i} className={clsx("grid h-10 min-w-9 place-items-center rounded-lg border-2 text-[20px] font-extrabold leading-none", i === typing.cycle ? "border-navy bg-navy text-white" : "border-mint text-navy")}>{ch}</span>
-          ))}
-        </div>
-        <p className="m-0 max-w-[34ch] text-[16px] leading-[1.7] text-ink">{S.hint}</p>
-        {/* Arabic labels in Ooredoo measured about 2 px low in the 44 px button (Mustafa's alignment rule, 21 Dec 2026). */}
-        <div className={clsx("flex flex-wrap gap-2.5", locale === "ar" && "[&_.btn]:pb-[3px]")}>
-          <button type="button" className="btn btn-outline" onClick={del}>{S.del}</button>
-          <button type="button" className="btn btn-outline" onClick={clear}>{S.clear}</button>
-          <button type="button" className="btn btn-secondary" onClick={demo} data-testid="keypad-demo">{S.demo}</button>
-        </div>
       </div>
 
-      <div className="kp-phone md:order-first">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/media/how-many-clicks/phone.jpg" alt={S.phoneAlt} width={IMG_W} height={IMG_H} className="kp-photo" draggable={false} />
-        <canvas ref={lcd} width={GW * CELL} height={GH * CELL} className="kp-lcd" aria-hidden />
-        {KEY_NAMES.map((k) => {
-          const [x0, y0, x1, y1] = BOXES[k];
-          return (
-            <button
-              key={k}
-              type="button"
-              aria-label={keyLabel(k)}
-              data-key={k}
-              className={clsx("kp-key", x0 < 300 && "kp-left", x0 > 480 && "kp-right", lit === k && "kp-on")}
-              style={{ left: `${(x0 / IMG_W) * 100}%`, top: `${(y0 / IMG_H) * 100}%`, width: `${((x1 - x0) / IMG_W) * 100}%`, height: `${((y1 - y0) / IMG_H) * 100}%` }}
-              onClick={() => userPress(k)}
-            />
-          );
-        })}
+      <div className="flex min-h-11 flex-wrap items-center gap-1.5 [grid-area:strip] max-md:-my-1 max-md:justify-center" dir="rtl" aria-hidden data-testid="keypad-letters">
+        {inHand.map((ch, i) => (
+          <span key={i} className={clsx("grid h-10 min-w-9 place-items-center rounded-lg border-2 text-[20px] font-extrabold leading-none", i === typing.cycle ? "border-navy bg-navy text-white" : "border-mint text-navy")}>{ch}</span>
+        ))}
+      </div>
+
+      <div className="[grid-area:hint]">
+        <p className="m-0 text-[15px] leading-[1.7] text-ink md:max-w-[34ch] md:text-[16px]">{S.hint}</p>
+        {/* Only where a keyboard is likely: a mouse or trackpad, not a touch screen. */}
+        <p className="m-0 hidden text-[15px] leading-[1.7] text-ink [@media(hover:hover)_and_(pointer:fine)]:block md:text-[16px]">{S.keyboard}</p>
+      </div>
+
+      {/* On a phone the buttons sit under the keys, two in a row and the demo below them. Arabic labels in Ooredoo measured about 2 px low
+          in the 44 px button (Mustafa's alignment rule, 21 Dec 2026). */}
+      <div className={clsx("grid grid-cols-2 gap-2 [grid-area:controls] md:flex md:flex-wrap md:gap-2.5", locale === "ar" && "[&_.btn]:pb-[3px]")}>
+        <button type="button" className="btn btn-outline" onClick={del}>{S.del}</button>
+        <button type="button" className="btn btn-outline" onClick={clear}>{S.clear}</button>
+        <button type="button" className="btn btn-secondary max-md:col-span-2" onClick={demo} data-testid="keypad-demo">{S.demo}</button>
+      </div>
+
+      <div className="kp-frame [grid-area:phone]">
+        <div className="kp-phone">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/media/how-many-clicks/phone.jpg" alt={S.phoneAlt} width={IMG_W} height={IMG_H} className="kp-photo" draggable={false} fetchPriority="high" />
+          <canvas ref={lcd} width={GW * CELL} height={GH * CELL} className="kp-lcd" aria-hidden />
+          {KEY_NAMES.map((k) => {
+            const [x0, y0, x1, y1] = BOXES[k];
+            return (
+              <button
+                key={k}
+                type="button"
+                aria-label={keyLabel(k)}
+                data-key={k}
+                className={clsx("kp-key", x0 < 300 && "kp-left", x0 > 480 && "kp-right", lit === k && "kp-on")}
+                style={{ left: `${(x0 / IMG_W) * 100}%`, top: `${(y0 / IMG_H) * 100}%`, width: `${((x1 - x0) / IMG_W) * 100}%`, height: `${((y1 - y0) / IMG_H) * 100}%` }}
+                onClick={() => userPress(k)}
+              />
+            );
+          })}
+        </div>
       </div>
     </div>
   );

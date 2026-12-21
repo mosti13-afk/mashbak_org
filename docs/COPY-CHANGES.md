@@ -3346,3 +3346,10 @@ The conference campaign's keypad page as a site page. The campaign version was i
 | Key | ar | en | he |
 |---|---|---|---|
 | `press` | كبسة واحدة / كبستان / {n} كبسات / {n} كبسة | 1 press / {n} presses | לחיצה אחת / {n} לחיצות |
+
+### /how-many-clicks for phone, tablet and desktop (21 Dec 2026, Mustafa's request)
+
+| File | Key | Change |
+|---|---|---|
+| site-pages | clicks.hint (ar, en, he) | the last sentence about the keyboard moves to its own key, shown only where a mouse or trackpad is used |
+| site-pages | clicks.keyboard (ar, en, he) | أرقام لوحة المفاتيح تعمل أيضًا، والحذف بزر Backspace.; The number keys on your keyboard work too, and Backspace deletes.; גם מקשי המספרים במקלדת עובדים, ו־Backspace מוחק. |
