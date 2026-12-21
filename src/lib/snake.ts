@@ -128,10 +128,11 @@ export function step(s: Snake, turn?: Dir): Snake {
     s.eaten++;
     s.last = "food";
     const lv = level(s.eaten);
-    if (s.eaten % PER_LEVEL === 0 && WALLS[lv]) {
-      // New walls never land on the snake or the bonus.
+    if (lv > level(s.eaten - 1) && WALLS[lv]) {
+      // New walls never land on the snake or the bonus, nor within two cells of the head, so there is time to turn.
       const busy = new Set([...s.body, s.bonus ?? -1]);
-      s.walls.push(...WALLS[lv].filter((w) => !busy.has(w)));
+      const near = (w: Cell) => Math.abs((w % W) - x) + Math.abs(Math.floor(w / W) - y) <= 2;
+      s.walls.push(...WALLS[lv].filter((w) => !busy.has(w) && !near(w)));
       s.last = "level";
     }
     s.food = place(s, s.bonus);

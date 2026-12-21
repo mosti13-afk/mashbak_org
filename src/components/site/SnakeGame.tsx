@@ -68,6 +68,8 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
   const run = useRef<string | null>(null);
   const bites = useRef<Promise<boolean>>(Promise.resolve(true)); // bite checks go to the server one after another
   const broken = useRef(false); // a bite check failed: the round is no longer ranked
+  const round = useRef(0); // counts rounds, so checks queued for an old round stop and those of this one still run
+  const fullTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const litTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const phaseRef = useRef<Phase>("idle");
@@ -87,7 +89,7 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
     navigator.vibrate?.(60);
     const s = snake.current, id = run.current;
     run.current = null;
-    setTimeout(() => setFull(false), 1400); // the result and the board are on the page
+    fullTimer.current = setTimeout(() => setFull(false), 1400); // the result and the board are on the page
     if (!id) { setNote({ kind: left <= 0 && canPlay && open ? "limit" : "practice", score: s.score }); return; }
     try {
       await bites.current;
@@ -109,19 +111,24 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
   const bite = useCallback((ticks: number) => {
     const id = run.current;
     if (!id) return;
-    const sent = turns.current.slice();
+    const sent = turns.current.slice(), mine = round.current;
     bites.current = bites.current.then(async (ok) => {
-      if (!ok || run.current !== id) return false;
-      try {
-        const r = await biteSnake({ runId: id, ticks, turns: sent });
-        if (!r.ok) { broken.current = true; return false; }
-        const s = snake.current;
-        if (r.spawns.length > s.spawns.length) s.spawns = r.spawns;
-        return true;
-      } catch {
-        broken.current = true;
-        return false;
+      if (round.current !== mine) return false; // a new round has started
+      if (!ok) { broken.current = true; return false; }
+      // A lost answer is asked again (the server answers a repeated check the same way); a refusal is final.
+      for (let i = 0; i < 4; i++) {
+        try {
+          const r = await biteSnake({ runId: id, ticks, turns: sent });
+          if (!r.ok) break;
+          const s = snake.current;
+          if (round.current === mine && r.spawns.length > s.spawns.length) s.spawns = r.spawns;
+          return true;
+        } catch {
+          await new Promise((res) => setTimeout(res, 400 * (i + 1)));
+        }
       }
+      broken.current = true;
+      return false;
     });
   }, []);
 
@@ -171,6 +178,8 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
   const start = useCallback(async () => {
     if (!canPlay || phaseRef.current === "starting" || phaseRef.current === "countdown") return;
     clearTimeout(timer.current);
+    clearTimeout(fullTimer.current);
+    round.current++;
     unlock();
     setNote(null);
     go("starting");
@@ -197,7 +206,7 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
   }, [canPlay, open, left, go, unlock, countdown]);
 
   const pause = useCallback(() => {
-    if (phaseRef.current !== "play") return;
+    if (phaseRef.current !== "play" && phaseRef.current !== "countdown") return; // a countdown stops too
     clearTimeout(timer.current);
     go("paused");
   }, [go]);
@@ -208,7 +217,7 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
   }, [countdown]);
 
   const quit = useCallback(() => {
-    // Leaving the full screen mid-game ends the round as it stands.
+    // Leaving the full screen mid-game ends the round as it stands; the server scores it at that step.
     if (phaseRef.current === "play" || phaseRef.current === "paused" || phaseRef.current === "countdown") {
       clearTimeout(timer.current);
       snake.current.alive = false;
@@ -293,6 +302,7 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
       clearInterval(demo);
       clearTimeout(timer.current);
       clearTimeout(litTimer.current);
+      clearTimeout(fullTimer.current);
       phaseRef.current = "idle";
     };
   }, [pause, canPlay]);

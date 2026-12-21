@@ -141,6 +141,25 @@ describe("snake runs", () => {
     expect(await finishSnake({ runId: st.runId, ticks: s.tick, turns })).toEqual({ ok: false, reason: "invalid" });
   });
 
+  it("a bite whose answer was lost can be sent again, and quitting scores the run as it stands", async () => {
+    const m = await player();
+    signIn(m);
+    const st = await startSnake();
+    if (!st.ok) throw new Error(st.reason);
+    await playedFor(st.runId, 60 * 60_000);
+    const s = newSnake(st.spawns);
+    const turns: Turn[] = [];
+    while (s.alive && s.last !== "food") { const t = botTurn(s); step(s, t); if (t !== undefined) turns.push([s.tick, t]); }
+    if (!s.alive) return; // the simple player can miss on rare fields
+    const first = await biteSnake({ runId: st.runId, ticks: s.tick, turns: turns.slice() });
+    expect(first.ok).toBe(true);
+    expect(await biteSnake({ runId: st.runId, ticks: s.tick, turns: turns.slice() })).toEqual(first); // the same answer again
+    if (first.ok) s.spawns = first.spawns;
+    step(s); // one more step, still alive, then the player quits
+    expect(s.alive).toBe(true);
+    expect(await finishSnake({ runId: st.runId, ticks: s.tick, turns })).toMatchObject({ ok: true, score: 10 });
+  });
+
   it("caps ranked runs a day", async () => {
     const m = await player();
     await service(`insert into snake_runs (member_id, event_id, seed) select $1, $2, g from generate_series(1, $3) g`, [m, gameEvent, RANKED_PER_DAY]);
@@ -159,7 +178,7 @@ describe("snake runs", () => {
   });
 
   it("the board: best run per member, short names for everyone, full names and runs for admins, nothing readable directly", async () => {
-    const m = await makeMember({ name: "Sami Odeh" });
+    const m = await player("Sami Odeh");
     await service("insert into snake_runs (member_id, event_id, seed, finished_at, score, ticks) values ($1, $2, 1, now(), 90000, 10), ($1, $2, 2, now(), 50, 10)", [m, gameEvent]);
     const mine = (await snakeBoard(null)).filter((l) => l.score === 90000);
     expect(mine).toEqual([expect.objectContaining({ place: 1, name: { ar: "Sami O.", en: "Sami O." }, fullName: null, runId: null, isMe: false })]);
@@ -167,6 +186,11 @@ describe("snake runs", () => {
     const line = (await snakeBoard(admin)).find((l) => l.score === 90000);
     expect(line?.fullName).toEqual({ ar: "Sami Odeh", en: "Sami Odeh" });
     expect(line?.runId).toBeTruthy();
+    // A cancelled registration takes the member off the board; a suspended member is off it too.
+    await service("update registrations set status = 'cancelled' where member_id = $1", [m]);
+    expect((await snakeBoard(null)).some((l) => l.score === 90000)).toBe(false);
+    await service("update registrations set status = 'registered' where member_id = $1", [m]);
+    expect((await snakeBoard(null)).some((l) => l.score === 90000)).toBe(true);
     await service("update profiles set status = 'suspended' where id = $1", [m]);
     expect((await snakeBoard(null)).some((l) => l.score === 90000)).toBe(false);
     expect((await as(await makeMember(), "select * from snake_runs")).rows).toEqual([]);

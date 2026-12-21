@@ -60,6 +60,26 @@ describe("snake engine", () => {
     expect(BONUS_EVERY).toBe(5);
   });
 
+  it("raises walls only when the level goes up, never within two cells of the head", () => {
+    const s = newSnake(ALL(3));
+    s.body = [2 * W + 2, 2 * W + 1, 2 * W]; // heading right along row 2, where the level 3 bar stands (x 4 to 8)
+    s.dir = 1;
+    s.food = 2 * W + 3;
+    s.eaten = 2 * PER_LEVEL - 1;
+    step(s);
+    expect(s.last).toBe("level");
+    expect(s.walls).not.toContain(2 * W + 4);
+    expect(s.walls).not.toContain(2 * W + 5);
+    expect(s.walls).toContain(2 * W + 6);
+    // Past level 4 another eight people raise nothing.
+    const t = newSnake(ALL(4));
+    t.food = t.body[0] + 1;
+    t.eaten = 4 * PER_LEVEL - 1;
+    step(t);
+    expect(t.last).toBe("food");
+    expect(t.walls).toEqual([]);
+  });
+
   it("cannot step without enough spawn cells: the browser waits for the server", () => {
     const s = newSnake(spawnCells(3, 1 + LOOKAHEAD));
     expect(ready(s)).toBe(true);

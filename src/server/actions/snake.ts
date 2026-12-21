@@ -42,12 +42,18 @@ export async function startSnake(): Promise<SnakeStart> {
 }
 
 const TurnsSchema = z.array(z.tuple([z.number().int().min(1).max(MAX_TICKS), z.number().int().min(0).max(3)])).max(MAX_TURNS);
-const Step = z.object({ runId: z.uuid(), ticks: z.number().int().min(1).max(MAX_TICKS), turns: TurnsSchema });
+const Step = z.object({ runId: z.uuid(), ticks: z.number().int().min(0).max(MAX_TICKS), turns: TurnsSchema });
 
 /** The new turns continue the ones already fixed at the last bite. */
 const continues = (fixed: Turn[], turns: Turn[]) => fixed.length <= turns.length && fixed.every(([t, d], i) => turns[i][0] === t && turns[i][1] === d);
 
-async function check(input: unknown): Promise<{ vId: string; run: OpenRun; turns: Turn[]; ticks: number; runId: string } | { error: "guest" | "invalid" | "closed" }> {
+type Checked = { vId: string; run: OpenRun; turns: Turn[]; ticks: number; runId: string; repeat: boolean };
+
+/**
+ * The shared checks of a bite and an end. `repeat` marks a bite sent again for the step already checked (its answer
+ * was lost on the way), so the browser can retry a bite on a weak connection.
+ */
+async function check(input: unknown, kind: "bite" | "end"): Promise<Checked | { error: "guest" | "invalid" | "closed" }> {
   const p = Step.safeParse(input);
   if (!p.success) return { error: "invalid" };
   const v = await getViewer();
@@ -58,15 +64,18 @@ async function check(input: unknown): Promise<{ vId: string; run: OpenRun; turns
   const turns = p.data.turns as Turn[];
   if (!continues(run.turns, turns)) return { error: "invalid" };
   const lastBite = run.bites.at(-1)?.[0] ?? 0;
-  if (p.data.ticks <= lastBite) return { error: "invalid" };
-  return { vId: v.id, run, turns, ticks: p.data.ticks, runId: p.data.runId };
+  const repeat = kind === "bite" && run.bites.length > 0 && p.data.ticks === lastBite && turns.length === run.turns.length;
+  // A bite comes after the last one checked; an end may come on the same step (quitting right after a bite).
+  if (!repeat && (kind === "bite" ? p.data.ticks <= lastBite : p.data.ticks < lastBite)) return { error: "invalid" };
+  return { vId: v.id, run, turns, ticks: p.data.ticks, runId: p.data.runId, repeat };
 }
 
 /** A person collected: replay to this step, check the pace, fix the turns and hand out the next spawn cells. */
 export async function biteSnake(input: { runId: string; ticks: number; turns: Turn[] }): Promise<SnakeBite> {
-  const c = await check(input);
+  const c = await check(input, "bite");
   if ("error" in c) return { ok: false, reason: c.error === "closed" ? "closed" : "invalid" };
   const { run } = c;
+  if (c.repeat) return { ok: true, spawns: spawnCells(run.seed, Math.max(run.revealed, 1 + LOOKAHEAD)) };
   const allowed = Math.max(run.revealed, 1 + LOOKAHEAD);
   const r = replay(spawnCells(run.seed, ALL_SPAWNS), c.turns, c.ticks);
   if (!r || r.ended || !r.ate || r.eaten !== run.bites.length + 1 || r.used > allowed) return { ok: false, reason: "invalid" };
@@ -77,14 +86,17 @@ export async function biteSnake(input: { runId: string; ticks: number; turns: Tu
   return { ok: true, spawns: spawnCells(run.seed, revealed) };
 }
 
-/** The end of a run: replay it all; it counts when every person in it was checked live and the pace holds. */
+/**
+ * The end of a run: replay it all; it counts when every person in it was checked live and the pace holds. A run may
+ * end with the snake still alive (the player quit): stopping early never adds points, so it scores as it stands.
+ */
 export async function finishSnake(input: { runId: string; ticks: number; turns: Turn[] }): Promise<SnakeEnd> {
-  const c = await check(input);
+  const c = await check(input, "end");
   if ("error" in c) return { ok: false, reason: c.error };
   const { run } = c;
   const allowed = Math.max(run.revealed, 1 + LOOKAHEAD);
   const r = replay(spawnCells(run.seed, ALL_SPAWNS), c.turns, c.ticks);
-  if (!r || !r.ended || r.eaten !== run.bites.length || r.used > allowed) {
+  if (!r || r.eaten !== run.bites.length || r.used > allowed) {
     await snakeFinish(c.vId, c.runId, 0, c.ticks, c.turns);
     return { ok: false, reason: "invalid" };
   }

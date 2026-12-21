@@ -116,6 +116,9 @@ language sql stable security definer set search_path = public as $$
     select distinct on (r.member_id) r.member_id, r.score, r.finished_at, r.id
       from snake_runs r join profiles p on p.id = r.member_id and p.status = 'active'
      where r.finished_at is not null and r.score > 0
+       -- only while the member still holds a place at the run's event: a cancelled registration leaves the board
+       and exists (select 1 from registrations g where g.event_id = r.event_id and g.member_id = r.member_id
+                    and g.status in ('registered', 'attended'))
      order by r.member_id, r.score desc, r.finished_at
   ), ranked as (
     select b.*, row_number() over (order by b.score desc, b.finished_at, b.member_id) as place from best b
