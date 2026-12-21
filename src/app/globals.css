@@ -309,9 +309,9 @@ body {
 /* The whole Heavy cut (digits and Latin too) for the phone screen, which draws "15 كبسة" in one face. */
 @font-face { font-family: "Keypad Heavy"; src: url("/fonts/ooredoo/ooredoo-arabic-Heavy.woff2") format("woff2"); font-display: swap; }
 
-/* Layout. Phone (under 768 px): headline and result, then the phone cropped to its screen and keys so they fill the
-   width and fit one screen with the headline, then the keys' letters, the buttons and the hint. Tablet and desktop: the
-   whole phone in one column, as tall as the window allows, and the words in the other. */
+/* Layout. Phone (under 768 px): headline and result, then the whole phone as tall as the first screen allows, then the
+   keys' letters, the buttons and the hint. Tablet and desktop: the whole phone in one column, as tall as the window
+   allows, and the words in the other. */
 .kp-game { display: grid; gap: 12px 32px; align-items: start; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "phone" "strip" "controls" "hint"; }
 @media (min-width: 768px) {
   .kp-game { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto auto 1fr; gap: 16px 32px;
@@ -330,15 +330,9 @@ body {
   mask-composite: intersect;
 }
 @media (max-width: 767.98px) {
-  /* From just above the screen to just below the last row of keys, the body with a narrow margin: bigger keys and no
-     scrolling between the screen and the keypad. 275 px leaves room for the site header, the headline and the two lines kept for the result, so the keys never move under a thumb.
-     The margin is where the edges fade, so the photo's lighter grey never shows as a box. */
-  .kp-frame {
-    --x: 16; --y: 400; --w: 748; --h: 1120;
-    max-width: min(440px, calc((100svh - 275px) * 748 / 1120));
-    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 3%, #000 92%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 3%, #000 92%, transparent 100%);
-  }
+  /* The whole phone on phones too (Mustafa chose it, 21 Dec 2026), as tall as the first screen allows: 275 px leave room
+     for the site header, the headline and the two lines kept for the result, so the keys never move under a thumb. */
+  .kp-frame { max-width: min(440px, calc((100svh - 275px) * 780 / 1610)); min-width: min(100%, 240px); }
 }
 .kp-phone {
   position: absolute; direction: ltr; aspect-ratio: 780 / 1610;

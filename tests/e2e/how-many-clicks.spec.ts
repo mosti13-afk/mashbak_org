@@ -78,4 +78,21 @@ test.describe("how many presses to type your name", () => {
       expect(await b.evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(true);
     }
   });
+
+  test("a press plays its tone, with the audio started by the first touch and nothing blocked by the CSP", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+    await page.addInitScript(() => {
+      const w = window as unknown as { __tones: number };
+      w.__tones = 0;
+      const make = AudioContext.prototype.createOscillator;
+      AudioContext.prototype.createOscillator = function (this: AudioContext) { w.__tones++; return make.call(this); };
+    });
+    await page.goto("/ar/how-many-clicks");
+    const silent = page.waitForResponse((r) => r.url().endsWith("/media/how-many-clicks/silence.wav"));
+    await page.locator('[data-key="2"]').click();
+    expect((await silent).status()).toBeLessThan(400);
+    await expect.poll(() => page.evaluate(() => (window as unknown as { __tones: number }).__tones)).toBe(2); // two DTMF frequencies
+    expect(errors).toEqual([]);
+  });
 });

@@ -47,15 +47,62 @@ export function KeypadGame({ S, locale }: { S: S; locale: Locale }) {
   const litTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [fontsReady, setFontsReady] = useState(0);
 
-  const beep = useCallback((key: string) => {
+  /*
+   * Sound on iPhone (Mustafa, 21 Dec 2026: no sound on mobile). iOS keeps Web Audio silent until a touch has started
+   * it, and plays it as "ambient" sound that the ring/silent switch mutes. So on the first press of a key or the demo: ask for
+   * the "playback" audio session where Safari offers it (iOS 17+), create and resume the context inside the gesture,
+   * start a one-sample silent buffer, and play a short silent file through an audio element, which moves older iOS
+   * versions to playback too. Only same-origin media is allowed by the CSP, hence the file and not a data URL.
+   */
+  const ensureAudio = useCallback((): AudioContext | null => {
     try {
+      const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+      if (session && session.type !== "playback") session.type = "playback";
       const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-      if (!Ctx) return;
+      if (!Ctx) return null;
       const a = (audio.current ??= new Ctx());
-      if (a.state === "suspended") void a.resume();
+      if (a.state !== "running") void a.resume().catch(() => {});
+      return a;
+    } catch {
+      return null;
+    }
+  }, []);
+
+  /** Called from a visitor's own press or the demo button, so audio starts only when someone uses the keypad. */
+  const unlocked = useRef(false);
+  const unlockAudio = useCallback(() => {
+    if (unlocked.current) return;
+    const a = ensureAudio();
+    if (!a) return;
+    unlocked.current = true;
+    try {
+      const src = a.createBufferSource();
+      src.buffer = a.createBuffer(1, 1, 22050);
+      src.connect(a.destination);
+      src.start(0);
+      const el = new Audio("/media/how-many-clicks/silence.wav");
+      el.setAttribute("playsinline", "");
+      void el.play().catch(() => {});
+    } catch {
+      /* nothing more to try */
+    }
+  }, [ensureAudio]);
+
+  // Leaving the page: give the audio session back and close the context.
+  useEffect(() => () => {
+    const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+    if (session && unlocked.current) session.type = "auto";
+    void audio.current?.close().catch(() => {});
+    audio.current = null;
+  }, []);
+
+  const beep = useCallback((key: string) => {
+    const a = ensureAudio();
+    if (!a) return; // no sound available: the keys still light up
+    try {
       const t = a.currentTime, gain = a.createGain();
       gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.linearRampToValueAtTime(0.12, t + 0.005);
+      gain.gain.linearRampToValueAtTime(0.25, t + 0.005); // phone speakers are small: louder than on the campaign page
       gain.gain.linearRampToValueAtTime(0.0001, t + 0.1);
       gain.connect(a.destination);
       for (const f of DTMF[key]) {
@@ -68,7 +115,7 @@ export function KeypadGame({ S, locale }: { S: S; locale: Locale }) {
     } catch {
       /* no sound available: the keys still light up */
     }
-  }, []);
+  }, [ensureAudio]);
 
   /** One press, from a visitor or from the demo. A pause of CYCLE_MS ends the letter in hand. */
   const hit = useCallback((key: string, fresh: boolean) => {
@@ -92,10 +139,11 @@ export function KeypadGame({ S, locale }: { S: S; locale: Locale }) {
 
   const userPress = useCallback((key: string) => {
     const fresh = stopDemo() || example;
+    unlockAudio();
     navigator.vibrate?.(8); // a small tick under the finger where the phone supports it
     hit(key, fresh);
     if (example && KEYMAP[key]) setExample(false);
-  }, [hit, example, stopDemo]);
+  }, [hit, example, stopDemo, unlockAudio]);
 
   const del = useCallback(() => {
     stopDemo();
@@ -110,6 +158,7 @@ export function KeypadGame({ S, locale }: { S: S; locale: Locale }) {
   };
 
   const demo = async () => {
+    unlockAudio();
     const run = ++demoRun.current;
     demoOn.current = true;
     setExample(false);
@@ -207,7 +256,7 @@ export function KeypadGame({ S, locale }: { S: S; locale: Locale }) {
             <span className="block text-balance text-[24px] font-extrabold leading-tight text-navy md:text-[34px] lg:text-[40px]">{S.title}</span>
           )}
         </h1>
-        <p className="m-0 min-h-[2.8em] font-extrabold text-[18px] leading-[1.4] text-green-deep [overflow-wrap:anywhere] md:text-[22px] lg:text-[26px]" aria-live="polite" data-testid="keypad-result">
+        <p className="m-0 min-h-[2.8em] font-extrabold text-[19px] leading-[1.4] text-green-deep [overflow-wrap:anywhere] md:text-[22px] lg:text-[26px]" aria-live="polite" data-testid="keypad-result">
           {name ? (
             <>
               <bdi className="text-navy" dir="rtl">{name}</bdi>: {count(locale, "press", typing.count)}{example ? `. ${S.yourTurn}` : ""}
