@@ -1,5 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import { EventDetail } from "@/components/EventDetail";
+import { SnakeEventCard } from "@/components/site/SnakeEventCard";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Notice } from "@/components/ui";
 import { tr } from "@/i18n/config";
@@ -60,7 +61,7 @@ export default async function EventPage({ params, searchParams }: P) {
       {cancelled && (
         <div data-testid="event-cancelled-public" className="mx-auto max-w-3xl"><Notice tone="amber">{pagesDict[locale].eventCancelled}</Notice></div>
       )}
-      <EventDetail e={e} locale={locale} t={t} viewer={viewer} backHref={`/${locale}/events`} />
+      <EventDetail e={e} locale={locale} t={t} viewer={viewer} backHref={`/${locale}/events`} extra={e.snake_game ? <SnakeEventCard locale={locale} open={false} /> : undefined} />
     </div>
   );
 }

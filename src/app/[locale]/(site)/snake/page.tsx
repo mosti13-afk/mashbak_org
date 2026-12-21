@@ -5,11 +5,11 @@ import { pagesDict } from "@/i18n/pages";
 import { pageLocale, type LocaleParams } from "@/lib/page";
 import { staticPageMetadata } from "@/lib/seo";
 import { getViewer } from "@/lib/session";
-import { snakeBoard, snakeOpen } from "@/server/snake";
+import { snakeBoard, snakeEvent, snakeLeftToday, snakeMyEvent, snakeOpen } from "@/server/snake";
 
-// Snake on the old phone, with the members' scoreboard (Mustafa, 21 Dec 2026). The page is public: anyone can play,
-// and only an active member's runs reach the board (migration 0057, server/actions/snake.ts). The conference block is
-// the one on /how-many-clicks.
+// Snake on the old phone, with a scoreboard (Mustafa, 21 Dec 2026). The page is public, and the game opens for members
+// registered for the event that has it (migration 0057, server/actions/snake.ts); everyone else sees the snake play by
+// itself and the way in. The conference block is the one on /how-many-clicks.
 
 export async function generateMetadata({ params }: LocaleParams) {
   const { locale } = await pageLocale(params);
@@ -21,8 +21,16 @@ export default async function SnakePage({ params }: LocaleParams) {
   const S = pagesDict[locale].snake;
   const C = pagesDict[locale].clicks;
   const viewer = await getViewer();
-  const access: SnakeAccess = !viewer ? "guest" : viewer.status === "active" ? "member" : "pending";
-  const board = await snakeBoard(viewer?.id ?? null);
+  const active = viewer?.status === "active";
+  const [myEvent, event, board, leftToday] = await Promise.all([
+    active ? snakeMyEvent(viewer.id) : null,
+    snakeEvent(),
+    snakeBoard(viewer?.id ?? null),
+    active ? snakeLeftToday(viewer.id) : 0,
+  ]);
+  const access: SnakeAccess = !viewer ? "guest" : !active ? "pending" : myEvent ? "player" : "not_registered";
+  // The way in for a member who has not registered: the event's page, or the events list before it is published.
+  const eventHref = event ? (viewer ? `/${locale}/app/events/${event}` : `/${locale}/events/${event}`) : `/${locale}/${viewer ? "app/" : ""}events`;
   const myBest = board.find((l) => l.isMe)?.score ?? null;
   const fill = (tpl: string, values: Record<string, string>) =>
     tpl.split(/(\{\w+\})/).map((part, i) => {
@@ -37,7 +45,7 @@ export default async function SnakePage({ params }: LocaleParams) {
           <img src="/media/how-many-clicks/wordmark.png" alt={C.wordmark} width={306} height={101} className="h-8 w-auto" />
         </div>
 
-        <SnakeGame S={S} locale={locale} access={access} open={snakeOpen()} initialBoard={board} myBest={myBest} />
+        <SnakeGame S={S} locale={locale} access={access} open={snakeOpen()} initialBoard={board} myBest={myBest} leftToday={leftToday} eventHref={eventHref} />
 
         <section className="mt-8 flex flex-wrap items-center justify-between gap-x-9 gap-y-6 border-t-[3px] border-dotted border-mint pt-7" aria-label={C.confTitle}>
           <div className="flex items-center gap-[18px] md:gap-7">

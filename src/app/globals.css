@@ -358,3 +358,15 @@ body {
 .kp-left::after { transform: rotate(11deg); }
 .kp-right::after { transform: rotate(-11deg); }
 @media (prefers-reduced-motion: reduce) { .kp-key::after { transition: none; } }
+
+/* Snake (/snake): on a phone the game fills the screen while it runs, with a bar for the score and the way out. */
+.sn-full {
+  position: fixed; inset: 0; z-index: 60; background: #e9eae6; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: calc(env(safe-area-inset-top) + 8px) 8px calc(env(safe-area-inset-bottom) + 8px);
+}
+.sn-full .kp-frame { max-width: min(100%, calc((100svh - 120px) * 780 / 1610)); min-width: 0; }
+.sn-bar { display: flex; width: 100%; max-width: 440px; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; }
+/* A new level: the phone glows once. */
+.sn-flash { animation: sn-flash 0.7s ease-out; }
+@keyframes sn-flash { 0% { filter: drop-shadow(0 0 0 rgb(255 212 0 / 0)); } 30% { filter: drop-shadow(0 0 22px rgb(255 212 0 / 0.95)); } 100% { filter: drop-shadow(0 0 0 rgb(255 212 0 / 0)); } }
+@media (prefers-reduced-motion: reduce) { .sn-flash { animation: none; } }

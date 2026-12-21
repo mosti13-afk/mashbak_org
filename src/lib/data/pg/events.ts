@@ -44,7 +44,7 @@ async function withStats(c: Db, rows: Row[], viewerId: string | null | undefined
 const EVENT_KEYS = [
   "title", "description", "cover_url", "location", "is_online", "online_url", "starts_at", "ends_at", "capacity", "status",
   "members_only", "registration_ends_at", "waitlist_enabled", "cancellation_deadline_hours", "send_24h_reminder",
-  "send_2h_reminder", "program_id", "recap",
+  "send_2h_reminder", "program_id", "recap", "snake_game",
 ] as const satisfies readonly (keyof EventItem)[];
 const JSONB = new Set(["title", "description", "location"]);
 

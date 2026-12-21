@@ -36,6 +36,7 @@ export const EventSchema = z
     members_only: checkbox,
     send_24h_reminder: checkbox,
     send_2h_reminder: checkbox,
+    snake_game: checkbox,
     status: z.enum(["draft", "published", "cancelled"]),
     program_id: optUuid,
     recap: text(2000),

@@ -3404,3 +3404,54 @@ Snake on the old phone of the conference campaign, with a members' scoreboard: a
 | `snake.boardPlace` | المكان | Place | מקום |
 | `snake.boardName` | الاسم | Name | שם |
 | `snake.boardScore` | النتيجة | Score | תוצאה |
+
+### Round 2 (21 Dec 2026, Mustafa: play only after registering for the event, harder to cheat, better game)
+
+The game opens only for members registered for the event that has it (the conference); others see a demo and a way to the event. Ranked runs are limited per day, after that play is practice. Admins can replay any run. Same voice rules as above.
+
+#### `site-pages.json`, `snake`
+
+| Key | ar | en | he | Change |
+|---|---|---|---|---|
+| `snake.lead` | لعبة هاتف زمان، على شاشته. كل شخص تجمعه الأفعى تشبيك جديد. اللعبة مفتوحة لمن سجّل في مؤتمر مشبك السنوي، وأعلى نتيجة تفوز بجائزة في المؤتمر. | The old phone's game, on its own screen. Every person the snake collects is a new contact. The game is open to those registered for the Mashbak annual conference, and the highest score wins a prize there. | המשחק של הטלפון של פעם, על המסך שלו. כל אדם שהנחש אוסף הוא קשר חדש. המשחק פתוח לרשומים לכנס השנתי של משבק, והתוצאה הגבוהה ביותר זוכה בפרס בכנס. | changed |
+| `snake.rules` | كل شخص على الشاشة 10 نقاط، والأفعى تسرع بعد كل واحد. بعد كل خمسة تظهر علامة الإشارة لوقت قصير، وكلما كان الوصول إليها أسرع زادت نقاطها. في المستوى الثالث والرابع تظهر جدران. | Each person on the screen is 10 points, and the snake speeds up after each one. After every fifth a signal sign appears for a short time: the sooner it is reached, the more it is worth. Walls rise at levels 3 and 4. | כל אדם על המסך שווה 10 נקודות, והנחש מאיץ אחרי כל אחד. אחרי כל חמישה מופיע סימן קליטה לזמן קצר: ככל שמגיעים אליו מהר יותר, הוא שווה יותר. ברמות 3 ו־4 מופיעים קירות. | changed |
+| `snake.guest` | اللعبة لأعضاء مشبك المسجّلين في المؤتمر. بعد تسجيل الدخول والتسجيل في المؤتمر تُفتح اللعبة. | The game is for Mashbak members registered for the conference. It opens once you sign in and register. | המשחק לחברי משבק שרשומים לכנס. הוא נפתח אחרי כניסה והרשמה לכנס. | changed |
+| `snake.pending` | طلب الانضمام قيد المراجعة. بعد القبول والتسجيل في المؤتمر تُفتح اللعبة. | Your application is being reviewed. The game opens once you are accepted and register for the conference. | בקשת ההצטרפות בבדיקה. המשחק נפתח אחרי האישור וההרשמה לכנס. | changed |
+| `snake.fair` | اللعبة عادلة للجميع: الموقع يعرف مكان الشخص التالي فقط حين يصل إليه اللاعب، ويتحقق من كل جولة وهي تُلعب. أفضل الجولات يراجعها فريق مشبك قبل إعلان الفائز. | The game is fair for everyone: the site reveals where the next person is only when the player gets there, and checks every round as it is played. The Mashbak team reviews the best rounds before the winner is named. | המשחק הוגן לכולם: האתר חושף איפה האדם הבא רק כשמגיעים אליו, ובודק כל סיבוב בזמן המשחק. צוות משבק בודק את הסיבובים הטובים ביותר לפני הכרזת הזוכה. | new |
+| `snake.notRegistered` | اللعبة تُفتح بعد التسجيل في مؤتمر مشبك السنوي. التسجيل من صفحة المؤتمر. | The game opens once you register for the Mashbak annual conference, on the conference page. | המשחק נפתח אחרי ההרשמה לכנס השנתי של משבק, בעמוד הכנס. | new |
+| `snake.lockedTitle` | اللعبة للمسجّلين في المؤتمر | For those registered for the conference | לרשומים לכנס | new |
+| `snake.toEvent` | صفحة المؤتمر | Conference page | עמוד הכנס | new |
+| `snake.lcdLocked` | للمسجّلين | Registered only | לרשומים | new |
+| `snake.triesLeft` | المحاولات المتبقية للوحة اليوم: {n} | Scoreboard tries left today: {n} | ניסיונות ללוח שנותרו היום: {n} | new |
+| `snake.limit` | انتهت محاولات اللوحة لهذا اليوم. اللعب للتمرين مفتوح، والمحاولات تتجدد غدًا. | No scoreboard tries left today. Practice is open, and the tries come back tomorrow. | לא נותרו היום ניסיונות ללוח. אפשר להתאמן, והניסיונות מתחדשים מחר. | new |
+| `snake.practice` | جولة تمرين: لا تدخل اللوحة. | Practice round: not on the board. | סיבוב אימון: לא נכנס ללוח. | new |
+| `snake.closedShort` | المنافسة أُغلقت. اللعب للتمرين مفتوح. | The contest has closed. Practice is open. | התחרות נסגרה. אפשר להתאמן. | new |
+| `snake.rankedTag` | جولة للوحة | Scoreboard round | סיבוב ללוח | new |
+| `snake.practiceTag` | تمرين | Practice | אימון | new |
+| `snake.quit` | خروج | Exit | יציאה | new |
+| `snake.swipeHint` | السحب على الشاشة يحرّك الأفعى. | Swipe on the screen to steer. | החלקה על המסך מזיזה את הנחש. | new |
+| `snake.review` | مراجعة | Review | בדיקה | new |
+| `snake.phoneAlt` | هاتف محمول قديم، على شاشته لعبة الأفعى | An old mobile phone with Snake on its screen | טלפון נייד ישן ועליו משחק הנחש | new |
+| `snake.cardTitle` | لعبة الأفعى | Snake | הנחש | new |
+| `snake.cardOpen` | التسجيل فتح لك لعبة الأفعى على هاتف زمان. أعلى نتيجة حتى {date} تفوز بجائزة في المؤتمر. | Your registration opens Snake on the old phone. The highest score by {date} wins a prize at the conference. | ההרשמה פתחה לך את משחק הנחש בטלפון של פעם. התוצאה הגבוהה ביותר עד {date} זוכה בפרס בכנס. | new |
+| `snake.cardLocked` | مع التسجيل في هذه الفعالية تُفتح لعبة الأفعى على هاتف زمان، وأعلى نتيجة تفوز بجائزة في المؤتمر. | Registering for this event opens Snake on the old phone, and the highest score wins a prize at the conference. | ההרשמה לאירוע הזה פותחת את משחק הנחש בטלפון של פעם, והתוצאה הגבוהה ביותר זוכה בפרס בכנס. | new |
+| `snake.cardButton` | لعب الأفعى | Play Snake | משחק הנחש | new |
+| `snake.reviewTitle` | مراجعة جولة | Run review | בדיקת סיבוב | new |
+| `snake.reviewNote` | إعادة الجولة كما لُعبت، خطوة بخطوة. الإيقاع هو الوقت الفعلي مقارنة بأقل وقت تسمح به سرعة اللعبة؛ إيقاع ثابت جدًا أو قريب جدًا من الحد يستحق نظرة ثانية، ونهائي مباشر في المؤتمر يحسم. | The run replayed as it was played, step by step. Pace is the real time against the shortest time the game's speed allows; a very even pace, or one very close to the limit, is worth a second look, and a live final at the conference settles it. | הסיבוב מוצג שוב כפי ששוחק, צעד אחר צעד. הקצב הוא הזמן בפועל מול הזמן הקצר ביותר שמהירות המשחק מאפשרת; קצב אחיד מדי, או קרוב מדי לגבול, שווה מבט נוסף, וגמר חי בכנס יכריע. | new |
+| `snake.reviewSteps` | الخطوات | Steps | צעדים | new |
+| `snake.reviewTook` | المدة | Time | זמן | new |
+| `snake.reviewPace` | الإيقاع | Pace | קצב | new |
+| `snake.reviewRuns` | كل جولات العضو | The member's runs in all | כל הסיבובים של אותו חבר במשבק | new |
+| `snake.reviewPlay` | تشغيل | Play | הפעלה | new |
+| `snake.reviewPause` | إيقاف | Pause | עצירה | new |
+| `snake.reviewSpeed` | السرعة | Speed | מהירות | new |
+| `snake.reviewBack` | لعبة الأفعى | Snake | הנחש | new |
+| `snake.reviewGaps` | الوقت بين كل شخص والذي بعده (ثوانٍ) | Time from each person to the next (seconds) | הזמן מכל אדם לבא אחריו (שניות) | new |
+| `snake.member` | | | | removed |
+| `snake.unranked` | | | | removed |
+
+#### `admin.json`
+
+| Key | ar | en | he | Change |
+|---|---|---|---|---|
+| `events.snakeGame` | لعبة الأفعى لمن سجّل | Snake game for those registered | משחק הנחש לרשומים | new: event form checkbox |

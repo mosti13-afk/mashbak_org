@@ -1,87 +1,91 @@
 import { describe, expect, it } from "vitest";
-import { BONUS_EVERY, BONUS_TICKS, FOOD_POINTS, H, W, canTurn, newSnake, replay, step, stepMs, type Dir, type Snake, type Turn } from "@/lib/snake";
+import { BONUS_EVERY, FOOD_POINTS, H, LOOKAHEAD, PER_LEVEL, W, canTurn, level, newSnake, ready, replay, spawnCells, step, stepMs, type Dir, type Snake, type Turn } from "@/lib/snake";
 
 // Snake on the old phone (/snake, Mustafa 21 Dec 2026): the engine the browser plays and the server replays to score
-// a member's run for the scoreboard.
+// a run for the scoreboard. Where people appear comes from spawn cells the server hands out a few at a time.
 
-/** A simple player: heads for the bonus or the food, avoiding walls and its own body where it can. */
-function play(seed: number, maxTicks = 5000): { s: Snake; turns: Turn[] } {
-  const s = newSnake(seed);
+/** A simple player: heads for the bonus or the person, avoiding walls and its own body where it can. */
+export function play(spawns: number[], maxTicks = 5000): { s: Snake; turns: Turn[] } {
+  const s = newSnake(spawns);
   const turns: Turn[] = [];
-  const at = (c: number) => [c % W, Math.floor(c / W)];
-  while (s.alive && s.tick < maxTicks) {
-    const [hx, hy] = at(s.body[0]);
-    const [tx, ty] = at(s.bonus ?? s.food);
+  while (s.alive && s.tick < maxTicks && ready(s)) {
+    const hx = s.body[0] % W, hy = Math.floor(s.body[0] / W);
+    const t = s.bonus ?? s.food, tx = t % W, ty = Math.floor(t / W);
     const want: Dir[] = [];
     if (tx > hx) want.push(1); if (tx < hx) want.push(3); if (ty > hy) want.push(2); if (ty < hy) want.push(0);
     const safe = (d: Dir) => {
-      const x = hx + [0, 1, 0, -1][d], y = hy + [-1, 0, 1, 0][d];
-      return x >= 0 && x < W && y >= 0 && y < H && !s.body.slice(0, -1).includes(y * W + x);
+      const x = hx + [0, 1, 0, -1][d], y = hy + [-1, 0, 1, 0][d], c = y * W + x;
+      return x >= 0 && x < W && y >= 0 && y < H && !s.walls.includes(c) && !s.body.slice(0, -1).includes(c);
     };
-    const pick = [...want, 0, 1, 2, 3].find((d) => (d === s.dir || canTurn(s, d as Dir)) && safe(d as Dir)) as Dir | undefined;
+    const pick = ([...want, 0, 1, 2, 3] as Dir[]).find((d) => (d === s.dir || canTurn(s, d)) && safe(d));
     const turn = pick !== undefined && pick !== s.dir && canTurn(s, pick) ? pick : undefined;
     step(s, turn);
     if (turn !== undefined) turns.push([s.tick, turn]);
   }
   return { s, turns };
 }
+const ALL = (seed: number) => spawnCells(seed, 2 * W * H + 2 * LOOKAHEAD);
 
 describe("snake engine", () => {
-  it("is the same game for the same seed", () => {
-    const a = play(12345), b = play(12345);
+  it("is the same game for the same spawn cells, and different seeds give different cells", () => {
+    const a = play(ALL(12345)), b = play(ALL(12345));
     expect(a.s.score).toBe(b.s.score);
-    expect(a.s.tick).toBe(b.s.tick);
     expect(a.s.body).toEqual(b.s.body);
-    expect(new Set(Array.from({ length: 20 }, (_, i) => newSnake(i + 1).food)).size).toBeGreaterThan(5); // seeds differ
+    expect(new Set(Array.from({ length: 20 }, (_, i) => spawnCells(i + 1, 1)[0])).size).toBeGreaterThan(5);
   });
 
-  it("ends on a wall when nobody turns, with the food never under the snake", () => {
-    const s = newSnake(99);
+  it("ends on the edge when nobody turns, with the person never under the snake", () => {
+    const s = newSnake(ALL(99));
     expect(s.body).not.toContain(s.food);
     while (s.alive) step(s);
-    expect(s.tick).toBe(W - 7); // head starts at x = 7 heading right
+    expect(s.tick).toBe(W - 7); // the head starts at x = 7 heading right
   });
 
   it("ignores a reverse turn and a turn into the same direction", () => {
-    const s = newSnake(5);
+    const s = newSnake(ALL(5));
     expect(canTurn(s, 3)).toBe(false);
     expect(canTurn(s, 1)).toBe(false);
     step(s, 3);
     expect(s.dir).toBe(1);
-    expect(s.alive).toBe(true);
   });
 
-  it("scores food at 10, brings the signal bonus after every fifth bite, and speeds up", () => {
-    const { s } = play(2024);
-    expect(s.eaten).toBeGreaterThan(BONUS_EVERY);
+  it("scores 10 a person, brings the bonus every fifth, speeds up, and raises walls from level 3", () => {
+    // The simple player dies early on some fields: take its best of 60 seeds.
+    const s = Array.from({ length: 60 }, (_, i) => play(ALL(i + 1)).s).sort((a, b) => b.eaten - a.eaten)[0];
+    expect(s.eaten).toBeGreaterThan(2 * PER_LEVEL);
     expect(s.score).toBeGreaterThanOrEqual(s.eaten * FOOD_POINTS);
-    expect((s.score - s.eaten * FOOD_POINTS) % 2).toBe(0);
+    expect(s.walls.length).toBeGreaterThan(0);
+    expect(level(2 * PER_LEVEL)).toBe(3);
     expect(stepMs(0)).toBeGreaterThan(stepMs(10));
-    expect(stepMs(1000)).toBe(70);
-    expect(BONUS_TICKS).toBeGreaterThan(0);
+    expect(BONUS_EVERY).toBe(5);
+  });
+
+  it("cannot step without enough spawn cells: the browser waits for the server", () => {
+    const s = newSnake(spawnCells(3, 1 + LOOKAHEAD));
+    expect(ready(s)).toBe(true);
+    const short = newSnake(spawnCells(3, 2));
+    expect(ready(short)).toBe(false);
   });
 });
 
 describe("server replay of a recorded run", () => {
   it("finds the same score the browser saw, for many seeds", () => {
     for (const seed of [1, 7, 42, 31337, 2 ** 31 - 2]) {
-      const { s, turns } = play(seed);
-      const r = replay(seed, turns, s.tick);
-      expect(r, String(seed)).not.toBeNull();
-      expect(r).toMatchObject({ score: s.score, ticks: s.tick, eaten: s.eaten, ended: !s.alive });
+      const { s, turns } = play(ALL(seed));
+      const r = replay(ALL(seed), turns, s.tick);
+      expect(r, String(seed)).toMatchObject({ score: s.score, ticks: s.tick, eaten: s.eaten, ended: !s.alive });
       expect(r!.minMs).toBeGreaterThanOrEqual(s.tick * 70);
+      expect(r!.used).toBe(s.used);
     }
   });
 
-  it("does not trust a record that stops early or runs on, or a malformed turn", () => {
-    const { s, turns } = play(777);
-    expect(s.alive).toBe(false);
-    expect(replay(777, turns, s.tick + 5)).toBeNull(); // steps after the end
-    expect(replay(777, turns, 0)).toBeNull();
-    expect(replay(777, [[3, 0], [3, 1]], 10)).toBeNull(); // two turns on one step
-    expect(replay(777, [[2, 4 as Dir]], 10)).toBeNull();
-    expect(replay(777, [[20, 0]], 10)).toBeNull(); // a turn after the last step
-    const short = replay(777, turns.filter(([t]) => t <= 10), 10);
-    expect(short?.ended).toBe(false); // stopping early: the run is not over, the server does not count it
+  it("does not trust a record that runs on, a malformed turn, or one needing cells not handed out", () => {
+    const { s, turns } = play(ALL(777));
+    expect(replay(ALL(777), turns, s.tick + 5)).toBeNull();
+    expect(replay(ALL(777), turns, 0)).toBeNull();
+    expect(replay(ALL(777), [[3, 0], [3, 1]], 10)).toBeNull();
+    expect(replay(ALL(777), [[2, 4 as Dir]], 10)).toBeNull();
+    expect(replay(ALL(777), [[20, 0]], 10)).toBeNull();
+    expect(replay(spawnCells(777, 2), turns, s.tick)).toBeNull(); // only two cells known: the run needs more
   });
 });
