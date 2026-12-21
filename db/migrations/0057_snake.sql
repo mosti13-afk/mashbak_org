@@ -11,7 +11,8 @@ create table if not exists public.snake_runs (
   started_at timestamptz not null default now(),
   finished_at timestamptz,
   score int,
-  ticks int
+  ticks int,
+  turns jsonb -- the recorded turns, so an admin can replay a top run before the winner is named
 );
 create index if not exists snake_runs_member on public.snake_runs (member_id, started_at desc);
 create index if not exists snake_runs_score on public.snake_runs (score desc, finished_at) where finished_at is not null;
@@ -36,11 +37,11 @@ language sql stable security definer set search_path = public as $$
   select seed, started_at from snake_runs where id = r and member_id = auth.uid() and finished_at is null;
 $$;
 
--- Records the score the server found by replaying the run. True when the run was still open.
-create or replace function public.snake_finish(r uuid, sc int, t int) returns boolean
+-- Records the score the server found by replaying the run, with its turns. True when the run was still open.
+create or replace function public.snake_finish(r uuid, sc int, t int, tr jsonb) returns boolean
 language sql security definer set search_path = public as $$
   with u as (
-    update snake_runs set finished_at = now(), score = sc, ticks = t
+    update snake_runs set finished_at = now(), score = sc, ticks = t, turns = tr
      where id = r and member_id = auth.uid() and finished_at is null returning 1
   ) select exists (select 1 from u);
 $$;
@@ -82,10 +83,10 @@ $$;
 
 revoke all on function public.snake_start(bigint) from public;
 revoke all on function public.snake_open_run(uuid) from public;
-revoke all on function public.snake_finish(uuid, int, int) from public;
+revoke all on function public.snake_finish(uuid, int, int, jsonb) from public;
 revoke all on function public.snake_board(int) from public;
 grant execute on function public.snake_start(bigint) to mashbak_app;
 grant execute on function public.snake_open_run(uuid) to mashbak_app;
-grant execute on function public.snake_finish(uuid, int, int) to mashbak_app;
+grant execute on function public.snake_finish(uuid, int, int, jsonb) to mashbak_app;
 grant execute on function public.snake_board(int) to mashbak_app;
 grant execute on function public.snake_short_name(text) to mashbak_app;

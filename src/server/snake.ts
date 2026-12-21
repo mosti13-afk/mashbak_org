@@ -1,4 +1,5 @@
 import "server-only";
+import type { Turn } from "@/lib/snake";
 import { withViewer } from "@/server/db";
 
 // The members' Snake scoreboard (migration 0057). Reads and writes go through the database functions, as the viewer.
@@ -40,6 +41,7 @@ export async function snakeOpenRun(viewerId: string, runId: string): Promise<{ s
   });
 }
 
-export async function snakeFinish(viewerId: string, runId: string, score: number, ticks: number): Promise<boolean> {
-  return withViewer(viewerId, async (c) => (await c.query<{ ok: boolean }>("select public.snake_finish($1, $2, $3) as ok", [runId, score, ticks])).rows[0]?.ok === true);
+export async function snakeFinish(viewerId: string, runId: string, score: number, ticks: number, turns: Turn[]): Promise<boolean> {
+  return withViewer(viewerId, async (c) =>
+    (await c.query<{ ok: boolean }>("select public.snake_finish($1, $2, $3, $4::jsonb) as ok", [runId, score, ticks, JSON.stringify(turns)])).rows[0]?.ok === true);
 }

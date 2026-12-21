@@ -1,6 +1,9 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 vi.mock("@/lib/session", () => ({ getViewer: vi.fn() }));
+// The contest closes on 14 Jan 2027; the tests set it open or closed themselves, so they keep passing after that date.
+const contest = vi.hoisted(() => ({ open: true }));
+vi.mock("@/server/snake", async (orig) => ({ ...(await orig<typeof import("@/server/snake")>()), snakeOpen: () => contest.open }));
 
 import { getViewer } from "@/lib/session";
 import type { Profile } from "@/lib/types";
@@ -62,17 +65,44 @@ describe("snake runs", () => {
     expect(await finishSnake({ runId: st.runId, ticks: game.ticks, turns: game.turns })).toEqual({ ok: false, reason: "invalid" });
   });
 
-  it("does not count a run played faster than the game allows, or one paused for too long", async () => {
+  it("does not count a run played faster than the game allows, pauses included, or one older than three hours", async () => {
     const m = await makeMember();
     signIn(m);
-    for (const ms of [100, 60 * 60_000]) {
+    for (const [ms, pausedMs] of [[100, 0], [60 * 60_000, 60 * 60_000 - 1000], [4 * 60 * 60_000, 0]]) {
       const st = await startSnake();
       if (!st.ok) throw new Error("start");
       const game = play(st.seed);
       await playedFor(st.runId, ms);
-      expect(await finishSnake({ runId: st.runId, ticks: game.ticks, turns: game.turns })).toEqual({ ok: false, reason: "time" });
+      expect(await finishSnake({ runId: st.runId, ticks: game.ticks, turns: game.turns, pausedMs })).toEqual({ ok: false, reason: "time" });
     }
     expect((await snakeBoard(m)).some((l) => l.isMe)).toBe(false);
+  });
+
+  it("counts an honest run with a long pause, and keeps its turns for an admin to replay", async () => {
+    const m = await makeMember();
+    signIn(m);
+    const st = await startSnake();
+    if (!st.ok) throw new Error("start");
+    const game = play(st.seed);
+    await playedFor(st.runId, game.ticks * 140 + 20 * 60_000);
+    expect(await finishSnake({ runId: st.runId, ticks: game.ticks, turns: game.turns, pausedMs: 20 * 60_000 })).toMatchObject({ ok: true, score: game.score });
+    const row = (await service<{ turns: unknown }>("select turns from snake_runs where id = $1", [st.runId])).rows[0];
+    expect(row.turns).toEqual(game.turns);
+  });
+
+  it("after the contest closes no run starts or finishes", async () => {
+    const m = await makeMember();
+    signIn(m);
+    const st = await startSnake();
+    if (!st.ok) throw new Error("start");
+    contest.open = false;
+    try {
+      expect(await startSnake()).toEqual({ ok: false, reason: "closed" });
+      const game = play(st.seed);
+      expect(await finishSnake({ runId: st.runId, ticks: game.ticks, turns: game.turns })).toEqual({ ok: false, reason: "closed" });
+    } finally {
+      contest.open = true;
+    }
   });
 
   it("rejects a record that does not end the game, and another member's run", async () => {

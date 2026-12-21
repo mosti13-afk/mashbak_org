@@ -20,6 +20,15 @@ test.describe("snake on the old phone", () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 
+  test("with no game running the arrows scroll the page and start nothing", async ({ page }) => {
+    await page.goto("/ar/snake");
+    await page.locator('[data-key="5"]').waitFor();
+    await page.waitForTimeout(500);
+    await page.keyboard.press("ArrowDown");
+    await page.waitForTimeout(300);
+    await expect(page.getByTestId("snake-start")).toHaveText(pages.ar.snake.start);
+  });
+
   test("the keys pause and resume", async ({ page }) => {
     await page.goto("/en/snake");
     const start = page.getByTestId("snake-start");

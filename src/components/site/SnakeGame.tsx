@@ -46,6 +46,8 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest }: {
   const queue = useRef<Dir[]>([]);
   const turns = useRef<Turn[]>([]);
   const run = useRef<string | null>(null);
+  const pausedAt = useRef(0);
+  const pausedMs = useRef(0); // sent with the run: pauses are allowed and do not count as playing time
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const litTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const phaseRef = useRef<Phase>("idle");
@@ -67,7 +69,7 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest }: {
     run.current = null;
     if (!id) { setNote({ kind: "unranked", score: s.score }); return; }
     try {
-      const r = await finishSnake({ runId: id, ticks: s.tick, turns: turns.current });
+      const r = await finishSnake({ runId: id, ticks: s.tick, turns: turns.current, pausedMs: Math.round(pausedMs.current) });
       if (r.ok) {
         setBoard(r.board);
         const isBest = r.best !== null && r.best === r.score && (best === null || r.score > best);
@@ -121,6 +123,7 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest }: {
     snake.current = newSnake(seed);
     queue.current = [];
     turns.current = [];
+    pausedMs.current = 0;
     setFrame((f) => f + 1);
     go("play");
     timer.current = setTimeout(() => tickRef.current(), 600); // a moment to find the keys
@@ -129,11 +132,13 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest }: {
   const pause = useCallback(() => {
     if (phaseRef.current !== "play") return;
     clearTimeout(timer.current);
+    pausedAt.current = performance.now();
     go("paused");
   }, [go]);
 
   const resume = useCallback(() => {
     if (phaseRef.current !== "paused") return;
+    pausedMs.current += performance.now() - pausedAt.current;
     go("play");
     timer.current = setTimeout(() => tickRef.current(), 400);
   }, [go]);
@@ -173,15 +178,18 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest }: {
       const onControl = t?.closest("a, button, [role=button], [role=menu], [role=dialog]");
       const inGame = onControl && frameEl.current?.contains(t);
       const playing = phaseRef.current === "play" || phaseRef.current === "paused";
+      if (onControl && !inGame) return; // keys on a link or button outside the phone belong to it
       if (ARROW_DIR[e.key] !== undefined) {
-        if (!playing && onControl && !inGame) return;
+        if (!playing) return; // no game running: the arrows scroll the page as usual
         e.preventDefault(); // the page does not scroll under a playing snake
         if (!e.repeat) turn(ARROW_DIR[e.key]);
       } else if (e.key === " " || e.key === "Enter") {
-        if (onControl && !inGame) return; // Space and Enter on a link or button belong to it
+        // Space starts a game only while the phone's screen is in view; otherwise it scrolls the page as usual.
+        const box = lcd.current?.getBoundingClientRect();
+        if (!playing && !inGame && !(box && box.top >= 0 && box.bottom <= innerHeight)) return;
         e.preventDefault();
         if (!e.repeat) { unlock(); toggle(); }
-      } else if (KEYS.includes(e.key) && !e.repeat && !(onControl && !inGame)) {
+      } else if (KEYS.includes(e.key) && !e.repeat) {
         press(e.key);
       }
     };
