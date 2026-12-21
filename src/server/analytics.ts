@@ -24,7 +24,7 @@ export const jerusalemDay = (now = new Date()): string => new Intl.DateTimeForma
 /** Public pages counted under their own path (review R14); any other public path counts as /other. */
 const PUBLIC_PAGES = new Set([
   "/", "/about", "/contact", "/application", "/apply", "/policy", "/privacy", "/terms", "/accessibility", "/faq", "/events", "/our_programs",
-  "/programs", "/login",
+  "/programs", "/login", "/how-many-clicks",
 ]);
 const SLUG = /^[a-z0-9][a-z0-9-]{0,79}$/;
 

@@ -3318,3 +3318,31 @@ No other new string in D102 (the hero, the closing band, the fade above the tab 
 |---|---|---|---|---|
 | `sector2Hint` (changed) | يمكنك اختيار حتى ثلاثة مجالات، ويظهر ملفك في كل واحد منها. | You can choose up to three fields, and your profile appears in each of them. | אפשר לבחור עד שלושה תחומים, והפרופיל מופיע בכל אחד מהם. | D125: one hint under the three fields (was about two) |
 | `sector3` | مجال ثالث (اختياري) | Third field (optional) | תחום שלישי (לא חובה) | D125: third field in the profile, label |
+
+## «كم كبسة لتكتب اسمك؟» at /how-many-clicks (21 Dec 2026, Mustafa's request; not live until his yes on the PR)
+
+The conference campaign's keypad page as a site page. The campaign version was in dialect with commands («اكتب اسمك وشوف كم كبسة بدّه», «امسح حرف»); here it follows the site's Arabic rules (standard Arabic, buttons as nouns, no gendered commands). The headline and the lockup «الشبكة FULL بناسها» stay as images from the campaign.
+
+### `site-pages.json`
+
+| Key | ar | en | he |
+|---|---|---|---|
+| `seo.clicks.title` | كم كبسة لتكتب اسمك؟ | How many presses to type your name? | כמה לחיצות צריך כדי לכתוב את השם שלך? |
+| `seo.clicks.description` | اسمك على هاتف زمان: كم كبسة يحتاج؟ تجربة صغيرة من مؤتمر مشبك السنوي، الجمعة 15.1.27 في فندق جولدن كراون، الناصرة. | Your name on an old phone: how many presses does it take? A small game from the Mashbak annual conference, Friday 15.1.27 at the Golden Crown Hotel, Nazareth. | השם שלך בטלפון של פעם: כמה לחיצות זה דורש? משחק קטן מהכנס השנתי של משבק, יום שישי 15.1.27 במלון גולדן קראון, נצרת. |
+| `clicks.title` | كم كبسة لتكتب اسمك؟ (the headline image's alt) | How many presses to type your name? | כמה לחיצות צריך כדי לכתוב את השם שלך? |
+| `clicks.wordmark` | مشبكني | Mashbakni | مشبكني (image alt) |
+| `clicks.prompt` | اسمك على هاتف زمان: كم كبسة يحتاج؟ | Your name on an old phone: how many presses does it take? | השם שלך בטלפון של פעם: כמה לחיצות זה דורש? |
+| `clicks.yourTurn` | والآن دورك. | Now it's your turn. | עכשיו תורך. |
+| `clicks.hint` | الأزرار مثل هاتف زمان: على كل رقم بضعة أحرف، وكل كبسة إضافية على الرقم نفسه تنتقل إلى الحرف التالي. الهمزات والألف المقصورة (أ إ آ ى ؤ ئ ء) على الرقم 3، والصفر مسافة. أرقام لوحة المفاتيح تعمل أيضًا. | The keys work like an old phone: ... The keypad writes in Arabic: ... The number keys on a keyboard work too. | המקשים עובדים כמו בטלפון של פעם: ... המקלדת כותבת בערבית: ... |
+| `clicks.del`, `clear`, `demo` | حذف حرف / بداية جديدة / عرض «مشبكني» | Delete a letter / Start over / Show «مشبكني» | מחיקת אות / להתחיל מחדש / הדגמה: «مشبكني» |
+| `clicks.key`, `keyPlain`, `space` | الرقم {n}: {letters} / الزر {n} / مسافة (screen readers) | Key {n}: {letters} / Key {n} / space | מקש {n}: {letters} / מקש {n} / רווח |
+| `clicks.phoneAlt` | هاتف محمول قديم بأزرار عليها أحرف عربية | An old mobile phone with Arabic letters on its keys | טלפון נייד ישן עם אותיות ערביות על המקשים |
+| `clicks.confTitle`, `confDate`, `confTime`, `confWhere` | مؤتمر مشبك السنوي / الجمعة {date} / من {from} حتى {to} / فندق جولدن كراون، الناصرة | Mashbak annual conference / Friday {date} / {from} to {to} / Golden Crown Hotel, Nazareth | הכנס השנתי של משבק / יום שישי {date} / {from} עד {to} / מלון גולדן קראון, נצרת |
+| `clicks.lockupAlt` | الشبكة FULL بناسها | same, with "(the network is full with its people)" | same, with «(הרשת מלאה באנשים שלה)» |
+| `clicks.cta` | حجز مكان في المؤتمر (campaign: «احجز مكانك», a command) | Book a seat at the conference | הזמנת מקום בכנס |
+
+### `counts.json`
+
+| Key | ar | en | he |
+|---|---|---|---|
+| `press` | كبسة واحدة / كبستان / {n} كبسات / {n} كبسة | 1 press / {n} presses | לחיצה אחת / {n} לחיצות |

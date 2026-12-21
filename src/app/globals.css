@@ -302,3 +302,35 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* ---------- /how-many-clicks (KeypadGame): the photographed phone, the screen drawn on top of it, and the light behind a pressed key.
+   The phone photo sits on the page's paper grey (#e9eae6) and fades into it at the edges. ---------- */
+
+/* The whole Heavy cut (digits and Latin too) for the phone screen, which draws "15 كبسة" in one face. */
+@font-face { font-family: "Keypad Heavy"; src: url("/fonts/ooredoo/ooredoo-arabic-Heavy.woff2") format("woff2"); font-display: swap; }
+
+.kp-phone {
+  position: relative; width: 100%; max-width: 440px; margin-inline: auto; aspect-ratio: 780 / 1610; direction: ltr;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 4%, #000 96%, transparent 100%);
+  mask-composite: intersect;
+}
+.kp-photo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+/* The screen's place in the 780 x 1610 photo. */
+.kp-lcd { position: absolute; left: 23.2%; top: 27.64%; width: 55.77%; height: 18.63%; image-rendering: pixelated; pointer-events: none; }
+
+.kp-key {
+  position: absolute; border: 0; padding: 0; margin: 0; background: transparent; border-radius: 50%; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.kp-key::after {
+  content: ""; position: absolute; inset: 4%; border-radius: 50%; background: rgb(120 245 180); mix-blend-mode: multiply; opacity: 0;
+  box-shadow: 0 0 14px 5px rgb(130 250 190 / 0.9); transition: opacity 0.12s ease-out;
+}
+.kp-key:focus-visible { outline: 3px solid var(--color-mint); outline-offset: 2px; }
+.kp-on::after { opacity: 1; transition: none; }
+/* The outer columns of keys lean on the photo. */
+.kp-left::after { transform: rotate(11deg); }
+.kp-right::after { transform: rotate(-11deg); }
+@media (prefers-reduced-motion: reduce) { .kp-key::after { transition: none; } }
