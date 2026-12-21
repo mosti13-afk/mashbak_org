@@ -3455,3 +3455,9 @@ The game opens only for members registered for the event that has it (the confer
 | Key | ar | en | he | Change |
 |---|---|---|---|---|
 | `events.snakeGame` | لعبة الأفعى لمن سجّل | Snake game for those registered | משחק הנחש לרשומים | new: event form checkbox |
+
+#### Round 3 (21 Dec 2026, Mustafa: aligned Arabic, sounds)
+
+| Key | ar | en | he | Change |
+|---|---|---|---|---|
+| `snake.sound` | الصوت | Sound | צליל | new: label of the sound switch (speaker icon, `aria-pressed`) |

@@ -6,6 +6,9 @@ import { FACE, GH, GW } from "./oldPhone";
 
 /** The field on the LCD grid: a frame, then 4 x 4 squares per cell (the snake 3 wide, with a groove between segments). */
 const FX = 3, FY = 18, CS = 4;
+/** The alpha above which a grid square lights on the LCD (as in paintLcd). */
+const INK = 110;
+let scratch: HTMLCanvasElement | undefined;
 const PERSON = [[1, 0], [0, 1], [1, 1], [2, 1], [0, 2], [2, 2]]; // a head, arms and legs: each one is a new contact
 const BONUS = [[0, 2], [1, 1], [1, 2], [2, 0], [2, 1], [2, 2]]; // three signal bars
 const WALL = [[0, 0], [1, 0], [2, 0], [0, 1], [2, 1], [0, 2], [1, 2], [2, 2]]; // a hollow block
@@ -53,11 +56,29 @@ export function drawScreen(g: CanvasRenderingContext2D, s: Snake, o: { msg: stri
     g.textAlign = "center";
     let size = o.big ? 16 : 12; // smaller type for a longer message, so it stays inside its box
     for (; size > 8; size--) { g.font = `${size}px ${FACE}`; if (g.measureText(msg).width <= W * CS - 14) break; }
-    const w = Math.max(19, Math.ceil(g.measureText(msg).width) + 10);
-    const bx = Math.round(GW / 2 - w / 2), by = FY + 10, bh = 19;
+    // Draw the words on a scratch grid first and keep only the squares that light up, then set exactly those
+    // squares in the box with the same margin on every side (Mustafa: Arabic always aligned in its box).
+    const t = (scratch ??= Object.assign(document.createElement("canvas"), { width: GW * 2, height: GH })).getContext("2d", { willReadFrequently: true });
+    if (!t) return;
+    t.clearRect(0, 0, GW * 2, GH);
+    t.font = g.font;
+    t.direction = g.direction;
+    t.textAlign = "center";
+    t.textBaseline = "alphabetic";
+    t.fillStyle = "#000";
+    t.fillText(msg, GW, 40);
+    const d = t.getImageData(0, 0, GW * 2, GH).data;
+    let x0 = GW * 2, x1 = -1, y0 = GH, y1 = -1;
+    for (let y = 0; y < GH; y++) for (let x = 0; x < GW * 2; x++) if (d[(y * GW * 2 + x) * 4 + 3] > INK) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    if (x1 < 0) return;
+    const iw = x1 - x0 + 1, ih = y1 - y0 + 1, padX = o.big ? 6 : 5, padY = 3;
+    let w = Math.max(iw + 2 * padX, ih + 2 * padY) + 2;
+    if ((w - 2 - iw) % 2) w++; // the same margin left and right
+    const bh = ih + 2 * padY + 2;
+    const bx = Math.round(GW / 2 - w / 2), by = Math.round(FY + (H * CS) / 2 - bh / 2);
     g.clearRect(bx - 1, by - 1, w + 2, bh + 2);
     g.fillRect(bx, by, w, 1); g.fillRect(bx, by + bh - 1, w, 1); g.fillRect(bx, by, 1, bh); g.fillRect(bx + w - 1, by, 1, bh);
-    const m = g.measureText(msg); // centre the ink itself (dots included), not the font's line box
-    g.fillText(msg, GW / 2, by + Math.round((bh + m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2));
+    const ox = bx + 1 + Math.floor((w - 2 - iw) / 2), oy = by + 1 + padY;
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (d[(y * GW * 2 + x) * 4 + 3] > INK) g.fillRect(ox + x - x0, oy + y - y0, 1, 1);
   }
 }

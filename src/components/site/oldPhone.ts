@@ -54,6 +54,7 @@ export function paintLcd(g: CanvasRenderingContext2D, out: HTMLCanvasElement) {
 export function useKeyTones() {
   const audio = useRef<AudioContext | null>(null);
   const unlocked = useRef(false);
+  const muted = useRef(false);
 
   const ensure = useCallback((): AudioContext | null => {
     try {
@@ -97,7 +98,8 @@ export function useKeyTones() {
   }, []);
 
   /** Plays frequencies together for `sec` seconds, optionally after `delay`. Silent where audio is unavailable. */
-  const tone = useCallback((freqs: readonly number[], sec = 0.1, volume = 0.25, delay = 0) => {
+  const tone = useCallback((freqs: readonly number[], sec = 0.1, volume = 0.25, delay = 0, wave: OscillatorType = "sine") => {
+    if (muted.current) return;
     const a = ensure();
     if (!a) return;
     try {
@@ -108,6 +110,7 @@ export function useKeyTones() {
       gain.connect(a.destination);
       for (const f of freqs) {
         const o = a.createOscillator();
+        o.type = wave;
         o.frequency.value = f;
         o.connect(gain);
         o.start(t);
@@ -118,8 +121,29 @@ export function useKeyTones() {
     }
   }, [ensure]);
 
+  /** A short burst of fading noise (a crash), optionally after `delay`. */
+  const noise = useCallback((sec = 0.25, volume = 0.2, delay = 0) => {
+    if (muted.current) return;
+    const a = ensure();
+    if (!a) return;
+    try {
+      const n = Math.round(a.sampleRate * sec), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2;
+      const src = a.createBufferSource(), gain = a.createGain(), t = a.currentTime + delay;
+      src.buffer = buf;
+      gain.gain.value = volume;
+      src.connect(gain).connect(a.destination);
+      src.start(t);
+    } catch {
+      /* no sound available */
+    }
+  }, [ensure]);
+
   /** A key's DTMF tone (phone speakers are small: louder than on the campaign page). */
   const beep = useCallback((key: string) => { if (DTMF[key]) tone(DTMF[key]); }, [tone]);
 
-  return { unlock, tone, beep };
+  /** Sound off or on again (the Snake page's sound button). */
+  const setMuted = useCallback((m: boolean) => { muted.current = m; }, []);
+
+  return { unlock, tone, beep, noise, setMuted };
 }

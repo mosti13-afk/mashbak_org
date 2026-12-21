@@ -8,7 +8,8 @@ import type { PagesDict } from "@/i18n/pages";
 import { H, W, canTurn, newSnake, ready, spawnCells, step, stepMs, type Dir, type Snake, type Turn } from "@/lib/snake";
 import { biteSnake, finishSnake, startSnake } from "@/server/actions/snake";
 import type { BoardLine } from "@/server/snake";
-import { CELL, FACE, GH, GW, IMG_H, IMG_W, PHONE_PHOTO, keySide, keyStyle, paintLcd, useKeyTones } from "./oldPhone";
+import { CELL, FACE, GH, GW, IMG_H, IMG_W, PHONE_PHOTO, keySide, keyStyle, paintLcd } from "./oldPhone";
+import { useSnakeSounds } from "./snakeSounds";
 import { drawScreen } from "./snakeScreen";
 
 /*
@@ -79,13 +80,13 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
   const frameEl = useRef<HTMLDivElement>(null);
   const swipe = useRef<{ x: number; y: number; id: number } | null>(null);
   const swiped = useRef(false);
-  const { unlock, tone, beep } = useKeyTones();
+  const { unlock, beep, play, crash, soundOn, toggleSound } = useSnakeSounds();
 
   const go = useCallback((p: Phase) => { phaseRef.current = p; setPhase(p); }, []);
 
   const end = useCallback(async () => {
     go("over");
-    tone([196, 147], 0.45, 0.22);
+    crash();
     navigator.vibrate?.(60);
     const s = snake.current, id = run.current;
     run.current = null;
@@ -97,7 +98,9 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
       const r = await finishSnake({ runId: id, ticks: s.tick, turns: turns.current });
       if (r.ok) {
         setBoard(r.board);
-        setNote({ kind: "saved", score: r.score, best: r.score > 0 && r.best === r.score && (best === null || r.score > best) });
+        const isBest = r.score > 0 && r.best === r.score && (best === null || r.score > best);
+        if (isBest) setTimeout(() => play("best"), 1300); // after the falling line of the end
+        setNote({ kind: "saved", score: r.score, best: isBest });
         setBest(r.best);
       } else {
         setNote({ kind: r.reason === "time" || r.reason === "invalid" ? "notCounted" : "notSaved", score: s.score });
@@ -105,7 +108,7 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
     } catch {
       setNote({ kind: "notSaved", score: s.score });
     }
-  }, [go, tone, best, left, canPlay, open]);
+  }, [go, crash, play, best, left, canPlay, open]);
 
   /** A person collected in a ranked round: the server checks the run so far and sends the next spawn cells. */
   const bite = useCallback((ticks: number) => {
@@ -149,31 +152,32 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
     step(s, turn);
     if (turn !== undefined) turns.current.push([s.tick, turn]);
     if (s.last === "food" || s.last === "level") {
-      tone([1320], 0.05, 0.18);
       bite(s.tick);
-      if (s.last === "level") { tone([880], 0.08, 0.2, 0.06); tone([1175], 0.08, 0.2, 0.14); tone([1568], 0.12, 0.2, 0.22); setFlash(true); setTimeout(() => setFlash(false), 700); }
-    } else if (s.last === "bonus") { tone([1320], 0.06, 0.2); tone([1760], 0.08, 0.2, 0.07); }
+      if (s.last === "level") { play("level"); setFlash(true); setTimeout(() => setFlash(false), 700); }
+      else play("catch");
+    } else if (s.last === "bonus") play("bonus");
+    else if (turn !== undefined) play("turn");
     setFrame((f) => f + 1);
     if (!s.alive) { void end(); return; }
     timer.current = setTimeout(() => tickRef.current(), stepMs(s.eaten));
-  }, [end, tone, bite]);
+  }, [end, play, bite]);
   useEffect(() => { tickRef.current = tick; }, [tick]);
 
   const countdown = useCallback(() => {
     go("countdown");
     let n = 3;
     setCount(n);
-    tone([880], 0.06, 0.15);
+    play("count");
     const next = () => {
       if (phaseRef.current !== "countdown") return;
       n--;
-      if (n > 0) { setCount(n); tone([880], 0.06, 0.15); timer.current = setTimeout(next, 600); return; }
-      tone([1760], 0.1, 0.18);
+      if (n > 0) { setCount(n); play("count"); timer.current = setTimeout(next, 600); return; }
+      play("go");
       go("play");
       timer.current = setTimeout(() => tickRef.current(), 200);
     };
     timer.current = setTimeout(next, 600);
-  }, [go, tone]);
+  }, [go, play]);
 
   const start = useCallback(async () => {
     if (!canPlay || phaseRef.current === "starting" || phaseRef.current === "countdown") return;
@@ -181,6 +185,8 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
     clearTimeout(fullTimer.current);
     round.current++;
     unlock();
+    play("start");
+    const t0 = performance.now();
     setNote(null);
     go("starting");
     if (matchMedia("(max-width: 767.98px)").matches) setFull(true);
@@ -202,14 +208,16 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
     queue.current = [];
     turns.current = [];
     setFrame((f) => f + 1);
-    countdown();
-  }, [canPlay, open, left, go, unlock, countdown]);
+    // The countdown follows the start call, not over it.
+    timer.current = setTimeout(() => { if (phaseRef.current === "starting") countdown(); }, Math.max(0, 420 - (performance.now() - t0)));
+  }, [canPlay, open, left, go, unlock, play, countdown]);
 
   const pause = useCallback(() => {
     if (phaseRef.current !== "play" && phaseRef.current !== "countdown") return; // a countdown stops too
     clearTimeout(timer.current);
+    play("pause");
     go("paused");
-  }, [go]);
+  }, [go, play]);
 
   const resume = useCallback(() => {
     if (phaseRef.current !== "paused") return;
@@ -388,9 +396,12 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
 
         <div className={clsx("[grid-area:controls]", btnAr)}>
           {canPlay ? (
-            <button type="button" className="btn btn-primary w-full md:w-auto" onClick={() => { unlock(); toggle(); }} disabled={phase === "starting" || phase === "countdown"} data-testid="snake-start">
-              {startLabel}
-            </button>
+            <div className="flex gap-2.5">
+              <button type="button" className="btn btn-primary flex-1 md:flex-none" onClick={() => { unlock(); toggle(); }} disabled={phase === "starting" || phase === "countdown"} data-testid="snake-start">
+                {startLabel}
+              </button>
+              <SoundButton on={soundOn} label={S.sound} onClick={() => { unlock(); toggleSound(); }} />
+            </div>
           ) : (
             <div className="rounded-[20px] border-2 border-dotted border-mint bg-white/60 p-4" data-testid="snake-access">
               <p className="m-0 text-[16px] font-extrabold text-navy">{S.lockedTitle}</p>
@@ -421,7 +432,8 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
           {full && (
             <div className={clsx("sn-bar", btnAr)}>
               <span className={clsx("text-[12px] font-extrabold", ranked ? "text-green-deep" : "text-ink/70")}>{ranked ? S.rankedTag : S.practiceTag}</span>
-              <div className="flex gap-2">
+              <div className="flex items-center gap-2">
+                <SoundButton on={soundOn} label={S.sound} onClick={() => { unlock(); toggleSound(); }} small />
                 {(phase === "play" || phase === "paused") && <button type="button" className="btn btn-outline btn-sm" onClick={toggle}>{phase === "play" ? S.pause : S.resume}</button>}
                 <button type="button" className="btn btn-ghost btn-sm" onClick={quit} data-testid="snake-quit">{S.quit}</button>
               </div>
@@ -467,7 +479,7 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
           <ol className="m-0 mt-4 grid max-w-[640px] list-none gap-2 p-0">
             {board.map((l) => (
               <li key={`${l.place}-${l.isMe}`} className={clsx("flex min-h-12 items-center gap-3 rounded-2xl px-3", l.isMe ? "bg-mint/30" : "bg-white/70")} data-testid="snake-board-line">
-                <span className={clsx("grid h-8 w-8 shrink-0 place-items-center rounded-full text-[14px] font-extrabold",
+                <span className={clsx("grid h-8 w-8 shrink-0 place-items-center rounded-full pt-[3px] text-[14px] font-extrabold",
                   l.place === 1 ? "bg-[#ffd400] text-navy" : l.place <= 3 ? "bg-navy text-white" : "bg-mint/40 text-navy")} dir="ltr">{l.place}</span>
                 <span className="min-w-0 flex-1">
                   <bdi className="font-extrabold text-navy">{nameOf(l)}</bdi>
@@ -483,5 +495,25 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
         {canPlay && best !== null && me ? <p className="m-0 mt-3 text-[16px] text-ink">{fill(S.myBest, { score: best, place: me.place })}</p> : null}
       </section>
     </>
+  );
+}
+
+/** The sound switch: a speaker, crossed out while the sound is off. */
+function SoundButton({ on, label, onClick, small }: { on: boolean; label: string; onClick: () => void; small?: boolean }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      aria-pressed={on}
+      onClick={onClick}
+      className={clsx("grid shrink-0 place-items-center rounded-xl border-2 border-navy text-navy transition-colors hover:bg-navy/5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-mint",
+        small ? "h-9 w-9" : "h-11 w-11")}
+      data-testid="snake-sound"
+    >
+      <svg viewBox="0 0 24 24" width={small ? 18 : 22} height={small ? 18 : 22} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
+        {on ? <><path d="M16.5 8.5a5 5 0 0 1 0 7" /><path d="M19 6a8.5 8.5 0 0 1 0 12" /></> : <path d="M17 9l5 6M22 9l-5 6" />}
+      </svg>
+    </button>
   );
 }
