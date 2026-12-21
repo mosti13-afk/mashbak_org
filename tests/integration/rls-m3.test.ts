@@ -12,6 +12,7 @@ const VIEW_COLUMNS = [
   "role_insight", // "from my experience" (PLAN D77): written by the member to be read by members
   "expertise", // areas of expertise (PLAN D93), shown on the profile
   "sector_2", // a second field of work (PLAN D107), public like the first
+  "sector_3", // a third field of work (PLAN D125), public like the first two
 ];
 
 beforeAll(async () => {

@@ -121,3 +121,37 @@ describe("community insights", () => {
     }
   });
 });
+
+// PLAN D125 (21 Dec 2026): up to three fields, in the application and in the profile
+describe("three fields of work", () => {
+  it("drops blanks and repeats, moves later fields up, and keeps three at most", async () => {
+    const { threeFields } = await import("@/lib/fields");
+    expect(threeFields("Tech", "Finance", "Law")).toEqual(["Tech", "Finance", "Law"]);
+    expect(threeFields("", null, "Law")).toEqual(["Law", null, null]);
+    expect(threeFields("Tech", "tech ", "Law")).toEqual(["Tech", "Law", null]);
+    expect(threeFields("A", "B", "C", "D")).toEqual(["A", "B", "C"]);
+    expect(fieldsOf({ sector: "Tech", sector_3: "Law" })).toEqual(["Tech", "Law"]);
+    expect(sharedField({ sector: "Tech", sector_3: "Law" }, { sector: "Law" })).toBe("Law");
+  });
+
+  it("is accepted by the basics part of the profile form and by the application", async () => {
+    const r = SECTION_SCHEMAS.basics.safeParse({ full_name_ar: "سارة", full_name_en: "Sara", sector: "Tech", sector_2: "Finance", sector_3: "Law" });
+    expect(r.success && r.data.sector_3).toBe("Law");
+    const { ApplicationSchema, toApplicationInput } = await import("@/lib/schemas/application");
+    const a = ApplicationSchema.parse({
+      full_name: "سارة", email: "s@mashbak.test", phone: "0501234567", city: "حيفا", date_of_birth: "1990-01-01",
+      academic_title: "BA", gender: "female", headline: "Analyst", company: "X", years: "5", sector: "Tech", sector_2: "tech",
+      sector_3: "Law", is_manager: "false", linkedin_url: "https://www.linkedin.com/in/sara", privacy: "on",
+    });
+    const i = toApplicationInput(a, "ar");
+    expect([i.sector, i.sector_2, i.sector_3]).toEqual(["Tech", "Law", null]);
+  });
+
+  it("has its labels in the three languages", async () => {
+    const site = (await import("@/i18n/messages/public-site.json")).default as unknown as Record<string, unknown>;
+    for (const l of ["ar", "en", "he"] as const) {
+      expect(edit[l].sector3.length).toBeGreaterThan(0);
+      expect(JSON.stringify(site[l])).toContain("addSector");
+    }
+  });
+});

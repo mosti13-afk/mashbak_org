@@ -66,7 +66,8 @@
       "التوظيف وبناء الفرق"
     ],
     "sector2": "مجال ثانٍ (اختياري)",
-    "sector2Hint": "عند العمل في مجالين، يظهر ملفك في كليهما."
+    "sector2Hint": "يمكنك اختيار حتى ثلاثة مجالات، ويظهر ملفك في كل واحد منها.",
+    "sector3": "مجال ثالث (اختياري)"
   },
   "en": {
     "groups": {
@@ -135,7 +136,8 @@
       "Hiring and team building"
     ],
     "sector2": "Second field (optional)",
-    "sector2Hint": "If you work across two fields, your profile appears in both."
+    "sector2Hint": "You can choose up to three fields, and your profile appears in each of them.",
+    "sector3": "Third field (optional)"
   },
   "he": {
     "groups": {
@@ -204,6 +206,7 @@
       "גיוס ובניית צוותים"
     ],
     "sector2": "תחום נוסף (לא חובה)",
-    "sector2Hint": "למי שעובדים בשני תחומים: הפרופיל מופיע בשניהם."
+    "sector2Hint": "אפשר לבחור עד שלושה תחומים, והפרופיל מופיע בכל אחד מהם.",
+    "sector3": "תחום שלישי (לא חובה)"
   }
 }

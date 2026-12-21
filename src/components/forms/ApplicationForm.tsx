@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { Briefcase, ChevronLeft, ChevronRight, Clock, ExternalLink, UserRound } from "lucide-react";
+import { Briefcase, ChevronLeft, ChevronRight, Clock, ExternalLink, Plus, UserRound } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import type { SiteDict } from "@/i18n/site";
@@ -29,7 +29,7 @@ import { buzz } from "@/lib/haptics";
 /** Where the unfinished application is kept: this browser only, for a day. The two consents are never kept. */
 export const DRAFT_KEY = "mb_apply_draft";
 const DRAFT_HOURS = 24;
-const KEPT = ["headline", "company", "years", "sector", "is_manager", "full_name", "email", "phone", "city", "date_of_birth", "academic_title", "gender", "linkedin_url"] as const;
+const KEPT = ["headline", "company", "years", "sector", "sector_2", "sector_3", "is_manager", "full_name", "email", "phone", "city", "date_of_birth", "academic_title", "gender", "linkedin_url"] as const;
 type Draft = Partial<Record<(typeof KEPT)[number], string>>;
 
 function readDraft(): Draft | null {
@@ -75,11 +75,13 @@ export function ApplicationForm({ t, locale, lists, maxDob, error, cameFor }: { 
   const [draft, setDraft] = useState<Draft>({});
   const [round, setRound] = useState(0);
   const [restored, setRestored] = useState(false);
+  // Up to three fields of work (PLAN D125): the second and third open one at a time from "Add another field"
+  const [more, setMore] = useState(0);
   const form = useRef<HTMLFormElement>(null);
   useEffect(() => {
     const d = readDraft();
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the draft lives in the browser, it cannot be part of the first render
-    if (d) { setDraft(d); setRound(1); setRestored(true); }
+    if (d) { setDraft(d); setRound(1); setRestored(true); setMore(d.sector_3 ? 2 : d.sector_2 ? 1 : 0); }
     const save = () => { if (form.current) writeDraft(form.current); };
     window.addEventListener("pagehide", save);
     document.addEventListener("visibilitychange", save);
@@ -133,7 +135,7 @@ export function ApplicationForm({ t, locale, lists, maxDob, error, cameFor }: { 
     return () => { f.removeEventListener("invalid", onInvalid, true); f.removeEventListener("input", onEdit, true); f.removeEventListener("change", onEdit, true); };
   }, [round]);
   const save = () => { if (form.current) writeDraft(form.current); };
-  const startOver = () => { clearDraft(); setDraft({}); setRestored(false); setRound((n) => n + 1); setStep(1); };
+  const startOver = () => { clearDraft(); setDraft({}); setRestored(false); setMore(0); setRound((n) => n + 1); setStep(1); };
   const started = useRef(false);
   const step1 = useRef<HTMLDivElement>(null);
   const head1 = useRef<HTMLHeadingElement>(null);
@@ -162,6 +164,18 @@ export function ApplicationForm({ t, locale, lists, maxDob, error, cameFor }: { 
     beacon("application_started");
   };
   const common = { searchPh: t.search, empty: t.noResults, addLabel: t.addNew };
+  // The next field opens and takes the focus (its list button), so a keyboard or screen reader user lands on it
+  const addField = () => {
+    const next = more + 1;
+    setMore(next);
+    requestAnimationFrame(() => (document.querySelector(`[aria-labelledby^="${lid(`sector${next + 1}`)} "]`) as HTMLElement | null)?.focus());
+  };
+  const addBtn = more < 2 && (
+    <button type="button" onClick={addField} data-testid="add-sector"
+      className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-[14px] font-bold text-navy underline-offset-4 hover:underline">
+      <Plus className="h-4 w-4" aria-hidden />{t.addSector}
+    </button>
+  );
   const nav = "mt-8 flex flex-col-reverse gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between";
   const navBtn = "btn btn-lg w-full sm:w-auto";
   return (
@@ -194,7 +208,10 @@ export function ApplicationForm({ t, locale, lists, maxDob, error, cameFor }: { 
             <label className="block min-w-0"><span className="label">{t.jobTitle}</span><input name="headline" required minLength={2} maxLength={60} defaultValue={draft.headline} placeholder={t.jobTitlePh} className="input" dir="auto" autoComplete="organization-title" /></label>
             <div className="min-w-0"><span id={lid("company")} className="label">{t.company}</span><Combobox name="company" labelledBy={lid("company")} options={lists.org} placeholder={t.companyPh} required allowAdd defaultValue={draft.company} {...common} /></div>
             <div className="min-w-0"><span id={lid("years")} className="label">{t.years}</span><Combobox name="years" labelledBy={lid("years")} options={lists.years} placeholder={t.yearsPh} required defaultValue={draft.years} {...common} /></div>
-            <div className="min-w-0"><span id={lid("sector")} className="label">{t.sector}</span><Combobox name="sector" labelledBy={lid("sector")} options={lists.sector} placeholder={t.sectorPh} required allowAdd defaultValue={draft.sector} {...common} /></div>
+            <div className="min-w-0"><span id={lid("sector")} className="label">{t.sector}</span><Combobox name="sector" labelledBy={lid("sector")} options={lists.sector} placeholder={t.sectorPh} required allowAdd defaultValue={draft.sector} {...common} />
+              {more === 0 ? addBtn : <span className="hint block">{t.sectorsHint}</span>}</div>
+            {more >= 1 && <div className="min-w-0"><span id={lid("sector2")} className="label">{t.sector2}</span><Combobox name="sector_2" labelledBy={lid("sector2")} options={lists.sector} placeholder={t.sectorPh} allowAdd defaultValue={draft.sector_2} {...common} />{more === 1 && addBtn}</div>}
+            {more >= 2 && <div className="min-w-0"><span id={lid("sector3")} className="label">{t.sector3}</span><Combobox name="sector_3" labelledBy={lid("sector3")} options={lists.sector} placeholder={t.sectorPh} allowAdd defaultValue={draft.sector_3} {...common} /></div>}
             <div className="sm:col-span-2 sm:max-w-sm"><span id={lid("manager")} className="label">{t.isManager}</span><YesNo name="is_manager" labelledBy={lid("manager")} yes={t.yes} no={t.no} value={draft.is_manager} /></div>
           </div>
           <div className={clsx(nav, "sm:justify-end")}>

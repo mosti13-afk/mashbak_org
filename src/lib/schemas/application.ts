@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { threeFields } from "@/lib/fields";
 import { isLinkedInUrl, normalizeLinkedIn } from "@/lib/linkedin";
 
 /** Today's calendar date in Asia/Jerusalem, YYYY-MM-DD. */
@@ -42,6 +43,9 @@ export const ApplicationSchema = z
     company: req(120),
     years: z.string().refine((k) => Object.hasOwn(YEARS_TO_NUMBER, k) || /^\d{1,2}$/.test(k)), // hasOwn: "constructor" is not a choice (R16)
     sector: req(80),
+    // Up to two more fields (PLAN D125), optional; repeats are dropped in toApplicationInput
+    sector_2: z.string().trim().max(80).optional(),
+    sector_3: z.string().trim().max(80).optional(),
     is_manager: yesNo,
     // no longer asked (product decision 11 Nov 2026); stored as null
     mentoring_participated: z.enum(["true", "false"]).optional().transform((v) => (v === undefined ? null : v === "true")),
@@ -78,9 +82,10 @@ export function applicationFromForm(f: FormData): Record<string, string | undefi
 
 /** Schema output to the repo input (decision 9). */
 export function toApplicationInput(a: ApplicationForm, locale: "ar" | "en" | "he") {
+  const [sector, sector_2, sector_3] = threeFields(a.sector, a.sector_2, a.sector_3);
   return {
     full_name: a.full_name, email: a.email, phone: a.phone, city: a.city, headline: a.headline, company: a.company,
-    sector: a.sector, years_experience: Object.hasOwn(YEARS_TO_NUMBER, a.years) ? YEARS_TO_NUMBER[a.years] : Number.parseInt(a.years, 10),
+    sector: sector ?? a.sector, sector_2, sector_3, years_experience: Object.hasOwn(YEARS_TO_NUMBER, a.years) ? YEARS_TO_NUMBER[a.years] : Number.parseInt(a.years, 10),
     linkedin_url: a.linkedin_url, motivation: a.motivation, referral_source: a.referral_source, age_confirmed: true,
     date_of_birth: a.date_of_birth, gender: a.gender, academic_title: a.academic_title, is_manager: a.is_manager,
     mentoring_participated: a.mentoring_participated, locale, whatsapp_opt_in: a.whatsapp_opt_in, sms_opt_in: a.sms_opt_in,

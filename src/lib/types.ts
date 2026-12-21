@@ -23,6 +23,8 @@ export interface Profile {
   sector: string | null;
   /** A second field of work (PLAN D107), optional, from the same list, never the same as sector */
   sector_2?: string | null;
+  /** A third field of work (PLAN D125), optional, from the same list, never the same as sector or sector_2 */
+  sector_3?: string | null;
   city: string | null;
   years_experience: number | null;
   linkedin_url: string | null;
@@ -102,6 +104,9 @@ export interface Application {
   headline: string;
   company: string | null;
   sector: string | null;
+  /** PLAN D125: up to two more fields of work (older rows: absent or null). */
+  sector_2?: string | null;
+  sector_3?: string | null;
   years_experience: number;
   linkedin_url: string | null;
   motivation: string;
@@ -333,7 +338,7 @@ export type MiniProfile = Pick<Profile, "id" | "full_name_ar" | "full_name_en" |
 export type PublicProfile = Pick<Profile,
   "id" | "full_name_ar" | "full_name_en" | "avatar_url" | "headline" | "company" | "company_id" | "sector" | "city" |
   "years_experience" | "linkedin_url" | "bio" | "career_goals" | "interests" | "help_offers" | "open_to_mentoring" |
-  "open_to_referrals" | "open_to_chats" | "created_at" | "open_to" | "role_insight" | "expertise" | "sector_2">;
+  "open_to_referrals" | "open_to_chats" | "created_at" | "open_to" | "role_insight" | "expertise" | "sector_2" | "sector_3">;
 export type RegisterResult = "registered" | "waitlist" | "full" | "closed" | "not_found";
 /** registerForEvent (review R3, R6): created is true only when this call inserted the row (or reused a cancelled one),
  *  so the confirmation goes out once; promoted = members moved from the waitlist to registered by this call (send
