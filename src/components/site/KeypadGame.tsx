@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { count } from "@/i18n/count";
 import type { Locale } from "@/i18n/config";
 import type { PagesDict } from "@/i18n/pages";
+import { CELL, FACE, GH, GW, IMG_H, IMG_W, PHONE_PHOTO, keySide, keyStyle, paintLcd, useKeyTones } from "./oldPhone";
 import { EMPTY, EXAMPLE, KEYMAP, KEY_NAMES, deleteLast, isKey, press, pressPlan, typed, type Typing } from "@/lib/keypad";
 
 /*
@@ -15,21 +16,6 @@ import { EMPTY, EXAMPLE, KEYMAP, KEY_NAMES, deleteLast, isKey, press, pressPlan,
  * words around it follow the page's language.
  */
 
-const IMG_W = 780, IMG_H = 1610;
-/** Key boxes in the 780 x 1610 photo: left, top, right, bottom. */
-const BOXES: Record<string, [number, number, number, number]> = {
-  "1": [137, 1027, 256, 1090], "2": [326, 1059, 455, 1119], "3": [524, 1027, 644, 1098], "4": [144, 1138, 263, 1206],
-  "5": [326, 1170, 454, 1228], "6": [517, 1138, 637, 1209], "7": [151, 1249, 270, 1317], "8": [326, 1281, 454, 1333],
-  "9": [510, 1249, 630, 1318], "*": [159, 1360, 275, 1421], "0": [326, 1392, 454, 1443], "#": [503, 1360, 622, 1425],
-};
-const DTMF: Record<string, [number, number]> = {
-  "1": [697, 1209], "2": [697, 1336], "3": [697, 1477], "4": [770, 1209], "5": [770, 1336], "6": [770, 1477],
-  "7": [852, 1209], "8": [852, 1336], "9": [852, 1477], "*": [941, 1209], "0": [941, 1336], "#": [941, 1477],
-};
-/** Screen grid in LCD squares, and the size of one square on the canvas. */
-const GW = 87, GH = 60, CELL = 5;
-const FACE = '"Keypad Heavy", "Ooredoo", Tahoma, sans-serif';
-
 type S = PagesDict["clicks"];
 
 export function KeypadGame({ S, locale }: { S: S; locale: Locale }) {
@@ -39,7 +25,6 @@ export function KeypadGame({ S, locale }: { S: S; locale: Locale }) {
   const [cursorOn, setCursorOn] = useState(true);
   const lcd = useRef<HTMLCanvasElement>(null);
   const grid = useRef<HTMLCanvasElement | null>(null);
-  const audio = useRef<AudioContext | null>(null);
   const demoRun = useRef(0);
   const demoOn = useRef(false); // a visitor's press during the demo starts their own word
   const game = useRef<HTMLDivElement>(null);
@@ -47,75 +32,7 @@ export function KeypadGame({ S, locale }: { S: S; locale: Locale }) {
   const litTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [fontsReady, setFontsReady] = useState(0);
 
-  /*
-   * Sound on iPhone (Mustafa, 21 Dec 2026: no sound on mobile). iOS keeps Web Audio silent until a touch has started
-   * it, and plays it as "ambient" sound that the ring/silent switch mutes. So on the first press of a key or the demo: ask for
-   * the "playback" audio session where Safari offers it (iOS 17+), create and resume the context inside the gesture,
-   * start a one-sample silent buffer, and play a short silent file through an audio element, which moves older iOS
-   * versions to playback too. Only same-origin media is allowed by the CSP, hence the file and not a data URL.
-   */
-  const ensureAudio = useCallback((): AudioContext | null => {
-    try {
-      const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
-      if (session && session.type !== "playback") session.type = "playback";
-      const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-      if (!Ctx) return null;
-      const a = (audio.current ??= new Ctx());
-      if (a.state !== "running") void a.resume().catch(() => {});
-      return a;
-    } catch {
-      return null;
-    }
-  }, []);
-
-  /** Called from a visitor's own press or the demo button, so audio starts only when someone uses the keypad. */
-  const unlocked = useRef(false);
-  const unlockAudio = useCallback(() => {
-    if (unlocked.current) return;
-    const a = ensureAudio();
-    if (!a) return;
-    unlocked.current = true;
-    try {
-      const src = a.createBufferSource();
-      src.buffer = a.createBuffer(1, 1, 22050);
-      src.connect(a.destination);
-      src.start(0);
-      const el = new Audio("/media/how-many-clicks/silence.wav");
-      el.setAttribute("playsinline", "");
-      void el.play().catch(() => {});
-    } catch {
-      /* nothing more to try */
-    }
-  }, [ensureAudio]);
-
-  // Leaving the page: give the audio session back and close the context.
-  useEffect(() => () => {
-    const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
-    if (session && unlocked.current) session.type = "auto";
-    void audio.current?.close().catch(() => {});
-    audio.current = null;
-  }, []);
-
-  const beep = useCallback((key: string) => {
-    const a = ensureAudio();
-    if (!a) return; // no sound available: the keys still light up
-    try {
-      const t = a.currentTime, gain = a.createGain();
-      gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.linearRampToValueAtTime(0.25, t + 0.005); // phone speakers are small: louder than on the campaign page
-      gain.gain.linearRampToValueAtTime(0.0001, t + 0.1);
-      gain.connect(a.destination);
-      for (const f of DTMF[key]) {
-        const o = a.createOscillator();
-        o.frequency.value = f;
-        o.connect(gain);
-        o.start(t);
-        o.stop(t + 0.11);
-      }
-    } catch {
-      /* no sound available: the keys still light up */
-    }
-  }, [ensureAudio]);
+  const { unlock: unlockAudio, beep } = useKeyTones();
 
   /** One press, from a visitor or from the demo. A pause of CYCLE_MS ends the letter in hand. */
   const hit = useCallback((key: string, fresh: boolean) => {
@@ -209,8 +126,7 @@ export function KeypadGame({ S, locale }: { S: S; locale: Locale }) {
     const out = lcd.current;
     if (!out) return;
     const g = (grid.current ??= Object.assign(document.createElement("canvas"), { width: GW, height: GH })).getContext("2d", { willReadFrequently: true });
-    const o = out.getContext("2d");
-    if (!g || !o) return;
+    if (!g) return;
     g.clearRect(0, 0, GW, GH);
     g.fillStyle = "#000";
     g.textBaseline = "alphabetic";
@@ -231,10 +147,7 @@ export function KeypadGame({ S, locale }: { S: S; locale: Locale }) {
       const w = word ? g.measureText(word).width : 0, h = Math.round(size * 0.72);
       g.fillRect(Math.max(3, Math.round(word ? GW - 6 - w : GW - 5)), base - h, 2, h + 2);
     }
-    const px = g.getImageData(0, 0, GW, GH).data;
-    o.clearRect(0, 0, out.width, out.height);
-    o.fillStyle = "rgba(34, 46, 38, 0.88)";
-    for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) if (px[(y * GW + x) * 4 + 3] > 110) o.fillRect(x * CELL, y * CELL, CELL - 1, CELL - 1);
+    paintLcd(g, out);
   }, [typing, cursorOn, fontsReady]);
 
   const name = typing.text.trim();
@@ -288,22 +201,19 @@ export function KeypadGame({ S, locale }: { S: S; locale: Locale }) {
       <div className="kp-frame [grid-area:phone]">
         <div className="kp-phone">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/media/how-many-clicks/phone.jpg" alt={S.phoneAlt} width={IMG_W} height={IMG_H} className="kp-photo" draggable={false} fetchPriority="high" />
+          <img src={PHONE_PHOTO} alt={S.phoneAlt} width={IMG_W} height={IMG_H} className="kp-photo" draggable={false} fetchPriority="high" />
           <canvas ref={lcd} width={GW * CELL} height={GH * CELL} className="kp-lcd" aria-hidden />
-          {KEY_NAMES.map((k) => {
-            const [x0, y0, x1, y1] = BOXES[k];
-            return (
-              <button
-                key={k}
-                type="button"
-                aria-label={keyLabel(k)}
-                data-key={k}
-                className={clsx("kp-key", x0 < 300 && "kp-left", x0 > 480 && "kp-right", lit === k && "kp-on")}
-                style={{ left: `${(x0 / IMG_W) * 100}%`, top: `${(y0 / IMG_H) * 100}%`, width: `${((x1 - x0) / IMG_W) * 100}%`, height: `${((y1 - y0) / IMG_H) * 100}%` }}
-                onClick={() => userPress(k)}
-              />
-            );
-          })}
+          {KEY_NAMES.map((k) => (
+            <button
+              key={k}
+              type="button"
+              aria-label={keyLabel(k)}
+              data-key={k}
+              className={clsx("kp-key", keySide(k), lit === k && "kp-on")}
+              style={keyStyle(k)}
+              onClick={() => userPress(k)}
+            />
+          ))}
         </div>
       </div>
     </div>

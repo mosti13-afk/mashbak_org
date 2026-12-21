@@ -3353,3 +3353,54 @@ The conference campaign's keypad page as a site page. The campaign version was i
 |---|---|---|
 | site-pages | clicks.hint (ar, en, he) | the last sentence about the keyboard moves to its own key, shown only where a mouse or trackpad is used |
 | site-pages | clicks.keyboard (ar, en, he) | أرقام لوحة المفاتيح تعمل أيضًا، والحذف بزر Backspace.; The number keys on your keyboard work too, and Backspace deletes.; גם מקשי המספרים במקלדת עובדים, ו־Backspace מוחק. |
+
+
+## «لعبة الأفعى» at /snake (21 Dec 2026, Mustafa's idea; not live until his yes on the PR)
+
+Snake on the old phone of the conference campaign, with a members' scoreboard: anyone can play, a member's best run goes on the board, and the top score by 14.1.27 wins a prize at the conference. Standard Arabic, buttons as nouns, no gendered commands; the screen's own words (`lcd*`) are short so they fit the phone's screen. The prize itself is not named yet (Mustafa decides). The board shows the first name and the first letter of the last name.
+
+### `site-pages.json`
+
+| Key | ar | en | he |
+|---|---|---|---|
+| `seo.snake.title` | لعبة الأفعى على هاتف زمان | Snake on an old phone | הנחש בטלפון של פעם |
+| `seo.snake.description` | لعبة الأفعى على شاشة هاتف زمان. أعلى نتيجة بين أعضاء مشبك تفوز بجائزة في المؤتمر السنوي، الجمعة 15.1.27 في الناصرة. | Snake on an old phone's screen. The highest score among Mashbak members wins a prize at the annual conference, Friday 15.1.27 in Nazareth. | משחק הנחש על המסך של טלפון של פעם. התוצאה הגבוהה ביותר בין חברי משבק זוכה בפרס בכנס השנתי, יום שישי 15.1.27 בנצרת. |
+| `snake.title` | لعبة الأفعى | Snake | הנחש |
+| `snake.lead` | لعبة هاتف زمان، على شاشته. أعلى نتيجة بين أعضاء مشبك تفوز بجائزة في المؤتمر السنوي. | The old phone's game, on its own screen. The highest score among Mashbak members wins a prize at the annual conference. | המשחק של הטלפון של פעם, על המסך שלו. התוצאה הגבוהה ביותר בין חברי משבק זוכה בפרס בכנס השנתי. |
+| `snake.how` | الأرقام 2 و4 و6 و8 تحرّك الأفعى، والرقم 5 يبدأ اللعبة ويوقفها. على شاشة اللمس يكفي السحب بإصبع في الاتجاه المطلوب. | 2, 4, 6 and 8 move the snake, and 5 starts and pauses. On a touch screen, swipe in the direction you want. | 2, 4, 6 ו־8 מזיזים את הנחש, ו־5 מתחיל ועוצר. במסך מגע מספיק להחליק עם האצבע לכיוון הרצוי. |
+| `snake.keyboard` | على لوحة المفاتيح: الأسهم للحركة، والمسافة للبدء والإيقاف. | On a keyboard: the arrows move, Space starts and pauses. | במקלדת: החיצים להזזה, ורווח להתחלה ולעצירה. |
+| `snake.rules` | كل لقمة 10 نقاط، والأفعى تسرع بعد كل لقمة. بعد كل خمس لقمات تظهر علامة الإشارة لوقت قصير، وكلما كان الوصول إليها أسرع زادت نقاطها. | Each bite is 10 points, and the snake speeds up after every bite. After every fifth bite a signal sign appears for a short time: the sooner it is reached, the more it is worth. | כל ביס שווה 10 נקודות, והנחש מאיץ אחרי כל ביס. אחרי כל ביס חמישי מופיע סימן קליטה לזמן קצר: ככל שמגיעים אליו מהר יותר, הוא שווה יותר. |
+| `snake.start` | بدء اللعبة | Start | התחלת משחק |
+| `snake.again` | لعبة جديدة | New game | משחק חדש |
+| `snake.pause` | إيقاف مؤقت | Pause | עצירה |
+| `snake.resume` | متابعة | Resume | המשך |
+| `snake.lcdStart` | 5 للبدء | 5 to start | 5 להתחלה |
+| `snake.lcdPaused` | توقف مؤقت | Paused | עצירה |
+| `snake.lcdOver` | انتهت اللعبة | Game over | המשחק נגמר |
+| `snake.lcdWait` | لحظة | Wait | רגע |
+| `snake.score` | النتيجة: {score} | Score: {score} | תוצאה: {score} |
+| `snake.newBest` | أفضل نتيجة لك حتى الآن. | Your best score so far. | התוצאה הטובה ביותר שלך עד עכשיו. |
+| `snake.boardTitle` | لوحة النتائج | Scoreboard | לוח התוצאות |
+| `snake.boardEmpty` | لا نتائج على اللوحة بعد. | No scores on the board yet. | עדיין אין תוצאות בלוח. |
+| `snake.you` | أنت | You | שלך |
+| `snake.prize` | أعلى نتيجة حتى {date} تفوز بجائزة تُسلَّم في مؤتمر مشبك السنوي. | The highest score by {date} wins a prize, handed over at the Mashbak annual conference. | התוצאה הגבוהה ביותר עד {date} זוכה בפרס שיוענק בכנס השנתי של משבק. |
+| `snake.closed` | المنافسة أُغلقت، والفائز أو الفائزة يُعلَن في المؤتمر. اللعب ما زال مفتوحًا. | The contest has closed; the winner is named at the conference. You can still play. | התחרות נסגרה, ושם הזוכה יוכרז בכנס. עדיין אפשר לשחק. |
+| `snake.guest` | اللعب مفتوح للجميع، واللوحة لأعضاء مشبك فقط. | Anyone can play; the board is for Mashbak members only. | כולם יכולים לשחק, והלוח לחברי משבק בלבד. |
+| `snake.login` | تسجيل الدخول | Sign in | כניסה |
+| `snake.join` | طلب انضمام | Apply to join | בקשת הצטרפות |
+| `snake.pending` | طلب الانضمام قيد المراجعة. بعد القبول تدخل النتائج اللوحة. | Your application is being reviewed. Once accepted, your scores go on the board. | בקשת ההצטרפות בבדיקה. אחרי האישור התוצאות ייכנסו ללוח. |
+| `snake.member` | نتائج الأعضاء تدخل اللوحة تلقائيًا. | Members' scores go on the board automatically. | התוצאות של החברים נכנסות ללוח אוטומטית. |
+| `snake.myBest` | أفضل نتيجة لك: {score}، المكان {place}. | Your best score: {score}, place {place}. | התוצאה הטובה ביותר שלך: {score}, מקום {place}. |
+| `snake.notCounted` | هذه الجولة لم تُحتسب: مدتها لا تطابق سرعة اللعبة. | This round was not counted: its length does not match the game's speed. | הסיבוב הזה לא נספר: האורך שלו לא מתאים למהירות המשחק. |
+| `snake.notSaved` | تعذّر حفظ هذه النتيجة. | This score could not be saved. | לא ניתן לשמור את התוצאה הזאת. |
+| `snake.unranked` | هذه الجولة خارج اللوحة. | This round is not on the board. | הסיבוב הזה מחוץ ללוח. |
+| `snake.key` | الرقم {n}: {dir} | Key {n}: {dir} | מקש {n}: {dir} |
+| `snake.keyPlain` | الزر {n} | Key {n} | מקש {n} |
+| `snake.up` | أعلى | up | למעלה |
+| `snake.down` | أسفل | down | למטה |
+| `snake.left` | يسار | left | שמאלה |
+| `snake.right` | يمين | right | ימינה |
+| `snake.startKey` | بدء أو إيقاف | start or pause | התחלה או עצירה |
+| `snake.boardPlace` | المكان | Place | מקום |
+| `snake.boardName` | الاسم | Name | שם |
+| `snake.boardScore` | النتيجة | Score | תוצאה |
