@@ -7,7 +7,8 @@
     "registered": { "one": "تسجيل واحد", "two": "تسجيلان", "few": "{n} تسجيلات", "many": "{n} تسجيلًا", "other": "{n} تسجيل" },
     "year": { "zero": "أقل من سنة", "one": "سنة واحدة", "two": "سنتان", "few": "{n} سنوات", "many": "{n} سنة", "other": "{n} سنة" },
     "helped": { "one": "مساعدة عضو واحد", "two": "مساعدة عضوين", "few": "مساعدة {n} أعضاء", "many": "مساعدة {n} عضوًا", "other": "مساعدة {n} عضو" },
-    "press": {"zero": "{n} كبسة", "one": "كبسة واحدة", "two": "كبستان", "few": "{n} كبسات", "many": "{n} كبسة", "other": "{n} كبسة"}
+    "press": {"zero": "{n} كبسة", "one": "كبسة واحدة", "two": "كبستان", "few": "{n} كبسات", "many": "{n} كبسة", "other": "{n} كبسة"},
+    "touch": {"zero": "{n} لمسة", "one": "لمسة واحدة", "two": "لمستان", "few": "{n} لمسات", "many": "{n} لمسة", "other": "{n} لمسة"}
   },
   "en": {
     "member": { "zero": "No members yet", "one": "1 member", "two": "{n} members", "few": "{n} members", "many": "{n} members", "other": "{n} members" },
@@ -17,7 +18,8 @@
     "registered": { "one": "1 registered", "two": "{n} registered", "few": "{n} registered", "many": "{n} registered", "other": "{n} registered" },
     "year": { "zero": "Under a year", "one": "1 yr", "two": "{n} yrs", "few": "{n} yrs", "many": "{n} yrs", "other": "{n} yrs" },
     "helped": { "one": "Helped 1 member", "two": "Helped {n} members", "few": "Helped {n} members", "many": "Helped {n} members", "other": "Helped {n} members" },
-    "press": {"zero": "{n} presses", "one": "1 press", "two": "{n} presses", "few": "{n} presses", "many": "{n} presses", "other": "{n} presses"}
+    "press": {"zero": "{n} presses", "one": "1 press", "two": "{n} presses", "few": "{n} presses", "many": "{n} presses", "other": "{n} presses"},
+    "touch": {"zero": "{n} touches", "one": "1 touch", "two": "{n} touches", "few": "{n} touches", "many": "{n} touches", "other": "{n} touches"}
   },
   "he": {
     "member": { "zero": "אין עדיין חברות וחברים", "one": "אדם אחד מהקהילה", "two": "{n} חברות וחברים", "few": "{n} חברות וחברים", "many": "{n} חברות וחברים", "other": "{n} חברות וחברים" },
@@ -27,6 +29,7 @@
     "registered": { "one": "הרשמה אחת", "two": "{n} הרשמות", "few": "{n} הרשמות", "many": "{n} הרשמות", "other": "{n} הרשמות" },
     "year": { "zero": "פחות משנה", "one": "שנה אחת", "two": "שנתיים", "few": "{n} שנים", "many": "{n} שנים", "other": "{n} שנים" },
     "helped": { "one": "עזרה לאדם אחד מהקהילה", "two": "עזרה ל-{n} חברות וחברים", "few": "עזרה ל-{n} חברות וחברים", "many": "עזרה ל-{n} חברות וחברים", "other": "עזרה ל-{n} חברות וחברים" },
-    "press": {"zero": "{n} לחיצות", "one": "לחיצה אחת", "two": "{n} לחיצות", "few": "{n} לחיצות", "many": "{n} לחיצות", "other": "{n} לחיצות"}
+    "press": {"zero": "{n} לחיצות", "one": "לחיצה אחת", "two": "{n} לחיצות", "few": "{n} לחיצות", "many": "{n} לחיצות", "other": "{n} לחיצות"},
+    "touch": {"zero": "{n} נגיעות", "one": "נגיעה אחת", "two": "{n} נגיעות", "few": "{n} נגיעות", "many": "{n} נגיעות", "other": "{n} נגיעות"}
   }
 }

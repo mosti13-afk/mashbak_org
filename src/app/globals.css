@@ -312,10 +312,10 @@ body {
 /* Layout. Phone (under 768 px): headline and result, then the whole phone as tall as the first screen allows, then the
    keys' letters, the buttons and the hint. Tablet and desktop: the whole phone in one column, as tall as the window
    allows, and the words in the other. */
-.kp-game { display: grid; gap: 12px 32px; align-items: start; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "phone" "strip" "controls" "hint"; }
+.kp-game { display: grid; gap: 12px 32px; align-items: start; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "phone" "strip" "controls" "share" "hint"; }
 @media (min-width: 768px) {
-  .kp-game { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto auto 1fr; gap: 16px 32px;
-    grid-template-areas: "phone head" "phone strip" "phone controls" "phone hint" "phone ."; }
+  .kp-game { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto auto auto 1fr; gap: 16px 32px;
+    grid-template-areas: "phone head" "phone strip" "phone controls" "phone share" "phone hint" "phone ."; }
 }
 
 /* The visible part of the 780 x 1610 photo: --x, --y, --w, --h in photo pixels. */

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { count } from "@/i18n/count";
-import { CYCLE_MS, EMPTY, KEYMAP, deleteLast, keyOf, press, pressPlan, pressesFor, typed } from "@/lib/keypad";
+import { CYCLE_MS, EMPTY, KEYMAP, MAX_NAME, cleanName, deleteLast, keyOf, press, pressPlan, pressesFor, touchesFor, typed } from "@/lib/keypad";
 
 // /how-many-clicks («كم كبسة لتكتب اسمك؟», Mustafa 21 Dec 2026): the multi-tap keypad the page counts with.
 
@@ -59,5 +59,20 @@ describe("the old Arabic keypad", () => {
     s = press(s, "2", 2000); // ب
     expect(s).toMatchObject({ text: "ب", count: 1 });
     expect(deleteLast(EMPTY)).toMatchObject({ text: "", count: 0 });
+  });
+
+  it("keeps only what the keypad can type from a shared name, and counts today's touches", () => {
+    expect(cleanName("مصطفى")).toBe("مصطفى");
+    expect(cleanName("  علي   حسن ")).toBe("علي حسن");
+    expect(cleanName("<script>alert(1)</script>")).toBe("");
+    expect(cleanName("Mustafa مصطفى 123")).toBe("مصطفى");
+    expect(cleanName(null)).toBe("");
+    expect([...cleanName("م".repeat(60))].length).toBe(MAX_NAME);
+    expect(touchesFor("مشبكني")).toBe(6);
+    expect(touchesFor("علي حسن")).toBe(7);
+    expect(count("ar", "touch", 6)).toBe("6 لمسات");
+    expect(count("ar", "touch", 2)).toBe("لمستان");
+    expect(count("en", "touch", 1)).toBe("1 touch");
+    expect(count("he", "touch", 5)).toBe("5 נגיעות");
   });
 });

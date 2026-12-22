@@ -3354,6 +3354,29 @@ The conference campaign's keypad page as a site page. The campaign version was i
 | site-pages | clicks.hint (ar, en, he) | the last sentence about the keyboard moves to its own key, shown only where a mouse or trackpad is used |
 | site-pages | clicks.keyboard (ar, en, he) | أرقام لوحة المفاتيح تعمل أيضًا، والحذف بزر Backspace.; The number keys on your keyboard work too, and Backspace deletes.; גם מקשי המספרים במקלדת עובדים, ו־Backspace מוחק. |
 
+### /how-many-clicks: share your own name and result (22 Dec 2026, Mustafa's request)
+
+The result line now compares presses on the old phone with touches on today's keyboard (one per character), and a visitor can share the result as a link that opens the page with their name, an image or a video with the key tones.
+
+| File | Key | ar | en | he |
+|---|---|---|---|---|
+| site-pages | clicks.compare | {then} زمان، {now} اليوم | {then} then, {now} today | {then} פעם, {now} היום |
+| site-pages | clicks.then, now | زمان / اليوم | Then / Today | פעם / היום |
+| site-pages | clicks.shareTitle (title of a shared link) | {name}: {then} على هاتف زمان، {now} اليوم. وكم كبسة يحتاج اسمك؟ | {name}: {then} on an old phone, {now} today. How many for your name? | {name}: {then} בטלפון של פעם, {now} היום. וכמה לחיצות לשם שלך? |
+| site-pages | clicks.shareText (message with the link) | same as shareTitle + « التجربة من هنا:» | + " Try it here:" | + « לנסות כאן:» |
+| site-pages | clicks.share, shareImage, shareVideo, shareWhatsapp, shareCopy | مشاركة النتيجة / مشاركة صورة / مشاركة فيديو مع الصوت / إرسال في واتساب / نسخ الرابط | Share my result / Share an image / Share a video with sound / Send on WhatsApp / Copy link | שיתוף התוצאה / שיתוף תמונה / שיתוף סרטון עם קול / שליחה בוואטסאפ / העתקת הקישור |
+| site-pages | clicks.copied, making, shareFailed | نُسخ الرابط / جارٍ تجهيز الفيديو… / لم تنجح المشاركة. يمكن نسخ الرابط بدلًا منها. | Link copied / Making the video… / Sharing did not work. You can copy the link instead. | הקישור הועתק / מכינים את הסרטון… / השיתוף לא הצליח. אפשר להעתיק את הקישור במקום. |
+| site-pages | clicks.cardAsk, cardTry (on the image and video) | وكم كبسة يحتاج اسمك؟ / التجربة على | How many for your name? / Try it at | וכמה לחיצות לשם שלך? / לנסות ב־ |
+| site-pages | clicks.ready (when a phone needs a second tap to open the share sheet) | جاهز للمشاركة: لمسة أخرى على الزر نفسه. | Ready to share: tap the same button again. | מוכן לשיתוף: עוד לחיצה על אותו הכפתור. |
+| counts | touch | لمسة واحدة / لمستان / {n} لمسات / {n} لمسة | 1 touch / {n} touches | נגיעה אחת / {n} נגיעות |
+
+### /how-many-clicks: conference button wording (22 Dec 2026, Mustafa)
+Mustafa: «حجز مكان» is not correct Arabic; use the campaign's wording. Same words as the reel's end card.
+
+| Key | Arabic | English | Hebrew |
+|---|---|---|---|
+| site-pages `clicks.cta` (was حجز مكان في المؤتمر) | سجّل للمؤتمر واحجز مقعدك | Register and book your seat | להירשם לכנס ולשריין מקום |
+
 
 ## «لعبة الأفعى» at /snake (21 Dec 2026, Mustafa's idea; not live until his yes on the PR)
 

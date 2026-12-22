@@ -2,22 +2,37 @@ import clsx from "clsx";
 import Link from "next/link";
 import { KeypadGame } from "@/components/site/KeypadGame";
 import { pagesDict } from "@/i18n/pages";
-import { pageLocale, type LocaleParams } from "@/lib/page";
-import { staticPageMetadata } from "@/lib/seo";
+import { count } from "@/i18n/count";
+import { cleanName, pressesFor, touchesFor } from "@/lib/keypad";
+import { pageLocale, sp, type LocaleParams, type SearchParams } from "@/lib/page";
+import { localeUrl, pageMetadata } from "@/lib/seo";
 
 // «كم كبسة لتكتب اسمك؟» (Mustafa, 21 Dec 2026): the clickable old-phone keypad from the conference campaign, on the
 // site so the posters and the video can point to it. The page sits on the campaign's paper grey, which the phone photo
 // fades into. The conference link takes the way in that the conference card uses (PLAN D122): the application,
 // remembered as came_for=conference; a member who follows it lands on Home, which leads to the conference.
 
-export async function generateMetadata({ params }: LocaleParams) {
+// A shared link (?name=, 22 Dec 2026) opens the page with that name on the phone, and its preview in a chat names the
+// result: "مصطفى: 15 كبسة على هاتف زمان، 5 لمسات اليوم". The canonical address stays the page without a name.
+type Props = LocaleParams & { searchParams: SearchParams };
+
+export async function generateMetadata({ params, searchParams }: Props) {
   const { locale } = await pageLocale(params);
-  return staticPageMetadata(locale, "clicks", "/how-many-clicks");
+  const seo = pagesDict[locale].seo.clicks;
+  const name = cleanName(sp((await searchParams).name));
+  const title = name
+    ? pagesDict[locale].clicks.shareTitle.replace("{name}", name).replace("{then}", count(locale, "press", pressesFor(name))).replace("{now}", count(locale, "touch", touchesFor(name)))
+    : seo.title;
+  const meta = pageMetadata({ locale, path: "/how-many-clicks", title, description: seo.description, image: "/media/how-many-clicks/og.jpg", imageWidth: 1200, imageHeight: 630 });
+  // og:url names the shared address, not the canonical one: Facebook and LinkedIn read the preview from og:url.
+  if (name) meta.openGraph = { ...meta.openGraph, url: `${localeUrl(locale, "/how-many-clicks")}?name=${encodeURIComponent(name)}` };
+  return meta;
 }
 
-export default async function HowManyClicks({ params }: LocaleParams) {
+export default async function HowManyClicks({ params, searchParams }: Props) {
   const { locale } = await pageLocale(params);
   const S = pagesDict[locale].clicks;
+  const name = cleanName(sp((await searchParams).name));
   // A date or time inside a sentence keeps its own left-to-right order.
   const fill = (tpl: string, values: Record<string, string>) =>
     tpl.split(/(\{\w+\})/).map((part, i) => {
@@ -32,7 +47,7 @@ export default async function HowManyClicks({ params }: LocaleParams) {
           <img src="/media/how-many-clicks/wordmark.png" alt={S.wordmark} width={306} height={101} className="h-8 w-auto" />
         </div>
 
-        <KeypadGame S={S} locale={locale} />
+        <KeypadGame S={S} locale={locale} name={name} />
 
         <section className="mt-3 flex flex-wrap items-center justify-between gap-x-9 gap-y-6 border-t-[3px] border-dotted border-mint pt-7 md:mt-7" aria-label={S.confTitle} data-testid="keypad-conference">
           <div className="flex items-center gap-[18px] md:gap-7">

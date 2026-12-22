@@ -5,8 +5,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { count } from "@/i18n/count";
 import type { Locale } from "@/i18n/config";
 import type { PagesDict } from "@/i18n/pages";
-import { CELL, FACE, GH, GW, IMG_H, IMG_W, PHONE_PHOTO, keySide, keyStyle, paintLcd, useKeyTones } from "./oldPhone";
-import { EMPTY, EXAMPLE, KEYMAP, KEY_NAMES, deleteLast, isKey, press, pressPlan, typed, type Typing } from "@/lib/keypad";
+import { EMPTY, EXAMPLE, KEYMAP, KEY_NAMES, deleteLast, isKey, press, pressPlan, touchesFor, typed, type Typing } from "@/lib/keypad";
+import { BOXES, FACE, GH, GW, IMG_H, IMG_W, drawLcd, newGrid, tone } from "./keypadArt";
+import { KeypadShare } from "./KeypadShare";
 
 /*
  * «كم كبسة لتكتب اسمك؟» (conference campaign, Mustafa 21 Dec 2026): a photographed old phone whose number keys type
@@ -16,15 +17,19 @@ import { EMPTY, EXAMPLE, KEYMAP, KEY_NAMES, deleteLast, isKey, press, pressPlan,
  * words around it follow the page's language.
  */
 
+const CELL = 5; // one LCD square on the page's screen canvas
+
 type S = PagesDict["clicks"];
 
-export function KeypadGame({ S, locale }: { S: S; locale: Locale }) {
-  const [typing, setTyping] = useState<Typing>(() => typed(EXAMPLE));
+/** `name`: a name from a shared link, shown on the phone in place of the example until the visitor's first press. */
+export function KeypadGame({ S, locale, name: shared = "" }: { S: S; locale: Locale; name?: string }) {
+  const [typing, setTyping] = useState<Typing>(() => typed(shared || EXAMPLE));
   const [example, setExample] = useState(true); // the opening example stays until the first real press
   const [lit, setLit] = useState<string | null>(null);
   const [cursorOn, setCursorOn] = useState(true);
   const lcd = useRef<HTMLCanvasElement>(null);
   const grid = useRef<HTMLCanvasElement | null>(null);
+  const audio = useRef<AudioContext | null>(null);
   const demoRun = useRef(0);
   const demoOn = useRef(false); // a visitor's press during the demo starts their own word
   const game = useRef<HTMLDivElement>(null);
@@ -32,7 +37,64 @@ export function KeypadGame({ S, locale }: { S: S; locale: Locale }) {
   const litTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [fontsReady, setFontsReady] = useState(0);
 
-  const { unlock: unlockAudio, beep } = useKeyTones();
+  /*
+   * Sound on iPhone (Mustafa, 21 Dec 2026: no sound on mobile). iOS keeps Web Audio silent until a touch has started
+   * it, and plays it as "ambient" sound that the ring/silent switch mutes. So on the first press of a key or the demo: ask for
+   * the "playback" audio session where Safari offers it (iOS 17+), create and resume the context inside the gesture,
+   * start a one-sample silent buffer, and play a short silent file through an audio element, which moves older iOS
+   * versions to playback too. Only same-origin media is allowed by the CSP, hence the file and not a data URL.
+   */
+  const ensureAudio = useCallback((): AudioContext | null => {
+    try {
+      const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+      if (session && session.type !== "playback") session.type = "playback";
+      const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!Ctx) return null;
+      const a = (audio.current ??= new Ctx());
+      if (a.state !== "running") void a.resume().catch(() => {});
+      return a;
+    } catch {
+      return null;
+    }
+  }, []);
+
+  /** Called from a visitor's own press or the demo button, so audio starts only when someone uses the keypad. */
+  const unlocked = useRef(false);
+  const unlockAudio = useCallback(() => {
+    if (unlocked.current) return;
+    const a = ensureAudio();
+    if (!a) return;
+    unlocked.current = true;
+    try {
+      const src = a.createBufferSource();
+      src.buffer = a.createBuffer(1, 1, 22050);
+      src.connect(a.destination);
+      src.start(0);
+      const el = new Audio("/media/how-many-clicks/silence.wav");
+      el.setAttribute("playsinline", "");
+      void el.play().catch(() => {});
+    } catch {
+      /* nothing more to try */
+    }
+  }, [ensureAudio]);
+
+  // Leaving the page: give the audio session back and close the context.
+  useEffect(() => () => {
+    const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+    if (session && unlocked.current) session.type = "auto";
+    void audio.current?.close().catch(() => {});
+    audio.current = null;
+  }, []);
+
+  const beep = useCallback((key: string) => {
+    const a = ensureAudio();
+    if (!a) return; // no sound available: the keys still light up
+    try {
+      tone(a, key, a.currentTime, [a.destination]);
+    } catch {
+      /* no sound available: the keys still light up */
+    }
+  }, [ensureAudio]);
 
   /** One press, from a visitor or from the demo. A pause of CYCLE_MS ends the letter in hand. */
   const hit = useCallback((key: string, fresh: boolean) => {
@@ -123,31 +185,10 @@ export function KeypadGame({ S, locale }: { S: S; locale: Locale }) {
 
   // The screen: drawn small on a hidden grid, then each dark grid pixel becomes one LCD square.
   useEffect(() => {
-    const out = lcd.current;
+    const out = lcd.current?.getContext("2d");
     if (!out) return;
-    const g = (grid.current ??= Object.assign(document.createElement("canvas"), { width: GW, height: GH })).getContext("2d", { willReadFrequently: true });
-    if (!g) return;
-    g.clearRect(0, 0, GW, GH);
-    g.fillStyle = "#000";
-    g.textBaseline = "alphabetic";
-    g.direction = "rtl";
-    g.textAlign = "right";
-    g.font = `12px ${FACE}`;
-    g.fillText(count("ar", "press", typing.count), GW - 3, 12); // count, word and divider share the right edge
-    for (let i = 0; i < 4; i++) { const h = 3 + 2 * i; g.fillRect(3 + i * 4, 12 - h, 3, h + 1); } // four signal bars
-    g.fillRect(3, 16, GW - 6, 1);
-    let word = typing.text.trimStart();
-    let size = 18;
-    for (; size > 11; size--) { g.font = `${size}px ${FACE}`; if (g.measureText(word).width <= GW - 11) break; }
-    g.font = `${size}px ${FACE}`;
-    while (word.length > 1 && g.measureText(word).width > GW - 11) word = word.slice(1); // very long: keep the end in view
-    const base = 40; // one baseline for the text and the cursor
-    if (word) g.fillText(word, GW - 3, base);
-    if (cursorOn) { // the cursor stands on the text line, as tall as the letters
-      const w = word ? g.measureText(word).width : 0, h = Math.round(size * 0.72);
-      g.fillRect(Math.max(3, Math.round(word ? GW - 6 - w : GW - 5)), base - h, 2, h + 2);
-    }
-    paintLcd(g, out);
+    out.clearRect(0, 0, GW * CELL, GH * CELL);
+    drawLcd((grid.current ??= newGrid()), out, 0, 0, CELL, typing.text, count("ar", "press", typing.count), cursorOn);
   }, [typing, cursorOn, fontsReady]);
 
   const name = typing.text.trim();
@@ -172,7 +213,7 @@ export function KeypadGame({ S, locale }: { S: S; locale: Locale }) {
         <p className="m-0 min-h-[2.8em] font-extrabold text-[19px] leading-[1.4] text-green-deep [overflow-wrap:anywhere] md:text-[22px] lg:text-[26px]" aria-live="polite" data-testid="keypad-result">
           {name ? (
             <>
-              <bdi className="text-navy" dir="rtl">{name}</bdi>: {count(locale, "press", typing.count)}{example ? `. ${S.yourTurn}` : ""}
+              <bdi className="text-navy" dir="rtl">{name}</bdi>: {S.compare.replace("{then}", count(locale, "press", typing.count)).replace("{now}", count(locale, "touch", touchesFor(name)))}{example ? `. ${S.yourTurn}` : ""}
             </>
           ) : S.prompt}
         </p>
@@ -198,22 +239,28 @@ export function KeypadGame({ S, locale }: { S: S; locale: Locale }) {
         <button type="button" className="btn btn-secondary max-md:col-span-2" onClick={demo} data-testid="keypad-demo">{S.demo}</button>
       </div>
 
+      {/* Sharing the visitor's own name (Mustafa, 22 Dec 2026): not for the opening example. */}
+      {!example && name && <div className="[grid-area:share]"><KeypadShare key={name} S={S} locale={locale} name={name} audio={ensureAudio} /></div>}
+
       <div className="kp-frame [grid-area:phone]">
         <div className="kp-phone">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={PHONE_PHOTO} alt={S.phoneAlt} width={IMG_W} height={IMG_H} className="kp-photo" draggable={false} fetchPriority="high" />
+          <img src="/media/how-many-clicks/phone.jpg" alt={S.phoneAlt} width={IMG_W} height={IMG_H} className="kp-photo" draggable={false} fetchPriority="high" />
           <canvas ref={lcd} width={GW * CELL} height={GH * CELL} className="kp-lcd" aria-hidden />
-          {KEY_NAMES.map((k) => (
-            <button
-              key={k}
-              type="button"
-              aria-label={keyLabel(k)}
-              data-key={k}
-              className={clsx("kp-key", keySide(k), lit === k && "kp-on")}
-              style={keyStyle(k)}
-              onClick={() => userPress(k)}
-            />
-          ))}
+          {KEY_NAMES.map((k) => {
+            const [x0, y0, x1, y1] = BOXES[k];
+            return (
+              <button
+                key={k}
+                type="button"
+                aria-label={keyLabel(k)}
+                data-key={k}
+                className={clsx("kp-key", x0 < 300 && "kp-left", x0 > 480 && "kp-right", lit === k && "kp-on")}
+                style={{ left: `${(x0 / IMG_W) * 100}%`, top: `${(y0 / IMG_H) * 100}%`, width: `${((x1 - x0) / IMG_W) * 100}%`, height: `${((y1 - y0) / IMG_H) * 100}%` }}
+                onClick={() => userPress(k)}
+              />
+            );
+          })}
         </div>
       </div>
     </div>

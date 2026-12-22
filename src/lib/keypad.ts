@@ -76,3 +76,19 @@ export const pressesFor = (word: string) => pressPlan(word).reduce((n, [, p]) =>
 
 /** The example the page opens with and shows on demand. */
 export const EXAMPLE = "مشبكني";
+
+/** Longest name a shared link carries (characters, spaces included). */
+export const MAX_NAME = 24;
+
+/**
+ * A name from a shared link (?name=), made safe to show and to type on the keypad: only characters the keypad has
+ * (Arabic letters and the space), spaces collapsed, at most MAX_NAME characters. "" when nothing usable is left.
+ */
+export function cleanName(raw: string | null | undefined): string {
+  const kept = [...(raw ?? "").normalize("NFC")].map((ch) => (/\s/.test(ch) ? " " : ch)).filter((ch) => ch === " " || keyOf(ch) !== null);
+  const name = kept.join("").replace(/ +/g, " ").trim().slice(0, MAX_NAME).trim();
+  return /[^ ]/.test(name) ? name : "";
+}
+
+/** Touches the same text takes on today's keyboard: one per character (مشبكني = 6, "علي حسن" = 7). */
+export const touchesFor = (text: string) => [...text.trim()].length;
