@@ -190,13 +190,18 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
         /* no connection: this round is practice */
       }
     }
+    if ((phaseRef.current as Phase) !== "starting") return; // quit while the start call was on its way
     setRanked(!!run.current);
     snake.current = newSnake(spawns ?? randomSpawns());
     queue.current = [];
     turns.current = [];
     setFrame((f) => f + 1);
     // The countdown follows the start call, not over it.
-    timer.current = setTimeout(() => { if (phaseRef.current === "starting") countdown(); }, Math.max(0, 420 - (performance.now() - t0)));
+    timer.current = setTimeout(() => {
+      if (phaseRef.current !== "starting") return;
+      if (document.hidden) go("paused"); // the tab was left meanwhile: wait for the player
+      else countdown();
+    }, Math.max(0, 420 - (performance.now() - t0)));
   }, [player, open, left, go, unlock, play, countdown]);
 
   const pause = useCallback(() => {
@@ -213,13 +218,14 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
 
   const quit = useCallback(() => {
     // Leaving the full screen mid-game ends the round as it stands; the server scores it at that step.
-    if (phaseRef.current === "play" || phaseRef.current === "paused" || phaseRef.current === "countdown") {
+    if (phaseRef.current === "starting") { clearTimeout(timer.current); go("idle"); }
+    else if (phaseRef.current === "play" || phaseRef.current === "paused" || phaseRef.current === "countdown") {
       clearTimeout(timer.current);
       snake.current.alive = false;
       void end();
     }
     setFull(false);
-  }, [end]);
+  }, [end, go]);
 
   const toggle = useCallback(() => {
     const p = phaseRef.current;
@@ -423,7 +429,8 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
             <div className="kp-phone">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={PHONE_PHOTO} alt={S.phoneAlt} width={IMG_W} height={IMG_H} className="kp-photo" draggable={false} fetchPriority="high"
-                onClick={() => { if (swiped.current) { swiped.current = false; return; } if (phaseRef.current === "idle" || phaseRef.current === "over") { unlock(); void start(); } }} />
+                onClick={() => { if (swiped.current) { swiped.current = false; return; } // a tap on the phone starts a round from rest; after a round only a tryout restarts this way, so a ranked try is never spent by a stray tap
+                  if (phaseRef.current === "idle" || (phaseRef.current === "over" && !player)) { unlock(); void start(); } }} />
               <canvas ref={lcd} width={GW * CELL} height={GH * CELL} className="kp-lcd" aria-hidden />
               {KEYS.map((k) => (
                 <button

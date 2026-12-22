@@ -71,7 +71,7 @@ export function PixelText({ text, size, cell, cellMd, color = "#0a476d", rtl = t
         ref={ref}
         aria-hidden
         className="block max-w-full [image-rendering:pixelated]"
-        style={box ? { width: box.w * c, height: box.h * c } : { width: 0, height: Math.round(size * 1.1 * c) }}
+        style={box ? { width: box.w * c, height: "auto", aspectRatio: `${box.w} / ${box.h}` } : { width: 0, height: Math.round(size * 1.1 * c) }}
       />
     </span>
   );
