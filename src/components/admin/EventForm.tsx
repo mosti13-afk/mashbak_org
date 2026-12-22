@@ -94,6 +94,7 @@ export function EventForm({ e, locale, t, A, programs, defaultDeadline, failed =
           <Check name="waitlist_enabled" label={E.waitlist} defaultChecked={e?.waitlist_enabled ?? true} />
           <Check name="send_24h_reminder" label={E.remind24} defaultChecked={e?.send_24h_reminder ?? true} />
           <Check name="send_2h_reminder" label={E.remind2} defaultChecked={e?.send_2h_reminder ?? false} />
+          <Check name="snake_game" label={E.snakeGame} defaultChecked={e?.snake_game ?? false} />
         </div>
         <SubmitButton className="btn btn-primary max-sm:w-full">{t.common.save}</SubmitButton>
       </KeptForm>

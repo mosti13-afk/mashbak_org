@@ -4,6 +4,7 @@ import { localeOf } from "@/lib/member-titles";
 import { QrCode } from "lucide-react";
 import { notFound } from "next/navigation";
 import { EventDetail, type RegNotice } from "@/components/EventDetail";
+import { SnakeEventCard } from "@/components/site/SnakeEventCard";
 import { PersonRow } from "@/components/v2";
 import { GoingCard } from "@/components/app/Going";
 import { GOING_MIN } from "@/lib/going";
@@ -63,14 +64,17 @@ export default async function AppEvent({ params, searchParams }: { params: Promi
     <>
       <EventDetail e={e} locale={locale} t={t} viewer={v} backHref={`/${locale}/app/events`} member={{ C: communityDict[locale], notice }}
         going={upcoming && e.registered_count >= GOING_MIN && <GoingCard people={going} total={e.registered_count} viewer={v} viewerCounted={mine} locale={locale} href={`/${locale}/app/events/${e.id}/going`} />}
-        extra={door && (
-          <div className="mt-6">
+        extra={(door || e.snake_game) && (
+          <>
+          {e.snake_game && <SnakeEventCard locale={locale} open={mine && upcomingish(e.ends_at)} />}
+          {door && <div className="mt-6">
             {/* A full page load, not an in-app move: the door page then has its own camera permission, so the scanner opens
                 without a reload (D97) */}
             <a href={`/${locale}/app/events/${e.id}/door`} className="btn btn-secondary w-full sm:w-auto" data-testid="door-link">
               <QrCode className="h-4 w-4" aria-hidden />{guidance[locale].next.door.title}
             </a>
-          </div>
+          </div>}
+          </>
         )} />
       {surveyOpen && <EventSurvey eventId={e.id} locale={locale} C={guidance[locale].next.survey} answer={answer} notice={sp(q.survey)} />}
       {attendees.length > 0 && (
@@ -83,3 +87,6 @@ export default async function AppEvent({ params, searchParams }: { params: Promi
     </>
   );
 }
+
+/** The game stays open for a day after the event ends (snake_my_event, migration 0057). */
+const upcomingish = (endsAt: string) => Date.parse(endsAt) > Date.now() - 86_400_000;

@@ -149,6 +149,8 @@ export interface EventItem {
   cancellation_deadline_hours?: number;
   send_24h_reminder?: boolean;
   send_2h_reminder?: boolean;
+  /** Members registered for this event may play Snake for the scoreboard (migration 0057). */
+  snake_game?: boolean;
   program_id?: string | null;
   /** UX review 13 Nov 2026, item 31: a short recap after the event */
   recap?: string;

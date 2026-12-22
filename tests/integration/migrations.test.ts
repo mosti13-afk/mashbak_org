@@ -31,7 +31,7 @@ describe("migrations", () => {
         where n.nspname = 'public' and c.relkind = 'r' and not c.relrowsecurity and c.relname <> 'schema_migrations'`,
     );
     expect(r.rows.map((x) => x.relname)).toEqual([]);
-    expect((await service("select count(*)::int as n from pg_tables where schemaname = 'public'")).rows[0].n).toBe(47); // 47 with preapproved_contacts (0054, PLAN D123); 46 with connection_talked (0052, PLAN D121); 45 with ai_topics_weekly (0046, PLAN D113); 44 with wa_optouts (0031, PLAN D87); 43 with calendar_auth and calendar_deletions (0030, PLAN D85); 41 with wa_messages (0028, PLAN D83); 40 with profile_cv_text (0027, PLAN D81); 39 with event_helpers (0012); 38 before: 37 (0004 adds notify_once, cron_leases, digest_runs; 0005 drops ai_usage, adds phone_verifications, webhook_events, ai_calls; 0011 adds event_topic_votes, group_members) + schema_migrations
+    expect((await service("select count(*)::int as n from pg_tables where schemaname = 'public'")).rows[0].n).toBe(48); // 48 with snake_runs (0057, members' Snake scoreboard); 47 with preapproved_contacts (0054, PLAN D123); 46 with connection_talked (0052, PLAN D121); 45 with ai_topics_weekly (0046, PLAN D113); 44 with wa_optouts (0031, PLAN D87); 43 with calendar_auth and calendar_deletions (0030, PLAN D85); 41 with wa_messages (0028, PLAN D83); 40 with profile_cv_text (0027, PLAN D81); 39 with event_helpers (0012); 38 before: 37 (0004 adds notify_once, cron_leases, digest_runs; 0005 drops ai_usage, adds phone_verifications, webhook_events, ai_calls; 0011 adds event_topic_votes, group_members) + schema_migrations
   });
 
   it("security definer functions pin search_path to public", async () => {

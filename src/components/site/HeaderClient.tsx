@@ -103,7 +103,7 @@ export function StickyJoin({ href, label }: { href: string; label: string }) {
     on(); window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
-  if (/\/(application|login|how-many-clicks)|\/events\/[^/]+$/.test(path)) return null; // event detail has its own bottom bar; the keypad page its own conference button, and the bar would cover the keys
+  if (/\/(application|login|how-many-clicks|snake)|\/events\/[^/]+$/.test(path)) return null; // event detail has its own bottom bar; the keypad page its own conference button, and the bar would cover the keys
   return (
     // Pushed below the screen it is neither a tab stop nor read (A11Y-04)
     <div inert={!show || undefined} className={clsx("fixed inset-x-0 bottom-0 z-30 p-3 pb-[calc(12px+env(safe-area-inset-bottom))] transition-transform duration-300 md:hidden", show ? "translate-y-0" : "translate-y-full")}>

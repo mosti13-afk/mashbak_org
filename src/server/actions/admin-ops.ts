@@ -61,7 +61,7 @@ export async function saveEvent(f: FormData) {
     cover_url: d.cover_url, is_online: d.is_online, online_url: d.online_url,
     starts_at: d.starts_at, ends_at: d.ends_at, capacity: d.capacity, status: d.status, members_only: d.members_only, created_at: "",
     registration_ends_at: d.registration_ends_at, waitlist_enabled: d.waitlist_enabled,
-    cancellation_deadline_hours: d.cancellation_deadline_hours, send_24h_reminder: d.send_24h_reminder, send_2h_reminder: d.send_2h_reminder,
+    cancellation_deadline_hours: d.cancellation_deadline_hours, send_24h_reminder: d.send_24h_reminder, send_2h_reminder: d.send_2h_reminder, snake_game: d.snake_game,
     program_id: d.program_id, recap: d.recap,
   };
   // Cancelled, or a new time or place: registered and waitlisted members are told once (BUG-05, ADM-08). The form may
