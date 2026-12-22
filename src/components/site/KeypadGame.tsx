@@ -5,7 +5,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { count } from "@/i18n/count";
 import type { Locale } from "@/i18n/config";
 import type { PagesDict } from "@/i18n/pages";
-import { EMPTY, EXAMPLE, KEYMAP, KEY_NAMES, deleteLast, isKey, press, pressPlan, typed, type Typing } from "@/lib/keypad";
+import { EMPTY, EXAMPLE, KEYMAP, KEY_NAMES, deleteLast, isKey, press, pressPlan, touchesFor, typed, type Typing } from "@/lib/keypad";
+import { BOXES, FACE, GH, GW, IMG_H, IMG_W, drawLcd, newGrid, tone } from "./keypadArt";
+import { KeypadShare } from "./KeypadShare";
 
 /*
  * «كم كبسة لتكتب اسمك؟» (conference campaign, Mustafa 21 Dec 2026): a photographed old phone whose number keys type
@@ -15,25 +17,13 @@ import { EMPTY, EXAMPLE, KEYMAP, KEY_NAMES, deleteLast, isKey, press, pressPlan,
  * words around it follow the page's language.
  */
 
-const IMG_W = 780, IMG_H = 1610;
-/** Key boxes in the 780 x 1610 photo: left, top, right, bottom. */
-const BOXES: Record<string, [number, number, number, number]> = {
-  "1": [137, 1027, 256, 1090], "2": [326, 1059, 455, 1119], "3": [524, 1027, 644, 1098], "4": [144, 1138, 263, 1206],
-  "5": [326, 1170, 454, 1228], "6": [517, 1138, 637, 1209], "7": [151, 1249, 270, 1317], "8": [326, 1281, 454, 1333],
-  "9": [510, 1249, 630, 1318], "*": [159, 1360, 275, 1421], "0": [326, 1392, 454, 1443], "#": [503, 1360, 622, 1425],
-};
-const DTMF: Record<string, [number, number]> = {
-  "1": [697, 1209], "2": [697, 1336], "3": [697, 1477], "4": [770, 1209], "5": [770, 1336], "6": [770, 1477],
-  "7": [852, 1209], "8": [852, 1336], "9": [852, 1477], "*": [941, 1209], "0": [941, 1336], "#": [941, 1477],
-};
-/** Screen grid in LCD squares, and the size of one square on the canvas. */
-const GW = 87, GH = 60, CELL = 5;
-const FACE = '"Keypad Heavy", "Ooredoo", Tahoma, sans-serif';
+const CELL = 5; // one LCD square on the page's screen canvas
 
 type S = PagesDict["clicks"];
 
-export function KeypadGame({ S, locale }: { S: S; locale: Locale }) {
-  const [typing, setTyping] = useState<Typing>(() => typed(EXAMPLE));
+/** `name`: a name from a shared link, shown on the phone in place of the example until the visitor's first press. */
+export function KeypadGame({ S, locale, name: shared = "" }: { S: S; locale: Locale; name?: string }) {
+  const [typing, setTyping] = useState<Typing>(() => typed(shared || EXAMPLE));
   const [example, setExample] = useState(true); // the opening example stays until the first real press
   const [lit, setLit] = useState<string | null>(null);
   const [cursorOn, setCursorOn] = useState(true);
@@ -100,18 +90,7 @@ export function KeypadGame({ S, locale }: { S: S; locale: Locale }) {
     const a = ensureAudio();
     if (!a) return; // no sound available: the keys still light up
     try {
-      const t = a.currentTime, gain = a.createGain();
-      gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.linearRampToValueAtTime(0.25, t + 0.005); // phone speakers are small: louder than on the campaign page
-      gain.gain.linearRampToValueAtTime(0.0001, t + 0.1);
-      gain.connect(a.destination);
-      for (const f of DTMF[key]) {
-        const o = a.createOscillator();
-        o.frequency.value = f;
-        o.connect(gain);
-        o.start(t);
-        o.stop(t + 0.11);
-      }
+      tone(a, key, a.currentTime, [a.destination]);
     } catch {
       /* no sound available: the keys still light up */
     }
@@ -206,35 +185,10 @@ export function KeypadGame({ S, locale }: { S: S; locale: Locale }) {
 
   // The screen: drawn small on a hidden grid, then each dark grid pixel becomes one LCD square.
   useEffect(() => {
-    const out = lcd.current;
+    const out = lcd.current?.getContext("2d");
     if (!out) return;
-    const g = (grid.current ??= Object.assign(document.createElement("canvas"), { width: GW, height: GH })).getContext("2d", { willReadFrequently: true });
-    const o = out.getContext("2d");
-    if (!g || !o) return;
-    g.clearRect(0, 0, GW, GH);
-    g.fillStyle = "#000";
-    g.textBaseline = "alphabetic";
-    g.direction = "rtl";
-    g.textAlign = "right";
-    g.font = `12px ${FACE}`;
-    g.fillText(count("ar", "press", typing.count), GW - 3, 12); // count, word and divider share the right edge
-    for (let i = 0; i < 4; i++) { const h = 3 + 2 * i; g.fillRect(3 + i * 4, 12 - h, 3, h + 1); } // four signal bars
-    g.fillRect(3, 16, GW - 6, 1);
-    let word = typing.text.trimStart();
-    let size = 18;
-    for (; size > 11; size--) { g.font = `${size}px ${FACE}`; if (g.measureText(word).width <= GW - 11) break; }
-    g.font = `${size}px ${FACE}`;
-    while (word.length > 1 && g.measureText(word).width > GW - 11) word = word.slice(1); // very long: keep the end in view
-    const base = 40; // one baseline for the text and the cursor
-    if (word) g.fillText(word, GW - 3, base);
-    if (cursorOn) { // the cursor stands on the text line, as tall as the letters
-      const w = word ? g.measureText(word).width : 0, h = Math.round(size * 0.72);
-      g.fillRect(Math.max(3, Math.round(word ? GW - 6 - w : GW - 5)), base - h, 2, h + 2);
-    }
-    const px = g.getImageData(0, 0, GW, GH).data;
-    o.clearRect(0, 0, out.width, out.height);
-    o.fillStyle = "rgba(34, 46, 38, 0.88)";
-    for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) if (px[(y * GW + x) * 4 + 3] > 110) o.fillRect(x * CELL, y * CELL, CELL - 1, CELL - 1);
+    out.clearRect(0, 0, GW * CELL, GH * CELL);
+    drawLcd((grid.current ??= newGrid()), out, 0, 0, CELL, typing.text, count("ar", "press", typing.count), cursorOn);
   }, [typing, cursorOn, fontsReady]);
 
   const name = typing.text.trim();
@@ -259,7 +213,7 @@ export function KeypadGame({ S, locale }: { S: S; locale: Locale }) {
         <p className="m-0 min-h-[2.8em] font-extrabold text-[19px] leading-[1.4] text-green-deep [overflow-wrap:anywhere] md:text-[22px] lg:text-[26px]" aria-live="polite" data-testid="keypad-result">
           {name ? (
             <>
-              <bdi className="text-navy" dir="rtl">{name}</bdi>: {count(locale, "press", typing.count)}{example ? `. ${S.yourTurn}` : ""}
+              <bdi className="text-navy" dir="rtl">{name}</bdi>: {S.compare.replace("{then}", count(locale, "press", typing.count)).replace("{now}", count(locale, "touch", touchesFor(name)))}{example ? `. ${S.yourTurn}` : ""}
             </>
           ) : S.prompt}
         </p>
@@ -284,6 +238,9 @@ export function KeypadGame({ S, locale }: { S: S; locale: Locale }) {
         <button type="button" className="btn btn-outline" onClick={clear}>{S.clear}</button>
         <button type="button" className="btn btn-secondary max-md:col-span-2" onClick={demo} data-testid="keypad-demo">{S.demo}</button>
       </div>
+
+      {/* Sharing the visitor's own name (Mustafa, 22 Dec 2026): not for the opening example. */}
+      {!example && name && <div className="[grid-area:share]"><KeypadShare key={name} S={S} locale={locale} name={name} audio={ensureAudio} /></div>}
 
       <div className="kp-frame [grid-area:phone]">
         <div className="kp-phone">

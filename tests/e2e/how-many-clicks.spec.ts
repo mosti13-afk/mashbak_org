@@ -8,18 +8,18 @@ test.describe("how many presses to type your name", () => {
     await page.goto("/ar/how-many-clicks");
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
     const result = page.getByTestId("keypad-result");
-    await expect(result).toContainText("مشبكني: 16 كبسة");
+    await expect(result).toContainText("مشبكني: 16 كبسة زمان، 6 لمسات اليوم");
     await expect(result).toContainText(pages.ar.clicks.yourTurn);
     // م (8 five times), then a pause and ص (4 three times)
     const key = (k: string) => page.locator(`[data-key="${k}"]`);
     for (let i = 0; i < 5; i++) await key("8").click();
-    await expect(result).toHaveText("م: 5 كبسات");
+    await expect(result).toHaveText("م: 5 كبسات زمان، لمسة واحدة اليوم");
     await expect(page.getByTestId("keypad-letters").locator("span")).toHaveCount(5);
     await page.waitForTimeout(1200);
     for (let i = 0; i < 3; i++) await key("4").click();
-    await expect(result).toHaveText("مص: 8 كبسات");
+    await expect(result).toHaveText("مص: 8 كبسات زمان، لمستان اليوم");
     await page.getByRole("button", { name: pages.ar.clicks.del }).click(); // the deleted letter's presses come off
-    await expect(result).toHaveText("م: 5 كبسات");
+    await expect(result).toHaveText("م: 5 كبسات زمان، لمسة واحدة اليوم");
     await page.getByRole("button", { name: pages.ar.clicks.clear }).click();
     await expect(result).toHaveText(pages.ar.clicks.prompt);
   });
@@ -31,7 +31,7 @@ test.describe("how many presses to type your name", () => {
     await page.locator('[data-key="2"]').waitFor();
     await expect(async () => {
       await page.keyboard.press("2");
-      await expect(page.getByTestId("keypad-result")).toHaveText(/^ب: 1 press$/, { timeout: 500 });
+      await expect(page.getByTestId("keypad-result")).toHaveText(/^ب: 1 press then, 1 touch today$/, { timeout: 500 });
     }).toPass();
     await expect(page.getByTestId("keypad-cta")).toHaveAttribute("href", "/en/application?for=conference");
   });
@@ -41,9 +41,9 @@ test.describe("how many presses to type your name", () => {
     await page.getByTestId("keypad-demo").click();
     await expect(page.getByTestId("keypad-result")).toContainText("مش");
     await page.locator('[data-key="2"]').click();
-    await expect(page.getByTestId("keypad-result")).toHaveText("ب: كبسة واحدة");
+    await expect(page.getByTestId("keypad-result")).toHaveText("ب: كبسة واحدة زمان، لمسة واحدة اليوم");
     await page.waitForTimeout(1500); // the stopped demo adds nothing later
-    await expect(page.getByTestId("keypad-result")).toHaveText("ب: كبسة واحدة");
+    await expect(page.getByTestId("keypad-result")).toHaveText("ب: كبسة واحدة زمان، لمسة واحدة اليوم");
   });
 
   test("every key has a name for screen readers", async ({ page }) => {
@@ -94,5 +94,34 @@ test.describe("how many presses to type your name", () => {
     expect((await silent).status()).toBeLessThan(400);
     await expect.poll(() => page.evaluate(() => (window as unknown as { __tones: number }).__tones)).toBe(2); // two DTMF frequencies
     expect(errors).toEqual([]);
+  });
+
+  test("a shared link opens with that name, names the result in its preview, and keeps out what the keypad cannot type", async ({ page }) => {
+    await page.goto(`/ar/how-many-clicks?name=${encodeURIComponent("مصطفى")}`);
+    await expect(page.getByTestId("keypad-result")).toContainText("مصطفى: 15 كبسة زمان، 5 لمسات اليوم");
+    await expect(page).toHaveTitle(/^مصطفى: 15 كبسة على هاتف زمان، 5 لمسات اليوم/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/ar\/how-many-clicks$/);
+    await expect(page.getByTestId("keypad-share")).toHaveCount(0); // the visitor's own name first
+    await page.goto(`/ar/how-many-clicks?name=${encodeURIComponent("<b>x</b>")}`);
+    await expect(page.getByTestId("keypad-result")).toContainText("مشبكني");
+  });
+
+  test("the visitor's own name can be shared as a link, an image and a video with sound", async ({ page }, info) => {
+    test.skip(info.project.name !== "desktop", "files download on desktop Chromium, where there is no share sheet");
+    test.setTimeout(60_000);
+    await page.goto("/ar/how-many-clicks");
+    const key = (k: string) => page.locator(`[data-key="${k}"]`);
+    for (let i = 0; i < 3; i++) await key("9").click(); // ع
+    await expect(page.getByTestId("keypad-result")).toHaveText("ع: 3 كبسات زمان، لمسة واحدة اليوم");
+    await page.getByTestId("keypad-share-open").click();
+    const wa = await page.getByTestId("keypad-share-whatsapp").getAttribute("href");
+    expect(decodeURIComponent(wa ?? "")).toContain("ع: 3 كبسات على هاتف زمان، لمسة واحدة اليوم.");
+    expect(decodeURIComponent(wa ?? "")).toContain(`/ar/how-many-clicks?name=${encodeURIComponent("ع")}`);
+    const image = page.waitForEvent("download");
+    await page.getByTestId("keypad-share-image").click();
+    expect((await image).suggestedFilename()).toBe("how-many-clicks.jpg");
+    const video = page.waitForEvent("download", { timeout: 30_000 });
+    await page.getByTestId("keypad-share-video").click();
+    expect((await video).suggestedFilename()).toMatch(/^how-many-clicks\.(mp4|webm)$/);
   });
 });
