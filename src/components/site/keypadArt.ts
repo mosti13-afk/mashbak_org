@@ -51,16 +51,39 @@ export function drawLcd(grid: HTMLCanvasElement, out: CanvasRenderingContext2D, 
   g.fillText(countLabel, GW - 3, 12);
   for (let i = 0; i < 4; i++) { const h = 3 + 2 * i; g.fillRect(3 + i * 4, 12 - h, 3, h + 1); } // four signal bars
   g.fillRect(3, 16, GW - 6, 1);
-  let text = word.trimStart();
-  let size = 18;
-  for (; size > 11; size--) { g.font = `${size}px ${FACE}`; if (g.measureText(text).width <= GW - 11) break; }
+  // The whole name always shows (Mustafa, 22 Dec 2026: the last letters went missing from long names): one line
+  // while it fits at a readable size, then two lines split between words, and only past that the end kept in view.
+  const room = GW - 11;
+  const fits = (t: string, size: number) => { g.font = `${size}px ${FACE}`; return g.measureText(t).width <= room; };
+  const text = word.trimStart();
+  let rows = [text], size = 18;
+  while (size > 13 && !fits(text, size)) size--;
+  if (!fits(text, size)) {
+    const words = text.split(" ");
+    let best: [string, string] = [text.slice(0, Math.ceil(text.length / 2)), text.slice(Math.ceil(text.length / 2))];
+    if (words.length > 1) { // the split between words that leaves the longer line shortest
+      let width = Infinity;
+      for (let i = 1; i < words.length; i++) {
+        const pair: [string, string] = [words.slice(0, i).join(" "), words.slice(i).join(" ")];
+        g.font = `14px ${FACE}`;
+        const w = Math.max(g.measureText(pair[0]).width, g.measureText(pair[1]).width);
+        if (w < width) { width = w; best = pair; }
+      }
+    }
+    rows = best;
+    size = 15;
+    while (size > 10 && !(fits(rows[0], size) && fits(rows[1], size))) size--;
+    g.font = `${size}px ${FACE}`;
+    for (let i = 0; i < 2; i++) while (rows[i].length > 1 && g.measureText(rows[i]).width > room) rows[i] = rows[i].slice(1);
+  }
   g.font = `${size}px ${FACE}`;
-  while (text.length > 1 && g.measureText(text).width > GW - 11) text = text.slice(1); // very long: keep the end in view
-  const base = 40; // one baseline for the text and the cursor
-  if (text) g.fillText(text, GW - 3, base);
+  const base = rows.length > 1 ? 53 : 40; // the last line's baseline, shared with the cursor
+  if (rows.length > 1) g.fillText(rows[0], GW - 3, base - Math.round(size * 1.25));
+  const last = rows.at(-1) ?? "";
+  if (last) g.fillText(last, GW - 3, base);
   if (cursorOn) { // the cursor stands on the text line, as tall as the letters
-    const w = text ? g.measureText(text).width : 0, h = Math.round(size * 0.72);
-    g.fillRect(Math.max(3, Math.round(text ? GW - 6 - w : GW - 5)), base - h, 2, h + 2);
+    const w = last ? g.measureText(last).width : 0, h = Math.round(size * 0.72);
+    g.fillRect(Math.max(3, Math.round(last ? GW - 6 - w : GW - 5)), base - h, 2, h + 2);
   }
   const px = g.getImageData(0, 0, GW, GH).data;
   out.fillStyle = "rgba(34, 46, 38, 0.88)";
