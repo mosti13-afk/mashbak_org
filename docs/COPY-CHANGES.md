@@ -3477,3 +3477,31 @@ The game opens only for members registered for the event that has it (the confer
 | `snake.cardLocked` | مع التسجيل في هذه الفعالية تدخل المنافسة في لعبة الأفعى على هاتف زمان، وأعلى نتيجة تفوز بجائزة مفاجئة في المؤتمر. | Registering for this event puts you in the Snake contest on the old phone, and the highest score wins a surprise prize at the conference. | ההרשמה לאירוע הזה מכניסה אותך לתחרות הנחש בטלפון של פעם, והתוצאה הגבוהה ביותר זוכה בפרס הפתעה בכנס. | changed |
 | `seo.snake.description` | لعبة الأفعى على شاشة هاتف زمان، مفتوحة للجميع. أعلى نتيجة بين المسجّلين في مؤتمر مشبك السنوي تفوز بجائزة مفاجئة، الجمعة 15.1.27 في الناصرة. | Snake on an old phone, open to all. The top score among those registered for the Mashbak annual conference wins a surprise prize, Friday 15.1.27 in Nazareth. | משחק הנחש על המסך של טלפון של פעם, פתוח לכולם. התוצאה הגבוהה ביותר בין הרשומים לכנס השנתי של משבק זוכה בפרס הפתעה, יום שישי 15.1.27 בנצרת. | changed |
 | `snake.lcdLocked` | | | | removed: the screen no longer locks |
+
+#### Round 5 (22 Dec 2026, Mustafa: keep it simple, «سجّل للمؤتمر الآن», no "surprise prize")
+
+Mustafa asked for this wording, so the call to action is an imperative here, unlike the site's usual noun buttons. Headings are drawn in the old phone's pixel letters (the real words stay in the page for screen readers).
+
+| Key | ar | en | he | Change |
+|---|---|---|---|---|
+| `snake.lead` | لعبة الأفعى على هاتف زمان. أعلى نتيجة تفوز بجائزة في مؤتمر مشبك السنوي. | Snake on an old phone. The highest score wins a prize at the Mashbak annual conference. | משחק הנחש בטלפון של פעם. התוצאה הגבוהה ביותר זוכה בפרס בכנס השנתי של משבק. | changed |
+| `snake.how` | الأرقام 2 و4 و6 و8 للحركة، و5 للبدء. على شاشة اللمس: السحب بالإصبع. | 2, 4, 6 and 8 to move, 5 to start. On a touch screen: swipe. | 2, 4, 6 ו־8 לתנועה, 5 להתחלה. במסך מגע: החלקה. | changed |
+| `snake.keyboard` | على لوحة المفاتيح: الأسهم للحركة، والمسافة للبدء. | On a keyboard: arrows to move, Space to start. | במקלדת: חיצים לתנועה, רווח להתחלה. | changed |
+| `snake.rules` | كل شخص 10 نقاط. الأفعى تسرع مع كل شخص، ومن المستوى 3 تظهر جدران. | Each person is 10 points. The snake speeds up with each one, and walls appear from level 3. | כל אדם שווה 10 נקודות. הנחש מאיץ עם כל אחד, ומרמה 3 מופיעים קירות. | changed |
+| `snake.fair` | كل جولة تُفحص وهي تُلعب، وأفضل الجولات تُراجَع قبل إعلان الفائز. | Every round is checked as it is played, and the best rounds are reviewed before the winner is named. | כל סיבוב נבדק בזמן המשחק, והסיבובים הטובים ביותר נבדקים לפני הכרזת הזוכה. | changed |
+| `snake.prize` | أعلى نتيجة حتى {date} تفوز بجائزة في المؤتمر. | The highest score by {date} wins a prize at the conference. | התוצאה הגבוהה ביותר עד {date} זוכה בפרס בכנס. | changed |
+| `snake.lockedTitle` | المنافسة للمسجّلين في المؤتمر | The contest is for those registered | התחרות לרשומים לכנס | changed |
+| `snake.guest` | اللعب مفتوح للجميع، واللوحة لأعضاء مشبك المسجّلين في المؤتمر. | Anyone can play; the board is for Mashbak members registered for the conference. | כולם יכולים לשחק, והלוח לחברי משבק שרשומים לכנס. | changed |
+| `snake.pending` | طلب الانضمام قيد المراجعة. بعد القبول والتسجيل للمؤتمر تدخل نتائجك اللوحة. | Your application is being reviewed. Once accepted and registered for the conference, your scores go on the board. | בקשת ההצטרפות בבדיקה. אחרי האישור וההרשמה לכנס, התוצאות שלך נכנסות ללוח. | changed |
+| `snake.notRegistered` | بعد التسجيل للمؤتمر تدخل كل جولة اللوحة. | Once you register for the conference, every round goes on the board. | אחרי ההרשמה לכנס, כל סיבוב נכנס ללוח. | changed |
+| `snake.toEvent` | سجّل للمؤتمر الآن | Register for the conference now | להרשמה לכנס עכשיו | changed |
+| `snake.tryout` | هذه الجولة لم تدخل اللوحة. | This round is not on the board. | הסיבוב הזה לא נכנס ללוח. | changed |
+| `snake.practice` | جولة تمرين، لم تدخل اللوحة. | Practice round, not on the board. | סיבוב אימון, לא נכנס ללוח. | changed |
+| `snake.triesLeft` | محاولات اليوم: {n} | Tries today: {n} | ניסיונות היום: {n} | changed |
+| `snake.limit` | انتهت محاولات اليوم، وتتجدد غدًا. التمرين مفتوح. | No tries left today; they come back tomorrow. Practice is open. | נגמרו הניסיונות להיום, והם מתחדשים מחר. אפשר להתאמן. | changed |
+| `snake.closed` | المنافسة انتهت، والفائز أو الفائزة يُعلَن في المؤتمر. | The contest has ended; the winner is named at the conference. | התחרות נגמרה, ושם הזוכה יוכרז בכנס. | changed |
+| `snake.closedShort` | المنافسة انتهت. التمرين مفتوح. | The contest has ended. Practice is open. | התחרות נגמרה. אפשר להתאמן. | changed |
+| `snake.notCounted` | هذه الجولة لم تُحتسب. | This round was not counted. | הסיבוב הזה לא נספר. | changed |
+| `snake.cardOpen` | تسجيلك يفتح لك منافسة الأفعى. أعلى نتيجة حتى {date} تفوز بجائزة في المؤتمر. | Your registration opens the Snake contest. The highest score by {date} wins a prize at the conference. | ההרשמה פותחת לך את תחרות הנחש. התוצאה הגבוהה ביותר עד {date} זוכה בפרס בכנס. | changed |
+| `snake.cardLocked` | مع التسجيل تدخل منافسة الأفعى على هاتف زمان. أعلى نتيجة تفوز بجائزة في المؤتمر. | Registering puts you in the Snake contest on the old phone. The highest score wins a prize at the conference. | ההרשמה מכניסה אותך לתחרות הנחש בטלפון של פעם. התוצאה הגבוהה ביותר זוכה בפרס בכנס. | changed |
+| `seo.snake.description` | لعبة الأفعى على هاتف زمان. أعلى نتيجة بين المسجّلين في مؤتمر مشبك السنوي تفوز بجائزة، الجمعة 15.1.27 في الناصرة. | Snake on an old phone. The top score among those registered for the Mashbak annual conference wins a prize, Friday 15.1.27 in Nazareth. | משחק הנחש בטלפון של פעם. התוצאה הגבוהה ביותר בין הרשומים לכנס השנתי של משבק זוכה בפרס, יום שישי 15.1.27 בנצרת. | changed |

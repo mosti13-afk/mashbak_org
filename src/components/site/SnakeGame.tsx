@@ -9,6 +9,7 @@ import { H, W, canTurn, newSnake, ready, spawnCells, step, stepMs, type Dir, typ
 import { biteSnake, finishSnake, startSnake } from "@/server/actions/snake";
 import type { BoardLine } from "@/server/snake";
 import { CELL, FACE, GH, GW, IMG_H, IMG_W, PHONE_PHOTO, keySide, keyStyle, paintLcd } from "./oldPhone";
+import { PixelText } from "./PixelText";
 import { useSnakeSounds } from "./snakeSounds";
 import { drawScreen } from "./snakeScreen";
 
@@ -348,7 +349,7 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
     <>
       <div className="kp-game" data-testid="snake-game">
         <div className="flex flex-col gap-2 [grid-area:head] md:gap-4 md:pt-6">
-          <h1 className="m-0 text-[28px] font-extrabold leading-tight text-navy md:text-[40px]">{S.title}</h1>
+          <h1 className="m-0 py-1"><PixelText text={S.title} size={13} cell={2.7} cellMd={3.8} rtl={locale !== "en"} /></h1>
           <p className="m-0 text-[16px] leading-[1.7] text-ink md:text-[20px]">{S.lead}</p>
         </div>
 
@@ -376,15 +377,15 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
           </div>
           {!player && (
             <div className={clsx("mt-4 rounded-[20px] border-2 p-4", note?.kind === "tryout" ? "border-solid border-navy bg-white" : "border-dotted border-mint bg-white/60")} data-testid="snake-access">
-              <p className="m-0 text-[16px] font-extrabold text-navy">{S.lockedTitle}</p>
+              <p className="m-0 py-1"><PixelText text={S.lockedTitle} size={13} cell={1.6} rtl={locale !== "en"} /></p>
               <p className="m-0 mt-1 text-[16px] leading-[1.7] text-ink">
                 {access === "pending" ? S.pending : access === "not_registered" ? S.notRegistered : S.guest}
               </p>
               <div className="mt-3 flex flex-wrap gap-2.5">
                 {access === "guest" && (
                   <>
-                    <Link href={`/${locale}/login?next=${encodeURIComponent(`/${locale}/app/snake`)}`} className="btn btn-primary max-md:w-full" data-testid="snake-login">{S.login}</Link>
-                    <Link href={`/${locale}/application?for=conference`} className="btn btn-outline max-md:w-full">{S.join}</Link>
+                    <Link href={`/${locale}/application?for=conference`} className="btn btn-primary max-md:w-full" data-testid="snake-register">{S.toEvent}</Link>
+                    <Link href={`/${locale}/login?next=${encodeURIComponent(`/${locale}/app/snake`)}`} className="btn btn-outline max-md:w-full" data-testid="snake-login">{S.login}</Link>
                   </>
                 )}
                 {access === "not_registered" && eventHref && <Link href={eventHref} className="btn btn-primary max-md:w-full" data-testid="snake-event">{S.toEvent}</Link>}
@@ -442,8 +443,8 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
       </div>
 
       <section className="mt-8 border-t-[3px] border-dotted border-mint pt-6" aria-labelledby="snake-board-title" data-testid="snake-board">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-          <h2 id="snake-board-title" className="m-0 text-[20px] font-extrabold text-navy md:text-[28px]">{S.boardTitle}</h2>
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
+          <h2 id="snake-board-title" className="m-0"><PixelText text={S.boardTitle} size={12} cell={2.2} cellMd={2.8} rtl={locale !== "en"} /></h2>
           <p className="m-0 text-[16px] leading-[1.7] text-ink">{open ? fill(S.prize, { date: "14.1.27" }) : S.closed}</p>
         </div>
         {board.length === 0 ? (
