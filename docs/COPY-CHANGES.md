@@ -3369,3 +3369,10 @@ The result line now compares presses on the old phone with touches on today's ke
 | site-pages | clicks.cardAsk, cardTry (on the image and video) | وكم كبسة يحتاج اسمك؟ / التجربة على | How many for your name? / Try it at | וכמה לחיצות לשם שלך? / לנסות ב־ |
 | site-pages | clicks.ready (when a phone needs a second tap to open the share sheet) | جاهز للمشاركة: لمسة أخرى على الزر نفسه. | Ready to share: tap the same button again. | מוכן לשיתוף: עוד לחיצה על אותו הכפתור. |
 | counts | touch | لمسة واحدة / لمستان / {n} لمسات / {n} لمسة | 1 touch / {n} touches | נגיעה אחת / {n} נגיעות |
+
+### /how-many-clicks: conference button wording (22 Dec 2026, Mustafa)
+Mustafa: «حجز مكان» is not correct Arabic; use the campaign's wording. Same words as the reel's end card.
+
+| Key | Arabic | English | Hebrew |
+|---|---|---|---|
+| site-pages `clicks.cta` (was حجز مكان في المؤتمر) | سجّل للمؤتمر واحجز مقعدك | Register and book your seat | להירשם לכנס ולשריין מקום |
