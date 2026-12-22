@@ -3528,3 +3528,13 @@ Mustafa asked for this wording, so the call to action is an imperative here, unl
 | `snake.cardOpen` | تسجيلك يفتح لك منافسة الأفعى. أعلى نتيجة حتى {date} تفوز بجائزة في المؤتمر. | Your registration opens the Snake contest. The highest score by {date} wins a prize at the conference. | ההרשמה פותחת לך את תחרות הנחש. התוצאה הגבוהה ביותר עד {date} זוכה בפרס בכנס. | changed |
 | `snake.cardLocked` | مع التسجيل تدخل منافسة الأفعى على هاتف زمان. أعلى نتيجة تفوز بجائزة في المؤتمر. | Registering puts you in the Snake contest on the old phone. The highest score wins a prize at the conference. | ההרשמה מכניסה אותך לתחרות הנחש בטלפון של פעם. התוצאה הגבוהה ביותר זוכה בפרס בכנס. | changed |
 | `seo.snake.description` | لعبة الأفعى على هاتف زمان. أعلى نتيجة بين المسجّلين في مؤتمر مشبك السنوي تفوز بجائزة، الجمعة 15.1.27 في الناصرة. | Snake on an old phone. The top score among those registered for the Mashbak annual conference wins a prize, Friday 15.1.27 in Nazareth. | משחק הנחש בטלפון של פעם. התוצאה הגבוהה ביותר בין הרשומים לכנס השנתי של משבק זוכה בפרס, יום שישי 15.1.27 בנצרת. | changed |
+
+### /how-many-clicks: the shared video is the website story (22 Dec 2026, Mustafa: "make the video come out of the website the same as these")
+Written on the share video only (canvas), in the campaign story's own wording (social voice, as the posted stories). `{count}` uses counts.json `press`.
+
+| Key | Arabic | English | Hebrew |
+|---|---|---|---|
+| site-pages `clicks.storyAsk` | كم كبسة لتكتب / «{name}»؟ | How many presses / to type “{name}”? | כמה לחיצות / כדי לכתוב «{name}»? |
+| site-pages `clicks.storyResult` | {name} / {count}! | {name} / {count}! | {name} / {count}! |
+| site-pages `clicks.storyYou` | وإنتو؟ / كم كبسة لاسمكم؟ | And you? / How many for your name? | ואתם? / כמה לחיצות לשם שלכם? |
+| site-pages `clicks.storyTry` | جرّبوا هلّق وشاركوا الفيديو | Try it now and share the video | נסו עכשיו ושתפו את הסרטון |

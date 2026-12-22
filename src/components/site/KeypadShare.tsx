@@ -4,7 +4,8 @@ import { Copy, Film, Image as ImageIcon, MessageCircle, Share2 } from "lucide-re
 import { useEffect, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import type { PagesDict } from "@/i18n/pages";
-import { makeImage, makeVideo, shareText, shareUrl, videoType } from "./keypadShare";
+import { makeImage, shareText, shareUrl, videoType } from "./keypadShare";
+import { makeStory } from "./keypadStory";
 
 /*
  * "Share my result" on /how-many-clicks (Mustafa, 22 Dec 2026): the visitor's own name as a link that opens the page
@@ -73,7 +74,9 @@ export function KeypadShare({ S, locale, name, audio }: { S: S; locale: Locale; 
     if (!a || making !== null) return;
     setMaking(0);
     try {
-      const file = await makeVideo(name, S, locale, a, setMaking);
+      const type = videoType();
+      if (!type) return;
+      const file = await makeStory(name, S, locale, a, type, setMaking);
       setVideo(file);
       // "again": the tap is too old by now, so the same button shares the ready video on the next tap.
       if ((await shareFile(file, text)) === "again") setNote(S.ready);

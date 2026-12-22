@@ -92,3 +92,28 @@ export function cleanName(raw: string | null | undefined): string {
 
 /** Touches the same text takes on today's keyboard: one per character (مشبكني = 6, "علي حسن" = 7). */
 export const touchesFor = (text: string) => [...text.trim()].length;
+
+/** Beats per second of the share video's music (128 bpm). */
+export const STORY_BPM = 128;
+
+/**
+ * The share video's timeline in beats, as in the campaign's website story (22 Dec 2026): four beats of intro, then
+ * one press per beat (half a beat for names over 20 presses), a beat of rest where the next letter sits on the same
+ * key, the result a beat and a half after the last press, the call to action five beats later, the end eleven after.
+ */
+export function storyBeats(word: string) {
+  const plan = pressPlan(word);
+  const n = plan.reduce((s, [, p]) => s + p, 0);
+  const step = n > 20 ? 0.5 : 1;
+  const presses: { beat: number; key: string }[] = [];
+  const letters: number[] = []; // beat of each letter's last press
+  let x = 4;
+  plan.forEach(([key, times], j) => {
+    if (j && plan[j - 1][0] === key) x += step;
+    for (let i = 0; i < times; i++) { presses.push({ beat: x, key }); x += step; }
+    letters.push(x - step);
+  });
+  const last = presses.at(-1)?.beat ?? 3;
+  const result = last + 1.5, cta = result + 5;
+  return { presses, letters, last, result, cta, end: cta + 11 };
+}

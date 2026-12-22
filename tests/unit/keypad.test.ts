@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { count } from "@/i18n/count";
-import { CYCLE_MS, EMPTY, KEYMAP, MAX_NAME, cleanName, deleteLast, keyOf, press, pressPlan, pressesFor, touchesFor, typed } from "@/lib/keypad";
+import { CYCLE_MS, EMPTY, KEYMAP, MAX_NAME, cleanName, deleteLast, keyOf, press, pressPlan, pressesFor, touchesFor, storyBeats, typed } from "@/lib/keypad";
 
 // /how-many-clicks («كم كبسة لتكتب اسمك؟», Mustafa 21 Dec 2026): the multi-tap keypad the page counts with.
 
@@ -74,5 +74,26 @@ describe("the old Arabic keypad", () => {
     expect(count("ar", "touch", 2)).toBe("لمستان");
     expect(count("en", "touch", 1)).toBe("1 touch");
     expect(count("he", "touch", 5)).toBe("5 נגיעות");
+  });
+});
+
+describe("share video timeline", () => {
+  it("presses one per beat after four beats, rests a beat on the same key, and ends 17.5 beats after the last press", () => {
+    const m = storyBeats("مصطفى");
+    expect(m.presses.length).toBe(15);
+    expect(m.presses[0].beat).toBe(4);
+    expect(m.last).toBe(18);
+    expect(m.result).toBe(19.5);
+    expect(m.cta).toBe(24.5);
+    expect(m.end).toBe(35.5);
+    expect(m.letters).toEqual([8, 11, 12, 13, 18]);
+    // مشبكني: ن and ي are both on 7, so one beat of rest between them (as in the story: 16 presses, last on beat 20)
+    const s = storyBeats("مشبكني");
+    expect(s.presses.length).toBe(16);
+    expect(s.last).toBe(20);
+  });
+  it("goes twice as fast for long names", () => {
+    const m = storyBeats("مصطفى مصطفى");
+    expect(m.presses[1].beat - m.presses[0].beat).toBe(0.5);
   });
 });

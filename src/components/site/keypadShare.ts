@@ -6,8 +6,8 @@
 import { count } from "@/i18n/count";
 import type { Locale } from "@/i18n/config";
 import type { PagesDict } from "@/i18n/pages";
-import { CYCLE_MS, EMPTY, cleanName, press, pressPlan, pressesFor, touchesFor, type Typing } from "@/lib/keypad";
-import { BOXES, SCREEN, drawLcd, newGrid, tone } from "./keypadArt";
+import { EMPTY, cleanName, pressesFor, touchesFor, type Typing } from "@/lib/keypad";
+import { BOXES, SCREEN, drawLcd, newGrid } from "./keypadArt";
 
 type S = PagesDict["clicks"];
 export type Assets = { phone: HTMLImageElement; headline: HTMLImageElement };
@@ -165,79 +165,6 @@ export function videoType(): string | null {
     if (MediaRecorder.isTypeSupported(t)) return t;
   }
   return null;
-}
-
-/** Press times for typing `name`: one press every 210 ms, 330 ms between letters, from `start` seconds. */
-export function timeline(name: string, start = 0.8): { at: number; key: string; typing: Typing }[] {
-  const out: { at: number; key: string; typing: Typing }[] = [];
-  let t = start, s = EMPTY;
-  for (const [key, times] of pressPlan(name)) {
-    for (let i = 0; i < times; i++) {
-      s = press(s, key, t * 1000);
-      out.push({ at: t, key, typing: s });
-      t += 0.21;
-    }
-    s = { ...s, lastKey: null, lastAt: -CYCLE_MS }; // letter done: the next press starts a new one
-    t += 0.33;
-  }
-  return out;
-}
-
-/**
- * Records the name being typed on the phone, with the key tones, as a 720 x 1280 video (9:16, for stories and reels).
- * Takes as long as the video (a few seconds); the tones also play aloud while it records. `a` must already be
- * running (started by the visitor's tap).
- */
-export async function makeVideo(name: string, S: S, locale: Locale, a: AudioContext, onProgress?: (share: number) => void): Promise<File> {
-  const type = videoType();
-  if (!type) throw new Error("no recorder");
-  const A = await loadAssets();
-  const W = 720, H = 1280;
-  const canvas = Object.assign(document.createElement("canvas"), { width: W, height: H });
-  const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("no canvas");
-  const grid = newGrid();
-  const steps = timeline(name);
-  const end = (steps.at(-1)?.at ?? 0.8) + 0.5;
-  const total = end + 2.8; // hold the result for the end of the video
-  const final = steps.at(-1)?.typing ?? EMPTY;
-
-  const dest = a.createMediaStreamDestination();
-  const stream = canvas.captureStream(30);
-  for (const track of dest.stream.getAudioTracks()) stream.addTrack(track);
-  const rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 3_000_000 });
-  const chunks: Blob[] = [];
-  rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
-  const stopped = new Promise<void>((ok) => { rec.onstop = () => ok(); });
-
-  const frameAt = (t: number): Frame => {
-    let i = -1;
-    while (i + 1 < steps.length && steps[i + 1].at <= t) i++;
-    const typing = i < 0 ? EMPTY : t >= end ? final : steps[i].typing;
-    const lit = i >= 0 && t - steps[i].at < 0.13 ? steps[i].key : null;
-    return { typing, lit, cursorOn: Math.floor(t / 0.45) % 2 === 0, name: t >= end ? name : "" };
-  };
-
-  drawCard(ctx, W, H, frameAt(0), A, S, locale, grid);
-  rec.start(250);
-  const t0 = a.currentTime + 0.05;
-  for (const s of steps) tone(a, s.key, t0 + s.at, [dest, a.destination]);
-  const started = performance.now();
-  await new Promise<void>((done) => {
-    const tick = () => {
-      const t = (performance.now() - started) / 1000;
-      drawCard(ctx, W, H, frameAt(t), A, S, locale, grid);
-      onProgress?.(Math.min(1, t / total));
-      if (t < total) requestAnimationFrame(tick);
-      else done();
-    };
-    requestAnimationFrame(tick);
-  });
-  rec.stop();
-  await stopped;
-  for (const track of stream.getTracks()) track.stop();
-  const blob = new Blob(chunks, { type: type.split(";")[0] });
-  return new File([blob], `how-many-clicks.${type.startsWith("video/mp4") ? "mp4" : "webm"}`, { type: blob.type });
 }
 
 /** The address that opens the page with this name on the phone, cleaned as the page cleans it (spaces, length). */
