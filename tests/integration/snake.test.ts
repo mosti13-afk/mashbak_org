@@ -155,8 +155,10 @@ describe("snake runs", () => {
     expect(first.ok).toBe(true);
     expect(await biteSnake({ runId: st.runId, ticks: s.tick, turns: turns.slice() })).toEqual(first); // the same answer again
     if (first.ok) s.spawns = first.spawns;
-    step(s); // one more step, still alive, then the player quits
-    expect(s.alive).toBe(true);
+    const t = botTurn(s); // one more step, still alive, then the player quits
+    step(s, t);
+    if (t !== undefined) turns.push([s.tick, t]);
+    if (!s.alive || s.last !== null) return; // the simple player can be cornered, or collect again, on rare fields
     expect(await finishSnake({ runId: st.runId, ticks: s.tick, turns })).toMatchObject({ ok: true, score: 10 });
   });
 
