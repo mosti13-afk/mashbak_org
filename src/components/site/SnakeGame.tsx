@@ -18,13 +18,14 @@ import { drawScreen } from "./snakeScreen";
  * /how-many-clicks: 2, 4, 6, 8 turn, 5 starts and pauses; arrows and Space on a keyboard; swipes on a touch screen, and
  * on a phone the game fills the screen while it runs. A player's run is ranked: the server hands out where the next
  * people appear as they are collected and replays the run (server/actions/snake.ts). After the day's ranked runs, or
- * if the server cannot be reached, a round is practice. Visitors who may not play see the snake play by itself.
+ * if the server cannot be reached, a round is practice. Everyone else may play too (Mustafa, 22 Dec 2026): their
+ * rounds are tryouts that never reach the board, and after each one the page shows how to get in and compete.
  */
 
 type S = PagesDict["snake"];
 export type SnakeAccess = "guest" | "pending" | "not_registered" | "player";
 type Phase = "idle" | "starting" | "countdown" | "play" | "paused" | "over";
-type Note = { kind: "saved"; score: number; best: boolean } | { kind: "practice" | "limit" | "notCounted" | "notSaved"; score: number };
+type Note = { kind: "saved"; score: number; best: boolean } | { kind: "practice" | "tryout" | "limit" | "notCounted" | "notSaved"; score: number };
 
 const KEY_DIR: Record<string, Dir> = { "2": 0, "6": 1, "8": 2, "4": 3 };
 const ARROW_DIR: Record<string, Dir> = { ArrowUp: 0, ArrowRight: 1, ArrowDown: 2, ArrowLeft: 3, w: 0, d: 1, s: 2, a: 3, W: 0, D: 1, S: 2, A: 3 };
@@ -32,25 +33,10 @@ const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "0", "#"];
 
 const randomSpawns = () => spawnCells((crypto.getRandomValues(new Uint32Array(1))[0] % 2147483646) + 1, 2 * W * H + 8);
 
-/** A little player for the demo: heads for the person, avoiding walls and its own body where it can. */
-function botTurn(s: Snake): Dir | undefined {
-  const hx = s.body[0] % W, hy = Math.floor(s.body[0] / W);
-  const target = s.bonus ?? s.food;
-  const tx = target % W, ty = Math.floor(target / W);
-  const want: Dir[] = [];
-  if (tx > hx) want.push(1); if (tx < hx) want.push(3); if (ty > hy) want.push(2); if (ty < hy) want.push(0);
-  const safe = (d: Dir) => {
-    const x = hx + [0, 1, 0, -1][d], y = hy + [-1, 0, 1, 0][d], c = y * W + x;
-    return x >= 0 && x < W && y >= 0 && y < H && !s.walls.includes(c) && !s.body.slice(0, -1).includes(c);
-  };
-  const pick = ([...want, s.dir, 0, 1, 2, 3] as Dir[]).find((d) => (d === s.dir || canTurn(s, d)) && safe(d));
-  return pick !== undefined && pick !== s.dir ? pick : undefined;
-}
-
 export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftToday, eventHref }: {
   S: S; locale: Locale; access: SnakeAccess; open: boolean; initialBoard: BoardLine[]; myBest: number | null; leftToday: number; eventHref: string | null;
 }) {
-  const canPlay = access === "player";
+  const player = access === "player"; // ranked rounds; everyone else plays tryouts
   const [phase, setPhase] = useState<Phase>("idle");
   const [frame, setFrame] = useState(0); // redraw counter
   const [count, setCount] = useState(3);
@@ -91,7 +77,7 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
     const s = snake.current, id = run.current;
     run.current = null;
     fullTimer.current = setTimeout(() => setFull(false), 1400); // the result and the board are on the page
-    if (!id) { setNote({ kind: left <= 0 && canPlay && open ? "limit" : "practice", score: s.score }); return; }
+    if (!id) { setNote({ kind: !player ? "tryout" : left <= 0 && open ? "limit" : "practice", score: s.score }); return; }
     try {
       await bites.current;
       if (broken.current) { setNote({ kind: "notCounted", score: s.score }); return; }
@@ -108,7 +94,7 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
     } catch {
       setNote({ kind: "notSaved", score: s.score });
     }
-  }, [go, crash, play, best, left, canPlay, open]);
+  }, [go, crash, play, best, left, player, open]);
 
   /** A person collected in a ranked round: the server checks the run so far and sends the next spawn cells. */
   const bite = useCallback((ticks: number) => {
@@ -180,7 +166,7 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
   }, [go, play]);
 
   const start = useCallback(async () => {
-    if (!canPlay || phaseRef.current === "starting" || phaseRef.current === "countdown") return;
+    if (phaseRef.current === "starting" || phaseRef.current === "countdown") return;
     clearTimeout(timer.current);
     clearTimeout(fullTimer.current);
     round.current++;
@@ -194,7 +180,7 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
     run.current = null;
     broken.current = false;
     bites.current = Promise.resolve(true);
-    if (open && left > 0) {
+    if (player && open && left > 0) {
       try {
         const r = await startSnake();
         if (r.ok) { run.current = r.runId; spawns = r.spawns; setLeft((n) => Math.max(0, n - 1)); }
@@ -210,7 +196,7 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
     setFrame((f) => f + 1);
     // The countdown follows the start call, not over it.
     timer.current = setTimeout(() => { if (phaseRef.current === "starting") countdown(); }, Math.max(0, 420 - (performance.now() - t0)));
-  }, [canPlay, open, left, go, unlock, play, countdown]);
+  }, [player, open, left, go, unlock, play, countdown]);
 
   const pause = useCallback(() => {
     if (phaseRef.current !== "play" && phaseRef.current !== "countdown") return; // a countdown stops too
@@ -255,10 +241,9 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
     clearTimeout(litTimer.current);
     litTimer.current = setTimeout(() => setLit(null), 130);
     navigator.vibrate?.(8);
-    if (!canPlay) return;
     if (k === "5") toggle();
     else if (KEY_DIR[k] !== undefined) turn(KEY_DIR[k]);
-  }, [beep, toggle, turn, unlock, canPlay]);
+  }, [beep, toggle, turn, unlock]);
 
   // Keyboard: arrows and WASD turn, Space or Enter start and pause, the number keys work as on the phone.
   useEffect(() => {
@@ -277,7 +262,7 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
       } else if (e.key === " " || e.key === "Enter") {
         // Space starts a game only while the phone's screen is in view; otherwise it scrolls the page as usual.
         const box = lcd.current?.getBoundingClientRect();
-        if (!canPlay || (!playing && !inGame && !(box && box.top >= 0 && box.bottom <= innerHeight))) return;
+        if ((!playing && !inGame && !(box && box.top >= 0 && box.bottom <= innerHeight))) return;
         e.preventDefault();
         if (!e.repeat) { unlock(); toggle(); }
       } else if (KEYS.includes(e.key) && !e.repeat) {
@@ -286,34 +271,23 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
     };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
-  }, [press, toggle, turn, unlock, canPlay]);
+  }, [press, toggle, turn, unlock]);
 
-  // Leaving the tab pauses the game; leaving the page stops it. Visitors who may not play see the snake play by itself.
+  // Leaving the tab pauses the game; leaving the page stops it.
   useEffect(() => {
     const onHide = () => { if (document.hidden) pause(); };
     document.addEventListener("visibilitychange", onHide);
     document.fonts?.load(`12px ${FACE}`).then(() => setFontsReady((n) => n + 1), () => {});
     const blink = setInterval(() => { if (phaseRef.current !== "play") setFrame((f) => f + 1); }, 500);
-    let demo: ReturnType<typeof setInterval> | undefined;
-    if (!canPlay && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      snake.current = newSnake(randomSpawns());
-      demo = setInterval(() => {
-        const s = snake.current;
-        if (!s.alive || !ready(s)) snake.current = newSnake(randomSpawns());
-        else step(s, botTurn(s));
-        setFrame((f) => f + 1);
-      }, 160);
-    }
     return () => {
       document.removeEventListener("visibilitychange", onHide);
       clearInterval(blink);
-      clearInterval(demo);
       clearTimeout(timer.current);
       clearTimeout(litTimer.current);
       clearTimeout(fullTimer.current);
       phaseRef.current = "idle";
     };
-  }, [pause, canPlay]);
+  }, [pause]);
 
   // The full screen game on a phone: the page does not scroll behind it.
   useEffect(() => {
@@ -331,7 +305,7 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
   };
   const onPointerMove = (e: React.PointerEvent) => {
     const s0 = swipe.current;
-    if (!s0 || s0.id !== e.pointerId || !canPlay) return;
+    if (!s0 || s0.id !== e.pointerId) return;
     const dx = e.clientX - s0.x, dy = e.clientY - s0.y;
     if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return;
     swiped.current = true;
@@ -347,12 +321,11 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
     if (!out) return;
     const g = (grid.current ??= Object.assign(document.createElement("canvas"), { width: GW, height: GH })).getContext("2d", { willReadFrequently: true });
     if (!g) return;
-    const msg = !canPlay ? S.lcdLocked
-      : phase === "idle" ? S.lcdStart : phase === "paused" ? S.lcdPaused : phase === "over" ? S.lcdOver
+    const msg = phase === "idle" ? S.lcdStart : phase === "paused" ? S.lcdPaused : phase === "over" ? S.lcdOver
         : phase === "starting" ? S.lcdWait : phase === "countdown" ? String(count) : null;
     drawScreen(g, snake.current, { msg, big: phase === "countdown", rtl: locale !== "en", blink: frame % 2 === 0 });
     paintLcd(g, out);
-  }, [frame, phase, count, fontsReady, S, locale, canPlay]);
+  }, [frame, phase, count, fontsReady, S, locale]);
 
   const keyLabel = (k: string) => {
     const d = KEY_DIR[k];
@@ -387,7 +360,7 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
                 {note.kind === "saved" ? (note.best ? S.newBest : me ? fill(S.myBest, { score: best ?? note.score, place: me.place }) : null) : S[note.kind]}
               </span>
             </p>
-          ) : canPlay ? (
+          ) : player ? (
             <p className="m-0 text-[16px] leading-[1.6] text-ink max-md:text-center" data-testid="snake-tries">
               {!open ? S.closedShort : left > 0 ? fill(S.triesLeft, { n: left }) : S.limit}
             </p>
@@ -395,15 +368,14 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
         </div>
 
         <div className={clsx("[grid-area:controls]", btnAr)}>
-          {canPlay ? (
-            <div className="flex gap-2.5">
-              <button type="button" className="btn btn-primary flex-1 md:flex-none" onClick={() => { unlock(); toggle(); }} disabled={phase === "starting" || phase === "countdown"} data-testid="snake-start">
-                {startLabel}
-              </button>
-              <SoundButton on={soundOn} label={S.sound} onClick={() => { unlock(); toggleSound(); }} />
-            </div>
-          ) : (
-            <div className="rounded-[20px] border-2 border-dotted border-mint bg-white/60 p-4" data-testid="snake-access">
+          <div className="flex gap-2.5">
+            <button type="button" className="btn btn-primary flex-1 md:flex-none" onClick={() => { unlock(); toggle(); }} disabled={phase === "starting" || phase === "countdown"} data-testid="snake-start">
+              {startLabel}
+            </button>
+            <SoundButton on={soundOn} label={S.sound} onClick={() => { unlock(); toggleSound(); }} />
+          </div>
+          {!player && (
+            <div className={clsx("mt-4 rounded-[20px] border-2 p-4", note?.kind === "tryout" ? "border-solid border-navy bg-white" : "border-dotted border-mint bg-white/60")} data-testid="snake-access">
               <p className="m-0 text-[16px] font-extrabold text-navy">{S.lockedTitle}</p>
               <p className="m-0 mt-1 text-[16px] leading-[1.7] text-ink">
                 {access === "pending" ? S.pending : access === "not_registered" ? S.notRegistered : S.guest}
@@ -449,7 +421,8 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
           >
             <div className="kp-phone">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={PHONE_PHOTO} alt={S.phoneAlt} width={IMG_W} height={IMG_H} className="kp-photo" draggable={false} fetchPriority="high" />
+              <img src={PHONE_PHOTO} alt={S.phoneAlt} width={IMG_W} height={IMG_H} className="kp-photo" draggable={false} fetchPriority="high"
+                onClick={() => { if (swiped.current) { swiped.current = false; return; } if (phaseRef.current === "idle" || phaseRef.current === "over") { unlock(); void start(); } }} />
               <canvas ref={lcd} width={GW * CELL} height={GH * CELL} className="kp-lcd" aria-hidden />
               {KEYS.map((k) => (
                 <button
@@ -492,7 +465,7 @@ export function SnakeGame({ S, locale, access, open, initialBoard, myBest, leftT
             ))}
           </ol>
         )}
-        {canPlay && best !== null && me ? <p className="m-0 mt-3 text-[16px] text-ink">{fill(S.myBest, { score: best, place: me.place })}</p> : null}
+        {player && best !== null && me ? <p className="m-0 mt-3 text-[16px] text-ink">{fill(S.myBest, { score: best, place: me.place })}</p> : null}
       </section>
     </>
   );

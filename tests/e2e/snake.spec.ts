@@ -4,16 +4,19 @@ import { sql } from "./db";
 import { createMember, e2eEmail, signInAs } from "./members";
 
 // /snake (Mustafa 21 Dec 2026): Snake on the old phone, for members registered for the event that has the game.
-// Visitors see the snake play by itself and the way in; a registered member plays a ranked round.
+// Anyone can play (22 Dec 2026): a visitor's round is a tryout, then the page shows the way in; a registered member
+// plays a ranked round.
 
 test.describe("snake on the old phone", () => {
-  test("a visitor sees the game locked, the way in, and nothing to start", async ({ page }) => {
+  test("a visitor plays a tryout round and then sees how to compete", async ({ page }) => {
     await page.goto("/ar/snake");
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(pages.ar.snake.title);
     await expect(page.getByTestId("snake-access")).toContainText(pages.ar.snake.lockedTitle);
-    await expect(page.getByTestId("snake-start")).toHaveCount(0);
     await expect(page.getByTestId("snake-login")).toHaveAttribute("href", "/ar/login?next=%2Far%2Fapp%2Fsnake");
+    await page.getByTestId("snake-start").click(); // the snake runs straight into the edge
+    await expect(page.getByTestId("snake-result")).toContainText(pages.ar.snake.tryout, { timeout: 20_000 });
+    await expect(page.getByTestId("snake-access")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 
