@@ -1,5 +1,5 @@
 # Merge only with Mustafa's yes: adding the label "merge-approved" to a pull request is that yes.
-# The run waits for the "checks" status (CI) on the approved commit, then squash-merges exactly that commit.
+# The run waits for CI ("checks" and "integration") on the approved commit, then squash-merges exactly that commit.
 # Removing the label or pushing a new commit while it waits stops it, and a new commit removes the label.
 # To approve again (new commit, or CI was red), remove the label if it is there and add it.
 #
@@ -60,29 +60,30 @@ jobs:
             echo "::warning::AUTOMERGE_TOKEN is not set, so nothing is merged: that merge would not deploy. Merge by hand."
             exit 0
           fi
-          approved() {
-            [[ "$(gh api "repos/$REPO/pulls/$PR" --jq \
-              '"\(.state) \(.head.sha) \(any(.labels[]; .name == "merge-approved"))"')" == "open $HEAD_SHA true" ]]
-          }
+          # A failed API call counts as "not known yet" and is tried again on the next round.
           for _ in $(seq 80); do
-            if ! approved; then
+            # CI runs once for the push and once for the pull request, each with the jobs "checks" and "integration".
+            ci=$(gh api "repos/$REPO/commits/$HEAD_SHA/check-runs?per_page=100" --jq '
+              [.check_runs[] | select(.name == "checks" or .name == "integration")]
+              | if any(.[]; .status == "completed" and .conclusion != "success") then "red"
+                elif ([.[].name] | unique | length) == 2 and all(.[]; .status == "completed") then "green"
+                else "waiting" end') || ci=unknown
+            # Read after CI, so a yes withdrawn meanwhile counts.
+            pr=$(gh api "repos/$REPO/pulls/$PR" --jq \
+              '"\(.state) \(.head.sha) \(any(.labels[]; .name == "merge-approved"))"') || pr=unknown
+            if [[ "$pr" != unknown && "$pr" != "open $HEAD_SHA true" ]]; then
               echo "Merged, closed, changed or no longer approved; nothing to do."
               exit 0
             fi
-            # CI runs once for the push and once for the pull request: every "checks" result must be green.
-            state=$(gh api "repos/$REPO/commits/$HEAD_SHA/check-runs?check_name=checks" --jq '
-              if any(.check_runs[]; .status == "completed" and .conclusion != "success") then "red"
-              elif (.check_runs | length) > 0 and all(.check_runs[]; .status == "completed") then "green"
-              else "waiting" end')
-            if [[ "$state" == red ]]; then
-              echo "::warning::CI is not green, so nothing is merged. Add the label again once it is."
+            if [[ "$ci" == red ]]; then
+              echo "::warning::CI is not green, so nothing is merged. Once it is, remove the label and add it again."
               exit 0
             fi
-            if [[ "$state" == green ]] && approved; then
+            if [[ "$ci" == green && "$pr" != unknown ]]; then
               GH_TOKEN="$MERGE_TOKEN" gh api -X PUT "repos/$REPO/pulls/$PR/merge" \
                 -f merge_method=squash -f sha="$HEAD_SHA" --jq .message
               exit 0
             fi
             sleep 30
           done
-          echo "::warning::CI did not finish in time, so nothing is merged. Add the label again once it is green."
+          echo "::warning::CI did not finish in time, so nothing is merged. Once it is green, remove the label and add it again."
