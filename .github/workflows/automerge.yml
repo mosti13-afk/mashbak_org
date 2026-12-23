@@ -8,13 +8,16 @@
 #   - Settings > Branches: rule on main requiring the "checks" status.
 #   - Secret AUTOMERGE_TOKEN: a fine-grained token (this repo; Contents and Pull requests: write).
 #     A merge made with the built-in GITHUB_TOKEN does not start other workflows, so CI and
-#     Deploy would not run on main, so nothing would deploy.
+#     Deploy would not run on main, so nothing would deploy. Without the secret the label merges nothing.
 #   - Variable MERGE_APPROVERS (optional): GitHub logins allowed to approve, comma separated.
 #     Default: mosti13-afk.
+#
+# Uses pull_request, not pull_request_target: GitHub blocks the latter by default in public repositories since
+# 2 Dec 2026, and every run failed at startup. Pull requests from forks get no secrets, so they are skipped here.
 name: Auto-merge on approval
 
 on:
-  pull_request_target:
+  pull_request:
     types: [labeled, unlabeled, synchronize]
 
 permissions:
@@ -23,6 +26,7 @@ permissions:
 
 jobs:
   automerge:
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     # Never checks out or runs the pull request's code: it only calls the GitHub API.
     env:
@@ -30,6 +34,7 @@ jobs:
       PR: ${{ github.event.pull_request.number }}
       REPO: ${{ github.repository }}
       SENDER: ${{ github.event.sender.login }}
+      HAS_MERGE_TOKEN: ${{ secrets.AUTOMERGE_TOKEN != '' }}
       APPROVERS: ${{ vars.MERGE_APPROVERS || 'mosti13-afk' }}
     steps:
       - name: Enable auto-merge
@@ -38,6 +43,10 @@ jobs:
           if [[ ",${APPROVERS// /}," != *",${SENDER},"* ]]; then
             echo "$SENDER is not in MERGE_APPROVERS; removing the label."
             gh pr edit "$PR" --remove-label merge-approved --repo "$REPO"
+            exit 0
+          fi
+          if [[ "$HAS_MERGE_TOKEN" != "true" ]]; then
+            echo "::warning::AUTOMERGE_TOKEN is not set, so auto-merge stays off: that merge would not deploy. Merge by hand."
             exit 0
           fi
           gh pr merge "$PR" --auto --squash --repo "$REPO"
