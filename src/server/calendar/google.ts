@@ -3,6 +3,7 @@ import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:
 import { decodeJwt } from "jose";
 import { SITE_URL } from "@/lib/env";
 import { withService } from "@/server/db";
+import type { CalendarAttendee } from "./rules";
 
 // Google Calendar for the shared invites (PLAN D85). The site acts for one Google account (GCAL_ACCOUNT,
 // mashbak@co-impact.org.il) through OAuth: someone who can sign in as that account approves calendar access once
@@ -134,14 +135,34 @@ export async function accessToken(fetchImpl: typeof fetch = fetch): Promise<stri
 
 export interface GcalResult { ok: boolean; status: number; id?: string; error?: string }
 
-/** One Calendar API call for the primary calendar; sendUpdates=all, so guests get invitations, updates and cancellations. */
-export async function gcal(method: "POST" | "PATCH" | "DELETE", eventId: string | null, body: object | null, fetchImpl: typeof fetch = fetch): Promise<GcalResult> {
+export type CalendarRead = { ok: true; etag: string | null; attendees: CalendarAttendee[] } | { ok: false; status: number; error: string };
+
+/** The calendar event as Google has it now, with each guest's answer. An event deleted at Google by hand reads as 410. */
+export async function readCalendarEvent(eventId: string, fetchImpl: typeof fetch = fetch): Promise<CalendarRead> {
+  const token = await accessToken(fetchImpl);
+  if (!token) return { ok: false, status: 0, error: "not connected" };
+  const res = await fetchImpl(`${API}/${encodeURIComponent(eventId)}`, {
+    method: "GET", headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(15_000),
+  });
+  if (!res.ok) {
+    const j = (await res.json().catch(() => ({}))) as { error?: { message?: string } };
+    return { ok: false, status: res.status, error: `${res.status}: ${String(j.error?.message ?? "").slice(0, 200)}` };
+  }
+  // An unreadable answer must throw: going on without the guests would reset everyone's answer
+  const j = (await res.json()) as { status?: string; etag?: string; attendees?: CalendarAttendee[] };
+  if (j.status === "cancelled") return { ok: false, status: 410, error: "410: deleted" };
+  return { ok: true, etag: j.etag ?? null, attendees: j.attendees ?? [] };
+}
+
+/** One Calendar API call for the primary calendar; sendUpdates=all, so guests get invitations, updates and cancellations.
+ *  With an etag the change is refused (412) when the event changed since it was read, e.g. a guest just answered. */
+export async function gcal(method: "POST" | "PATCH" | "DELETE", eventId: string | null, body: object | null, etag: string | null = null, fetchImpl: typeof fetch = fetch): Promise<GcalResult> {
   const token = await accessToken(fetchImpl);
   if (!token) return { ok: false, status: 0, error: "not connected" };
   const url = `${API}${eventId ? `/${encodeURIComponent(eventId)}` : ""}?sendUpdates=all`;
   const res = await fetchImpl(url, {
     method,
-    headers: { authorization: `Bearer ${token}`, ...(body ? { "content-type": "application/json" } : {}) },
+    headers: { authorization: `Bearer ${token}`, ...(body ? { "content-type": "application/json" } : {}), ...(etag ? { "if-match": etag } : {}) },
     body: body ? JSON.stringify(body) : undefined,
     signal: AbortSignal.timeout(15_000),
   });

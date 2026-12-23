@@ -12,20 +12,34 @@ afterAll(closePools);
 
 const H = 3_600_000;
 interface Call { method: string; url: string; body: Record<string, unknown> | null }
-let calls: Call[] = [];
+let calls: Call[] = []; // changes sent to Google
+interface Stored { etag: string; status: string; attendees: { email: string; responseStatus: string }[] }
+let google: Record<string, Stored> = {}; // the events as Google holds them
+let beforePatch: (() => void) | null = null;
 let nextId = 0;
 
 beforeEach(async () => {
   calls = [];
+  google = {};
+  beforePatch = null;
   vi.stubEnv("GCAL_CLIENT_ID", "1-test.apps.googleusercontent.com");
   vi.stubEnv("GCAL_CLIENT_SECRET", "test-secret-test-secret");
   vi.stubEnv("SESSION_SECRET", "x".repeat(40));
   vi.stubGlobal("fetch", vi.fn(async (url: string, init: RequestInit) => {
     if (url.startsWith("https://oauth2.googleapis.com/token")) return Response.json({ access_token: "at", expires_in: 3600 });
     const body = init.body ? JSON.parse(String(init.body)) : null;
+    const id = init.method === "POST" ? `gcal${++nextId}` : url.split("/events/")[1].split("?")[0];
+    if (init.method === "GET") return google[id] ? Response.json({ id, ...google[id] }) : Response.json({}, { status: 404 });
+    if (init.method === "PATCH") {
+      beforePatch?.();
+      if ((init.headers as Record<string, string>)["if-match"] !== google[id].etag) return Response.json({}, { status: 412 });
+    }
     calls.push({ method: String(init.method), url, body });
     if (init.method === "DELETE") return new Response(null, { status: 204 });
-    return Response.json({ id: init.method === "POST" ? `gcal${++nextId}` : url.split("/events/")[1]?.split("?")[0] });
+    // Like Google: a list replaces the old one, and a guest sent without an answer has not answered
+    const attendees = body.attendees?.map((a: { email: string }) => ({ responseStatus: "needsAction", ...a })) ?? google[id]?.attendees;
+    google[id] = { etag: `"${calls.length}-${Math.random()}"`, status: "confirmed", attendees };
+    return Response.json({ id });
   }));
   await service("delete from calendar_auth");
   await service("insert into calendar_auth (id, account, refresh_token_enc) values (1, 'mashbak@co-impact.org.il', $1)", [seal("refresh-token")]);
@@ -79,7 +93,7 @@ describe("shared calendar invites", () => {
     const rb = await seat(id, b);
     calls = [];
     await syncCalendars();
-    expect(calls).toEqual([{ method: "PATCH", url: expect.stringContaining(`/events/${gid}?sendUpdates=all`), body: { attendees: [{ email: a }, { email: b }] } }]);
+    expect(calls).toEqual([{ method: "PATCH", url: expect.stringContaining(`/events/${gid}?sendUpdates=all`), body: { attendees: [{ email: a, responseStatus: "needsAction" }, { email: b }] } }]);
 
     // The time changes: details and guests
     await service("update events set starts_at = starts_at + interval '1 hour', ends_at = ends_at + interval '1 hour' where id = $1", [id]);
@@ -88,12 +102,13 @@ describe("shared calendar invites", () => {
     expect(calls[0].method).toBe("PATCH");
     expect(calls[0].body).toHaveProperty("start");
     expect(calls[0].body).toHaveProperty("summary");
+    expect(calls[0].body).not.toHaveProperty("attendees"); // same guests: their answers are not touched
 
     // b cancels: removed (Google sends b the cancellation)
     await service("update registrations set status = 'cancelled' where id = $1", [rb]);
     calls = [];
     await syncCalendars();
-    expect(calls[0].body).toEqual({ attendees: [{ email: a }] });
+    expect(calls[0].body).toEqual({ attendees: [{ email: a, responseStatus: "needsAction" }] });
 
     // Unpublished: the calendar event is deleted
     await service("update events set status = 'draft' where id = $1", [id]);
@@ -101,6 +116,45 @@ describe("shared calendar invites", () => {
     await syncCalendars();
     expect(calls).toEqual([{ method: "DELETE", url: expect.stringContaining(`/events/${gid}`), body: null }]);
     expect((await ev(id)).gcal_event_id).toBeNull();
+  });
+
+  it("keeps each guest's answer when others join or leave, and sends nothing when the guests are the same", async () => {
+    const [a, b, c] = ["a", "b", "c"].map((n) => `cal-${n}-${uniq()}@mashbak.test`);
+    vi.stubEnv("SEND_ALLOWLIST", [a, b, c].join(";"));
+    const id = await makeEvent();
+    const ra = await seat(id, a);
+    await seat(id, b);
+    await syncCalendars();
+    const gid = (await ev(id)).gcal_event_id!;
+    const answer = (email: string, responseStatus: string) => {
+      google[gid].attendees.find((x) => x.email === email)!.responseStatus = responseStatus;
+      google[gid].etag = `"answer-${Math.random()}"`;
+    };
+    const answers = () => Object.fromEntries(google[gid].attendees.map((x) => [x.email, x.responseStatus]));
+    answer(a, "accepted");
+
+    // c joins; b answers between the read and the change
+    const rc = await seat(id, c);
+    beforePatch = () => { beforePatch = null; answer(b, "tentative"); };
+    expect(await syncCalendars()).toMatchObject({ synced: 1, failed: 0 });
+    expect(answers()).toEqual({ [a]: "accepted", [b]: "tentative", [c]: "needsAction" });
+
+    // A check-in marks the event but changes no guest
+    await service("update registrations set status = 'attended' where id = $1", [ra]);
+    calls = [];
+    expect((await syncCalendars()).synced).toBe(1);
+    expect(calls).toHaveLength(0);
+
+    await service("update registrations set status = 'cancelled' where id = $1", [rc]);
+    await syncCalendars();
+    expect(answers()).toEqual({ [a]: "accepted", [b]: "tentative" });
+
+    // Deleted at Google by hand: a new calendar event on the following run
+    google[gid].status = "cancelled";
+    await service("update events set gcal_dirty = true where id = $1", [id]);
+    expect((await syncCalendars()).failed).toBe(1);
+    expect((await syncCalendars()).synced).toBe(1);
+    expect((await ev(id)).gcal_event_id).not.toBe(gid);
   });
 
   it("outside production invites only allow-listed addresses, and a deleted event is cancelled at Google", async () => {
