@@ -17,7 +17,7 @@ let ev: string;
 beforeAll(async () => { start = await dbNow(); admin = await makeMember({ role: "admin" }); });
 afterAll(async () => { await cleanupSince(start); await closePools(); });
 
-async function reg(status = "registered", gender: string | null = null, company = "") {
+async function reg(status = "registered", gender: string | null = null, company: string | null = null) {
   const member = await makeMember();
   await service("update profiles set gender = $2, company = $3 where id = $1", [member, gender, company]);
   const r = (await service<{ id: string; checkin_code: string }>(
