@@ -103,7 +103,8 @@ begin
    order by x.seats - count(s.registration_id) desc,
             count(*) filter (where p.gender = me.gender) * 2
               + count(*) filter (where lower(btrim(p.company)) = lower(btrim(me.company)) and btrim(me.company) <> '') * 4
-              + count(*) filter (where p.sector = me.sector), x.no
+              + count(*) filter (where array[p.sector, p.sector_2, p.sector_3]
+                                    && array[nullif(me.sector, ''), nullif(me.sector_2, ''), nullif(me.sector_3, '')]), x.no
    limit 1;
   if t is null then return 0; end if;
   insert into event_seats (registration_id, event_id, table_no) values (r.id, p_event, t);
@@ -112,3 +113,24 @@ begin
 end $$;
 revoke all on function public.seat_at_door(uuid, uuid, text) from public;
 grant execute on function public.seat_at_door(uuid, uuid, text) to mashbak_app;
+
+-- checkin (0012) takes the event row first, as every spread does: whoever is checked in while an admin assigns tables
+-- again is either seen as checked in, and stays, or waits and is checked in at their new table. Same body otherwise.
+create or replace function public.checkin(p_event uuid, p_code text) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare r registrations; n text;
+begin
+  if not public.at_door(p_event) then raise exception 'door only' using errcode = '42501'; end if;
+  perform 1 from events where id = p_event for update;
+  select * into r from registrations where event_id = p_event and checkin_code = lower(btrim(coalesce(p_code, '')))
+     and status in ('registered', 'attended', 'waitlist');
+  if not found then return jsonb_build_object('ok', false, 'reason', 'not_found'); end if;
+  select coalesce(nullif(full_name_ar, ''), nullif(full_name_en, ''), split_part(email, '@', 1)) into n from profiles where id = r.member_id;
+  if r.status = 'waitlist' then return jsonb_build_object('ok', false, 'reason', 'waitlist', 'name', n); end if;
+  if r.checked_in_at is not null or r.status = 'attended' then return jsonb_build_object('ok', true, 'already', true, 'name', n); end if;
+  update registrations set checked_in_at = now(), status = 'attended' where id = r.id;
+  if not public.is_admin() then
+    insert into audit_log (actor, action, detail) values (auth.uid(), 'event.checkin', jsonb_build_object('event', p_event, 'registration', r.id, 'door', true));
+  end if;
+  return jsonb_build_object('ok', true, 'already', false, 'name', n);
+end $$;

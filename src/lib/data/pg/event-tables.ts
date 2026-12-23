@@ -13,7 +13,7 @@ export interface TableGuest {
   /** The registration */
   id: string;
   name_ar: string | null; name_en: string | null; company: string | null;
-  sector: string | null; gender: string | null; status: string; checked_in: boolean;
+  sector: string | null; sector_2: string | null; sector_3: string | null; gender: string | null; status: string; checked_in: boolean;
   table_no: number | null; locked: boolean;
 }
 export interface EventTables { shownAt: string | null; tables: TableSize[]; guests: TableGuest[] }
@@ -26,7 +26,7 @@ const readTables = async (c: Db, eventId: string) =>
 
 const readGuests = async (c: Db, eventId: string) =>
   (await c.query<TableGuest>(
-    `select r.id, p.full_name_ar as name_ar, p.full_name_en as name_en, p.company, p.sector, p.gender, r.status::text as status,
+    `select r.id, p.full_name_ar as name_ar, p.full_name_en as name_en, p.company, p.sector, p.sector_2, p.sector_3, p.gender, r.status::text as status,
             r.checked_in_at is not null as checked_in, s.table_no, coalesce(s.locked, false) as locked
        from registrations r join profiles p on p.id = r.member_id left join event_seats s on s.registration_id = r.id
       where r.event_id = $1 and r.status in ('registered', 'attended') and public.is_admin()
@@ -43,17 +43,14 @@ export async function eventTables(eventId: string): Promise<EventTables> {
 /** Who a new spread leaves in place: people the admin locked, and people already at the event. */
 const stays = (g: TableGuest) => g.table_no !== null && (g.locked || g.checked_in);
 
-/** The tables of a new layout, with room for everyone who stays where they are. */
-export function planTables(guests: TableGuest[], seats: number, count: number | null): TableSize[] {
+/** How many stay at each table when everyone else is spread again. */
+export function keptAt(guests: TableGuest[]): Map<number, number> {
   const kept = new Map<number, number>();
   for (const g of guests) if (stays(g)) kept.set(g.table_no!, (kept.get(g.table_no!) ?? 0) + 1);
-  let tables: TableSize[] = [];
-  // A table kept over the new size takes places from nobody: grow the layout until everyone fits
-  for (let n = Math.max(count ?? 0, 0, ...kept.keys()); ; n++) {
-    tables = layout(guests.length, seats, n).map((t) => ({ no: t.no, seats: Math.max(t.seats, kept.get(t.no) ?? 0) }));
-    if (tables.reduce((s, t) => s + t.seats, 0) >= guests.length) return tables;
-  }
+  return kept;
 }
+/** The tables of a new layout, with room for everyone who stays where they are. */
+export const planTables = (guests: TableGuest[], seats: number, count: number | null): TableSize[] => layout(guests.length, seats, count, keptAt(guests));
 
 async function writeSeats(c: Db, eventId: string, seats: { id: string; no: number }[]) {
   if (!seats.length) return;
@@ -76,12 +73,14 @@ export async function assignTables(eventId: string, how: { mode: "new"; seats: n
     if (!tables.length || tables.length > MAX_TABLES || !guests.length) return none;
     const keep = guests.filter((g) => (how.mode === "rest" ? g.table_no !== null : stays(g)));
     const fixed = new Map(keep.map((g) => [g.id, g.table_no!]));
-    const out = allocate(guests.map((g): Guest => g), tables, fixed);
+    const out = allocate(guests.map((g): Guest => ({ ...g, seated: g.table_no !== null })), tables, fixed);
     if (how.mode === "new") {
+      // Numbers shown for an earlier layout, since removed, never carry over to a new one
+      await c.query("update events set tables_shown_at = null where id = $1 and not exists (select 1 from event_tables where event_id = $1)", [eventId]);
       await c.query(
         `insert into event_tables (event_id, no, seats) select $1, x.no, x.seats from unnest($2::int[], $3::int[]) as x(no, seats)
          on conflict (event_id, no) do update set seats = excluded.seats`, [eventId, tables.map((t) => t.no), tables.map((t) => t.seats)]);
-      await c.query("delete from event_tables where event_id = $1 and no > $2", [eventId, tables.length]);
+      await c.query("delete from event_tables where event_id = $1 and no <> all($2::int[])", [eventId, tables.map((t) => t.no)]);
     }
     await c.query("delete from event_seats where event_id = $1 and registration_id <> all($2::uuid[])", [eventId, [...fixed.keys()]]);
     const seats = [...out].filter(([id]) => !fixed.has(id)).map(([id, no]) => ({ id, no }));
@@ -126,7 +125,10 @@ export async function resizeTable(eventId: string, no: number, seats: number): P
     if (!(await lock(c, eventId))) return "not_found";
     const n = (await c.query<{ n: number }>("select count(*)::int as n from event_seats where event_id = $1 and table_no = $2", [eventId, no])).rows[0].n;
     if (seats < n) return "taken";
-    if (seats === 0) await c.query("delete from event_tables where event_id = $1 and no = $2", [eventId, no]);
+    if (seats === 0) {
+      await c.query("delete from event_tables where event_id = $1 and no = $2", [eventId, no]);
+      await c.query("update events set tables_shown_at = null where id = $1 and not exists (select 1 from event_tables where event_id = $1)", [eventId]);
+    }
     else await c.query("insert into event_tables (event_id, no, seats) values ($1, $2, $3) on conflict (event_id, no) do update set seats = excluded.seats", [eventId, no, seats]);
     await audit(c, "event.tables", { event: eventId, table: no, seats });
     return "ok";

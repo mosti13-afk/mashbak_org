@@ -44,6 +44,11 @@ test("assign, move, show; the ticket and the door show the number", async ({ pag
     await page.getByTestId("guest-dialog").locator("select").selectOption("2");
     await page.getByTestId("guest-dialog").getByRole("button", { name: L.move, exact: true }).click();
     await expect(page.getByTestId("table-2").getByTestId("table-count")).toHaveText("3 / 3");
+    // Assigning again closes its question, and the person moved by hand stays
+    await page.getByRole("button", { name: L.again, exact: true }).first().click();
+    await page.locator("dialog[open]").getByRole("button", { name: L.again, exact: true }).click();
+    await expect(page.locator("dialog[open]")).toHaveCount(0);
+    expect((await sql("select 1 from event_seats where event_id = $1 and locked and table_no = 2", [ev])).length).toBe(1);
     await axe(page, "tables tab");
     await expectNoOverflow(page, [360, 390, 1440]);
 

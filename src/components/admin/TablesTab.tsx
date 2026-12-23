@@ -7,7 +7,7 @@ import { fmtA } from "@/i18n/admin";
 import type { Locale } from "@/i18n/config";
 import { tablesDict } from "@/i18n/event-tables";
 import uiClient from "@/i18n/messages/ui-client.json";
-import { eventTables, planTables } from "@/lib/data/pg/event-tables";
+import { eventTables, keptAt, planTables } from "@/lib/data/pg/event-tables";
 import { fieldLabel } from "@/lib/member-labels";
 import { nameFor } from "@/lib/names";
 import { MAX_SEATS, MAX_TABLES, sizes, spread } from "@/lib/tables";
@@ -29,10 +29,14 @@ export async function TablesTab({ locale, id, cancel, dropdowns, q }: {
   const seats = whole(q.seats, MAX_SEATS);
   const count = whole(q.count, MAX_TABLES);
   const plan = seats && guests.length ? planTables(guests, seats, count) : null;
+  const kept = keptAt(guests);
   const noGender = guests.filter((g) => !g.gender).length;
   const base = `/${locale}/admin/events/${id}`;
   const laid = tables.length > 0;
   const fields = { locale, id };
+  // A new key each time the page comes back closes the confirmation: the same button is still there after the redirect
+  // eslint-disable-next-line react-hooks/purity -- server component, rendered per request
+  const rendered = Date.now();
 
   const form = (
     <div className="space-y-4">
@@ -48,7 +52,7 @@ export async function TablesTab({ locale, id, cancel, dropdowns, q }: {
         <div className="space-y-3 rounded-[20px] bg-sky p-4" data-testid="tables-plan">
           <p className="text-[16px] font-bold text-navy">{fmtA(L.plan, { n: plan.length })}</p>
           <ul className="text-[14px] text-ink">
-            {sizes(spread(guests.length, plan)).map((s) => <li key={s.people}>{fmtA(L.planLine, s)}</li>)}
+            {sizes(spread(guests.length - [...kept.values()].reduce((n, x) => n + x, 0), plan, kept)).map((s) => <li key={s.people}>{fmtA(L.planLine, s)}</li>)}
           </ul>
           <form action={assignTablesAction}>
             <input type="hidden" name="locale" value={locale} /><input type="hidden" name="id" value={id} /><input type="hidden" name="mode" value="new" />
@@ -84,7 +88,7 @@ export async function TablesTab({ locale, id, cancel, dropdowns, q }: {
                   <SubmitButton className="btn btn-outline btn-sm max-lg:h-11">{L.rest}</SubmitButton>
                 </form>
               )}
-              <ConfirmButton action={assignTablesAction} fields={{ ...fields, mode: "again" }} label={L.again} title={L.again} cancel={cancel}
+              <ConfirmButton key={`again-${rendered}`} action={assignTablesAction} fields={{ ...fields, mode: "again" }} label={L.again} title={L.again} cancel={cancel}
                 body={shownAt ? `${L.againBody} ${L.againShown}` : L.againBody} triggerClass="btn btn-outline btn-sm max-lg:h-11" />
               <a href={`${base}/csv?by=table`} download className="btn btn-outline btn-sm max-lg:h-11"><Download className="h-4 w-4" aria-hidden />{L.csv}</a>
               {shownAt ? (
@@ -99,7 +103,7 @@ export async function TablesTab({ locale, id, cancel, dropdowns, q }: {
           </section>
           <TablesBoard locale={locale} eventId={id} tables={tables} L={L} close={uiClient[locale].close}
             guests={guests.map((g) => ({
-              id: g.id, name: nameFor(g, locale), sub: [g.company?.trim(), fieldLabel(dropdowns, { sector: g.sector }, locale)].filter(Boolean).join(" · "),
+              id: g.id, name: nameFor(g, locale), sub: [g.company?.trim(), fieldLabel(dropdowns, g, locale)].filter(Boolean).join(" · "),
               gender: g.gender, table: g.table_no, locked: g.locked, in: g.checked_in,
             }))} />
           <details className="card p-5 sm:p-6" open={plan !== null}>

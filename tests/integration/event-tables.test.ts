@@ -72,7 +72,7 @@ describe("the admin's spread", () => {
     for (const x of all) if ((await seatOf(x.id)) === 3) await lockSeat(ev, x.id, true);
     expect((await assignTables(ev, { mode: "new", seats: 6, count: null })).left).toBe(0);
     const t = await eventTables(ev);
-    expect(t.tables.map((x) => x.no)).toEqual([1, 2, 3]);
+    expect(t.tables.map((x) => x.no)).toEqual([3]);
     expect(t.guests.filter((g) => g.locked).every((g) => g.table_no === 3)).toBe(true);
   });
 
@@ -87,6 +87,28 @@ describe("the admin's spread", () => {
     expect(await moveSeat(ev, a.id, null)).toBe("ok");
     expect(await resizeTable(ev, 3, 0)).toBe("ok");
     expect(await moveSeat(ev, a.id, 3)).toBe("not_found");
+  });
+
+  it("numbers shown for tables since removed do not carry over to a new layout", async () => {
+    const [a] = await many(1);
+    await assignTables(ev, { mode: "new", seats: 2, count: null });
+    await showTables(ev, true);
+    await moveSeat(ev, a.id, null);
+    expect(await resizeTable(ev, 1, 0)).toBe("ok");
+    await assignTables(ev, { mode: "new", seats: 2, count: null });
+    expect((await eventTables(ev)).shownAt).toBeNull();
+    session.id = a.member;
+    expect(await myEventTable(ev)).toBeNull();
+  });
+
+  it("check-ins during a spread neither deadlock nor lose their table", async () => {
+    const all = await many(12);
+    await assignTables(ev, { mode: "new", seats: 4, count: null });
+    await Promise.all([assignTables(ev, { mode: "again" }), ...all.slice(0, 4).map((x) => as(admin, "select public.checkin($1, $2)", [ev, x.code]))]);
+    const before = await Promise.all(all.slice(0, 4).map((x) => seatOf(x.id)));
+    await assignTables(ev, { mode: "again" });
+    expect(await Promise.all(all.slice(0, 4).map((x) => seatOf(x.id)))).toEqual(before);
+    expect((await eventTables(ev)).guests.every((g) => g.table_no !== null)).toBe(true);
   });
 
   it("is refused to everyone else", async () => {

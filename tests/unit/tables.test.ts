@@ -16,6 +16,10 @@ describe("table sizes", () => {
     expect(t).toHaveLength(17);
     expect(sizes(spread(150, t))).toEqual([{ people: 9, tables: 14 }, { people: 8, tables: 3 }]);
   });
+  it("a kept table keeps its number and places without adding every table below it", () => {
+    expect(layout(150, 15, null, new Map([[17, 1]])).map((t) => t.no)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 17]);
+    expect(layout(6, 2, null, new Map([[3, 4]]))).toEqual([{ no: 1, seats: 2 }, { no: 3, seats: 4 }]);
+  });
   it("more tables on request, a table of another size, and nobody beyond the places", () => {
     expect(sizes(spread(20, layout(20, 10, 4)))).toEqual([{ people: 5, tables: 4 }]);
     expect([...spread(14, [{ no: 1, seats: 12 }, { no: 2, seats: 6 }]).values()]).toEqual([10, 4]);
@@ -50,6 +54,21 @@ describe("who sits where", () => {
     expect(out.size).toBe(10);
     expect(at(out, g, 1)).toHaveLength(5);
     expect(at(out, g, 2)).toHaveLength(5);
+  });
+  it("when places are short, people who had a table keep one", () => {
+    const g = people(23, 12).map((p, i) => ({ ...p, seated: i >= 3 }));
+    const out = allocate(g, layout(20, 10), new Map(), rng(5));
+    expect(out.size).toBe(20);
+    expect(["p0", "p1", "p2"].filter((id) => out.has(id))).toEqual([]);
+  });
+  it("a second or third field counts as a shared field", () => {
+    const g: Guest[] = [{ id: "a", sector: "x", sector_2: "fin" }, { id: "b", sector: "y", sector_3: "fin" }, { id: "c", sector: "z" }, { id: "d", sector: "w" }];
+    for (let i = 0; i < 10; i++) { const out = allocate(g, layout(4, 2), new Map(), rng(i)); expect(out.get("a")).not.toBe(out.get("b")); }
+  });
+  it("stays within its time for a very large event", () => {
+    const t = Date.now();
+    expect(allocate(people(2000, 1000), layout(2000, 10), new Map(), rng(6)).size).toBe(2000);
+    expect(Date.now() - t).toBeLessThan(2500);
   });
   it("seats people whose gender, company or field is not known, and an empty list", () => {
     const g: Guest[] = Array.from({ length: 7 }, (_, i) => ({ id: `x${i}` }));
