@@ -18,7 +18,7 @@ import { adminPageTitle } from "@/lib/admin-meta";
 import { matchesRegistration } from "@/lib/admin-search";
 import { repo } from "@/lib/data";
 import { memberPhones, UNDO_CHECKIN_MS } from "@/lib/data/pg/admin-attention";
-import { doorTable } from "@/lib/data/pg/event-tables";
+import { doorTables } from "@/lib/data/pg/event-tables";
 import { displayName, fmtDateTime, fmtTime } from "@/lib/format";
 import { pageLocale, sp, type SearchParams } from "@/lib/page";
 import { CheckinSchema } from "@/lib/schemas/admin-ops";
@@ -69,7 +69,11 @@ export default async function AdminEvent({ params, searchParams }: { params: Pro
   const hidden = <><input type="hidden" name="locale" value={locale} /><input type="hidden" name="id" value={id} /></>;
   const parsed = code ? CheckinSchema.safeParse({ event_id: id, code }) : null;
   const preview = tab === "checkin" && parsed?.success ? await repo.checkinPreview(id, parsed.data.code) : null;
-  const seat = preview && parsed?.success ? await doorTable(id, parsed.data.code) : null;
+  // The table numbers of the people checked in (D127)
+  const seats = tab === "registrations" || tab === "checkin" ? await doorTables(id).catch(() => null) : null;
+  const inCode = parsed?.success ? att.find((a) => a.checkin_code === parsed.data.code) : undefined;
+  const tableOf = (reg: string) => { const n = seats?.get(reg); return n ? fmtA(tablesDict[locale].door.table, { n }) : tablesDict[locale].door.none; };
+  const doneTable = seats && inCode ? <> · <span data-testid="checkin-table">{tableOf(inCode.id)}</span></> : null;
   const [programs, settings] = tab === "details" ? await Promise.all([repo.listPrograms({ all: true }), repo.getSettings()]) : [[], null];
   // The survey after the event (Mostafa, 13 Nov 2026): answers stay anonymous here, only the numbers and the texts
   const survey = tab === "survey" ? await repo.surveyResults(id) : null;
@@ -285,8 +289,8 @@ export default async function AdminEvent({ params, searchParams }: { params: Pro
       {tab === "checkin" && (
         <div className="mx-auto max-w-lg space-y-4">
           {/* R27: the confirmation comes from the ticket as stored (checked in), never from the URL */}
-          {result === "ok" && preview?.checked_in_at && <Notice>{t.admin.checkinOk}: <span dir="auto">{preview.name}</span>{seat?.no ? <> · {fmtA(tablesDict[locale].door.table, { n: seat.no })}</> : null}</Notice>}
-          {result === "dup" && preview?.checked_in_at && <Notice tone="amber">{t.admin.checkinDup}: <span dir="auto">{preview.name}</span></Notice>}
+          {result === "ok" && preview?.checked_in_at && <Notice>{t.admin.checkinOk}: <span dir="auto">{preview.name}</span>{doneTable}</Notice>}
+          {result === "dup" && preview?.checked_in_at && <Notice tone="amber">{t.admin.checkinDup}: <span dir="auto">{preview.name}</span>{doneTable}</Notice>}
           {(result === "waitlist" || (preview && !result && preview.status === "waitlist")) && preview?.status === "waitlist" && (
             <Notice tone="amber">{E.checkinWaitlist}: <span dir="auto">{preview.name}</span></Notice>
           )}
@@ -296,7 +300,6 @@ export default async function AdminEvent({ params, searchParams }: { params: Pro
               <h2 className="label">{E.confirmCheckin}</h2>
               <div className="flex min-w-0 items-center justify-between gap-3">
                 <span className="min-w-0 break-words text-[16px] font-bold" dir="auto">{preview.name}</span>
-                {seat?.on && <span className="badge badge-navy shrink-0" data-testid="checkin-table">{seat.no ? fmtA(tablesDict[locale].door.table, { n: seat.no }) : tablesDict[locale].door.none}</span>}
                 <StatusBadge status={preview.status} label={S[preview.status]} />
               </div>
               {preview.checked_in_at && (
@@ -403,6 +406,7 @@ export default async function AdminEvent({ params, searchParams }: { params: Pro
                   ) : a.checked_in_at ? (
                     <span key="c" className="flex flex-wrap items-center gap-2">
                       <span className="text-ink-2" dir="ltr">{fmtTime(a.checked_in_at, locale)}</span>
+                      {seats && <span className="badge badge-navy" data-testid="reg-table">{tableOf(a.id)}</span>}
                       {/* ADM-10: a wrong tap at the door can be undone for two minutes */}
                       {a.status === "attended" && now - Date.parse(a.checked_in_at) < UNDO_CHECKIN_MS && (
                         <form action={undoCheckinAction} data-testid="undo-checkin">

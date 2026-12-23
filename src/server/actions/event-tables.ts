@@ -4,12 +4,11 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { defaultLocale, locales } from "@/i18n/config";
-import { assignTables, lockSeat, moveSeat, resizeTable, seatAtDoor, showTables } from "@/lib/data/pg/event-tables";
-import { CheckinSchema } from "@/lib/schemas/admin-ops";
+import { assignTables, lockSeat, moveSeat, myEventTable, resizeTable } from "@/lib/data/pg/event-tables";
 import { MAX_SEATS, MAX_TABLES } from "@/lib/tables";
 import { requireAdmin, requireMember } from "@/lib/session";
 
-// Table numbers at an event (PLAN D127). Spreading and showing are form posts that come back to the tab; moving, locking
+// Table numbers at an event (PLAN D127). Spreading is a form post that comes back to the tab; moving, locking
 // and resizing answer with data, so the admin stays at the table they were looking at.
 
 const LocaleField = z.enum(locales).catch(defaultLocale);
@@ -37,13 +36,6 @@ export async function assignTablesAction(f: FormData): Promise<void> {
   redirect(r.ok ? `${back}&seated=${r.seated}` : `${back}&t=error`);
 }
 
-export async function showTablesAction(f: FormData): Promise<void> {
-  const { id, back } = await adminEvent(f);
-  const ok = await showTables(id, f.get("on") === "1");
-  revalidatePath("/", "layout");
-  redirect(ok ? back : `${back}&t=error`);
-}
-
 const Change = z.discriminatedUnion("do", [
   z.object({ do: z.literal("move"), reg: z.uuid(), to: z.number().int().min(1).max(MAX_TABLES).nullable() }),
   z.object({ do: z.literal("lock"), reg: z.uuid(), on: z.boolean() }),
@@ -65,13 +57,8 @@ export async function changeTable(input: { locale: string; eventId: string; chan
   return r === "not_found" ? "error" : r;
 }
 
-/** Someone at the door without a table gets a free place. The database admits an admin or this event's door helpers. */
-export async function giveTable(input: { locale: string; eventId: string; reg?: string; code?: string }): Promise<{ no: number } | { no: null; full: boolean }> {
+/** Whether the member is checked in, asked by an open ticket until they are; the page then shows the number. */
+export async function amCheckedIn(input: { locale: string; eventId: string }): Promise<boolean> {
   await requireMember(LocaleField.parse(input?.locale));
-  const id = Id.safeParse(input.eventId);
-  const reg = Id.safeParse(input.reg);
-  const code = CheckinSchema.safeParse({ event_id: input.eventId, code: input.code });
-  if (!id.success || (!reg.success && !code.success)) return { no: null, full: false };
-  const n = await seatAtDoor(id.data, reg.success ? { reg: reg.data } : { code: code.data!.code });
-  return n ? { no: n } : { no: null, full: n === 0 };
+  return (await myEventTable(String(input.eventId))).in;
 }

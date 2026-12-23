@@ -3546,7 +3546,7 @@ Admin, the event, Tables (`admin`); the ticket, the door page and the scanner (`
 |---|---|---|---|
 | `admin.tab` | الطاولات | Tables | שולחנות |
 | `admin.setup` | توزيع المسجّلين على الطاولات | Seat registrants at tables | חלוקת הנרשמים לשולחנות |
-| `admin.setupSub` | المسجّلون الآن: {n}. التوزيع يمزج المجالات والشركات، ويقرّب عدد النساء والرجال على كل طاولة. لا أحد يرى رقم الطاولة قبل إظهاره للأعضاء. | Registered now: {n}. People are mixed by field and company, with women and men as even as possible at every table. Nobody sees a table number until you show them to members. | נרשמו עד עכשיו: {n}. החלוקה מערבבת תחומים וחברות, עם מספר נשים וגברים קרוב ככל האפשר בכל שולחן. אף אחד לא רואה מספר שולחן לפני ההצגה לחברי הקהילה. |
+| `admin.setupSub` | المسجّلون الآن: {n}. التوزيع يمزج المجالات والشركات، ويقرّب عدد النساء والرجال على كل طاولة. يظهر رقم الطاولة لكل شخص عند تسجيل حضوره، لا قبل ذلك. | Registered now: {n}. People are mixed by field and company, with women and men as even as possible at every table. Each person's table number appears when they are checked in, not before. | נרשמו עד עכשיו: {n}. החלוקה מערבבת תחומים וחברות, עם מספר נשים וגברים קרוב ככל האפשר בכל שולחן. מספר השולחן מופיע לכל אחד ואחת בסימון ההגעה, ולא לפני כן. |
 | `admin.seats` | مقاعد كل طاولة | Seats per table | מקומות בכל שולחן |
 | `admin.count` | عدد الطاولات (اختياري) | Number of tables (optional) | מספר שולחנות (לא חובה) |
 | `admin.preview` | عرض النتيجة | Show the result | הצגת התוצאה |
@@ -3558,14 +3558,8 @@ Admin, the event, Tables (`admin`); the ticket, the door page and the scanner (`
 | `admin.empty` | لا مسجّلين لتوزيعهم بعد. | Nobody has registered yet. | עדיין אין נרשמים לחלוקה. |
 | `admin.again` | إعادة التوزيع | Assign again | חלוקה מחדש |
 | `admin.againBody` | تتغيّر الطاولات للجميع، ما عدا المثبّتين ومن سُجّل حضورهم. | Everyone may change tables, except people who are locked or already checked in. | השולחן יכול להשתנות לכולם, חוץ ממי שננעלו במקומם או שהגעתם כבר סומנה. |
-| `admin.againShown` | الأرقام ظاهرة للأعضاء الآن، ومن ينتقل يرى رقمه الجديد فورًا. | Members see the numbers now, so anyone who moves sees the new number at once. | המספרים מוצגים עכשיו, ומי שעוברים שולחן רואים מיד את המספר החדש. |
 | `admin.layout` | تغيير حجم الطاولات | Change table sizes | שינוי גודל השולחנות |
 | `admin.layoutHint` | يعيد ترتيب الطاولات كلها ويوزّع من جديد. المثبّتون ومن سُجّل حضورهم يبقون في طاولاتهم. | Lays out all the tables again and assigns everyone afresh. People who are locked or already checked in stay at their tables. | מסדר מחדש את כל השולחנות ומחלק שוב. מי שננעלו במקומם או שהגעתם סומנה נשארים בשולחן שלהם. |
-| `admin.hidden` | الأرقام ظاهرة لفريق الإدارة فقط | Only admins see the numbers | רק צוות הניהול רואה את המספרים |
-| `admin.shown` | الأرقام ظاهرة للأعضاء وعند الباب | Members and the door see the numbers | המספרים מוצגים לחברי הקהילה ובכניסה |
-| `admin.show` | إظهار للأعضاء | Show to members | הצגה לחברי הקהילה |
-| `admin.showBody` | يظهر رقم الطاولة على تذكرة كل مسجّل وعند مسح التذكرة. لا تُرسل أي رسالة. | The table number appears on every registrant's ticket and when a ticket is scanned. No message is sent. | מספר השולחן מופיע בכרטיס של כל הנרשמים ובסריקת הכרטיס. לא נשלחת הודעה. |
-| `admin.hide` | إخفاء عن الأعضاء | Hide from members | הסתרה מחברי הקהילה |
 | `admin.csv` | تنزيل القائمة حسب الطاولة | Download the list by table | הורדת הרשימה לפי שולחן |
 | `admin.none` | بدون طاولة | No table yet | עדיין בלי שולחן |
 | `admin.noneSub` | من سجّل بعد التوزيع أو أُزيل من طاولته. | People who registered after tables were assigned, or were taken off their table. | מי שנרשמו אחרי החלוקה או הוסרו מהשולחן. |
@@ -3592,9 +3586,11 @@ Admin, the event, Tables (`admin`); the ticket, the door page and the scanner (`
 | `admin.errFull` | الطاولة مكتملة. | That table is full. | השולחן מלא. |
 | `admin.errTaken` | على الطاولة أشخاص أكثر من هذا العدد. | More people than that already sit at this table. | כבר יושבים בשולחן יותר אנשים מזה. |
 | `admin.err` | لم يُحفظ التغيير. يمكن المحاولة مرة أخرى. | The change was not saved. Please try again. | השינוי לא נשמר. אפשר לנסות שוב. |
+| `admin.state` | رقم الطاولة يظهر لكل شخص عند تسجيل حضوره. من يصل بدون طاولة يحصل على مقعد فارغ. | Each person's table number appears when they are checked in. Someone who arrives without a table gets a free place. | מספר השולחן מופיע לכל אחד ואחת בסימון ההגעה. מי שמגיעים בלי שולחן מקבלים מקום פנוי. |
 | `door.label` | رقم الطاولة | Table number | מספר שולחן |
 | `door.table` | طاولة {n} | Table {n} | שולחן {n} |
 | `door.none` | بدون طاولة بعد | No table yet | עדיין בלי שולחן |
 | `door.give` | إعطاء طاولة | Give a table | שיבוץ לשולחן |
-| `door.full` | لا مقاعد فارغة على الطاولات. يمكن التوجّه إلى فريق مشبك. | No free places at the tables. Please ask the Mashbak team. | אין מקומות פנויים בשולחנות. אפשר לפנות לצוות משבק. |
+| `door.full` | لا مقاعد فارغة على الطاولات | No free places at the tables | אין מקומות פנויים בשולחנות |
+| `door.later` | يظهر هنا عند تسجيل الحضور في الفعالية | Appears here once you are checked in at the event | יופיע כאן אחרי סימון ההגעה באירוע |
 | admin-ops `auditActions.event.tables` | تعديل طاولات فعالية | Event tables changed | עדכון שולחנות של אירוע |

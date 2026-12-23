@@ -3,6 +3,7 @@ import QRCode from "qrcode";
 import type { Locale } from "@/i18n/config";
 import { tr } from "@/i18n/config";
 import { SITE_URL } from "@/lib/env";
+import { TableWatch } from "@/components/app/TableWatch";
 import { tablesDict } from "@/i18n/event-tables";
 import { fmtDate, fmtTime } from "@/lib/format";
 import type { EventItem, Registration } from "@/lib/types";
@@ -21,8 +22,8 @@ export const groupCode = (code: string) => (code.match(/.{1,4}/g) ?? [code]).joi
 
 export async function Ticket({ e, reg, locale, name, table, labels }: {
   e: EventItem; reg: Registration; locale: Locale; name: string;
-  /** The member's table number, once the admin shows it (PLAN D127) */
-  table?: number | null;
+  /** The member's table (PLAN D127): `on` while the event has tables, `no` once they are checked in */
+  table?: { on: boolean; no: number | null };
   labels: { ticket: string; hint: string; attended: string; code: string; qrAlt: string; online: string };
 }) {
   const qr = await QRCode.toDataURL(checkinUrl(locale, e.id, reg.checkin_code), { margin: 1, width: 480, color: { dark: "#062a40", light: "#ffffff" } });
@@ -44,10 +45,11 @@ export async function Ticket({ e, reg, locale, name, table, labels }: {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={qr} alt={labels.qrAlt} width={240} height={240} className="h-[240px] w-[240px] max-w-full" data-testid="ticket-qr" />
         <p className="mt-4 break-words text-center text-[16px] font-bold text-ink" dir="auto">{name}</p>
-        {table ? (
+        {table?.on && (table.no || reg.status !== "attended") ? (
           <p className="mt-3 flex w-full items-center justify-between gap-3 rounded-[20px] bg-mint-soft px-5 py-3 text-green-deep" data-testid="ticket-table">
             <span className="text-[14px]">{tablesDict[locale].door.label}</span>
-            <span className="text-[28px] font-bold leading-none" dir="ltr">{table}</span>
+            {table.no ? <span className="text-[28px] font-bold leading-none" dir="ltr">{table.no}</span>
+              : <><span className="text-end text-[14px]" data-testid="ticket-table-later">{tablesDict[locale].door.later}</span><TableWatch locale={locale} eventId={e.id} startsAt={e.starts_at} endsAt={e.ends_at} /></>}
           </p>
         ) : null}
         <p className="mt-3 text-[12px] text-ink-2">{labels.code}</p>

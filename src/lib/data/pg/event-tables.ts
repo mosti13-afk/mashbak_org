@@ -7,7 +7,7 @@ import { UUID } from "./map";
 
 // Table numbers at an event (PLAN D127, migration 0058). Admin reads and writes go through the admin-only policies on
 // event_tables and event_seats; every write locks the event row first, so two admins, or an admin and the door, never
-// fill the same place twice. A member and a door helper read numbers through my_event_table and door_table(s) only.
+// fill the same place twice. A member and a door helper read numbers through my_event_table, door_tables, door_seat and checkin only.
 
 export interface TableGuest {
   /** The registration */
@@ -16,7 +16,7 @@ export interface TableGuest {
   sector: string | null; sector_2: string | null; sector_3: string | null; gender: string | null; status: string; checked_in: boolean;
   table_no: number | null; locked: boolean;
 }
-export interface EventTables { shownAt: string | null; tables: TableSize[]; guests: TableGuest[] }
+export interface EventTables { tables: TableSize[]; guests: TableGuest[] }
 
 const lock = async (c: Db, eventId: string) =>
   ((await c.query("select 1 from events where id = $1 and public.is_admin() for update", [eventId])).rowCount ?? 0) > 0;
@@ -33,11 +33,8 @@ const readGuests = async (c: Db, eventId: string) =>
       order by coalesce(nullif(p.full_name_ar, ''), p.full_name_en), r.id`, [eventId])).rows;
 
 export async function eventTables(eventId: string): Promise<EventTables> {
-  if (!UUID.test(eventId)) return { shownAt: null, tables: [], guests: [] };
-  return asViewer(async (c) => {
-    const shown = (await c.query<{ at: Date | null }>("select tables_shown_at as at from events where id = $1 and public.is_admin()", [eventId])).rows[0]?.at;
-    return { shownAt: shown ? new Date(shown).toISOString() : null, tables: await readTables(c, eventId), guests: await readGuests(c, eventId) };
-  });
+  if (!UUID.test(eventId)) return { tables: [], guests: [] };
+  return asViewer(async (c) => ({ tables: await readTables(c, eventId), guests: await readGuests(c, eventId) }));
 }
 
 /** Who a new spread leaves in place: people the admin locked, and people already at the event. */
@@ -75,8 +72,6 @@ export async function assignTables(eventId: string, how: { mode: "new"; seats: n
     const fixed = new Map(keep.map((g) => [g.id, g.table_no!]));
     const out = allocate(guests.map((g): Guest => ({ ...g, seated: g.table_no !== null })), tables, fixed);
     if (how.mode === "new") {
-      // Numbers shown for an earlier layout, since removed, never carry over to a new one
-      await c.query("update events set tables_shown_at = null where id = $1 and not exists (select 1 from event_tables where event_id = $1)", [eventId]);
       await c.query(
         `insert into event_tables (event_id, no, seats) select $1, x.no, x.seats from unnest($2::int[], $3::int[]) as x(no, seats)
          on conflict (event_id, no) do update set seats = excluded.seats`, [eventId, tables.map((t) => t.no), tables.map((t) => t.seats)]);
@@ -106,7 +101,7 @@ export async function moveSeat(eventId: string, reg: string, to: number | null):
       if (t.n >= t.seats) return "full";
       await c.query(
         `insert into event_seats (registration_id, event_id, table_no, locked) values ($1, $2, $3, true)
-         on conflict (registration_id) do update set table_no = excluded.table_no, locked = true`, [reg, eventId, to]);
+         on conflict (registration_id) do update set table_no = excluded.table_no, locked = true, at_door = false`, [reg, eventId, to]);
     }
     await audit(c, "event.tables", { event: eventId, registration: reg, table: to });
     return "ok";
@@ -115,7 +110,7 @@ export async function moveSeat(eventId: string, reg: string, to: number | null):
 
 export async function lockSeat(eventId: string, reg: string, locked: boolean): Promise<boolean> {
   if (!UUID.test(eventId) || !UUID.test(reg)) return false;
-  return asViewer(async (c) => ((await c.query("update event_seats set locked = $3 where event_id = $1 and registration_id = $2", [eventId, reg, locked])).rowCount ?? 0) > 0);
+  return asViewer(async (c) => ((await c.query("update event_seats set locked = $3, at_door = false where event_id = $1 and registration_id = $2", [eventId, reg, locked])).rowCount ?? 0) > 0);
 }
 
 /** The places at one table: a number not in use adds the table, 0 removes an empty one. */
@@ -125,51 +120,31 @@ export async function resizeTable(eventId: string, no: number, seats: number): P
     if (!(await lock(c, eventId))) return "not_found";
     const n = (await c.query<{ n: number }>("select count(*)::int as n from event_seats where event_id = $1 and table_no = $2", [eventId, no])).rows[0].n;
     if (seats < n) return "taken";
-    if (seats === 0) {
-      await c.query("delete from event_tables where event_id = $1 and no = $2", [eventId, no]);
-      await c.query("update events set tables_shown_at = null where id = $1 and not exists (select 1 from event_tables where event_id = $1)", [eventId]);
-    }
+    if (seats === 0) await c.query("delete from event_tables where event_id = $1 and no = $2", [eventId, no]);
     else await c.query("insert into event_tables (event_id, no, seats) values ($1, $2, $3) on conflict (event_id, no) do update set seats = excluded.seats", [eventId, no, seats]);
     await audit(c, "event.tables", { event: eventId, table: no, seats });
     return "ok";
   });
 }
 
-/** Members and door helpers see the numbers from now on, or no longer. */
-export async function showTables(eventId: string, on: boolean): Promise<boolean> {
-  if (!UUID.test(eventId)) return false;
-  return asViewer(async (c) => {
-    const r = await c.query(
-      `update events set tables_shown_at = case when $2 then coalesce(tables_shown_at, now()) end
-        where id = $1 and public.is_admin() and (not $2 or exists (select 1 from event_tables where event_id = $1))`, [eventId, on]);
-    if (!r.rowCount) return false;
-    await audit(c, "event.tables", { event: eventId, shown: on });
-    return true;
-  });
+export interface MyTable { on: boolean; in: boolean; no: number | null }
+/** The viewer's own table: `on` while they hold a place at an event with tables, `in` once they are checked in, `no` their number from then on. */
+export async function myEventTable(eventId: string): Promise<MyTable> {
+  if (!UUID.test(eventId)) return { on: false, in: false, no: null };
+  return asViewer(async (c) => (await c.query<{ r: MyTable }>("select public.my_event_table($1) as r", [eventId])).rows[0].r);
 }
 
-/** The viewer's own table number, once the admin shows the numbers. */
-export async function myEventTable(eventId: string): Promise<number | null> {
-  if (!UUID.test(eventId)) return null;
-  return asViewer(async (c) => (await c.query<{ n: number | null }>("select public.my_event_table($1) as n", [eventId])).rows[0].n);
+/** At the door, someone already checked in: their table, given now when they had none. `in: false` when they are not
+ *  checked in (any more); this never checks anyone in. */
+export async function doorSeat(eventId: string, code: string): Promise<{ in: boolean; table?: number | null }> {
+  return asViewer(async (c) => (await c.query<{ r: { in: boolean; table?: number | null } }>("select public.door_seat($1, $2) as r", [eventId, code])).rows[0].r);
 }
 
-/** One ticket at the door: whether tables are in use, and its number. */
-export async function doorTable(eventId: string, code: string): Promise<{ on: boolean; no: number | null }> {
-  return asViewer(async (c) => (await c.query<{ r: { on: boolean; no: number | null } }>("select public.door_table($1, $2) as r", [eventId, code])).rows[0].r);
-}
-
-/** The door list's numbers by registration, or null while this event has no tables to show. */
+/** The table numbers of the people checked in, by registration, or null when this event has no tables. */
 export async function doorTables(eventId: string): Promise<Map<string, number> | null> {
   if (!UUID.test(eventId)) return null;
   return asViewer(async (c) => {
     if (!(await c.query<{ on: boolean }>("select public.door_tables_on($1) as on", [eventId])).rows[0].on) return null;
     return new Map((await c.query<{ registration_id: string; table_no: number }>("select * from public.door_tables($1)", [eventId])).rows.map((r) => [r.registration_id, r.table_no]));
   });
-}
-
-/** A free place for someone at the door who has none: the number, 0 when every table is full, null when not found. */
-export async function seatAtDoor(eventId: string, by: { reg?: string; code?: string }): Promise<number | null> {
-  if (!UUID.test(eventId) || (by.reg !== undefined && !UUID.test(by.reg))) return null;
-  return asViewer(async (c) => (await c.query<{ n: number | null }>("select public.seat_at_door($1, $2, $3) as n", [eventId, by.reg ?? null, by.code ?? null])).rows[0].n);
 }

@@ -3,12 +3,14 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vites
 const session = vi.hoisted(() => ({ id: null as string | null }));
 vi.mock("@/lib/session", () => ({ getViewer: vi.fn(async () => (session.id ? { id: session.id } : null)) }));
 
-import { assignTables, doorTable, doorTables, eventTables, lockSeat, moveSeat, myEventTable, resizeTable, seatAtDoor, showTables } from "@/lib/data/pg/event-tables";
+import { undoCheckin } from "@/lib/data/pg/admin-attention";
+import { eventsRepo } from "@/lib/data/pg/events";
+import { assignTables, doorSeat, doorTables, eventTables, lockSeat, moveSeat, myEventTable, resizeTable } from "@/lib/data/pg/event-tables";
 import { closePools } from "@/server/db";
 import { as, cleanupSince, dbNow, expectDenied, makeMember, service } from "./helpers";
 
-// Table numbers (PLAN D127, migration 0058): the admin spreads the registered members, members and door helpers see
-// numbers only once shown, a cancelled registration frees its seat, and a place is never filled twice.
+// Table numbers (PLAN D127, migration 0058): the admin spreads the registered members, a number
+// appears at check-in and not before, a cancelled registration frees its seat, and a place is never filled twice.
 let start: Date;
 let admin: string;
 let ev: string;
@@ -89,18 +91,6 @@ describe("the admin's spread", () => {
     expect(await moveSeat(ev, a.id, 3)).toBe("not_found");
   });
 
-  it("numbers shown for tables since removed do not carry over to a new layout", async () => {
-    const [a] = await many(1);
-    await assignTables(ev, { mode: "new", seats: 2, count: null });
-    await showTables(ev, true);
-    await moveSeat(ev, a.id, null);
-    expect(await resizeTable(ev, 1, 0)).toBe("ok");
-    await assignTables(ev, { mode: "new", seats: 2, count: null });
-    expect((await eventTables(ev)).shownAt).toBeNull();
-    session.id = a.member;
-    expect(await myEventTable(ev)).toBeNull();
-  });
-
   it("check-ins during a spread neither deadlock nor lose their table", async () => {
     const all = await many(12);
     await assignTables(ev, { mode: "new", seats: 4, count: null });
@@ -118,64 +108,105 @@ describe("the admin's spread", () => {
     expect((await assignTables(ev, { mode: "again" })).ok).toBe(false);
     expect(await moveSeat(ev, a.id, null)).toBe("not_found");
     expect(await lockSeat(ev, a.id, true)).toBe(false);
-    expect(await showTables(ev, true)).toBe(false);
     expect((await eventTables(ev)).tables).toEqual([]);
     expect((await as(a.member, "select * from event_seats")).rows).toEqual([]);
     await expectDenied(as(a.member, "insert into event_tables (event_id, no, seats) values ($1, 9, 9)", [ev]));
   });
 });
 
-describe("who sees a number", () => {
-  it("the member and the door only once shown; the member their own only", async () => {
+async function helperOf() {
+  const helper = await makeMember();
+  await service("insert into event_helpers (event_id, member_id) values ($1, $2)", [ev, helper]);
+  return helper;
+}
+
+describe("the number appears at check-in", () => {
+  it("not before, to the member and the door; the member their own only; an undone check-in hides it again", async () => {
     const [a, b] = await many(2);
-    const helper = await makeMember();
-    await service("insert into event_helpers (event_id, member_id) values ($1, $2)", [ev, helper]);
-    expect(await showTables(ev, true)).toBe(false); // nothing to show yet
-    await assignTables(ev, { mode: "new", seats: 2, count: null });
-    expect(await doorTable(ev, a.code)).toEqual({ on: true, no: 1 }); // an admin, before it is shown
+    const helper = await helperOf();
     session.id = a.member;
-    expect(await myEventTable(ev)).toBeNull();
-    session.id = helper;
-    expect(await doorTable(ev, a.code)).toEqual({ on: false, no: null });
-    expect(await doorTables(ev)).toBeNull();
-    await expectDenied(seatAtDoor(ev, { reg: a.id }));
+    expect(await myEventTable(ev)).toEqual({ on: false, in: false, no: null });
     session.id = admin;
-    expect(await showTables(ev, true)).toBe(true);
+    await assignTables(ev, { mode: "new", seats: 1, count: null });
+    const own = await seatOf(a.id);
     session.id = a.member;
-    expect(await myEventTable(ev)).toBe(1);
-    expect(await doorTable(ev, b.code)).toEqual({ on: false, no: null });
+    expect(await myEventTable(ev)).toEqual({ on: true, in: false, no: null });
     session.id = helper;
-    expect(await myEventTable(ev)).toBeNull();
-    expect((await doorTables(ev))?.get(b.id)).toBe(1);
+    expect(await myEventTable(ev)).toEqual({ on: false, in: false, no: null });
+    expect(await doorTables(ev)).toEqual(new Map());
+    expect(await eventsRepo.doorCheckin(ev, { code: a.code })).toMatchObject({ ok: true, already: false, table: own, reg: a.id });
+    expect(await eventsRepo.doorCheckin(ev, { reg: a.id })).toMatchObject({ ok: true, already: true, table: own });
+    expect(await doorTables(ev)).toEqual(new Map([[a.id, own]]));
+    session.id = a.member;
+    expect(await myEventTable(ev)).toEqual({ on: true, in: true, no: own });
+    expect(await doorTables(ev)).toBeNull();
+    session.id = b.member;
+    expect(await myEventTable(ev)).toEqual({ on: true, in: false, no: null });
+    session.id = admin;
+    expect(await undoCheckin(ev, a.id)).toBe(true);
+    session.id = a.member;
+    expect(await myEventTable(ev)).toEqual({ on: true, in: false, no: null });
+    expect(await seatOf(a.id)).toBe(own); // the admin's own choice stays
+  });
+
+  it("a second scan gives a table that came free, and never checks anyone in", async () => {
+    const [a, b] = await many(2);
+    const late = await reg();
+    const helper = await helperOf();
+    session.id = helper;
+    await eventsRepo.doorCheckin(ev, { code: a.code });
+    expect(await doorSeat(ev, a.code)).toEqual({ in: true });
+    session.id = admin;
+    await resizeTable(ev, 1, 1);
+    await moveSeat(ev, b.id, 1);
+    session.id = helper;
+    expect(await eventsRepo.doorCheckin(ev, { code: late.code })).toMatchObject({ ok: true, table: null });
+    session.id = late.member;
+    expect(await myEventTable(ev)).toEqual({ on: true, in: true, no: null });
+    session.id = admin;
+    await resizeTable(ev, 1, 2);
+    session.id = helper;
+    expect(await doorSeat(ev, late.code)).toEqual({ in: true, table: 1 });
+    expect(await doorSeat(ev, b.code)).toEqual({ in: false });
+    session.id = b.member;
+    expect(await myEventTable(ev)).toMatchObject({ in: false });
+    await expect(doorSeat(ev, a.code)).rejects.toMatchObject({ code: "42501" });
+  });
+
+  it("undoing a check-in gives back the place it took, unless the admin has since placed them", async () => {
+    const [a, b] = await many(2);
+    await resizeTable(ev, 1, 2);
+    for (const x of [a, b]) expect(await eventsRepo.checkin(ev, x.code)).toMatchObject({ ok: true, table: 1 });
+    await lockSeat(ev, b.id, true);
+    for (const x of [a, b]) expect(await undoCheckin(ev, x.id)).toBe(true);
+    expect([await seatOf(a.id), await seatOf(b.id)]).toEqual([null, 1]);
+  });
+
+  it("an event without tables checks in as before", async () => {
+    const [a] = await many(1);
+    expect(await eventsRepo.checkin(ev, a.code)).not.toHaveProperty("table");
+    expect(await doorTables(ev)).toBeNull();
   });
 
   it("a cancelled registration frees the seat, and registering again does not bring it back", async () => {
     const [a] = await many(2);
     await assignTables(ev, { mode: "new", seats: 2, count: null });
-    await showTables(ev, true);
-    session.id = a.member;
     await as(a.member, "select public.cancel_registration($1)", [ev]);
     expect(await seatOf(a.id)).toBeNull();
     await as(a.member, "select public.register_for_event($1)", [ev]);
-    expect(await myEventTable(ev)).toBeNull();
+    expect(await seatOf(a.id)).toBeNull();
   });
-});
 
-describe("a late guest at the door", () => {
-  it("takes a free place once, and two at the same time never share the last one", async () => {
+  it("someone without a table gets a free place; two at once never share the last one; when full, still checked in", async () => {
     await many(3);
     await assignTables(ev, { mode: "new", seats: 2, count: null });
-    await showTables(ev, true);
-    const helper = await makeMember();
-    await service("insert into event_helpers (event_id, member_id) values ($1, $2)", [ev, helper]);
-    const [x, y] = [await reg(), await reg()];
-    const wait = await reg("waitlist");
-    session.id = helper;
-    expect(await seatAtDoor(ev, { code: wait.code })).toBeNull();
-    const got = await Promise.all([seatAtDoor(ev, { reg: x.id }), seatAtDoor(ev, { code: y.code })]);
-    expect([...got].sort()).toEqual([0, 2]);
-    const seated = got[0] ? x : y;
-    expect(await seatAtDoor(ev, { reg: seated.id })).toBe(2);
+    const [x, y, wait] = [await reg(), await reg(), await reg("waitlist")];
+    session.id = await helperOf();
+    expect(await eventsRepo.doorCheckin(ev, { code: wait.code })).toMatchObject({ ok: false, reason: "waitlist" });
+    const got = await Promise.all([eventsRepo.doorCheckin(ev, { reg: x.id }), eventsRepo.doorCheckin(ev, { code: y.code })]);
+    expect(got.every((r) => r.ok)).toBe(true);
+    expect(got.map((r) => (r as { table: number | null }).table ?? 0).sort()).toEqual([0, 2]);
     expect((await service<{ n: number }>("select max(c)::int as n from (select count(*) as c from event_seats where event_id = $1 group by table_no) q", [ev])).rows[0].n).toBe(2);
+    await expectDenied(as(session.id, "select public.seat_guest($1)", [x.id])); // only checkin() calls it
   });
 });

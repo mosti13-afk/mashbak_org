@@ -12,10 +12,10 @@ import { fieldLabel } from "@/lib/member-labels";
 import { nameFor } from "@/lib/names";
 import { MAX_SEATS, MAX_TABLES, sizes, spread } from "@/lib/tables";
 import type { DropdownOption } from "@/lib/types";
-import { assignTablesAction, showTablesAction } from "@/server/actions/event-tables";
+import { assignTablesAction } from "@/server/actions/event-tables";
 
 // Admin, the event, Tables (PLAN D127, Mostafa 23 Dec 2026): seats per table, the result before anything is saved, the
-// spread, changes by hand, and the switch that shows the numbers to members and at the door.
+// spread, and changes by hand. The numbers appear by themselves at check-in.
 
 const whole = (s: string | undefined, max: number) => { const n = Number(s); return s && Number.isInteger(n) && n >= 1 && n <= max ? n : null; };
 
@@ -24,7 +24,7 @@ export async function TablesTab({ locale, id, cancel, dropdowns, q }: {
   q: { seats?: string; count?: string; seated?: string; error: boolean };
 }) {
   const L = tablesDict[locale].admin;
-  const { shownAt, tables, guests } = await eventTables(id);
+  const { tables, guests } = await eventTables(id);
   const without = guests.filter((g) => g.table_no === null).length;
   const seats = whole(q.seats, MAX_SEATS);
   const count = whole(q.count, MAX_TABLES);
@@ -80,7 +80,7 @@ export async function TablesTab({ locale, id, cancel, dropdowns, q }: {
       ) : (
         <>
           <section className="card flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5" data-testid="tables-bar">
-            <p className={`text-[14px] font-bold ${shownAt ? "text-green-deep" : "text-ink-2"}`} data-testid="tables-state">{shownAt ? L.shown : L.hidden}</p>
+            <p className="min-w-0 flex-1 basis-72 text-[14px] leading-6 text-ink-2" data-testid="tables-state">{L.state}</p>
             <div className="flex flex-wrap items-center gap-2">
               {without > 0 && (
                 <form action={assignTablesAction}>
@@ -89,16 +89,8 @@ export async function TablesTab({ locale, id, cancel, dropdowns, q }: {
                 </form>
               )}
               <ConfirmButton key={`again-${rendered}`} action={assignTablesAction} fields={{ ...fields, mode: "again" }} label={L.again} title={L.again} cancel={cancel}
-                body={shownAt ? `${L.againBody} ${L.againShown}` : L.againBody} triggerClass="btn btn-outline btn-sm max-lg:h-11" />
+                body={L.againBody} triggerClass="btn btn-outline btn-sm max-lg:h-11" />
               <a href={`${base}/csv?by=table`} download className="btn btn-outline btn-sm max-lg:h-11"><Download className="h-4 w-4" aria-hidden />{L.csv}</a>
-              {shownAt ? (
-                <form action={showTablesAction}>
-                  <input type="hidden" name="locale" value={locale} /><input type="hidden" name="id" value={id} /><input type="hidden" name="on" value="0" />
-                  <SubmitButton className="btn btn-outline btn-sm max-lg:h-11">{L.hide}</SubmitButton>
-                </form>
-              ) : (
-                <ConfirmButton action={showTablesAction} fields={{ ...fields, on: "1" }} label={L.show} title={L.show} body={L.showBody} cancel={cancel} triggerClass="btn btn-primary btn-sm max-lg:h-11" />
-              )}
             </div>
           </section>
           <TablesBoard locale={locale} eventId={id} tables={tables} L={L} close={uiClient[locale].close}
@@ -108,7 +100,7 @@ export async function TablesTab({ locale, id, cancel, dropdowns, q }: {
             }))} />
           <details className="card p-5 sm:p-6" open={plan !== null}>
             <summary className="min-h-11 cursor-pointer content-center font-bold text-navy">{L.layout}</summary>
-            <p className="mb-4 mt-1 text-[14px] leading-6 text-ink-2">{L.layoutHint}{shownAt ? ` ${L.againShown}` : ""}</p>
+            <p className="mb-4 mt-1 text-[14px] leading-6 text-ink-2">{L.layoutHint}</p>
             {form}
           </details>
         </>

@@ -3,7 +3,7 @@
     "admin": {
       "tab": "الطاولات",
       "setup": "توزيع المسجّلين على الطاولات",
-      "setupSub": "المسجّلون الآن: {n}. التوزيع يمزج المجالات والشركات، ويقرّب عدد النساء والرجال على كل طاولة. لا أحد يرى رقم الطاولة قبل إظهاره للأعضاء.",
+      "setupSub": "المسجّلون الآن: {n}. التوزيع يمزج المجالات والشركات، ويقرّب عدد النساء والرجال على كل طاولة. يظهر رقم الطاولة لكل شخص عند تسجيل حضوره، لا قبل ذلك.",
       "seats": "مقاعد كل طاولة",
       "count": "عدد الطاولات (اختياري)",
       "preview": "عرض النتيجة",
@@ -15,14 +15,8 @@
       "empty": "لا مسجّلين لتوزيعهم بعد.",
       "again": "إعادة التوزيع",
       "againBody": "تتغيّر الطاولات للجميع، ما عدا المثبّتين ومن سُجّل حضورهم.",
-      "againShown": "الأرقام ظاهرة للأعضاء الآن، ومن ينتقل يرى رقمه الجديد فورًا.",
       "layout": "تغيير حجم الطاولات",
       "layoutHint": "يعيد ترتيب الطاولات كلها ويوزّع من جديد. المثبّتون ومن سُجّل حضورهم يبقون في طاولاتهم.",
-      "hidden": "الأرقام ظاهرة لفريق الإدارة فقط",
-      "shown": "الأرقام ظاهرة للأعضاء وعند الباب",
-      "show": "إظهار للأعضاء",
-      "showBody": "يظهر رقم الطاولة على تذكرة كل مسجّل وعند مسح التذكرة. لا تُرسل أي رسالة.",
-      "hide": "إخفاء عن الأعضاء",
       "csv": "تنزيل القائمة حسب الطاولة",
       "none": "بدون طاولة",
       "noneSub": "من سجّل بعد التوزيع أو أُزيل من طاولته.",
@@ -48,21 +42,23 @@
       "left": "بقي بدون طاولة: {n}. لا مقاعد فارغة كافية، ويمكن إضافة طاولة أو رفع عدد المقاعد.",
       "errFull": "الطاولة مكتملة.",
       "errTaken": "على الطاولة أشخاص أكثر من هذا العدد.",
-      "err": "لم يُحفظ التغيير. يمكن المحاولة مرة أخرى."
+      "err": "لم يُحفظ التغيير. يمكن المحاولة مرة أخرى.",
+      "state": "رقم الطاولة يظهر لكل شخص عند تسجيل حضوره. من يصل بدون طاولة يحصل على مقعد فارغ."
     },
     "door": {
       "label": "رقم الطاولة",
       "table": "طاولة {n}",
       "none": "بدون طاولة بعد",
       "give": "إعطاء طاولة",
-      "full": "لا مقاعد فارغة على الطاولات. يمكن التوجّه إلى فريق مشبك."
+      "full": "لا مقاعد فارغة على الطاولات",
+      "later": "يظهر هنا عند تسجيل الحضور في الفعالية"
     }
   },
   "en": {
     "admin": {
       "tab": "Tables",
       "setup": "Seat registrants at tables",
-      "setupSub": "Registered now: {n}. People are mixed by field and company, with women and men as even as possible at every table. Nobody sees a table number until you show them to members.",
+      "setupSub": "Registered now: {n}. People are mixed by field and company, with women and men as even as possible at every table. Each person's table number appears when they are checked in, not before.",
       "seats": "Seats per table",
       "count": "Number of tables (optional)",
       "preview": "Show the result",
@@ -74,14 +70,8 @@
       "empty": "Nobody has registered yet.",
       "again": "Assign again",
       "againBody": "Everyone may change tables, except people who are locked or already checked in.",
-      "againShown": "Members see the numbers now, so anyone who moves sees the new number at once.",
       "layout": "Change table sizes",
       "layoutHint": "Lays out all the tables again and assigns everyone afresh. People who are locked or already checked in stay at their tables.",
-      "hidden": "Only admins see the numbers",
-      "shown": "Members and the door see the numbers",
-      "show": "Show to members",
-      "showBody": "The table number appears on every registrant's ticket and when a ticket is scanned. No message is sent.",
-      "hide": "Hide from members",
       "csv": "Download the list by table",
       "none": "No table yet",
       "noneSub": "People who registered after tables were assigned, or were taken off their table.",
@@ -107,21 +97,23 @@
       "left": "Still without a table: {n}. There are not enough free places; add a table or more seats.",
       "errFull": "That table is full.",
       "errTaken": "More people than that already sit at this table.",
-      "err": "The change was not saved. Please try again."
+      "err": "The change was not saved. Please try again.",
+      "state": "Each person's table number appears when they are checked in. Someone who arrives without a table gets a free place."
     },
     "door": {
       "label": "Table number",
       "table": "Table {n}",
       "none": "No table yet",
       "give": "Give a table",
-      "full": "No free places at the tables. Please ask the Mashbak team."
+      "full": "No free places at the tables",
+      "later": "Appears here once you are checked in at the event"
     }
   },
   "he": {
     "admin": {
       "tab": "שולחנות",
       "setup": "חלוקת הנרשמים לשולחנות",
-      "setupSub": "נרשמו עד עכשיו: {n}. החלוקה מערבבת תחומים וחברות, עם מספר נשים וגברים קרוב ככל האפשר בכל שולחן. אף אחד לא רואה מספר שולחן לפני ההצגה לחברי הקהילה.",
+      "setupSub": "נרשמו עד עכשיו: {n}. החלוקה מערבבת תחומים וחברות, עם מספר נשים וגברים קרוב ככל האפשר בכל שולחן. מספר השולחן מופיע לכל אחד ואחת בסימון ההגעה, ולא לפני כן.",
       "seats": "מקומות בכל שולחן",
       "count": "מספר שולחנות (לא חובה)",
       "preview": "הצגת התוצאה",
@@ -133,14 +125,8 @@
       "empty": "עדיין אין נרשמים לחלוקה.",
       "again": "חלוקה מחדש",
       "againBody": "השולחן יכול להשתנות לכולם, חוץ ממי שננעלו במקומם או שהגעתם כבר סומנה.",
-      "againShown": "המספרים מוצגים עכשיו, ומי שעוברים שולחן רואים מיד את המספר החדש.",
       "layout": "שינוי גודל השולחנות",
       "layoutHint": "מסדר מחדש את כל השולחנות ומחלק שוב. מי שננעלו במקומם או שהגעתם סומנה נשארים בשולחן שלהם.",
-      "hidden": "רק צוות הניהול רואה את המספרים",
-      "shown": "המספרים מוצגים לחברי הקהילה ובכניסה",
-      "show": "הצגה לחברי הקהילה",
-      "showBody": "מספר השולחן מופיע בכרטיס של כל הנרשמים ובסריקת הכרטיס. לא נשלחת הודעה.",
-      "hide": "הסתרה מחברי הקהילה",
       "csv": "הורדת הרשימה לפי שולחן",
       "none": "עדיין בלי שולחן",
       "noneSub": "מי שנרשמו אחרי החלוקה או הוסרו מהשולחן.",
@@ -166,14 +152,16 @@
       "left": "נשארו בלי שולחן: {n}. אין מספיק מקומות פנויים; אפשר להוסיף שולחן או מקומות.",
       "errFull": "השולחן מלא.",
       "errTaken": "כבר יושבים בשולחן יותר אנשים מזה.",
-      "err": "השינוי לא נשמר. אפשר לנסות שוב."
+      "err": "השינוי לא נשמר. אפשר לנסות שוב.",
+      "state": "מספר השולחן מופיע לכל אחד ואחת בסימון ההגעה. מי שמגיעים בלי שולחן מקבלים מקום פנוי."
     },
     "door": {
       "label": "מספר שולחן",
       "table": "שולחן {n}",
       "none": "עדיין בלי שולחן",
       "give": "שיבוץ לשולחן",
-      "full": "אין מקומות פנויים בשולחנות. אפשר לפנות לצוות משבק."
+      "full": "אין מקומות פנויים בשולחנות",
+      "later": "יופיע כאן אחרי סימון ההגעה באירוע"
     }
   }
 }
