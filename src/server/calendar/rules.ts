@@ -54,6 +54,29 @@ export function guestList(emails: (string | null | undefined)[]): { email: strin
   return [...seen].sort().map((email) => ({ email }));
 }
 
+/** A guest as Google returns it; responseStatus is their answer, and the other fields go back as they came. */
+export interface CalendarAttendee { email?: string; responseStatus?: string; [field: string]: unknown }
+
+// Gmail ignores dots and googlemail.com is gmail.com, so Google may return the address in its own form
+const mailbox = (email: string) => {
+  const [name, domain] = email.trim().toLowerCase().split("@");
+  return domain === "gmail.com" || domain === "googlemail.com" ? `${name.replaceAll(".", "")}@gmail.com` : `${name}@${domain}`;
+};
+
+/**
+ * The attendees to send. Google replaces the whole list, and a guest sent without an answer counts as not answered and
+ * is invited again, so guests already on the event go back exactly as Google has them. `changed` is false when nobody
+ * joins or leaves: then the list is not sent at all.
+ */
+export function mergeAttendees(guests: { email: string }[], current: CalendarAttendee[]): { attendees: CalendarAttendee[]; changed: boolean } {
+  const known = new Map(current.filter((a) => a.email).map((a) => [mailbox(a.email!), a]));
+  const wanted = new Map(guests.map((g) => [mailbox(g.email), g]));
+  return {
+    attendees: [...wanted].map(([box, g]) => known.get(box) ?? g),
+    changed: wanted.size !== current.length || [...wanted.keys()].some((box) => !known.has(box)),
+  };
+}
+
 export type CalendarAction = "none" | "create" | "update" | "guests" | "delete";
 
 /** What the sync does: nothing, create, update details and guests, guests only, or delete the calendar event. */

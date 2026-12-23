@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calendarAction, calendarDetails, detailsHash, guestList } from "@/server/calendar/rules";
+import { calendarAction, calendarDetails, detailsHash, guestList, mergeAttendees } from "@/server/calendar/rules";
 
 // PLAN D85: the shared Google Calendar event of a Mashbak event. Details, the hidden guest list, the guests and what
 // each sync does.
@@ -40,6 +40,26 @@ describe("calendarDetails", () => {
 describe("guestList", () => {
   it("lower-cases, removes duplicates and odd values, and sorts", () => {
     expect(guestList(["Rana@Example.com", "rana@example.com", null, "not-an-email", " omar@x.org "])).toEqual([{ email: "omar@x.org" }, { email: "rana@example.com" }]);
+  });
+});
+
+describe("mergeAttendees", () => {
+  const rana = { email: "rana@example.com", responseStatus: "accepted", comment: "see you" };
+  const omar = { email: "omar@x.org", responseStatus: "declined" };
+
+  it("keeps every answer when a guest joins, and the new guest has none yet", () => {
+    expect(mergeAttendees([{ email: "omar@x.org" }, { email: "new@x.org" }, { email: "rana@example.com" }], [rana, omar]))
+      .toEqual({ attendees: [omar, { email: "new@x.org" }, rana], changed: true });
+  });
+
+  it("removes only the guest who left", () => {
+    expect(mergeAttendees([{ email: "rana@example.com" }], [rana, omar])).toEqual({ attendees: [rana], changed: true });
+  });
+
+  it("sees no change in the same guests, also when Google writes the address its own way", () => {
+    const google = { email: "RanaK@gmail.com", responseStatus: "accepted" };
+    expect(mergeAttendees([{ email: "rana.k@googlemail.com" }], [google])).toEqual({ attendees: [google], changed: false });
+    expect(mergeAttendees([{ email: "a.b@x.org" }], [{ email: "ab@x.org" }]).changed).toBe(true); // dots count elsewhere
   });
 });
 

@@ -2,8 +2,8 @@ import "server-only";
 import { isProduction, SITE_URL } from "@/lib/env";
 import { withService } from "@/server/db";
 import { allowListed } from "@/server/notify/email";
-import { calendarConfigured, gcal } from "./google";
-import { calendarAction, calendarDetails, detailsHash, guestList, type CalendarAction, type CalendarSource } from "./rules";
+import { calendarConfigured, gcal, readCalendarEvent, type GcalResult } from "./google";
+import { calendarAction, calendarDetails, detailsHash, guestList, mergeAttendees, type CalendarAction, type CalendarSource } from "./rules";
 
 // Shared calendar invites (PLAN D85): the outbox cron (every minute) brings each marked event's Google Calendar event
 // in line with the database: created when the first seat is taken, guests added and removed, details updated, deleted
@@ -23,6 +23,19 @@ async function guestsOf(eventId: string): Promise<{ email: string }[]> {
   return guestList(rows.map((r) => r.email).filter((e) => isProduction || allowListed(e)));
 }
 
+/** Changes the calendar event, keeping the answer of every guest already on it. Sends nothing when there is nothing to change. */
+async function changeEvent(gcalId: string, guests: { email: string }[], details: object | null): Promise<GcalResult> {
+  for (let attempt = 1; ; attempt++) {
+    const now = await readCalendarEvent(gcalId);
+    if (!now.ok) return now;
+    const { attendees, changed } = mergeAttendees(guests, now.attendees);
+    if (!details && !changed) return { ok: true, status: 200, id: gcalId };
+    const res = await gcal("PATCH", gcalId, { ...details, ...(changed ? { attendees } : {}) }, now.etag);
+    // 412: a guest answered between the read and the change, so read again
+    if (res.status !== 412 || attempt === 3) return res;
+  }
+}
+
 /** Syncs one event; returns what it did. Throws on a Google or database error (the caller marks the event again). */
 export async function syncEventCalendar(eventId: string): Promise<CalendarAction> {
   const e = (await withService((c) => c.query<Row>(
@@ -36,8 +49,8 @@ export async function syncEventCalendar(eventId: string): Promise<CalendarAction
   const action = calendarAction({ published: e.status === "published", ended: e.ended, guests: guests.length, hasCalendarEvent: !!e.gcal_event_id, detailsChanged: hash !== e.gcal_hash });
   if (action === "none") return action;
   const res = action === "create" ? await gcal("POST", null, { ...details, attendees: guests })
-    : action === "update" ? await gcal("PATCH", e.gcal_event_id, { ...details, attendees: guests })
-    : action === "guests" ? await gcal("PATCH", e.gcal_event_id, { attendees: guests })
+    : action === "update" ? await changeEvent(e.gcal_event_id!, guests, details)
+    : action === "guests" ? await changeEvent(e.gcal_event_id!, guests, null)
     : await gcal("DELETE", e.gcal_event_id, null);
   if (!res.ok) {
     // The calendar event was deleted at Google by hand: start again with a new one
