@@ -3594,3 +3594,11 @@ Admin, the event, Tables (`admin`); the ticket, the door page and the scanner (`
 | `door.full` | لا مقاعد فارغة على الطاولات | No free places at the tables | אין מקומות פנויים בשולחנות |
 | `door.later` | يظهر هنا عند تسجيل الحضور في الفعالية | Appears here once you are checked in at the event | יופיע כאן אחרי סימון ההגעה באירוע |
 | admin-ops `auditActions.event.tables` | تعديل طاولات فعالية | Event tables changed | עדכון שולחנות של אירוע |
+
+## Home titles and FAQ reply time (D128, 23 Dec 2026)
+
+| Key | ar | en | he |
+|---|---|---|---|
+| site-pages `seo.home.title` | مشبك \| مجتمع كو-إمباكت للمهنيين والمهنيات العرب | Mashbak \| Co-Impact's community of Arab professionals | משבק \| קהילת אנשי ונשות מקצוע ערבים מבית קו-אימפקט |
+| FAQ "Is joining automatic", reply time (database, migration 0059) | يصل الرد خلال 5 إلى 7 أيام عمل. | You will hear back within 5 to 7 working days. | תשובה תתקבל בתוך 5 עד 7 ימי עבודה. |
+| FAQ "How will I know the result", reply time (database, migration 0059) | خلال 5 إلى 7 أيام عمل | within 5 to 7 working days | בתוך 5 עד 7 ימי עבודה |

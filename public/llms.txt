@@ -32,7 +32,7 @@
 - [Challenge Circle](https://mashbak.org/en/our_programs/challenge-circle): peer problem-solving of real work challenges
 - [Annual Conference](https://mashbak.org/en/our_programs/annual-conference): Mashbak's yearly gathering
 - [AccountNet, Accounting Hub](https://mashbak.org/en/our_programs/accountnet-accounting-hub): the accountants' forum
-- [LeadTech, High-Tech Club](https://mashbak.org/en/our_programs/leadtech-high-tech-club): a space for Arab professionals in high-tech
+- [LeadTek, High-Tech Club](https://mashbak.org/en/our_programs/leadtech-high-tech-club): a space for Arab professionals in high-tech
 - [Mentoring Program](https://mashbak.org/en/our_programs/mentoring-program): guidance from business leaders
 
 ## Other languages

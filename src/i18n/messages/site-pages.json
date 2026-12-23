@@ -20,7 +20,7 @@
     "seo": {
       "clicks": {"title": "كم كبسة لتكتب اسمك؟", "description": "اسمك على هاتف زمان: كم كبسة يحتاج؟ تجربة صغيرة من مؤتمر مشبك السنوي، الجمعة 15.1.27 في فندق جولدن كراون، الناصرة."},
       "snake": {"title": "لعبة الأفعى على هاتف زمان", "description": "لعبة الأفعى على هاتف زمان. أعلى نتيجة بين المسجّلين في مؤتمر مشبك السنوي تفوز بجائزة، الجمعة 15.1.27 في الناصرة."},
-      "home": { "title": "مشبك | مجتمع مهني يفتح لك الأبواب", "description": "مشبك مجتمع كو-إمباكت للمهنيين والمهنيات العرب من مختلف المجالات: لقاءات وبرامج، توصيات من داخل الشركات، وخطوات نحو الإدارة والقيادة." },
+      "home": { "title": "مشبك | مجتمع كو-إمباكت للمهنيين والمهنيات العرب", "description": "مشبك مجتمع كو-إمباكت للمهنيين والمهنيات العرب من مختلف المجالات: لقاءات وبرامج، توصيات من داخل الشركات، وخطوات نحو الإدارة والقيادة." },
       "about": { "title": "عن مشبك: مجتمع المهنيين والمهنيات العرب", "description": "مشبك هو مجتمع كو-إمباكت المهني، يجمع منذ 2017 مهنيين ومهنيات عربًا من مختلف المجالات حول الفعاليات والبرامج والتوصيات من داخل الشركات." },
       "programs": { "title": "برامج مشبك: تطوير مهني، قيادة وتشبيك", "description": "برامج مشبك المهنية: مسارات تساعد على الترقية وتغيير المسار المهني وزيادة التأثير." },
       "events": { "title": "فعاليات مشبك: لقاءات وورشات مهنية", "description": "لقاءات وورشات ومحاضرات من مشبك للمهنيين والمهنيات العرب، حضوريًا وأونلاين. هنا التواريخ والأماكن وطريقة التسجيل. معظمها للأعضاء." },
@@ -273,7 +273,7 @@
     "seo": {
       "clicks": {"title": "How many presses to type your name?", "description": "Your name on an old phone: how many presses does it take? A small game from the Mashbak annual conference, Friday 15.1.27 at the Golden Crown Hotel, Nazareth."},
       "snake": {"title": "Snake on an old phone", "description": "Snake on an old phone. The top score among those registered for the Mashbak annual conference wins a prize, Friday 15.1.27 in Nazareth."},
-      "home": { "title": "Mashbak | The professional community that opens doors", "description": "Co-Impact's community of Arab professionals in Israel, from every field: events, programs, referrals from inside companies and a path to leadership." },
+      "home": { "title": "Mashbak | Co-Impact's community of Arab professionals", "description": "Co-Impact's community of Arab professionals in Israel, from every field: events, programs, referrals from inside companies and a path to leadership." },
       "about": { "title": "About Mashbak, the community of Arab professionals", "description": "Mashbak is a professional community by Co-Impact. Since 2017 it brings together Arab professionals from all fields: events, programs and referrals." },
       "programs": { "title": "Mashbak programs: career growth and leadership", "description": "Mashbak's professional programs: tracks designed for promotion, career moves and greater impact." },
       "events": { "title": "Mashbak events: professional meetups and workshops", "description": "Meetups, workshops and talks by Mashbak for Arab professionals, in person and online. Dates, places and how to register. Most are for members." },
@@ -526,7 +526,7 @@
     "seo": {
       "clicks": {"title": "כמה לחיצות צריך כדי לכתוב את השם שלך?", "description": "השם שלך בטלפון של פעם: כמה לחיצות זה דורש? משחק קטן מהכנס השנתי של משבק, יום שישי 15.1.27 במלון גולדן קראון, נצרת."},
       "snake": {"title": "הנחש בטלפון של פעם", "description": "משחק הנחש בטלפון של פעם. התוצאה הגבוהה ביותר בין הרשומים לכנס השנתי של משבק זוכה בפרס, יום שישי 15.1.27 בנצרת."},
-      "home": { "title": "משבק | הקהילה המקצועית שפותחת דלתות", "description": "משבק היא קהילת אנשי ונשות מקצוע ערבים מבית קו-אימפקט, מכל התחומים: מפגשים ותוכניות, המלצות מתוך החברות ודרך לתפקידי ניהול והובלה." },
+      "home": { "title": "משבק | קהילת אנשי ונשות מקצוע ערבים מבית קו-אימפקט", "description": "משבק היא קהילת אנשי ונשות מקצוע ערבים מבית קו-אימפקט, מכל התחומים: מפגשים ותוכניות, המלצות מתוך החברות ודרך לתפקידי ניהול והובלה." },
       "about": { "title": "על משבק: קהילת אנשי ונשות המקצוע הערבים", "description": "משבק היא קהילה מקצועית מבית קו-אימפקט. מאז 2017 היא מחברת אנשי ונשות מקצוע ערבים מכל התחומים: אירועים, תוכניות והמלצות." },
       "programs": { "title": "תוכניות משבק: פיתוח קריירה ומנהיגות", "description": "התוכניות המקצועיות של משבק לאנשי ונשות מקצוע ערבים: מסלולים לקידום, מעבר תפקיד והגדלת השפעה." },
       "events": { "title": "אירועי משבק: מפגשים וסדנאות מקצועיות", "description": "מפגשים, סדנאות והרצאות של משבק לאנשי ונשות מקצוע ערבים, פנים אל פנים ואונליין. תאריכים, מקומות ואופן ההרשמה. רובם לחברות ולחברי הקהילה." },
