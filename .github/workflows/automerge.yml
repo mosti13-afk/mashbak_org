@@ -1,51 +1,89 @@
 # Merge only with Mustafa's yes: adding the label "merge-approved" to a pull request is that yes.
-# The workflow turns on GitHub auto-merge; GitHub then squash-merges as soon as the required
-# "checks" status (CI) is green. Removing the label cancels it, and any new commit removes the
-# label, so every change merged is the change that was approved.
+# The run waits for CI ("checks" and "integration") on the approved commit, then squash-merges exactly that commit.
+# Removing the label or pushing a new commit while it waits stops it, and a new commit removes the label.
+# To approve again (new commit, or CI was red), remove the label if it is there and add it.
+#
+# It does not use GitHub's own auto-merge: that stays on until something turns it off, and pull_request workflows
+# do not run while a pull request has a conflict, so a withdrawn yes could still have merged.
 #
 # Needs once:
-#   - Settings > General: "Allow auto-merge" on.
-#   - Settings > Branches: rule on main requiring the "checks" status.
 #   - Secret AUTOMERGE_TOKEN: a fine-grained token (this repo; Contents and Pull requests: write).
 #     A merge made with the built-in GITHUB_TOKEN does not start other workflows, so CI and
-#     Deploy would not run on main, so nothing would deploy.
+#     Deploy would not run on main, so nothing would deploy. Without the secret the label merges nothing.
 #   - Variable MERGE_APPROVERS (optional): GitHub logins allowed to approve, comma separated.
 #     Default: mosti13-afk.
+#
+# Uses pull_request, not pull_request_target: GitHub blocks the latter by default in public repositories since
+# 2 Dec 2026, and every run failed at startup. Pull requests from forks get no secrets, so they are skipped here.
 name: Auto-merge on approval
 
 on:
-  pull_request_target:
-    types: [labeled, unlabeled, synchronize]
+  pull_request:
+    types: [labeled, synchronize]
 
 permissions:
-  contents: write
+  checks: read
+  contents: read
   pull-requests: write
 
 jobs:
   automerge:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      ((github.event.action == 'labeled' && github.event.label.name == 'merge-approved') ||
+      (github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'merge-approved')))
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     # Never checks out or runs the pull request's code: it only calls the GitHub API.
     env:
-      GH_TOKEN: ${{ secrets.AUTOMERGE_TOKEN || secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       PR: ${{ github.event.pull_request.number }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
       REPO: ${{ github.repository }}
       SENDER: ${{ github.event.sender.login }}
       APPROVERS: ${{ vars.MERGE_APPROVERS || 'mosti13-afk' }}
     steps:
-      - name: Enable auto-merge
-        if: github.event.action == 'labeled' && github.event.label.name == 'merge-approved'
+      - name: New commits need a new yes
+        if: github.event.action == 'synchronize'
+        run: gh api -X DELETE "repos/$REPO/issues/$PR/labels/merge-approved" --silent
+      - name: Merge the approved commit once CI is green
+        if: github.event.action == 'labeled'
+        env:
+          MERGE_TOKEN: ${{ secrets.AUTOMERGE_TOKEN }}
         run: |
           if [[ ",${APPROVERS// /}," != *",${SENDER},"* ]]; then
             echo "$SENDER is not in MERGE_APPROVERS; removing the label."
-            gh pr edit "$PR" --remove-label merge-approved --repo "$REPO"
+            gh api -X DELETE "repos/$REPO/issues/$PR/labels/merge-approved" --silent
             exit 0
           fi
-          gh pr merge "$PR" --auto --squash --repo "$REPO"
-      - name: Cancel auto-merge
-        if: github.event.action == 'unlabeled' && github.event.label.name == 'merge-approved'
-        run: gh pr merge "$PR" --disable-auto --repo "$REPO" || true
-      - name: New commits need a new yes
-        if: github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'merge-approved')
-        run: |
-          gh pr edit "$PR" --remove-label merge-approved --repo "$REPO"
-          gh pr merge "$PR" --disable-auto --repo "$REPO" || true
+          if [[ -z "$MERGE_TOKEN" ]]; then
+            echo "::warning::AUTOMERGE_TOKEN is not set, so nothing is merged: that merge would not deploy. Merge by hand."
+            exit 0
+          fi
+          # A failed API call counts as "not known yet" and is tried again on the next round.
+          for _ in $(seq 80); do
+            # CI runs once for the push and once for the pull request, each with the jobs "checks" and "integration".
+            ci=$(gh api "repos/$REPO/commits/$HEAD_SHA/check-runs?per_page=100" --jq '
+              [.check_runs[] | select(.name == "checks" or .name == "integration")]
+              | if any(.[]; .status == "completed" and .conclusion != "success") then "red"
+                elif ([.[].name] | unique | length) == 2 and all(.[]; .status == "completed") then "green"
+                else "waiting" end') || ci=unknown
+            # Read after CI, so a yes withdrawn meanwhile counts.
+            pr=$(gh api "repos/$REPO/pulls/$PR" --jq \
+              '"\(.state) \(.head.sha) \(any(.labels[]; .name == "merge-approved"))"') || pr=unknown
+            if [[ "$pr" != unknown && "$pr" != "open $HEAD_SHA true" ]]; then
+              echo "Merged, closed, changed or no longer approved; nothing to do."
+              exit 0
+            fi
+            if [[ "$ci" == red ]]; then
+              echo "::warning::CI is not green, so nothing is merged. Once it is, remove the label and add it again."
+              exit 0
+            fi
+            if [[ "$ci" == green && "$pr" != unknown ]]; then
+              GH_TOKEN="$MERGE_TOKEN" gh api -X PUT "repos/$REPO/pulls/$PR/merge" \
+                -f merge_method=squash -f sha="$HEAD_SHA" --jq .message
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "::warning::CI did not finish in time, so nothing is merged. Once it is green, remove the label and add it again."
