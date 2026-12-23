@@ -141,7 +141,8 @@ export async function doorCheckin(f: FormData): Promise<void> {
   revalidatePath("/", "layout");
   const kind = res.ok ? (res.already ? "dup" : "ok") : res.reason === "waitlist" ? "waitlist" : "bad";
   // Only the result kind and the code travel in the URL; the page reads the name from the ticket again
-  redirect(reg.success ? `${b}?result=${kind}` : `${b}?result=${kind}${kind === "bad" ? "" : `&code=${encodeURIComponent(code.data!.code)}`}`);
+  const done = reg.success ? reg.data : res.ok ? res.reg : undefined; // the row whose table the page shows (D127)
+  redirect(reg.success ? `${b}?result=${kind}&done=${done}` : `${b}?result=${kind}${kind === "bad" ? "" : `&code=${encodeURIComponent(code.data!.code)}${done ? `&done=${done}` : ""}`}`);
 }
 
 /** Activity "Updates": opening one notification marks that one as read, so the count drops by one without "mark all

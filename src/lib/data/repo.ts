@@ -60,7 +60,8 @@ export interface SyncedJobRow {
 export interface DoorRow { id: string; name_ar: string | null; name_en: string | null; checked_in_at: string | null }
 
 export type CheckinResult =
-  | { ok: true; already: boolean; name: string }
+  /** table (PLAN D127): the guest's table number, null when no place is free, and reg, their registration; both left out when the event has no tables */
+  | { ok: true; already: boolean; name: string; table?: number | null; reg?: string }
   | { ok: false; reason: "not_found" }
   | { ok: false; reason: "waitlist"; name: string };
 

@@ -4,6 +4,7 @@ import { Check, QrCode, Search, X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
+import type { TablesDict } from "@/i18n/event-tables";
 import { fmtTime } from "@/lib/format";
 import { confirmTicket, scanTicket } from "@/server/actions/door-scan";
 import { buzz } from "@/lib/haptics";
@@ -19,13 +20,18 @@ import { buzz } from "@/lib/haptics";
 export interface ScannerLabels {
   scan: string; hint: string; starting: string; denied: string; looking: string; failed: string; another: string; byName: string;
   close: string; confirm: string; ok: string; dup: string; bad: string; waitlist: string; counted: string;
+  tables: TablesDict["door"];
 }
+
+/** The ticket's table (PLAN D127): undefined when the event has no tables, null when no place is free. */
+type Table = number | null | undefined;
 
 type State =
   | { s: "starting" | "scanning" | "looking" | "nocamera" | "bad" | "failed" }
   | { s: "found"; code: string; name: string }
-  | { s: "ok" | "waitlist"; name: string }
-  | { s: "dup"; name: string; at: string | null };
+  | { s: "ok"; name: string; table: Table }
+  | { s: "waitlist"; name: string }
+  | { s: "dup"; name: string; at: string | null; table: Table };
 
 type Detector = { detect(src: CanvasImageSource): Promise<{ rawValue: string }[]> };
 type DetectorClass = { new (o: { formats: string[] }): Detector; getSupportedFormats?: () => Promise<string[]> };
@@ -35,6 +41,8 @@ type Reader = (video: HTMLVideoElement) => Promise<string | null>;
 const SAME_TICKET_MS = 6000;
 const READ_EVERY_MS = 160;
 const AFTER_OK_MS = 1400;
+/** With a table number on the screen, long enough to read it out to the guest (D127). */
+const AFTER_TABLE_MS = 4000;
 /** What a ticket can hold: the door link or the bare 16-character code. Anything else in front of the camera (a poster's
  *  QR, a Wi-Fi code) is passed over without asking the server and without stopping the camera (review of D97). */
 const TICKETISH = /(?:^|[/=?&#\s])[0-9a-f]{4}\s?[0-9a-f]{4}\s?[0-9a-f]{4}\s?[0-9a-f]{4}\s*$/i;
@@ -183,7 +191,10 @@ export function DoorScanner({ locale, eventId, labels, checked, total, byName, t
       if (t.kind === "bad") return setState({ s: "bad" });
       last.current = { code: t.code, at: Date.now() };
       if (t.state === "waitlist") return setState({ s: "waitlist", name: t.name });
-      if (t.state === "in") return setState({ s: "dup", name: t.name, at: t.at });
+      if (t.state === "in") {
+        if (t.table) changed.current = true; // it may have been given just now: the list behind shows it on closing
+        return setState({ s: "dup", name: t.name, at: t.at, table: t.table });
+      }
       setState({ s: "found", code: t.code, name: t.name });
     } catch {
       setState({ s: "failed" });
@@ -201,7 +212,7 @@ export function DoorScanner({ locale, eventId, labels, checked, total, byName, t
       else {
         changed.current = true;
         if (r.checked !== undefined && r.total !== undefined) setCount({ checked: r.checked, total: r.total });
-        setState(r.kind === "ok" ? { s: "ok", name: r.name } : { s: "dup", name: r.name, at: null });
+        setState(r.kind === "ok" ? { s: "ok", name: r.name, table: r.table } : { s: "dup", name: r.name, at: null, table: r.table });
       }
     } catch {
       setState({ s: "failed" });
@@ -210,6 +221,7 @@ export function DoorScanner({ locale, eventId, labels, checked, total, byName, t
     }
   };
 
+  const tableName = (n: number) => labels.tables.table.replace("{n}", String(n));
   const again = () => {
     if (stream.current) setState({ s: "scanning" });
     else void startCamera();
@@ -239,16 +251,19 @@ export function DoorScanner({ locale, eventId, labels, checked, total, byName, t
     return () => clearInterval(timer);
   }, [state.s, lookUp]);
 
+  const noTable = "table" in state && state.table === null;
+  const hasTable = "table" in state && !!state.table;
   // After a confirmed ticket the camera reads again on its own; the confirm button takes the focus so Enter confirms, and
   // after a refused ticket "Another ticket" does
   useEffect(() => {
     if (state.s === "found") confirmBtn.current?.focus();
     // D116 (UI-25): a refused ticket buzzes twice, so the helper at the door feels it without looking
     if (state.s === "dup" || state.s === "waitlist" || state.s === "bad" || state.s === "failed") { againBtn.current?.focus(); buzz("error"); }
-    if (state.s !== "ok") return;
-    const t = setTimeout(() => setState((cur) => (cur.s === "ok" ? { s: "scanning" } : cur)), AFTER_OK_MS);
+    if (state.s === "ok") againBtn.current?.focus(); // there only with a table: the helper can move on at once
+    if (state.s !== "ok" || noTable) return; // no free place: stay until the helper has read it
+    const t = setTimeout(() => setState((cur) => (cur.s === "ok" ? { s: "scanning" } : cur)), hasTable ? AFTER_TABLE_MS : AFTER_OK_MS);
     return () => clearTimeout(t);
-  }, [state.s]);
+  }, [state.s, noTable, hasTable]);
 
   // A hidden tab lets the camera go; coming back asks for it again
   useEffect(() => {
@@ -319,6 +334,9 @@ export function DoorScanner({ locale, eventId, labels, checked, total, byName, t
                   </span>
                 </p>
               )}
+              {"table" in state && state.table !== undefined && (
+                <p className="mt-3 text-center text-[28px] font-bold leading-9 text-navy" data-testid="scan-table">{state.table ? tableName(state.table) : labels.tables.full}</p>
+              )}
             </div>
             {state.s === "found" && (
               <>
@@ -326,7 +344,7 @@ export function DoorScanner({ locale, eventId, labels, checked, total, byName, t
                 <button type="button" disabled={busy} onClick={again} className="btn btn-ghost w-full">{labels.another}</button>
               </>
             )}
-            {(state.s === "dup" || state.s === "waitlist" || state.s === "bad" || state.s === "failed") && (
+            {((state.s === "ok" && state.table !== undefined) || state.s === "dup" || state.s === "waitlist" || state.s === "bad" || state.s === "failed") && (
               <button ref={againBtn} type="button" onClick={again} className="btn btn-primary btn-lg w-full" data-testid="scan-again">{labels.another}</button>
             )}
           </div>

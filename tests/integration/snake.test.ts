@@ -121,8 +121,12 @@ describe("snake runs", () => {
     await playedFor(st.runId, 60_000);
     const first = await biteSnake({ runId: st.runId, ticks: s.tick, turns });
     expect(first.ok).toBe(true);
-    // A claimed bite on a step where nothing was collected.
-    expect(await biteSnake({ runId: st.runId, ticks: s.tick + 1, turns })).toEqual({ ok: false, reason: "invalid" });
+    // A claimed bite on a step where nothing was collected. About one run in 200 the next person appears right in front
+    // of the snake, so the very next step is a real bite: then the claim is for the step after it.
+    if (!first.ok) return;
+    const next = step({ ...s, body: [...s.body], walls: [...s.walls], spawns: first.spawns });
+    const nothing = next.last === "food" ? s.tick + 2 : s.tick + 1;
+    expect(await biteSnake({ runId: st.runId, ticks: nothing, turns })).toEqual({ ok: false, reason: "invalid" });
     // Other turns for the steps already fixed.
     const rewritten: Turn[] = turns.length ? [[turns[0][0], ((turns[0][1] + 1) % 4) as Dir], ...turns.slice(1)] : [[1, 0]];
     expect(await biteSnake({ runId: st.runId, ticks: s.tick + 3, turns: rewritten })).toEqual({ ok: false, reason: "invalid" });

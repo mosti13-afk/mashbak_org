@@ -1,5 +1,6 @@
 import { chromium, expect, test, type Browser, type Page } from "@playwright/test";
 import dict from "../../src/i18n/messages/app-dictionary.json";
+import tables from "../../src/i18n/messages/event-tables.json";
 import guidance from "../../src/i18n/messages/guidance.json";
 import { sql } from "./db";
 import { fakeCameraArgs, qrVideo } from "./fake-camera";
@@ -68,12 +69,18 @@ test.describe.serial("the door scanner and the search by name", () => {
     await expect(ph.getByTestId("scan-result")).toContainText(T.checkinDup, { timeout: 15_000 });
     await expect(ph.getByTestId("scan-result")).toContainText(nameA);
     await expect(ph.getByTestId("scan-count")).toContainText("1 / 2");
+    // D127: with tables, someone who came in before there were any gets a place when scanned again
+    await sql("insert into event_tables (event_id, no, seats) values ($1, 7, 2)", [ev]);
+    await ph.getByTestId("scan-again").click();
+    await expect(ph.getByTestId("scan-table")).toHaveText(tables.ar.door.table.replace("{n}", "7"), { timeout: 20_000 });
     await expectNoOverflow(ph, [360, 390]);
     // Closing lets the camera go and the page behind shows the new count
     await ph.getByTestId("scan-close").click();
     await expect(state(ph)).not.toHaveAttribute("open", "");
     expect(await ph.locator("[data-testid=door-scanner] video").evaluate((v: HTMLVideoElement) => v.srcObject)).toBeNull();
     await expect(ph.getByTestId("door-count")).toContainText("1 / 2");
+    await expect(ph.getByTestId("door-table")).toHaveText(tables.ar.door.table.replace("{n}", "7"));
+    await sql("delete from event_tables where event_id = $1", [ev]); // the tests below run without tables
   });
 
   test("only the two scanner pages may use the camera", async ({ request }) => {

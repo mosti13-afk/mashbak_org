@@ -12,6 +12,7 @@ import { communityDict, memberDict } from "@/i18n/member";
 import guidance from "@/i18n/messages/guidance.json";
 import { EventSurvey } from "@/components/app/EventSurvey";
 import { repo } from "@/lib/data";
+import { myEventTable } from "@/lib/data/pg/event-tables";
 import { fieldLabel, listLabel } from "@/lib/member-labels";
 import { pageLocale, sp, type SearchParams } from "@/lib/page";
 import { requireMember } from "@/lib/session";
@@ -60,9 +61,11 @@ export default async function AppEvent({ params, searchParams }: { params: Promi
   const upcoming = e.status === "published" && !hasEnded(e.ends_at);
   const going = upcoming && e.registered_count >= GOING_MIN ? await repo.eventGoing(e.id, v.id).catch(() => []) : [];
   const mine = e.my_registration?.status === "registered" || e.my_registration?.status === "attended";
+  // The table number on the ticket, once the member is checked in (D127); the ticket never fails because of it
+  const table = mine ? await myEventTable(e.id).catch(() => undefined) : undefined;
   return (
     <>
-      <EventDetail e={e} locale={locale} t={t} viewer={v} backHref={`/${locale}/app/events`} member={{ C: communityDict[locale], notice }}
+      <EventDetail e={e} table={table} locale={locale} t={t} viewer={v} backHref={`/${locale}/app/events`} member={{ C: communityDict[locale], notice }}
         going={upcoming && e.registered_count >= GOING_MIN && <GoingCard people={going} total={e.registered_count} viewer={v} viewerCounted={mine} locale={locale} href={`/${locale}/app/events/${e.id}/going`} />}
         extra={(door || e.snake_game) && (
           <>

@@ -419,7 +419,7 @@ export type AuditAction =
   | "program.save" | "program.delete" | "faq.save" | "faq.delete" | "review.save" | "review.delete"
   | "dropdown.save" | "dropdown.approve" | "dropdown.delete" | "template.save" | "template.reset"
   | "notify.test" | "message.reply" | "message.replied" | "message.spam" | "message.not_spam" | "message.spam_deleted"
-  | "event.save" | "event.delete" | "event.checkin" | "event.promote" | "job.update" | "job.delete"
+  | "event.save" | "event.delete" | "event.checkin" | "event.promote" | "event.tables" | "job.update" | "job.delete"
   | "company.save" | "company.delete" | "member.delete"
   | "company.sync" | "broadcast.send"
   | "phone.verify" | "account.open_by_phone" | "whatsapp.optout" | "members.export" | "cv.view"
