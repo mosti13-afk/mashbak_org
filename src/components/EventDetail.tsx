@@ -76,10 +76,12 @@ function memberAction(e: EventWithStats, locale: Locale, t: Dict, C: CommunityDi
   );
 }
 
-export async function EventDetail({ e, locale, t, viewer, backHref, member, extra, going }: {
+export async function EventDetail({ e, locale, t, viewer, backHref, member, extra, going, table }: {
   e: EventWithStats; locale: Locale; t: Dict; viewer: Profile | null; backHref: string; member?: MemberMode;
   /** "Who's coming" (D124), right under the date, place and seats; given only when it shows (from the 3rd registration) */
   going?: ReactNode;
+  /** The viewer's table number, shown on the ticket (D127) */
+  table?: number | null;
   /** Shown under the ticket and above the room kept for the phone's action bar, so the bar never covers it (the door
    *  helper's link was hidden under the waitlist bar on a phone: D97) */
   extra?: ReactNode;
@@ -158,7 +160,7 @@ export async function EventDetail({ e, locale, t, viewer, backHref, member, extr
       )}
 
       {member && viewer && reg && holds && (
-        <Ticket e={e} reg={reg} locale={locale} name={displayName(viewer, locale)}
+        <Ticket e={e} reg={reg} locale={locale} name={displayName(viewer, locale)} table={table}
           labels={{ ticket: t.events.ticket, hint: t.events.ticketHint, attended: t.events.attended, code: member.C.events.code, qrAlt: member.C.events.qrAlt, online: t.events.online }} />
       )}
 

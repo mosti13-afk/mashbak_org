@@ -4,18 +4,21 @@ import { notFound } from "next/navigation";
 import { DeleteButton } from "@/components/admin/DeleteButton";
 import { DoorScanner } from "@/components/app/DoorScanner";
 import { EventForm } from "@/components/admin/EventForm";
+import { TablesTab } from "@/components/admin/TablesTab";
 import { StackTable } from "@/components/admin/StackTable";
 import { BackLink, EmptyState, SearchBox } from "@/components/shell/page";
 import { Avatar, Notice, PageHeader, StatusBadge, Tabs } from "@/components/ui";
 import { Dialog, SubmitButton } from "@/components/ui/client";
 import { adminDict, fmtA } from "@/i18n/admin";
 import { opsDict } from "@/i18n/admin-ops";
+import { tablesDict } from "@/i18n/event-tables";
 import { isLocale, tr } from "@/i18n/config";
 import type { Metadata } from "next";
 import { adminPageTitle } from "@/lib/admin-meta";
 import { matchesRegistration } from "@/lib/admin-search";
 import { repo } from "@/lib/data";
 import { memberPhones, UNDO_CHECKIN_MS } from "@/lib/data/pg/admin-attention";
+import { doorTable } from "@/lib/data/pg/event-tables";
 import { displayName, fmtDateTime, fmtTime } from "@/lib/format";
 import { pageLocale, sp, type SearchParams } from "@/lib/page";
 import { CheckinSchema } from "@/lib/schemas/admin-ops";
@@ -29,7 +32,7 @@ import guidance from "@/i18n/messages/guidance.json";
 import uiClient from "@/i18n/messages/ui-client.json";
 import { eventError } from "../errors";
 
-const TABS = ["registrations", "attendance", "checkin", "survey", "details"] as const;
+const TABS = ["registrations", "attendance", "tables", "checkin", "survey", "details"] as const;
 type Tab = (typeof TABS)[number];
 
 // Admin event (D4, CL-11), ported from H/06-source-code/src/app/[locale]/admin/events/[id]/page.tsx. Tabs: Registrations
@@ -66,6 +69,7 @@ export default async function AdminEvent({ params, searchParams }: { params: Pro
   const hidden = <><input type="hidden" name="locale" value={locale} /><input type="hidden" name="id" value={id} /></>;
   const parsed = code ? CheckinSchema.safeParse({ event_id: id, code }) : null;
   const preview = tab === "checkin" && parsed?.success ? await repo.checkinPreview(id, parsed.data.code) : null;
+  const seat = preview && parsed?.success ? await doorTable(id, parsed.data.code) : null;
   const [programs, settings] = tab === "details" ? await Promise.all([repo.listPrograms({ all: true }), repo.getSettings()]) : [[], null];
   // The survey after the event (Mostafa, 13 Nov 2026): answers stay anonymous here, only the numbers and the texts
   const survey = tab === "survey" ? await repo.surveyResults(id) : null;
@@ -116,10 +120,16 @@ export default async function AdminEvent({ params, searchParams }: { params: Pro
       <Tabs items={[
         { href: `${b}?tab=registrations`, label: E.registrations, active: tab === "registrations", count: active.length },
         { href: `${b}?tab=attendance`, label: OE.confirmTab, active: tab === "attendance" },
+        { href: `${b}?tab=tables`, label: tablesDict[locale].admin.tab, active: tab === "tables" },
         { href: `${b}?tab=checkin`, label: OE.doorTab, active: tab === "checkin" },
         { href: `${b}?tab=survey`, label: SV.adminTitle, active: tab === "survey" },
         { href: `${b}?tab=details`, label: E.details, active: tab === "details" },
       ]} />
+
+      {tab === "tables" && (
+        <TablesTab locale={locale} id={id} cancel={t.common.cancel} dropdowns={await repo.listDropdowns().catch(() => [])}
+          q={{ seats: sp(q.seats), count: sp(q.count), seated: sp(q.seated), error: sp(q.t) === "error" }} />
+      )}
 
       {tab === "attendance" && stats && (
         <div className="mx-auto max-w-4xl space-y-4" data-testid="attendance">
@@ -275,7 +285,7 @@ export default async function AdminEvent({ params, searchParams }: { params: Pro
       {tab === "checkin" && (
         <div className="mx-auto max-w-lg space-y-4">
           {/* R27: the confirmation comes from the ticket as stored (checked in), never from the URL */}
-          {result === "ok" && preview?.checked_in_at && <Notice>{t.admin.checkinOk}: <span dir="auto">{preview.name}</span></Notice>}
+          {result === "ok" && preview?.checked_in_at && <Notice>{t.admin.checkinOk}: <span dir="auto">{preview.name}</span>{seat?.no ? <> · {fmtA(tablesDict[locale].door.table, { n: seat.no })}</> : null}</Notice>}
           {result === "dup" && preview?.checked_in_at && <Notice tone="amber">{t.admin.checkinDup}: <span dir="auto">{preview.name}</span></Notice>}
           {(result === "waitlist" || (preview && !result && preview.status === "waitlist")) && preview?.status === "waitlist" && (
             <Notice tone="amber">{E.checkinWaitlist}: <span dir="auto">{preview.name}</span></Notice>
@@ -286,6 +296,7 @@ export default async function AdminEvent({ params, searchParams }: { params: Pro
               <h2 className="label">{E.confirmCheckin}</h2>
               <div className="flex min-w-0 items-center justify-between gap-3">
                 <span className="min-w-0 break-words text-[16px] font-bold" dir="auto">{preview.name}</span>
+                {seat?.on && <span className="badge badge-navy shrink-0" data-testid="checkin-table">{seat.no ? fmtA(tablesDict[locale].door.table, { n: seat.no }) : tablesDict[locale].door.none}</span>}
                 <StatusBadge status={preview.status} label={S[preview.status]} />
               </div>
               {preview.checked_in_at && (
@@ -302,7 +313,7 @@ export default async function AdminEvent({ params, searchParams }: { params: Pro
             labels={{
               scan: D.scan, hint: D.scanHint, starting: D.scanStarting, denied: D.scanDenied, looking: D.scanLooking, failed: D.scanFailed, another: D.scanAnother,
               byName: D.byName, close: uiClient[locale].close, confirm: t.admin.checkin, ok: t.admin.checkinOk, dup: t.admin.checkinDup, bad: t.admin.checkinBad,
-              waitlist: D.waitlist, counted: t.admin.checkedIn,
+              waitlist: D.waitlist, counted: t.admin.checkedIn, tables: tablesDict[locale].door,
             }} />
           <form action={checkinTicket} className="card space-y-4 p-5 text-center sm:p-6">
             <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-[20px] bg-navy text-white"><QrCode className="h-6 w-6" aria-hidden /></span>

@@ -3,6 +3,7 @@ import QRCode from "qrcode";
 import type { Locale } from "@/i18n/config";
 import { tr } from "@/i18n/config";
 import { SITE_URL } from "@/lib/env";
+import { tablesDict } from "@/i18n/event-tables";
 import { fmtDate, fmtTime } from "@/lib/format";
 import type { EventItem, Registration } from "@/lib/types";
 
@@ -18,8 +19,10 @@ export function checkinUrl(locale: Locale, eventId: string, code: string): strin
 /** 16 characters in groups of 4, read left to right in every locale. */
 export const groupCode = (code: string) => (code.match(/.{1,4}/g) ?? [code]).join(" ");
 
-export async function Ticket({ e, reg, locale, name, labels }: {
+export async function Ticket({ e, reg, locale, name, table, labels }: {
   e: EventItem; reg: Registration; locale: Locale; name: string;
+  /** The member's table number, once the admin shows it (PLAN D127) */
+  table?: number | null;
   labels: { ticket: string; hint: string; attended: string; code: string; qrAlt: string; online: string };
 }) {
   const qr = await QRCode.toDataURL(checkinUrl(locale, e.id, reg.checkin_code), { margin: 1, width: 480, color: { dark: "#062a40", light: "#ffffff" } });
@@ -41,7 +44,13 @@ export async function Ticket({ e, reg, locale, name, labels }: {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={qr} alt={labels.qrAlt} width={240} height={240} className="h-[240px] w-[240px] max-w-full" data-testid="ticket-qr" />
         <p className="mt-4 break-words text-center text-[16px] font-bold text-ink" dir="auto">{name}</p>
-        <p className="mt-1 text-[12px] text-ink-2">{labels.code}</p>
+        {table ? (
+          <p className="mt-3 flex w-full items-center justify-between gap-3 rounded-[20px] bg-mint-soft px-5 py-3 text-green-deep" data-testid="ticket-table">
+            <span className="text-[14px]">{tablesDict[locale].door.label}</span>
+            <span className="text-[28px] font-bold leading-none" dir="ltr">{table}</span>
+          </p>
+        ) : null}
+        <p className="mt-3 text-[12px] text-ink-2">{labels.code}</p>
         <p className="font-mono text-[16px] tracking-[0.15em] text-ink" dir="ltr" data-testid="ticket-code">{groupCode(reg.checkin_code)}</p>
         <p className="mt-3 text-center text-[14px] text-ink-2">{reg.status === "attended" ? labels.attended : labels.hint}</p>
       </div>

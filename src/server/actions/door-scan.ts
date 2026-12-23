@@ -3,19 +3,23 @@
 import { z } from "zod";
 import { defaultLocale, locales } from "@/i18n/config";
 import { repo } from "@/lib/data";
+import { doorTable } from "@/lib/data/pg/event-tables";
 import { CheckinSchema } from "@/lib/schemas/admin-ops";
 import { requireMember } from "@/lib/session";
 
 // The door scanner (PLAN D97; Mostafa, 23 Nov 2026: "it keeps the camera open... I scan one person, I confirm it's him,
 // and it opens the camera back"). The scanner stays on one page, so these two actions answer with data instead of a
 // redirect. Who may look a ticket up or confirm it is decided where it always was: door_preview() and checkin() admit an
-// admin or a door helper of this event (at_door) and nobody else. A helper learns a name and a state, never more.
+// admin or a door helper of this event (at_door) and nobody else. A helper learns a name, a state and the
+// table number once it is shown (D127), never more.
 
 const Input = z.object({ locale: z.enum(locales).catch(defaultLocale), eventId: z.string(), raw: z.string().max(600) });
 
 export type ScannedTicket =
   /** `code` is the ticket's own 16 characters, read out of whatever the camera saw (the door link or the bare code) */
-  | { kind: "ticket"; code: string; name: string; state: "ready" | "in" | "waitlist"; at: string | null }
+  | { kind: "ticket"; code: string; name: string; state: "ready" | "in" | "waitlist"; at: string | null;
+      /** PLAN D127: the table number, null when this person has none; left out while the event has no tables to show */
+      table?: number | null }
   | { kind: "bad" };
 
 export type ConfirmedTicket =
@@ -44,7 +48,8 @@ export async function scanTicket(input: { locale: string; eventId: string; raw: 
   if (!t) return { kind: "bad" };
   const p = await repo.doorPreview(t.event_id, t.code); // null when not at the door or no such ticket
   if (!p) return { kind: "bad" };
-  return { kind: "ticket", code: t.code, name: p.name, state: p.status === "waitlist" ? "waitlist" : p.checked_in_at ? "in" : "ready", at: p.checked_in_at };
+  const seat = await doorTable(t.event_id, t.code).catch(() => null); // the check-in never waits on the tables
+  return { kind: "ticket", code: t.code, name: p.name, state: p.status === "waitlist" ? "waitlist" : p.checked_in_at ? "in" : "ready", at: p.checked_in_at, ...(seat?.on && { table: seat.no }) };
 }
 
 /**

@@ -4,8 +4,10 @@ import { Check, QrCode, Search, X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
+import type { TablesDict } from "@/i18n/event-tables";
 import { fmtTime } from "@/lib/format";
 import { confirmTicket, scanTicket } from "@/server/actions/door-scan";
+import { giveTable } from "@/server/actions/event-tables";
 import { buzz } from "@/lib/haptics";
 
 /* The door scanner (PLAN D97; Mostafa, 23 Nov 2026). One button opens the camera inside the page; it stays open from one
@@ -19,13 +21,18 @@ import { buzz } from "@/lib/haptics";
 export interface ScannerLabels {
   scan: string; hint: string; starting: string; denied: string; looking: string; failed: string; another: string; byName: string;
   close: string; confirm: string; ok: string; dup: string; bad: string; waitlist: string; counted: string;
+  tables: TablesDict["door"];
 }
+
+/** The ticket's table (PLAN D127): undefined while the event has no tables to show, null when this person has none. */
+type Table = number | null | undefined;
 
 type State =
   | { s: "starting" | "scanning" | "looking" | "nocamera" | "bad" | "failed" }
-  | { s: "found"; code: string; name: string }
-  | { s: "ok" | "waitlist"; name: string }
-  | { s: "dup"; name: string; at: string | null };
+  | { s: "found"; code: string; name: string; table: Table }
+  | { s: "ok"; name: string; table: Table }
+  | { s: "waitlist"; name: string }
+  | { s: "dup"; name: string; at: string | null; table: Table };
 
 type Detector = { detect(src: CanvasImageSource): Promise<{ rawValue: string }[]> };
 type DetectorClass = { new (o: { formats: string[] }): Detector; getSupportedFormats?: () => Promise<string[]> };
@@ -107,6 +114,7 @@ export function DoorScanner({ locale, eventId, labels, checked, total, byName, t
   const [state, setState] = useState<State>({ s: "starting" });
   const [count, setCount] = useState({ checked, total });
   const [busy, setBusy] = useState(false);
+  const [full, setFull] = useState(false);
 
   const stopCamera = useCallback(() => {
     generation.current++;
@@ -183,14 +191,33 @@ export function DoorScanner({ locale, eventId, labels, checked, total, byName, t
       if (t.kind === "bad") return setState({ s: "bad" });
       last.current = { code: t.code, at: Date.now() };
       if (t.state === "waitlist") return setState({ s: "waitlist", name: t.name });
-      if (t.state === "in") return setState({ s: "dup", name: t.name, at: t.at });
-      setState({ s: "found", code: t.code, name: t.name });
+      if (t.state === "in") return setState({ s: "dup", name: t.name, at: t.at, table: t.table });
+      setState({ s: "found", code: t.code, name: t.name, table: t.table });
+      setFull(false);
     } catch {
       setState({ s: "failed" });
     }
   }, [locale, eventId]);
 
-  const confirm = async (code: string) => {
+  // Someone without a table takes a free place, only on this button
+  const seat = async (code: string) => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      const r = await giveTable({ locale, eventId, code });
+      if (r.no !== null) {
+        changed.current = true;
+        setState((cur) => (cur.s === "found" && cur.code === code ? { ...cur, table: r.no } : cur));
+      } else if (r.full) setFull(true);
+      else setState({ s: "failed" });
+    } catch {
+      setState({ s: "failed" });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const confirm = async (code: string, table: Table) => {
     if (busy) return;
     setBusy(true);
     try {
@@ -201,7 +228,7 @@ export function DoorScanner({ locale, eventId, labels, checked, total, byName, t
       else {
         changed.current = true;
         if (r.checked !== undefined && r.total !== undefined) setCount({ checked: r.checked, total: r.total });
-        setState(r.kind === "ok" ? { s: "ok", name: r.name } : { s: "dup", name: r.name, at: null });
+        setState(r.kind === "ok" ? { s: "ok", name: r.name, table } : { s: "dup", name: r.name, at: null, table });
       }
     } catch {
       setState({ s: "failed" });
@@ -210,6 +237,7 @@ export function DoorScanner({ locale, eventId, labels, checked, total, byName, t
     }
   };
 
+  const tableName = (n: number) => labels.tables.table.replace("{n}", String(n));
   const again = () => {
     if (stream.current) setState({ s: "scanning" });
     else void startCamera();
@@ -306,6 +334,9 @@ export function DoorScanner({ locale, eventId, labels, checked, total, byName, t
               {state.s === "looking" && <p className="text-center text-[16px] text-ink-2">{labels.looking}</p>}
               {state.s === "nocamera" && <p className="text-center text-[16px] leading-7 text-ink-2" data-testid="scan-nocamera">{labels.denied}</p>}
               {state.s === "found" && <p className="break-words text-center text-[20px] font-bold leading-8 text-ink" dir="auto" data-testid="scan-name">{state.name}</p>}
+              {state.s === "found" && state.table !== undefined && (
+                <p className="mt-1 text-center text-[20px] font-bold text-green-deep" data-testid="scan-table">{state.table ? tableName(state.table) : full ? labels.tables.full : labels.tables.none}</p>
+              )}
               {(state.s === "ok" || state.s === "dup" || state.s === "waitlist" || state.s === "bad" || state.s === "failed") && (
                 <p className={`flex items-start justify-center gap-2 rounded-[20px] px-4 py-3 text-center text-[16px] font-bold leading-7 ${tone}`} data-testid="scan-result">
                   {state.s === "ok" && <Check className="mt-1 h-5 w-5 shrink-0" aria-hidden />}
@@ -316,13 +347,15 @@ export function DoorScanner({ locale, eventId, labels, checked, total, byName, t
                     {state.s === "bad" && labels.bad}
                     {state.s === "failed" && labels.failed}
                     {"name" in state && <>: <span dir="auto">{state.name}</span></>}
+                    {"table" in state && state.table ? <> · {tableName(state.table)}</> : null}
                   </span>
                 </p>
               )}
             </div>
             {state.s === "found" && (
               <>
-                <button ref={confirmBtn} type="button" disabled={busy} onClick={() => void confirm(state.code)} className="btn btn-primary btn-lg w-full" data-testid="scan-confirm">{labels.confirm}</button>
+                <button ref={confirmBtn} type="button" disabled={busy} onClick={() => void confirm(state.code, state.table)} className="btn btn-primary btn-lg w-full" data-testid="scan-confirm">{labels.confirm}</button>
+                {state.table === null && !full && <button type="button" disabled={busy} onClick={() => void seat(state.code)} className="btn btn-outline w-full" data-testid="scan-give-table">{labels.tables.give}</button>}
                 <button type="button" disabled={busy} onClick={again} className="btn btn-ghost w-full">{labels.another}</button>
               </>
             )}
