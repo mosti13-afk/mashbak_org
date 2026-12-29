@@ -5,7 +5,7 @@ import { editMember, memberDetail } from "@/server/admin/member-detail";
 import { canSignInAsMember } from "@/server/auth/gate";
 import { linkIdentity } from "@/server/auth/identity";
 import { closePools, withService } from "@/server/db";
-import { makeMember, service } from "./helpers";
+import { makeMember, service, newPhone } from "./helpers";
 
 // PLAN D115 (Mostafa, 3 Dec 2026: "Build them"; security review of D114).
 afterAll(async () => {
@@ -13,7 +13,7 @@ afterAll(async () => {
 });
 
 const mail = () => `d115-${randomUUID().slice(0, 8)}@mashbak.test`;
-const form = (email: string, phone = "+972501150115") => ({
+const form = (email: string, phone = newPhone()) => ({
   full_name: "Second Try", email, phone, headline: "Engineer", years_experience: 5, motivation: "", age_confirmed: true, locale: "en" as const,
 });
 const applied = (email: string) => service<{ status: string }>("select status::text as status from applications where lower(email) = lower($1) order by created_at", [email]);

@@ -3609,3 +3609,11 @@ Mustafa asked for the Snake game as its own card on member Home, with a better b
 | Key | ar | en | he | Reason |
 |---|---|---|---|---|
 | `snake.cardButton` | دخول المنافسة | Enter the contest | כניסה לתחרות | Changed from «لعب الأفعى» / "Play Snake" / «משחק הנחש». A noun phrase in standard Arabic that fits everyone, and it says what the button does. Shown on member Home and on the event page |
+
+## One account per phone number (D129, 29 Dec 2026)
+
+| Key | ar | en | he |
+|---|---|---|---|
+| public-site `application.errors.phone` | رقم الهاتف هذا مسجّل لدينا مع بريد إلكتروني آخر. يمكنك تسجيل الدخول بذلك البريد، أو التواصل معنا إذا لم يكن لديك حساب. | This phone number is already registered with a different email. You can sign in with that email, or contact us if you don't have an account. | מספר הטלפון הזה כבר רשום אצלנו עם כתובת מייל אחרת. אפשר להיכנס עם אותה כתובת, או לפנות אלינו אם אין לך חשבון. |
+| admin-ops `members.page.phoneTaken` | رقم الهاتف هذا مستخدم لحساب آخر | This phone number belongs to another account | מספר הטלפון הזה שייך לחשבון אחר |
+| channels `status.taken` | رقم الهاتف هذا موثّق في حساب آخر. إذا كان الرقم لك، يمكنك التواصل معنا. | This phone number is already confirmed on another account. If it is yours, please contact us. | מספר הטלפון הזה כבר מאומת בחשבון אחר. אם המספר שלך, אפשר לפנות אלינו. |

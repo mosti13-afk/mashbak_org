@@ -25,3 +25,10 @@ export async function sql<T = Record<string, unknown>>(text: string, params?: un
     await c.end();
   }
 }
+
+/** A mobile number of its own for each applicant email (PLAN D129: the join form takes a number once). */
+export function phoneFor(email: string): string {
+  let h = 0;
+  for (const ch of email) h = (h * 31 + ch.charCodeAt(0)) % 10_000_000;
+  return `+97255${String(h).padStart(7, "0")}`;
+}

@@ -2,7 +2,7 @@ import { expect, test, type Page, type TestInfo } from "@playwright/test";
 import { E2E_ENV } from "../../playwright.config";
 import dict from "../../src/i18n/messages/app-dictionary.json";
 import site from "../../src/i18n/messages/public-site.json";
-import { clearRateLimits, sql } from "./db";
+import { clearRateLimits, phoneFor, sql } from "./db";
 
 // Joining (e2e flows 1 and 2; V3, V4, D1, CL-5, CL-6; docs/plans/M2.md task A2.5). The three Playwright projects share
 // mashbak_e2e, so every email and typed value carries the project name.
@@ -28,7 +28,7 @@ async function pick(page: Page, name: string, typed?: string) {
 async function fillPerson(page: Page, email: string, o: { city?: string; dob?: string } = {}) {
   await page.locator('input[name="full_name"]').fill("Rana Test");
   await page.locator('input[name="email"]').fill(email);
-  await page.locator('input[type="tel"]').fill("050-441-1004");
+  await page.locator('input[type="tel"]').fill(phoneFor(email).replace("+972", "0"));
   await pick(page, "city", o.city);
   await page.locator('input[name="date_of_birth"]').fill(o.dob ?? "1994-06-15");
   await pick(page, "academic_title");
@@ -133,7 +133,7 @@ test("a full application is stored, confirmed and notified; a second one with th
   for (const s of A.confirmation.steps) await expect(page.getByTestId("application-submitted").locator("ol")).toContainText(s);
 
   const row = await appRow(email);
-  expect(row).toMatchObject({ status: "pending", whatsapp_opt_in: true, sms_opt_in: false, referral_source: null, locale: "en", phone: "+972504411004", linkedin_url: "https://linkedin.com/in/rana-test" });
+  expect(row).toMatchObject({ status: "pending", whatsapp_opt_in: true, sms_opt_in: false, referral_source: null, locale: "en", phone: phoneFor(email), linkedin_url: "https://linkedin.com/in/rana-test" });
   // The new city became a suggestion for admins
   expect(await sql("select status, is_active from dropdown_options where type = 'CITY' and key = $1", [city])).toEqual([{ status: "pending", is_active: false }]);
   expect(await logRows("application_received", email)).toHaveLength(1);
@@ -152,6 +152,7 @@ test("the news consent is optional: an application without it is stored with new
   expect(await sql("select news_consent from applications where email = $1", [email])).toEqual([{ news_consent: false }]);
   const yes = emailFor(test.info(), "news");
   await apply(page, yes);
+  await expect(page).toHaveURL(/\/en\/application\?ok=1$/); // stored before it is read
   expect(await sql("select news_consent from applications where email = $1", [yes])).toEqual([{ news_consent: true }]);
 });
 
@@ -166,6 +167,23 @@ test("an accepted applicant who applies again is pointed to sign-in, and no seco
   await expect(page).toHaveURL(/\/en\/application\?error=member$/);
   await expect(alert(page, A.errors.member)).toBeVisible();
   expect(await sql("select 1 from applications where email = $1", [email])).toHaveLength(1);
+});
+
+test("a phone number that is already with us under another email is refused, however it is written (D129)", async ({ page }) => {
+  const first = emailFor(test.info(), "phone-a");
+  const second = emailFor(test.info(), "phone-b");
+  await sql(
+    `insert into applications (full_name, email, phone, headline, years_experience, motivation, age_confirmed, status, reviewed_at)
+     values ('Same Phone', $1, $2, 'Engineer', 5, '', true, 'approved', now())`,
+    [first, phoneFor(second).replace("+972", "00972")],
+  );
+  await apply(page, second);
+  await expect(page).toHaveURL(/\/en\/application\?error=phone$/);
+  const notice = alert(page, A.errors.phone);
+  await expect(notice).toBeVisible();
+  await expect(notice.getByRole("link", { name: site.en.login.title })).toHaveAttribute("href", "/en/login");
+  await expect(notice.locator('a[href="/en/contact"]')).toBeVisible();
+  expect(await appRow(second)).toBeUndefined();
 });
 
 test("a filled honeypot shows success and stores nothing", async ({ page }) => {
@@ -209,7 +227,7 @@ test("admin approves; the applicant signs in with the email code and lands in th
   await expect(applicant).toHaveURL(/\/en\/app$/);
   await expect(applicant.getByTestId("onboarding")).toBeVisible();
   const profile = await sql<{ status: string; headline: string; phone: string }>("select status, headline, phone from profiles where lower(email) = $1", [email]);
-  expect(profile).toEqual([{ status: "active", headline: "Data Analyst", phone: "+972504411004" }]);
+  expect(profile).toEqual([{ status: "active", headline: "Data Analyst", phone: phoneFor(email) }]);
   await ctx.close();
 });
 

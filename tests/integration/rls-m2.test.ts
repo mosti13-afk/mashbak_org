@@ -8,7 +8,7 @@ import { repo } from "@/lib/data";
 import { getViewer } from "@/lib/session";
 import { closePools } from "@/server/db";
 import { demoId, DEMO_ADMIN_ID } from "@/server/seed/demo";
-import { as, expectDenied, makeMember, service } from "./helpers";
+import { as, expectDenied, makeMember, service, newPhone } from "./helpers";
 
 // RLS matrix, M2 slice (docs/plans/M2.md task B6; migration 0002 changes; docs/specs/09-testing-qa.md CL-5).
 const viewer = vi.mocked(getViewer);
@@ -23,7 +23,7 @@ beforeAll(async () => {
 afterAll(closePools);
 
 const application = (email: string) => ({
-  full_name: "Race Test", email, phone: "+972500001111", headline: "Engineer", years_experience: 3, motivation: "M", age_confirmed: true, locale: "ar",
+  full_name: "Race Test", email, phone: newPhone(), headline: "Engineer", years_experience: 3, motivation: "M", age_confirmed: true, locale: "ar",
 });
 
 describe("applications (decision 9)", () => {

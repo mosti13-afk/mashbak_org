@@ -30,7 +30,7 @@ import { submitApplication, reviewApplication } from "@/server/actions/apply";
 import { submitContact } from "@/server/actions/contact";
 import { closePools } from "@/server/db";
 import { onApplicationSubmitted, onContact } from "@/server/notify/hooks";
-import { makeMember, service } from "./helpers";
+import { makeMember, service, newPhone } from "./helpers";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const email = (tag: string) => `${tag}-${randomUUID().slice(0, 8)}@mashbak.test`;
@@ -40,7 +40,7 @@ const form = (o: Record<string, string>) => {
   return f;
 };
 const applicationForm = (e: string) => form({
-  locale: "en", full_name: "Lina Haddad", email: e, phone: "050-441-1004", city: "حيفا", date_of_birth: "1995-04-02", academic_title: "bachelor",
+  locale: "en", full_name: "Lina Haddad", email: e, phone: newPhone(), city: "حيفا", date_of_birth: "1995-04-02", academic_title: "bachelor",
   gender: "female", headline: "Data Analyst", company: "Intel", years: "3-5", sector: "technology", is_manager: "false",
   linkedin_url: "linkedin.com/in/lina-haddad", motivation: "", referral_source: "", whatsapp_opt_in: "on", privacy: "on", channels_consent: "on",
 });

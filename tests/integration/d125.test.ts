@@ -9,7 +9,7 @@ import { audienceFilter } from "@/lib/data/pg/map";
 import { getViewer } from "@/lib/session";
 import { closePools } from "@/server/db";
 import { DEMO_ADMIN_ID } from "@/server/seed/demo";
-import { cleanupSince, dbNow, makeMember, service } from "./helpers";
+import { cleanupSince, dbNow, makeMember, service, newPhone } from "./helpers";
 
 // PLAN D125 (21 Dec 2026): up to three fields of work, in the application and in the profile.
 const viewer = vi.mocked(getViewer);
@@ -45,7 +45,7 @@ describe("a third field of work", () => {
   it("travels from the application to the profile at first sign-in", async () => {
     const addr = `d125-${randomUUID().slice(0, 8)}@mashbak.test`;
     expect(await repo.createApplication({
-      full_name: "X", email: addr, phone: "+972500000000", headline: "H", sector: f1, sector_2: f2, sector_3: f3,
+      full_name: "X", email: addr, phone: newPhone(), headline: "H", sector: f1, sector_2: f2, sector_3: f3,
       years_experience: 5, motivation: "", age_confirmed: true,
     })).toBe("ok");
     const id = (await service<{ id: string }>("select id from applications where email = $1", [addr])).rows[0].id;

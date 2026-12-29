@@ -8,7 +8,7 @@ import { ConfirmVerifySchema, StartVerifySchema } from "@/lib/schemas/verify";
 import { formInput } from "@/lib/schemas/shared";
 import { requireMember } from "@/lib/session";
 import { verifyChannels } from "@/server/notify/providers/select";
-import { cancelPhoneVerification, confirmPhoneVerification, startPhoneVerification } from "@/server/notify/verify";
+import { cancelPhoneVerification, confirmPhoneVerification, phoneVerifiedByOther, startPhoneVerification } from "@/server/notify/verify";
 
 // Phone verification actions (docs/plans/M5.md section 2 "Server actions", decision 9; spec 6.2, A3), ported from
 // H/06-source-code/src/app/actions.ts lines 406 to 455. The reference keeps the pending number and the simulated code in
@@ -16,7 +16,7 @@ import { cancelPhoneVerification, confirmPhoneVerification, startPhoneVerificati
 // what the member typed when the server refuses (lesson f); each rendered start form carries a nonce (lesson a).
 
 export type PhoneVerifyState = {
-  error?: "invalid" | "rate" | "failed" | "bad" | "expired" | "locked";
+  error?: "invalid" | "taken" | "rate" | "failed" | "bad" | "expired" | "locked";
   /** The number (start) or code (confirm) as typed, so a refused submit keeps it. */
   phone?: string;
   code?: string;
@@ -46,6 +46,7 @@ export async function startPhoneVerify(prev: PhoneVerifyState, f: FormData): Pro
     const phoneBad = parsed.error.issues.some((i) => i.path[0] === "phone");
     return { error: phoneBad ? "invalid" : "failed", phone, channel, n };
   }
+  if (await phoneVerifiedByOther(v.id, parsed.data.phone).catch(() => false)) return { error: "taken", phone, channel, n };
   const r = await startPhoneVerification(v.id, parsed.data.phone, parsed.data.channel, parsed.data.nonce);
   if (!r.ok) return { error: r.error, phone, channel, n };
   revalidatePath(page(locale));
