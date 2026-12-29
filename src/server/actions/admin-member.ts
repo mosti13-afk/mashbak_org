@@ -36,6 +36,7 @@ export async function adminEditMember(f: FormData): Promise<void> {
   const res = await editMember(admin.id, d.id, { full_name_ar: d.full_name_ar, full_name_en: d.full_name_en, email: d.email, phone });
   if (res.result === "not_found") redirect(`/${locale}/admin/members?error=1`);
   if (res.result === "email_taken") redirect(`${page}?error=email`);
+  if (res.result === "phone_taken") redirect(`${page}?error=phone_taken`);
   revalidatePath("/", "layout");
   redirect(`${page}?saved=1`);
 }

@@ -9,7 +9,7 @@ import { getViewer } from "@/lib/session";
 import { closePools } from "@/server/db";
 import { demoId, DEMO_ADMIN_ID, DEMO_MEMBER_ID } from "@/server/seed/demo";
 import { defaultSettings } from "@/server/seed/content";
-import { makeMember, service } from "./helpers";
+import { makeMember, service, newPhone } from "./helpers";
 
 // The M2 repo methods (docs/plans/M2.md task B2) against the seed. getViewer is mocked; RLS decides the rest.
 // Every admin write leaves exactly one audit_log row with the right action (decision 10).
@@ -125,7 +125,7 @@ describe("dropdowns", () => {
 
 describe("applications and contact messages", () => {
   const input = (email: string) => ({
-    full_name: "Test Applicant", email, phone: "+972500009999", city: "Haifa", headline: "Engineer", company: "Acme", sector: "Software",
+    full_name: "Test Applicant", email, phone: newPhone(), city: "Haifa", headline: "Engineer", company: "Acme", sector: "Software",
     years_experience: 4, linkedin_url: null, motivation: "Hello", referral_source: "event", age_confirmed: true, date_of_birth: "1990-01-01",
     gender: "female" as const, academic_title: "bachelor", is_manager: false, mentoring_participated: false, locale: "he", whatsapp_opt_in: false, sms_opt_in: false,
   });

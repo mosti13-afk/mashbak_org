@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import guidance from "../../src/i18n/messages/guidance.json";
 import ops from "../../src/i18n/messages/admin-ops.json";
-import { clearRateLimits, sql } from "./db";
+import { clearRateLimits, phoneFor, sql } from "./db";
 import { createMember, e2eEmail, expectNoOverflow, signInAs } from "./members";
 
 // PLAN D90: Home asks once about community news on WhatsApp; the answer sticks. Admin > Members > one member corrects
@@ -51,10 +51,10 @@ test("admin corrects a member's phone on the member page", async ({ browser }, i
   await expect(page.getByRole("alert").filter({ hasText: P.badPhone })).toBeVisible();
   await expect(page.getByLabel(P.nameEn)).toHaveValue(`Salma ${tag}`);
 
-  await page.getByLabel(P.phone).fill("050-119-0092");
+  await page.getByLabel(P.phone).fill(phoneFor(who).replace("+972", "0"));
   await page.getByRole("button", { name: P.save }).click();
   await expect(page.getByRole("status").filter({ hasText: P.saved })).toBeVisible();
   const [row] = await sql<{ phone: string; full_name_en: string }>("select phone, full_name_en from profiles where id = $1", [id]);
-  expect(row).toEqual({ phone: "+972501190092", full_name_en: `Salma ${tag}` });
+  expect(row).toEqual({ phone: phoneFor(who), full_name_en: `Salma ${tag}` });
   await page.context().close();
 });

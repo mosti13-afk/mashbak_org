@@ -61,7 +61,7 @@ export default async function AdminMember({ params, searchParams }: Params & { s
       <BackLink href={`/${locale}/admin/members`} label={P.back} />
       <PageHeader title={name} sub={[m.headline, m.company].filter(Boolean).join(" · ") || undefined} />
       {sp(q.saved) && <Notice>{P.saved}</Notice>}
-      {error === "email" ? <Notice tone="red">{P.emailTaken}</Notice> : error === "phone" ? <Notice tone="red">{P.badPhone}</Notice> : error ? <Notice tone="red">{adminDict[locale].ui.error}</Notice> : null}
+      {error === "email" ? <Notice tone="red">{P.emailTaken}</Notice> : error === "phone" ? <Notice tone="red">{P.badPhone}</Notice> : error === "phone_taken" ? <Notice tone="red">{P.phoneTaken}</Notice> : error ? <Notice tone="red">{adminDict[locale].ui.error}</Notice> : null}
 
       <div className="grid gap-5 lg:grid-cols-[1.3fr_1fr] [&>*]:min-w-0">
         <section className="card p-4" data-testid="member-edit">

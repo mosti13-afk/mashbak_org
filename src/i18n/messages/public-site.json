@@ -284,6 +284,7 @@
         "age": "يجب أن يكون عمرك 18 عامًا أو أكثر.",
         "dup": "يوجد طلب قيد المراجعة بهذا البريد.",
         "member": "هذا البريد الإلكتروني مرتبط بعضوية قائمة في مشبك. يمكنك تسجيل الدخول مباشرة.",
+        "phone": "رقم الهاتف هذا مسجّل لدينا مع بريد إلكتروني آخر. يمكنك تسجيل الدخول بذلك البريد، أو التواصل معنا إذا لم يكن لديك حساب.",
         "rate": "محاولات كثيرة في وقت قصير. يمكن المحاولة بعد قليل."
       },
       "countryCode": "رمز الدولة",
@@ -624,6 +625,7 @@
         "age": "You must be 18 or older.",
         "dup": "An application with this email is already under review.",
         "member": "This email already belongs to a Mashbak member. You can sign in directly.",
+        "phone": "This phone number is already registered with a different email. You can sign in with that email, or contact us if you don't have an account.",
         "rate": "Too many attempts. You can try again later."
       },
       "countryCode": "Country code",
@@ -964,6 +966,7 @@
         "age": "יש להיות בני 18 ומעלה.",
         "dup": "קיימת בקשה בבדיקה עם האימייל הזה.",
         "member": "כתובת המייל הזו כבר שייכת לחשבון במשבק. אפשר להיכנס ישירות.",
+        "phone": "מספר הטלפון הזה כבר רשום אצלנו עם כתובת מייל אחרת. אפשר להיכנס עם אותה כתובת, או לפנות אלינו אם אין לך חשבון.",
         "rate": "יותר מדי ניסיונות. אפשר לנסות שוב מאוחר יותר."
       },
       "countryCode": "קידומת מדינה",

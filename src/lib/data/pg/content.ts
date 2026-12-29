@@ -226,6 +226,8 @@ export const contentRepo: Pick<
     try {
       return await asAnon(async (c) => {
         if ((await c.query<{ d: boolean }>("select application_duplicate($1) as d", [a.email])).rows[0].d) return "duplicate" as const;
+        // PLAN D129: one account per phone number too
+        if ((await c.query<{ t: boolean }>("select application_phone_taken($1) as t", [a.phone])).rows[0].t) return "phone" as const;
         await c.query(
           `insert into applications (full_name, email, phone, city, headline, company, sector, sector_2, sector_3, years_experience, linkedin_url, motivation,
                                      referral_source, age_confirmed, date_of_birth, gender, academic_title, is_manager,

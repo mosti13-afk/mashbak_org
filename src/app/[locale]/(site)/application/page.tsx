@@ -106,6 +106,9 @@ export default async function Application({ params, searchParams }: { params: Pr
   // "member": the email already belongs to a member (decision 9 counts it as a duplicate), who is pointed to sign-in
   const error = err === "member"
     ? <>{E.member}{" "}<Link href={loginPath(locale)} className="flex min-h-11 w-fit items-center underline underline-offset-2">{t.login.title}</Link></>
+    // "phone": the number is already with us under another email (PLAN D129)
+    : err === "phone"
+    ? <>{E.phone}{" "}<span className="flex flex-wrap gap-x-5"><Link href={loginPath(locale)} className="flex min-h-11 w-fit items-center underline underline-offset-2">{t.login.title}</Link><Link href={`/${locale}/contact`} className="flex min-h-11 w-fit items-center underline underline-offset-2">{t.nav.contact}</Link></span></>
     : err === "age" ? E.age : err === "dup" ? E.dup : err === "rate" ? E.rate : err ? E.invalid : undefined;
   return (
     <>
