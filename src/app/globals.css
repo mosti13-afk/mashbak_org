@@ -303,6 +303,9 @@ body {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
+/* /attending: the phone's model on the story card, drawn on a canvas (Rubik, OFL, Latin only) */
+@font-face { font-family: "Card Rubik"; src: url("/media/attending/rubik-medium.woff2") format("woff2"); font-display: swap; }
+
 /* ---------- /how-many-clicks (KeypadGame): the photographed phone, the screen drawn on top of it, and the light behind a pressed key.
    The phone photo sits on the page's paper grey (#e9eae6) and fades into it at the edges. ---------- */
 

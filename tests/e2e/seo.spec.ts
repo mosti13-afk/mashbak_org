@@ -4,7 +4,7 @@ import { sql } from "./db";
 // X5, docs/plans/M2.md decision 7 and task A1.6.
 
 const BASE = "http://localhost:3100";
-const PAGES = ["", "/about", "/our_programs", "/our_programs/career-boost", "/events", "/faq", "/contact", "/policy", "/terms", "/accessibility", "/how-many-clicks"];
+const PAGES = ["", "/about", "/our_programs", "/our_programs/career-boost", "/events", "/faq", "/contact", "/policy", "/terms", "/accessibility", "/how-many-clicks", "/attending"];
 
 test.describe("SEO", () => {
   test.skip(({ isMobile }) => isMobile, "server output; the desktop project is enough");
@@ -17,7 +17,7 @@ test.describe("SEO", () => {
         await expect(page.locator(`link[rel="alternate"][hreflang="${lang}"]`), `${p} ${lang}`).toHaveAttribute("href", `${BASE}/${l}${p}`);
       }
       // A program page shares its own artwork since the 16 Nov review (SEO-08); every other page the site card
-      await expect(page.locator('meta[property="og:image"]').first(), p).toHaveAttribute("content", p.startsWith("/our_programs/") ? new RegExp(`^${BASE}/(og/en\\.png|media/programs/)`) : p === "/how-many-clicks" ? `${BASE}/media/how-many-clicks/og.jpg` : `${BASE}/og/en.png`);
+      await expect(page.locator('meta[property="og:image"]').first(), p).toHaveAttribute("content", p.startsWith("/our_programs/") ? new RegExp(`^${BASE}/(og/en\\.png|media/programs/)`) : p === "/how-many-clicks" || p === "/attending" ? `${BASE}/media${p}/og.jpg` : `${BASE}/og/en.png`);
     }
   });
 
