@@ -45,6 +45,8 @@ import { joinedWithin, NEW_MEMBERS_DAYS, NEWS_ASK_DAYS } from "@/lib/newcomer";
 import { answerCvShare, answerNewsWhatsApp, hideProfileBar } from "@/server/actions/account";
 import { askCvShare } from "@/lib/cv-share";
 import { channelOffered } from "@/server/notify/providers/select";
+import { SnakeEventCard } from "@/components/site/SnakeEventCard";
+import { snakeEvent, snakeMyEvent, snakeOpen } from "@/server/snake";
 
 // Member Home. Rebuilt after the member experience review of 13 Nov 2026 (Mostafa: "when I enter the main page I feel
 // overwhelmed"): the old page asked five things before it showed one person, ran 2.5 to 3.8 phone screens and led with
@@ -109,6 +111,10 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
     repo.myCameFor().catch(() => null),
     repo.getSettings().catch(() => null),
   ]);
+  // Snake (Mustafa, 29 Dec 2026: "put it in the home screen of the application as a separate card... so people can see
+  // it, and only people who registered can play"): while the contest runs and an event has the game, every member sees
+  // the card; a member registered for that event gets the way to the game, any other the way to the event page.
+  const [snakeFor, snakeMine] = snakeOpen() ? await Promise.all([snakeEvent().catch(() => null), snakeMyEvent(v.id).catch(() => null)]) : [null, null];
   // Recommendations come from the member's profile (12 Nov 2026, lib/recommend.ts): jobs at followed companies plus
   // the newest 150 open jobs ranked by role, field, interests, city, management goal and colleagues inside; each row
   // says why. Without any match the newest jobs show, as before.
@@ -487,6 +493,10 @@ export default async function Home({ params, searchParams }: LocaleParams & { se
               </section>
             );
           })()}
+
+          {snakeFor && (
+            <SnakeEventCard locale={locale} open={!!snakeMine} registerHref={`${b}/events/${snakeFor}`} className="" testid="home-snake" />
+          )}
 
           {/* D116 (UI-09): what is suggested for the member sits on a light green surface, so Home is not all white cards */}
           <section data-testid="home-week" className="rounded-[20px] bg-mint-soft p-3 lg:p-4">
