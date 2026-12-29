@@ -3602,3 +3602,10 @@ Admin, the event, Tables (`admin`); the ticket, the door page and the scanner (`
 | site-pages `seo.home.title` | مشبك \| مجتمع كو-إمباكت للمهنيين والمهنيات العرب | Mashbak \| Co-Impact's community of Arab professionals | משבק \| קהילת אנשי ונשות מקצוע ערבים מבית קו-אימפקט |
 | FAQ "Is joining automatic", reply time (database, migration 0059) | يصل الرد خلال 5 إلى 7 أيام عمل. | You will hear back within 5 to 7 working days. | תשובה תתקבל בתוך 5 עד 7 ימי עבודה. |
 | FAQ "How will I know the result", reply time (database, migration 0059) | خلال 5 إلى 7 أيام عمل | within 5 to 7 working days | בתוך 5 עד 7 ימי עבודה |
+
+### `site-pages.json`, `snake`: the card on member Home (29 Dec 2026)
+Mustafa asked for the Snake game as its own card on member Home, with a better button than «لعب الأفعى», which is not correct Arabic. A member registered for the conference gets the button to the game. Any other member gets `snake.toEvent` («سجّل للمؤتمر الآن», his own wording from 22.12), which leads to the conference page. The card text reuses `snake.cardOpen` and `snake.cardLocked`.
+
+| Key | ar | en | he | Reason |
+|---|---|---|---|---|
+| `snake.cardButton` | دخول المنافسة | Enter the contest | כניסה לתחרות | Changed from «لعب الأفعى» / "Play Snake" / «משחק הנחש». A noun phrase in standard Arabic that fits everyone, and it says what the button does. Shown on member Home and on the event page |
