@@ -23,6 +23,9 @@ const phone = () => `+97250${String(Math.floor(Math.random() * 1e7)).padStart(7,
 const form = (email: string, tel: string) => ({
   full_name: "Invited Person", email, phone: tel, headline: "Engineer", years_experience: 6, motivation: "", age_confirmed: true, locale: "ar" as const,
 });
+/** Two applications with one number: from before D129, when the join form still took the second. */
+const stored = (email: string, tel: string) =>
+  service("insert into applications (full_name, email, phone, headline, years_experience, motivation, age_confirmed, locale) values ('Invited Person', $1, $2, 'Engineer', 6, '', true, 'ar')", [email, tel]);
 const statusOf = async (email: string) =>
   (await service<{ status: string; review_note: string | null }>("select status::text as status, review_note from applications where lower(email) = lower($1) order by created_at desc limit 1", [email])).rows[0];
 
@@ -143,7 +146,7 @@ describe("the auto-accept list", () => {
     await repo.createApplication(form(first, tel));
     expect((await repo.autoApproveListed(first))?.byEmail).toBe(false);
     const stranger = mail();
-    expect(await repo.createApplication(form(stranger, tel))).toBe("ok");
+    await stored(stranger, tel);
     expect(await repo.autoApproveListed(stranger)).toBeNull();
     expect((await statusOf(stranger)).status).toBe("pending");
   });
@@ -154,14 +157,14 @@ describe("the auto-accept list", () => {
     await repo.createApplication(form(earlier, tel)); // not listed yet: stays pending
     await list(tel.replace("+972", "0"));
     const next = mail();
-    await repo.createApplication(form(next, tel));
+    await stored(next, tel);
     expect(await repo.autoApproveListed(next)).toBeNull();
 
     const memberPhone = phone();
     await makeMember({ phone: memberPhone });
     await list(memberPhone);
     const other = mail();
-    await repo.createApplication(form(other, memberPhone));
+    await stored(other, memberPhone);
     expect(await repo.autoApproveListed(other)).toBeNull();
     expect((await statusOf(other)).status).toBe("pending");
     expect((await service("select used_at from preapproved_contacts where value = $1", [memberPhone])).rows[0].used_at).toBeNull();

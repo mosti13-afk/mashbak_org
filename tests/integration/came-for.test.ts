@@ -7,7 +7,7 @@ vi.mock("@/lib/session", () => ({ getViewer: vi.fn() }));
 import { repo } from "@/lib/data";
 import { getViewer } from "@/lib/session";
 import { closePools } from "@/server/db";
-import { as, makeMember, service } from "./helpers";
+import { as, makeMember, service, newPhone } from "./helpers";
 
 // «قدّم طلبًا وسجّل للمؤتمر» (PLAN D122, migration 0053): the application stores came_for, and a member reads only
 // their own flag through my_came_for(); a visitor reads nothing, and only «conference» can be stored.
@@ -15,7 +15,7 @@ const viewer = vi.mocked(getViewer);
 const signIn = (id: string | null) => viewer.mockResolvedValue(id ? ({ id } as Profile) : null);
 
 const input = (email: string, came_for: "conference" | null) => ({
-  full_name: "Test Applicant", email, phone: "+972500009999", city: "Haifa", headline: "Engineer", company: "Acme", sector: "Software",
+  full_name: "Test Applicant", email, phone: newPhone(), city: "Haifa", headline: "Engineer", company: "Acme", sector: "Software",
   years_experience: 4, linkedin_url: null, motivation: "Hello", referral_source: null, age_confirmed: true, date_of_birth: "1990-01-01",
   gender: "female" as const, academic_title: "bachelor", is_manager: false, mentoring_participated: false, locale: "ar", came_for,
 });

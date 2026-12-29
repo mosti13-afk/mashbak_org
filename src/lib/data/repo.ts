@@ -126,7 +126,8 @@ export interface Repo {
   listReviews(opts?: { all?: boolean }): Promise<MemberReview[]>;
   upsertReview(r: MemberReview): Promise<void>;
   deleteReview(id: string): Promise<void>;
-  createApplication(a: ApplicationInput): Promise<"ok" | "duplicate">;
+  /** duplicate: the email is already with us; phone: the number is (PLAN D129). */
+  createApplication(a: ApplicationInput): Promise<"ok" | "duplicate" | "phone">;
   /** PLAN D122: the viewer's latest approved application, whether it came from the conference card (my_came_for()). */
   myCameFor(): Promise<{ came_for: string | null; approved_at: string | null } | null>;
   /** all = admin view (inactive and pending), as viewer, no built-in fallback. */

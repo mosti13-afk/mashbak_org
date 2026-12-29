@@ -10,6 +10,7 @@
     "change": "تغيير الرقم",
     "status": {
       "invalid": "رقم الهاتف غير صالح.",
+      "taken": "رقم الهاتف هذا موثّق في حساب آخر. إذا كان الرقم لك، يمكنك التواصل معنا.",
       "bad": "الرمز غير صحيح أو انتهت صلاحيته.",
       "expired": "انتهت صلاحية الطلب. يمكن طلب رمز جديد.",
       "done": "تم توثيق رقم هاتفك.",
@@ -31,6 +32,7 @@
     "change": "Change number",
     "status": {
       "invalid": "That phone number isn't valid.",
+      "taken": "This phone number is already confirmed on another account. If it is yours, please contact us.",
       "bad": "The code is wrong or has expired.",
       "expired": "The request expired. Send a new code.",
       "done": "Your phone number is verified.",
@@ -52,6 +54,7 @@
     "change": "שינוי מספר",
     "status": {
       "invalid": "מספר הטלפון לא תקין.",
+      "taken": "מספר הטלפון הזה כבר מאומת בחשבון אחר. אם המספר שלך, אפשר לפנות אלינו.",
       "bad": "הקוד שגוי או שפג תוקפו.",
       "expired": "תוקף הבקשה פג. שלחו קוד חדש.",
       "done": "מספר הטלפון אומת.",

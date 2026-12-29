@@ -3595,21 +3595,6 @@ Admin, the event, Tables (`admin`); the ticket, the door page and the scanner (`
 | `door.later` | يظهر هنا عند تسجيل الحضور في الفعالية | Appears here once you are checked in at the event | יופיע כאן אחרי סימון ההגעה באירוע |
 | admin-ops `auditActions.event.tables` | تعديل طاولات فعالية | Event tables changed | עדכון שולחנות של אירוע |
 
-## Home titles and FAQ reply time (D128, 23 Dec 2026)
-
-| Key | ar | en | he |
-|---|---|---|---|
-| site-pages `seo.home.title` | مشبك \| مجتمع كو-إمباكت للمهنيين والمهنيات العرب | Mashbak \| Co-Impact's community of Arab professionals | משבק \| קהילת אנשי ונשות מקצוע ערבים מבית קו-אימפקט |
-| FAQ "Is joining automatic", reply time (database, migration 0059) | يصل الرد خلال 5 إلى 7 أيام عمل. | You will hear back within 5 to 7 working days. | תשובה תתקבל בתוך 5 עד 7 ימי עבודה. |
-| FAQ "How will I know the result", reply time (database, migration 0059) | خلال 5 إلى 7 أيام عمل | within 5 to 7 working days | בתוך 5 עד 7 ימי עבודה |
-
-### `site-pages.json`, `snake`: the card on member Home (29 Dec 2026)
-Mustafa asked for the Snake game as its own card on member Home, with a better button than «لعب الأفعى», which is not correct Arabic. A member registered for the conference gets the button to the game. Any other member gets `snake.toEvent` («سجّل للمؤتمر الآن», his own wording from 22.12), which leads to the conference page. The card text reuses `snake.cardOpen` and `snake.cardLocked`.
-
-| Key | ar | en | he | Reason |
-|---|---|---|---|---|
-| `snake.cardButton` | دخول المنافسة | Enter the contest | כניסה לתחרות | Changed from «لعب الأفعى» / "Play Snake" / «משחק הנחש». A noun phrase in standard Arabic that fits everyone, and it says what the button does. Shown on member Home and on the event page |
-
 ## The "I'll be there" card (`/attending`, 29 Dec 2026)
 
 Written by Claude for the conference campaign, for Mustafa's review. The words on the card itself («رح أكون هناك», «أول تلفون إلي كان») are the campaign's dialect and are the same in every language. The conference block reuses the `clicks` strings.
@@ -3637,3 +3622,26 @@ Written by Claude for the conference campaign, for Mustafa's review. The words o
 | site-pages `attending.loadFailed` | تعذّر تحميل البطاقة. يمكن تحديث الصفحة. | The card could not be loaded. You can refresh the page. | לא הצלחנו לטעון את הכרטיס. אפשר לרענן את הדף. |
 | site-pages `seo.attending.title` | بطاقة «رح أكون هناك» | The “I’ll be there” card | הכרטיס «אני אהיה שם» |
 | site-pages `seo.attending.description` | صورتك على أول هاتف كان معك، في بطاقة للستوري قبل مؤتمر مشبك السنوي، الجمعة 15.1.27 في فندق جولدن كراون، الناصرة. | Your photo on the first phone you had, on a story card for the Mashbak annual conference, Friday 15.1.27 at the Golden Crown Hotel, Nazareth. | התמונה שלך על הטלפון הראשון שהיה לך, בכרטיס לסטורי לקראת הכנס השנתי של משבק, יום שישי 15.1.27 במלון גולדן קראון, נצרת. |
+
+## Home titles and FAQ reply time (D128, 23 Dec 2026)
+
+| Key | ar | en | he |
+|---|---|---|---|
+| site-pages `seo.home.title` | مشبك \| مجتمع كو-إمباكت للمهنيين والمهنيات العرب | Mashbak \| Co-Impact's community of Arab professionals | משבק \| קהילת אנשי ונשות מקצוע ערבים מבית קו-אימפקט |
+| FAQ "Is joining automatic", reply time (database, migration 0059) | يصل الرد خلال 5 إلى 7 أيام عمل. | You will hear back within 5 to 7 working days. | תשובה תתקבל בתוך 5 עד 7 ימי עבודה. |
+| FAQ "How will I know the result", reply time (database, migration 0059) | خلال 5 إلى 7 أيام عمل | within 5 to 7 working days | בתוך 5 עד 7 ימי עבודה |
+
+### `site-pages.json`, `snake`: the card on member Home (29 Dec 2026)
+Mustafa asked for the Snake game as its own card on member Home, with a better button than «لعب الأفعى», which is not correct Arabic. A member registered for the conference gets the button to the game. Any other member gets `snake.toEvent` («سجّل للمؤتمر الآن», his own wording from 22.12), which leads to the conference page. The card text reuses `snake.cardOpen` and `snake.cardLocked`.
+
+| Key | ar | en | he | Reason |
+|---|---|---|---|---|
+| `snake.cardButton` | دخول المنافسة | Enter the contest | כניסה לתחרות | Changed from «لعب الأفعى» / "Play Snake" / «משחק הנחש». A noun phrase in standard Arabic that fits everyone, and it says what the button does. Shown on member Home and on the event page |
+
+## One account per phone number (D129, 29 Dec 2026)
+
+| Key | ar | en | he |
+|---|---|---|---|
+| public-site `application.errors.phone` | رقم الهاتف هذا مسجّل لدينا مع بريد إلكتروني آخر. يمكنك تسجيل الدخول بذلك البريد، أو التواصل معنا إذا لم يكن لديك حساب. | This phone number is already registered with a different email. You can sign in with that email, or contact us if you don't have an account. | מספר הטלפון הזה כבר רשום אצלנו עם כתובת מייל אחרת. אפשר להיכנס עם אותה כתובת, או לפנות אלינו אם אין לך חשבון. |
+| admin-ops `members.page.phoneTaken` | رقم الهاتف هذا مستخدم لحساب آخر | This phone number belongs to another account | מספר הטלפון הזה שייך לחשבון אחר |
+| channels `status.taken` | رقم الهاتف هذا موثّق في حساب آخر. إذا كان الرقم لك، يمكنك التواصل معنا. | This phone number is already confirmed on another account. If it is yours, please contact us. | מספר הטלפון הזה כבר מאומת בחשבון אחר. אם המספר שלך, אפשר לפנות אלינו. |

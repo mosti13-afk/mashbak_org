@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import site from "../../src/i18n/messages/public-site.json";
-import { clearRateLimits, sql } from "./db";
+import { clearRateLimits, phoneFor, sql } from "./db";
 
 // PLAN D75 (Mostafa, 15 Nov 2026): an applicant left the join form to copy her LinkedIn link and found the form
 // empty when she came back. What is typed is kept on the device until the application is sent, LinkedIn is the last
@@ -63,7 +63,7 @@ test("LinkedIn is the last question: a button opens the applicant's profile, and
 
   await page.locator('input[name="full_name"]').fill("رنا اختبار");
   await page.locator('input[name="email"]').fill(email);
-  await page.locator('input[type="tel"]').fill("050-441-1075");
+  await page.locator('input[type="tel"]').fill(phoneFor(email).replace("+972", "0"));
   for (const n of ["city", "academic_title"]) await pick(page, n);
   await page.locator('input[name="date_of_birth"]').fill("1994-06-15");
   await page.locator('input[name="gender"][value="female"]').check();

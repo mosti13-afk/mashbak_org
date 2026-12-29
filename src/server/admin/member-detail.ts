@@ -46,7 +46,7 @@ export async function memberDetail(adminId: string, id: string): Promise<MemberD
   });
 }
 
-export type EditResult = "ok" | "email_taken" | "not_found" | "unchanged";
+export type EditResult = "ok" | "email_taken" | "phone_taken" | "not_found" | "unchanged";
 
 /** Saves names, email and phone; returns which fields changed for the audit row. A new email also becomes the email
  *  sign-in identity (the sign-in link goes there); a new phone drops the old verification and the phone sign-in
@@ -59,6 +59,10 @@ export async function editMember(adminId: string, id: string, next: { full_name_
     const fields = (["full_name_ar", "full_name_en", "email", "phone"] as const).filter((k) =>
       k === "email" ? cur.email.toLowerCase() !== next.email.toLowerCase() : (cur[k] ?? null) !== (next[k] ?? null));
     if (!fields.length) return { result: "unchanged" as const, fields };
+    // One account per phone number (PLAN D129)
+    if (fields.includes("phone") && next.phone && (await c.query("select 1 from profiles where id <> $1 and phone_key(phone) = phone_key($2)", [id, next.phone])).rowCount) {
+      return { result: "phone_taken" as const, fields: [] };
+    }
     if (fields.includes("email")) {
       // Another account, or someone else's application (approved or waiting): the new address belongs to them, and their
       // first sign-in would otherwise land in this account (review of PR #41)

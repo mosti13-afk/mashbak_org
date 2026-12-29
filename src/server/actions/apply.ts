@@ -38,7 +38,7 @@ const MAIL_DAILY = { hits: 2000, windowSec: 24 * 60 * 60 };
 /** Free-text lists whose new values become suggestions for admins (bug report #7); at most these 3 per submission. */
 const SUGGEST = [["CITY", "city"], ["ORGANIZATION", "company"], ["WORK_SECTOR", "sector"], ["WORK_SECTOR", "sector_2"], ["WORK_SECTOR", "sector_3"]] as const;
 
-/** Application form (P7, V3, CL-5). Redirects to ?ok=1 or ?error=1|age|dup|member|rate. */
+/** Application form (P7, V3, CL-5). Redirects to ?ok=1 or ?error=1|age|dup|member|phone|rate. */
 export async function submitApplication(f: FormData) {
   const locale = loc(f);
   // PLAN D122: an application from the conference card keeps ?for=conference on the way back, so a corrected form
@@ -64,7 +64,7 @@ export async function submitApplication(f: FormData) {
   // Only an approved REFERRAL_SOURCE key is kept (the select offers nothing else)
   if (!isApprovedKey(lists, "REFERRAL_SOURCE", input.referral_source)) input.referral_source = null;
 
-  let created: "ok" | "duplicate";
+  let created: "ok" | "duplicate" | "phone";
   try {
     created = await repo.createApplication(input);
   } catch (e) {
@@ -77,6 +77,7 @@ export async function submitApplication(f: FormData) {
   // has not signed in yet, is pointed to sign-in, while a pending application (or a pending or suspended profile) keeps
   // the "under review" message, also when the lookup fails.
   if (created === "duplicate") redirect(`${p}error=${(await canSignInAsMember(a.email).catch(() => false)) ? "member" : "dup"}`);
+  if (created === "phone") redirect(`${p}error=phone`);
 
   const known = new Set(lists.map((d) => `${d.type}:${d.key}`));
   for (const [type, field] of SUGGEST) {

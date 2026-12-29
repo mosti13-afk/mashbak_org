@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { randomInt, randomUUID } from "node:crypto";
 import { expect } from "vitest";
 import { withService, withViewer, type Db } from "@/server/db";
 import type { MemberStatus, UserRole } from "@/lib/types";
@@ -26,6 +26,9 @@ export async function makeMember(o: MemberOptions = {}): Promise<string> {
     return id;
   });
 }
+
+/** A mobile number no other test uses (PLAN D129: one application per number). */
+export const newPhone = () => `+97254${String(randomInt(1e7)).padStart(7, "0")}`;
 
 /** Runs one query as this viewer (null = anonymous visitor) through the runtime pool, where RLS applies. */
 export function as<T extends Record<string, unknown> = Record<string, unknown>>(viewer: string | null, sql: string, params: unknown[] = []) {

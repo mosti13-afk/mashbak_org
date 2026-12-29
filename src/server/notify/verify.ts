@@ -137,6 +137,14 @@ async function startFor(o: Owner, rawPhone: string, channel: VerifyChannel, nonc
   }
 }
 
+/** Whether another member already proved this number (PLAN D129: one account per number). A number someone else only typed
+ *  does not count: the person who can receive its code is its owner. */
+export async function phoneVerifiedByOther(memberId: string, rawPhone: string): Promise<boolean> {
+  const phone = toE164(rawPhone);
+  if (!phone) return false;
+  return !!(await withService((c) => c.query("select 1 from profiles where id <> $1 and phone_verified_at is not null and phone_key(phone) = phone_key($2)", [memberId, phone]))).rowCount;
+}
+
 export type ConfirmVerifyResult = "done" | "bad" | "expired" | "locked" | "none";
 
 interface OpenRow { id: string; phone: string; provider: "twilio" | "simulated"; code_hash: string | null; nonce: string; attempts: number; expired: boolean }
