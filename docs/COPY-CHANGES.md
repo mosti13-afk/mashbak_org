@@ -3595,6 +3595,36 @@ Admin, the event, Tables (`admin`); the ticket, the door page and the scanner (`
 | `door.later` | يظهر هنا عند تسجيل الحضور في الفعالية | Appears here once you are checked in at the event | יופיע כאן אחרי סימון ההגעה באירוע |
 | admin-ops `auditActions.event.tables` | تعديل طاولات فعالية | Event tables changed | עדכון שולחנות של אירוע |
 
+## The "I'll be there" card (`/attending`, 29 Dec 2026)
+
+Written by Claude for the conference campaign, for Mustafa's review. The words on the card itself («رح أكون هناك», «أول تلفون إلي كان») are the campaign's dialect and are the same in every language. The conference block reuses the `clicks` strings.
+
+| Key | ar | en | he |
+|---|---|---|---|
+| site-pages `attending.title` | بطاقة «رح أكون هناك» | The “I’ll be there” card | הכרטיס «אני אהיה שם» |
+| site-pages `attending.lead` | صورتك على شاشة أول هاتف كان معك، في بطاقة جاهزة للستوري. | Your photo on the screen of the first phone you had, on a card ready for your story. | התמונה שלך על המסך של הטלפון הראשון שהיה לך, בכרטיס מוכן לסטורי. |
+| site-pages `attending.cardAlt` | بطاقة «رح أكون هناك» لمؤتمر مشبك السنوي | The “I’ll be there” card for the Mashbak annual conference, in Arabic | הכרטיס «אני אהיה שם» לכנס השנתי של משבק, בערבית |
+| site-pages `attending.photoTitle` | الصورة | Photo | תמונה |
+| site-pages `attending.addPhoto` | إضافة صورة | Add a photo | הוספת תמונה |
+| site-pages `attending.changePhoto` | تغيير الصورة | Change the photo | החלפת התמונה |
+| site-pages `attending.movePhoto` | تحريك الصورة داخل الشاشة | Move the photo inside the screen | הזזת התמונה בתוך המסך |
+| site-pages `attending.zoom` | تكبير الصورة | Zoom | הגדלת התמונה |
+| site-pages `attending.privacy` | الصورة تبقى على جهازك ولا تُرفع إلى أي مكان. يمكن سحبها داخل شاشة الهاتف لتغيير موضعها. | The photo stays on your device and is not uploaded anywhere. Drag it inside the phone screen to move it. | התמונה נשארת במכשיר שלך ולא מועלית לשום מקום. אפשר לגרור אותה בתוך מסך הטלפון כדי להזיז אותה. |
+| site-pages `attending.phoneTitle` | أول هاتف كان معك | The first phone you had | הטלפון הראשון שהיה לך |
+| site-pages `attending.save` | حفظ البطاقة | Save the card | שמירת הכרטיס |
+| site-pages `attending.share` | مشاركة | Share | שיתוף |
+| site-pages `attending.needPhoto` | البطاقة تحتاج إلى صورة أولًا. | The card needs a photo first. | קודם צריך להוסיף תמונה לכרטיס. |
+| site-pages `attending.done` | البطاقة جاهزة. نلتقي في المؤتمر. | The card is ready. See you at the conference. | הכרטיס מוכן. ניפגש בכנס. |
+| site-pages `attending.saved` | البطاقة جاهزة. إذا لم تُحفظ على جهازك، يمكن حفظها بضغطة مطوّلة على صورتها هنا في الصفحة. | The card is ready. If it was not saved on your device, press and hold its picture on this page to save it. | הכרטיס מוכן. אם הוא לא נשמר במכשיר, אפשר לשמור אותו בלחיצה ארוכה על התמונה שלו כאן בעמוד. |
+| site-pages `attending.shareSaved` | المشاركة المباشرة غير متاحة هنا. البطاقة جاهزة، ويمكن حفظها بضغطة مطوّلة على صورتها في الصفحة، ثم مشاركتها. | Direct sharing is not available here. The card is ready: press and hold its picture on this page to save it, then share it. | אי אפשר לשתף ישירות מכאן. הכרטיס מוכן: אפשר לשמור אותו בלחיצה ארוכה על התמונה שלו בעמוד, ואז לשתף. |
+| site-pages `attending.shareAgain` | البطاقة جاهزة للمشاركة: لمسة أخرى على زر المشاركة. | The card is ready to share: tap the share button again. | הכרטיס מוכן לשיתוף: נגיעה נוספת בכפתור השיתוף. |
+| site-pages `attending.photoFailed` | تعذّر فتح الصورة. يمكن تجربة صورة أخرى. | The photo could not be opened. You can try another one. | לא הצלחנו לפתוח את התמונה. אפשר לנסות תמונה אחרת. |
+| site-pages `attending.phoneFailed` | تعذّر تحميل صورة الهاتف. يمكن المحاولة مرة أخرى. | The phone picture could not be loaded. You can try again. | לא הצלחנו לטעון את תמונת הטלפון. אפשר לנסות שוב. |
+| site-pages `attending.cardFailed` | تعذّر تجهيز البطاقة. يمكن المحاولة مرة أخرى. | The card could not be made. You can try again. | לא הצלחנו להכין את הכרטיס. אפשר לנסות שוב. |
+| site-pages `attending.loadFailed` | تعذّر تحميل البطاقة. يمكن تحديث الصفحة. | The card could not be loaded. You can refresh the page. | לא הצלחנו לטעון את הכרטיס. אפשר לרענן את הדף. |
+| site-pages `seo.attending.title` | بطاقة «رح أكون هناك» | The “I’ll be there” card | הכרטיס «אני אהיה שם» |
+| site-pages `seo.attending.description` | صورتك على أول هاتف كان معك، في بطاقة للستوري قبل مؤتمر مشبك السنوي، الجمعة 15.1.27 في فندق جولدن كراون، الناصرة. | Your photo on the first phone you had, on a story card for the Mashbak annual conference, Friday 15.1.27 at the Golden Crown Hotel, Nazareth. | התמונה שלך על הטלפון הראשון שהיה לך, בכרטיס לסטורי לקראת הכנס השנתי של משבק, יום שישי 15.1.27 במלון גולדן קראון, נצרת. |
+
 ## Home titles and FAQ reply time (D128, 23 Dec 2026)
 
 | Key | ar | en | he |
