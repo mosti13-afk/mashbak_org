@@ -9,7 +9,9 @@ import { CARD_FONTS, CARD_H, CARD_PHONES, CARD_W, FIRST_LABEL, drawCard, lcdSize
 /**
  * The «رح أكون هناك» card on /attending: add a photo, pick the first phone you had, save or share a 9:16 story card.
  * The photo stays in the browser: nothing is uploaded. Saving and sharing need a photo. Share opens the device's own
- * sheet; where a browser cannot share pictures, the card is saved instead and the message says so.
+ * sheet; where a browser cannot share pictures, the card is saved instead and the message says so. In-app browsers
+ * (a link opened from an Instagram story) may ignore a download without telling the page, so the finished card is also
+ * shown as a picture that a long press saves.
  */
 const MEDIA = "/media/attending";
 const FILENAME = "mashbak-2027-story.jpg";
@@ -26,23 +28,43 @@ function loadImage(src: string) {
   });
 }
 
+/** A data address, not a blob one: the long press menu of in-app browsers saves these more reliably. */
+function dataUrl(blob: Blob) {
+  return new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(new Error("read"));
+    reader.readAsDataURL(blob);
+  });
+}
+
+type Finished = { blob: Blob; url: string; phone: CardPhone; photo: CardPhoto };
+
 export function AttendCard({ S, locale }: { S: PagesDict["attending"]; locale: Locale }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const file = useRef<HTMLInputElement>(null);
   const addButton = useRef<HTMLButtonElement>(null);
   const layers = useRef<CardLayers | null>(null);
   const images = useRef<Record<string, HTMLImageElement>>({});
-  const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
+  const drag = useRef<{ id: number; x: number; y: number; ox: number; oy: number } | null>(null);
   const wanted = useRef("nokia-3310");
+  const loading = useRef<Promise<void> | null>(null); // the phone picked last
+  const base = useRef<Promise<void> | null>(null); // the first files
+  const busy = useRef(false);
   const [phone, setPhone] = useState<CardPhone>(() => CARD_PHONES.find((p) => p.id === "nokia-3310") ?? CARD_PHONES[0]);
   const [photo, setPhoto] = useState<CardPhoto | null>(null);
   const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false); // the first files: only a refresh helps, so the message stays
+  const [pending, setPending] = useState<string | null>(null); // a tapped phone whose picture is on its way
+  const [finished, setFinished] = useState<Finished | null>(null);
   const [message, setMessage] = useState("");
+  const latest = useRef({ phone, photo });
+  useEffect(() => { latest.current = { phone, photo }; }, [phone, photo]);
 
   useEffect(() => {
     let off = false;
     const fonts = Promise.all(CARD_FONTS.map((f, i) => document.fonts.load(f, i ? "Nokia 3310" : FIRST_LABEL))).catch(() => {});
-    Promise.all([...["m_main", "m_acc", "strip", "phrase"].map((n) => loadImage(`${MEDIA}/${n}.png`)), loadImage(`${MEDIA}/phones/nokia-3310.webp`), fonts])
+    base.current = Promise.all([...["m_main", "m_acc", "strip", "phrase"].map((n) => loadImage(`${MEDIA}/${n}.png`)), loadImage(`${MEDIA}/phones/nokia-3310.webp`), fonts])
       .then((loaded) => {
         if (off) return;
         const [main, acc, strip, phrase, first] = loaded as HTMLImageElement[];
@@ -50,9 +72,9 @@ export function AttendCard({ S, locale }: { S: PagesDict["attending"]; locale: L
         images.current["nokia-3310"] = first;
         setReady(true);
       })
-      .catch(() => { if (!off) setMessage(S.loadFailed); });
+      .catch(() => { if (!off) setFailed(true); });
     return () => { off = true; };
-  }, [S.loadFailed]);
+  }, []);
 
   const draw = useCallback(() => {
     const ctx = canvas.current?.getContext("2d");
@@ -65,14 +87,25 @@ export function AttendCard({ S, locale }: { S: PagesDict["attending"]; locale: L
     return () => cancelAnimationFrame(id);
   }, [ready, draw]);
 
-  async function choose(p: CardPhone) {
+  /** The tapped phone is marked at once; the card changes when its picture is here. */
+  function choose(p: CardPhone) {
     wanted.current = p.id;
-    try {
-      images.current[p.id] ??= await loadImage(`${MEDIA}/phones/${p.id}.webp`);
-      if (wanted.current === p.id) setPhone(p); // a later tap wins over a slower download
-    } catch {
-      setMessage(S.phoneFailed);
-    }
+    setPending(p.id);
+    setMessage("");
+    loading.current = (async () => {
+      try {
+        const image = (images.current[p.id] ??= await loadImage(`${MEDIA}/phones/${p.id}.webp`));
+        if (wanted.current !== p.id) return; // a later tap wins over a slower download
+        images.current[p.id] = image;
+        latest.current = { ...latest.current, phone: p };
+        setPhone(p);
+      } catch {
+        if (wanted.current !== p.id) return;
+        wanted.current = latest.current.phone.id;
+        setMessage(S.phoneFailed);
+      }
+      setPending(null);
+    })();
   }
 
   async function addPhoto(f: File | undefined) {
@@ -98,6 +131,7 @@ export function AttendCard({ S, locale }: { S: PagesDict["attending"]; locale: L
 
   /** Moves the photo by a part of the display's width and height, never past the photo's edge. */
   function move(from: { ox: number; oy: number }, dx: number, dy: number) {
+    setMessage("");
     setPhoto((ph) => {
       if (!ph) return ph;
       const { cols, rows } = lcdSize(phone);
@@ -111,13 +145,13 @@ export function AttendCard({ S, locale }: { S: PagesDict["attending"]; locale: L
     });
   }
   function onPointerDown(e: PointerEvent<HTMLButtonElement>) {
-    if (!photo) return;
+    if (!photo || drag.current) return; // a second finger does not take over the drag
     e.currentTarget.setPointerCapture(e.pointerId);
-    drag.current = { x: e.clientX, y: e.clientY, ox: photo.ox, oy: photo.oy };
+    drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, ox: photo.ox, oy: photo.oy };
   }
   function onPointerMove(e: PointerEvent<HTMLButtonElement>) {
     const d = drag.current;
-    if (!d) return;
+    if (d?.id !== e.pointerId) return;
     const r = e.currentTarget.getBoundingClientRect();
     move(d, (e.clientX - d.x) / r.width, (e.clientY - d.y) / r.height);
   }
@@ -127,20 +161,34 @@ export function AttendCard({ S, locale }: { S: PagesDict["attending"]; locale: L
     e.preventDefault();
     move(photo, step[0], step[1]);
   }
-  const endDrag = () => { drag.current = null; };
+  const endDrag = (e: PointerEvent<HTMLButtonElement>) => { if (drag.current?.id === e.pointerId) drag.current = null; };
 
   /** The finished card, or null after saying what is missing. */
-  async function cardBlob() {
+  async function finish(): Promise<Finished | null> {
+    if (failed) return null; // the message on screen says to refresh
     if (!photo) {
       setMessage(S.needPhoto);
       addButton.current?.focus({ preventScroll: true });
       addButton.current?.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       return null;
     }
-    draw();
-    const blob = ready ? await new Promise<Blob | null>((res) => canvas.current!.toBlob(res, "image/jpeg", 0.93)) : null;
-    if (!blob) setMessage(S.cardFailed);
-    return blob;
+    // A phone tapped just before belongs on the card, so its picture is waited for
+    const asked = wanted.current;
+    await Promise.all([base.current, loading.current]);
+    const now = latest.current;
+    if (!layers.current || !now.photo || now.phone.id !== asked) return null; // a picture failed, and the message says so
+    if (finished?.phone === now.phone && finished.photo === now.photo) return finished;
+    try {
+      drawCard(canvas.current!.getContext("2d")!, now.phone, images.current[now.phone.id], layers.current, now.photo);
+      const blob = await new Promise<Blob | null>((res) => canvas.current!.toBlob(res, "image/jpeg", 0.93));
+      if (!blob) throw new Error("card");
+      const card = { blob, url: await dataUrl(blob), phone: now.phone, photo: now.photo };
+      setFinished(card);
+      return card;
+    } catch {
+      setMessage(S.cardFailed);
+      return null;
+    }
   }
   function download(blob: Blob) {
     const a = document.createElement("a"), url = URL.createObjectURL(blob);
@@ -149,31 +197,38 @@ export function AttendCard({ S, locale }: { S: PagesDict["attending"]; locale: L
     document.body.append(a);
     a.click();
     a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    setTimeout(() => URL.revokeObjectURL(url), 10_000);
   }
-  async function save() {
-    const blob = await cardBlob();
-    if (!blob) return;
-    download(blob);
-    setMessage(S.done);
+  /** One save or share at a time: a second tap while the sheet is open does nothing. */
+  async function run(job: (card: Finished) => Promise<string> | string) {
+    if (busy.current) return;
+    busy.current = true;
+    try {
+      const card = await finish();
+      if (card) setMessage(await job(card));
+    } finally {
+      busy.current = false;
+    }
   }
-  async function share() {
-    const blob = await cardBlob();
-    if (!blob) return;
-    const card = new File([blob], FILENAME, { type: "image/jpeg" });
-    if (navigator.canShare?.({ files: [card] })) {
+  const save = () => run((card) => { download(card.blob); return S.saved; });
+  const share = () => run(async (card) => {
+    const picture = new File([card.blob], FILENAME, { type: "image/jpeg" });
+    if (navigator.canShare?.({ files: [picture] })) {
       try {
-        await navigator.share({ files: [card], text: SHARE_TEXT });
-        setMessage(S.done);
-        return;
+        await navigator.share({ files: [picture], text: SHARE_TEXT });
+        return S.done;
       } catch (err) {
-        if ((err as Error)?.name === "AbortError") { setMessage(""); return; } // the visitor closed the sheet
+        const name = (err as Error)?.name;
+        if (name === "AbortError" || name === "InvalidStateError") return ""; // closed the sheet, or one is already open
+        if (name === "NotAllowedError") return S.shareAgain; // the tap is too old: the card is ready for the next one
       }
     }
-    download(blob);
-    setMessage(S.shareSaved);
-  }
+    download(card.blob);
+    return S.shareSaved;
+  });
 
+  const picked = pending ?? phone.id;
+  const shown = finished?.phone === phone && finished.photo === photo ? finished : null;
   const b = screenBox(phone);
   const pct = (v: number, of: number) => `${(v / of) * 100}%`;
   const ar = locale === "ar" && "pb-[3px]"; // Ooredoo sits low in a button
@@ -205,7 +260,7 @@ export function AttendCard({ S, locale }: { S: PagesDict["attending"]; locale: L
             <label className="mt-4 flex max-w-[380px] items-center gap-3 text-[15px]">
               <span className="whitespace-nowrap">{S.zoom}</span>
               <input type="range" min={1} max={3} step={0.01} value={photo.zoom} className="h-11 min-w-0 flex-1 accent-navy"
-                onChange={(e) => { const zoom = Number(e.target.value); setPhoto((ph) => ph && { ...ph, zoom }); }} />
+                onChange={(e) => { const zoom = Number(e.target.value); setMessage(""); setPhoto((ph) => ph && { ...ph, zoom }); }} />
             </label>
           )}
           <p className="mt-3 max-w-[34em] text-[14px] leading-7 text-ink-2">{S.privacy}</p>
@@ -216,8 +271,8 @@ export function AttendCard({ S, locale }: { S: PagesDict["attending"]; locale: L
           <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:-mx-5 sm:px-5 md:mx-0 md:grid md:grid-cols-5 md:overflow-visible md:p-0">
             {CARD_PHONES.map((p) => (
               <li key={p.id} className="w-[84px] shrink-0 md:w-auto">
-                <button type="button" aria-pressed={p.id === phone.id} onClick={() => void choose(p)} data-testid={`attend-phone-${p.id}`}
-                  className={clsx("flex w-full flex-col items-center gap-1 rounded-[14px] border-2 px-1 pb-1.5 pt-2 text-navy", p.id === phone.id ? "border-navy bg-white" : "border-transparent bg-mint-soft")}>
+                <button type="button" aria-pressed={p.id === picked} onClick={() => choose(p)} data-testid={`attend-phone-${p.id}`}
+                  className={clsx("flex w-full flex-col items-center gap-1 rounded-[14px] border-2 px-1 pb-1.5 pt-2 text-navy", p.id === picked ? "border-navy bg-white" : "border-transparent bg-mint-soft")}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={`${MEDIA}/thumbs/${p.id}.webp`} alt="" loading="lazy" decoding="async" className="h-[92px] w-auto" />
                   <span dir="ltr" className="flex min-h-[2.5em] items-center text-center text-[12px] leading-tight">{p.name}</span>
@@ -227,13 +282,19 @@ export function AttendCard({ S, locale }: { S: PagesDict["attending"]; locale: L
           </ul>
         </section>
 
+        {shown && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={shown.url} alt={S.cardAlt} width={CARD_W} height={CARD_H} data-testid="attend-finished"
+            className="mx-auto mt-6 h-auto w-full max-w-[220px] rounded-[14px] shadow-[0_8px_24px_rgba(10,71,109,.18)] ring-1 ring-navy/15 md:mx-0" />
+        )}
+
         {/* On a phone the two buttons stay in reach at the bottom of the screen */}
         <div className="sticky bottom-0 z-10 -mx-4 mt-4 border-t border-line bg-white px-4 pb-[calc(12px+env(safe-area-inset-bottom))] pt-3 sm:-mx-5 sm:px-5 md:static md:mx-0 md:px-0 md:pt-6">
           <div className="flex gap-2.5">
             <button type="button" aria-disabled={!photo} onClick={() => void save()} data-testid="attend-save" className={clsx("btn btn-primary btn-lg flex-1 md:flex-none", !photo && "opacity-60", ar)}>{S.save}</button>
             <button type="button" aria-disabled={!photo} onClick={() => void share()} data-testid="attend-share" className={clsx("btn btn-outline btn-lg flex-1 md:flex-none", !photo && "opacity-60", ar)}>{S.share}</button>
           </div>
-          <p role="status" className="mt-2 text-[15px] leading-7 empty:hidden" data-testid="attend-message">{message}</p>
+          <p role="status" className="mt-2 text-[15px] leading-7 empty:hidden" data-testid="attend-message">{failed ? S.loadFailed : message}</p>
         </div>
       </div>
     </div>
