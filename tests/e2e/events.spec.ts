@@ -60,6 +60,7 @@ test.describe.serial("events: capacity, waitlist, deadline, ticket and check-in 
 
     await pa.goto(`/ar/app/events/${later}`);
     await expect(pa.getByTestId("online-link")).toHaveCount(0);
+    await expect(pa.getByTestId("photo-note")).toHaveCount(0); // online: nothing to photograph (D130)
     await button(pa, t.register).click();
     await expect(pa).toHaveURL(new RegExp(`/ar/app/events/${later}\\?reg=registered$`));
     await expect(pa.getByTestId("reg-notice")).toBeVisible();
@@ -95,8 +96,11 @@ test.describe.serial("events: capacity, waitlist, deadline, ticket and check-in 
 
   test("inside the cancellation deadline the button is disabled and a forced cancel is refused", async () => {
     await pa.goto(`/ar/app/events/${soon}`);
+    // D130: an in-person event says before the tap that photos may be used, with the way to the policy's section
+    await expect(visible(pa, "photo-note").locator('a[href="/ar/policy#photos"]')).toBeVisible();
     await button(pa, t.register).click();
     await expect(pa).toHaveURL(/\?reg=registered$/);
+    await expect(visible(pa, "photo-note")).toBeVisible();
     const cancel = pa.locator("button:visible", { hasText: t.cancel }).first();
     await expect(cancel).toBeDisabled();
     await expect(visible(pa, "reg-hint")).toContainText("12");

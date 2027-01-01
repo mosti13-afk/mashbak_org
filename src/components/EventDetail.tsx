@@ -35,6 +35,17 @@ function Fact({ icon, children }: { icon: ReactNode; children: ReactNode }) {
 /** Server components render per request, so reading the clock here is intended. */
 const isPast = (iso: string) => Date.parse(iso) < Date.now();
 
+/** Photos and videos at in-person events (D130): agreed to by registering, said before the tap; registered members keep the
+ *  line on the page. */
+function PhotoNote({ locale, kind, className }: { locale: Locale; kind: "consent" | "note"; className: string }) {
+  const W = guidance[locale].hub.photos;
+  return (
+    <p className={`t-small ${className}`} data-testid="photo-note">
+      {W[kind]} <Link href={`/${locale}/policy#photos`} target="_blank" className="font-bold text-navy underline underline-offset-4">{W.more}</Link>
+    </p>
+  );
+}
+
 /** Member action: registration state and the one button that changes it. */
 function memberAction(e: EventWithStats, locale: Locale, t: Dict, C: CommunityDict, left: number | null): ReactNode {
   const reg = e.my_registration && e.my_registration.status !== "cancelled" ? e.my_registration : null;
@@ -72,6 +83,7 @@ function memberAction(e: EventWithStats, locale: Locale, t: Dict, C: CommunityDi
       <SubmitButton className="btn btn-primary btn-lg w-full">{left === 0 ? t.events.joinWaitlist : t.events.register}</SubmitButton>
       {/* D124: booking shows the member's name and photo among those registered; said before the tap */}
       <p className="t-small mt-1.5 text-center" data-testid="going-note">{guidance[locale].hub.going.note}</p>
+      {!e.is_online && <PhotoNote locale={locale} kind="consent" className="mt-1 text-center" />}
     </form>
   );
 }
@@ -163,6 +175,8 @@ export async function EventDetail({ e, locale, t, viewer, backHref, member, extr
         <Ticket e={e} reg={reg} locale={locale} name={displayName(viewer, locale)} table={table}
           labels={{ ticket: t.events.ticket, hint: t.events.ticketHint, attended: t.events.attended, code: member.C.events.code, qrAlt: member.C.events.qrAlt, online: t.events.online }} />
       )}
+
+      {member && holds && !past && !e.is_online && <PhotoNote locale={locale} kind="note" className="mt-4" />}
 
       {extra}
 

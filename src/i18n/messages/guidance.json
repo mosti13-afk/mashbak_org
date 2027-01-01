@@ -369,6 +369,11 @@
         "title": "من حضر",
         "sub": "أعضاء حضروا هذه الفعالية. طلب تشبيك 20 دقيقة يبدأ من ملف العضو. تبقى القائمة أسبوعين."
       },
+      "photos": {
+        "consent": "التسجيل يعني الموافقة على التصوير في الفعالية واستعمال الصور والفيديو في منشورات مشبك ومواده التسويقية.",
+        "note": "نصوّر الفعالية، وقد نستعمل الصور والفيديو في منشورات مشبك ومواده التسويقية.",
+        "more": "التفاصيل وكيفية طلب عدم الظهور"
+      },
       "going": {
         "count": "سجّل حتى الآن {n} من الأعضاء",
         "with": "بينهم {names}",
@@ -814,6 +819,11 @@
         "title": "Who came",
         "sub": "Members who came to this event. A 20-minute chat request starts from a member's page. The list stays for two weeks."
       },
+      "photos": {
+        "consent": "By registering you agree to photos and videos at the event being used in Mashbak's posts and marketing.",
+        "note": "We photograph and film this event, and may use the photos and videos in Mashbak's posts and marketing.",
+        "more": "Details, and how to ask not to appear"
+      },
       "going": {
         "count": "{n} members registered so far",
         "with": "Including {names}",
@@ -1258,6 +1268,11 @@
       "attendees": {
         "title": "מי השתתף",
         "sub": "חברות וחברים שהגיעו לאירוע. בקשה לשיחה של 20 דקות מתחילה מעמוד הפרופיל. הרשימה נשארת שבועיים."
+      },
+      "photos": {
+        "consent": "ההרשמה היא הסכמה לצילום באירוע ולשימוש בתמונות ובסרטונים בפרסומים ובחומרי השיווק של משבק.",
+        "note": "אנחנו מצלמים את האירוע, וייתכן שנשתמש בתמונות ובסרטונים בפרסומים ובחומרי השיווק של משבק.",
+        "more": "פרטים, ואיך לבקש לא להופיע"
       },
       "going": {
         "count": "עד עכשיו נרשמו {n} חברים וחברות",

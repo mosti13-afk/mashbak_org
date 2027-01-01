@@ -46,7 +46,7 @@ describe("Fadi review, safe items (D119)", () => {
     expect(JSON.stringify(pages.he.policy)).toContain("לרשות להגנת הפרטיות במשרד המשפטים");
     expect(JSON.stringify(pages.ar.policy)).toContain("سلطة حماية الخصوصية");
     expect(JSON.stringify(pages.en.policy)).toContain("Privacy Protection Authority");
-    for (const l of L) expect(pages[l].policy.lastUpdated).toBe("2026-12-09");
+    for (const l of L) expect(pages[l].policy.lastUpdated).toBe("2027-01-01");
     expect(JSON.stringify(pages.en.policy)).toContain("outside Israel, including in the European Union and the United States");
   });
 

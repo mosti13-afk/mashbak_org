@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import guidance from "@/i18n/messages/guidance.json";
 import pages from "@/i18n/messages/site-pages.json";
 
 // Privacy policy version 2.1 (7 Dec 2026, Mostafa: "update the privacy policy according to the attached"): Co-Impact's
@@ -7,12 +8,12 @@ import pages from "@/i18n/messages/site-pages.json";
 const L = ["ar", "en", "he"] as const;
 const text = (l: (typeof L)[number]) => JSON.stringify(pages[l].policy);
 
-describe("privacy policy 2.1", () => {
-  it("has the same fifteen sections in every language, dated 9 Dec 2026 (D119), with the version line", () => {
+describe("privacy policy 2.2", () => {
+  it("has the same sixteen sections in every language, dated 1 Jan 2027 (D130), with the version line", () => {
     for (const l of L) {
-      expect(pages[l].policy.sections).toHaveLength(15);
-      expect(pages[l].policy.lastUpdated).toBe("2026-12-09");
-      expect(pages[l].policy.version).toContain("2.1");
+      expect(pages[l].policy.sections).toHaveLength(16);
+      expect(pages[l].policy.lastUpdated).toBe("2027-01-01");
+      expect(pages[l].policy.version).toContain("2.2");
       expect(pages[l].policy.version).toContain("13");
     }
   });
@@ -63,6 +64,16 @@ describe("privacy policy 2.1", () => {
     expect(text("en")).toContain("a written procedure for handling security incidents");
     expect(text("ar")).toContain("إجراءً مكتوبًا للتعامل مع حوادث أمن المعلومات");
     expect(readFileSync("docs/SECURITY-INCIDENTS.md", "utf8")).toContain("Privacy Protection Authority");
+  });
+  it("says event photos may be used in marketing, how to object, and keeps the no-marketing line true (D130)", () => {
+    const words = { ar: ["المواد التسويقية", "يفضّل عدم الظهور"], en: ["marketing material", "prefer not to appear"], he: ["חומרי שיווק", "שמעדיפים לא להופיע"] };
+    for (const l of L) {
+      const i = pages[l].policy.sections.findIndex((x) => "id" in x && x.id === "photos");
+      expect(i).toBe(5); // right after Sharing, whose last words point to "the next section"
+      const t = JSON.stringify(pages[l].policy.sections[i]);
+      for (const w of [...words[l], "info@mashbak.org"]) expect(t).toContain(w);
+      for (const v of Object.values(guidance[l].hub.photos)) expect(v.trim().length).toBeGreaterThan(0);
+    }
   });
   it("has no long dashes", () => {
     for (const l of L) expect(text(l)).not.toMatch(/[–—]/);
