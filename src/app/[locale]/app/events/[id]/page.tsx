@@ -4,6 +4,7 @@ import { localeOf } from "@/lib/member-titles";
 import { QrCode } from "lucide-react";
 import { notFound } from "next/navigation";
 import { EventDetail, type RegNotice } from "@/components/EventDetail";
+import { AttendEventCard } from "@/components/site/AttendEventCard";
 import { SnakeEventCard } from "@/components/site/SnakeEventCard";
 import { PersonRow } from "@/components/v2";
 import { GoingCard } from "@/components/app/Going";
@@ -69,6 +70,8 @@ export default async function AppEvent({ params, searchParams }: { params: Promi
         going={upcoming && e.registered_count >= GOING_MIN && <GoingCard people={going} total={e.registered_count} viewer={v} viewerCounted={mine} locale={locale} href={`/${locale}/app/events/${e.id}/going`} />}
         extra={(door || e.snake_game) && (
           <>
+          {/* The event with the game is the conference, the one the story card is about (as on /attending) */}
+          {e.snake_game && mine && upcoming && <AttendEventCard locale={locale} />}
           {e.snake_game && <SnakeEventCard locale={locale} open={mine && upcomingish(e.ends_at)} />}
           {door && <div className="mt-6">
             {/* A full page load, not an in-app move: the door page then has its own camera permission, so the scanner opens

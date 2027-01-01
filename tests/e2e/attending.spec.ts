@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import pages from "../../src/i18n/messages/site-pages.json";
+import { sql } from "./db";
+import { createMember, e2eEmail, signInAs } from "./members";
 
 // /attending («رح أكون هناك», Mustafa 29 Dec 2026): the story card with the visitor's photo on their first phone.
 const PHOTO = "public/media/how-many-clicks/og.jpg";
@@ -154,6 +156,30 @@ test.describe("the «رح أكون هناك» card", () => {
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(pages[locale].attending.title);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${locale} ${width}`).toBe(true);
       await expect(page.getByTestId("attend-cta")).toHaveAttribute("href", new RegExp(`^/${locale}/events`));
+    }
+  });
+
+  test("the conference's event page leads a registered member to it, and Home does not", async ({ browser }, info) => {
+    const email = e2eEmail("attend", info, "guest");
+    const id = await createMember(email);
+    const [ev] = await sql<{ id: string }>(
+      `insert into events (title, location, starts_at, ends_at, status, snake_game) values ('{"ar":"المؤتمر","en":"Conference"}', '{"ar":"الناصرة"}', now() + interval '20 days', now() + interval '20 days 6 hours', 'published', true) returning id`);
+    try {
+      const page = await signInAs(browser, email);
+      await page.goto(`/ar/app/events/${ev.id}`);
+      await expect(page.getByTestId("snake-card")).toBeVisible();
+      await expect(page.getByTestId("attend-card")).toHaveCount(0); // not registered yet
+      await sql("insert into registrations (event_id, member_id, status) values ($1, $2, 'registered')", [ev.id, id]);
+      await page.goto("/ar/app");
+      await expect(page.getByTestId("home-week")).toBeVisible();
+      await expect(page.locator('a[href*="/attending"]')).toHaveCount(0);
+      await page.goto(`/ar/app/events/${ev.id}`);
+      await expect(page.getByTestId("attend-card")).toBeVisible();
+      if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/event-${info.project.name}.png`, fullPage: true });
+      await page.getByTestId("attend-card-open").click();
+      await expect(page).toHaveURL(/\/ar\/attending$/);
+    } finally {
+      await sql("delete from events where id = $1", [ev.id]);
     }
   });
 });

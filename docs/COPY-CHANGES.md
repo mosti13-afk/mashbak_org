@@ -3604,6 +3604,7 @@ Written by Claude for the conference campaign, for Mustafa's review. The words o
 | site-pages `attending.title` | بطاقة «رح أكون هناك» | The “I’ll be there” card | הכרטיס «אני אהיה שם» |
 | site-pages `attending.lead` | صورتك على شاشة أول هاتف كان معك، في بطاقة جاهزة للستوري. | Your photo on the screen of the first phone you had, on a card ready for your story. | התמונה שלך על המסך של הטלפון הראשון שהיה לך, בכרטיס מוכן לסטורי. |
 | site-pages `attending.cardAlt` | بطاقة «رح أكون هناك» لمؤتمر مشبك السنوي | The “I’ll be there” card for the Mashbak annual conference, in Arabic | הכרטיס «אני אהיה שם» לכנס השנתי של משבק, בערבית |
+| site-pages `attending.cardButton` (1 Jan 2027: the card on the conference event page, for registered members) | تجهيز البطاقة | Make the card | הכנת הכרטיס |
 | site-pages `attending.photoTitle` | الصورة | Photo | תמונה |
 | site-pages `attending.addPhoto` | إضافة صورة | Add a photo | הוספת תמונה |
 | site-pages `attending.changePhoto` | تغيير الصورة | Change the photo | החלפת התמונה |
