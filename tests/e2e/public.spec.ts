@@ -131,7 +131,7 @@ test.describe("policy and accessibility (P9, P10, Q30)", () => {
     await page.goto("/ar/policy");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(site.ar.policy.title);
     await expect(page.getByText("info@mashbak.org").first()).toBeVisible();
-    // version 2.1 (7 Dec 2026): the version line and the controller's company number
+    // version 2.2 (1 Jan 2027, D130): the version line and the controller's company number
     await expect(page.getByTestId("legal-note")).toHaveText(pages.ar.policy.version);
     await expect(page.locator("main")).toContainText("515909224");
     // the policy's text is set smaller (14 px, Mostafa 7 Dec 2026)
